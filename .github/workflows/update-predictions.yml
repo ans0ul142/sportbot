@@ -1,0 +1,39 @@
+name: Mise à jour des prévisions
+
+# Régénère public/data/previsions.json chaque nuit à 02:10 UTC
+# (les combinés Pronobot sont eux-mêmes annoncés à 02:00 UTC).
+on:
+  schedule:
+    - cron: '10 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Calculer les prévisions
+        run: npm run update:predictions
+
+      - name: Committer si le fichier a changé
+        run: |
+          if git diff --quiet -- public/data/previsions.json; then
+            echo "Aucun changement : rien à committer."
+            exit 0
+          fi
+          git config user.name  "pronobot-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add public/data/previsions.json
+          git commit -m "chore: prévisions du $(date -u +%Y-%m-%d)"
+          git push

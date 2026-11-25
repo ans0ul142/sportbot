@@ -5,17 +5,18 @@ import {
   Calculator,
   Clock,
   Filter,
-  Loader2,
   MapPin,
   RefreshCw,
   Radio,
   ShoppingBag,
+  Sparkles,
   Wifi,
   WifiOff,
 } from 'lucide-react'
 import { leagues } from '../data/leagues'
 import { matches as demoMatches } from '../data/matches'
 import { LEAGUE_SOURCES, fetchLeagueFixtures } from '../lib/api'
+import { ageInHours, leaguePredictions, loadPrevisions } from '../lib/previsions'
 import { useBasket } from '../lib/basket'
 import TeamCrest from '../components/TeamCrest'
 import { Badge, LiveDot } from '../components/ui'
@@ -23,20 +24,80 @@ import { frNumber } from '../lib/format'
 
 const CONNECTED_LEAGUES = leagues.filter((l) => LEAGUE_SOURCES[l.id])
 
+const SOURCE_LABEL = {
+  previsions: 'Prévisions',
+  thesportsdb: 'Direct · TheSportsDB',
+  openfootball: 'Direct · OpenFootball',
+  offline: 'Hors ligne',
+  unavailable: 'Non couverte',
+  idle: 'En attente',
+}
+
+/** Convertit une prévision précalculée en carte affichable. */
+function fromPrediction(prediction, leagueId) {
+  const date = new Date(prediction.kickoffISO)
+  const valid = !Number.isNaN(date.getTime())
+  const league = leagues.find((l) => l.id === leagueId)
+
+  return {
+    id: prediction.fixtureId,
+    home: prediction.home,
+    away: prediction.away,
+    leagueId,
+    leagueName: league?.name || prediction.leagueName || '',
+    leagueBadge: null,
+    homeBadge: null,
+    awayBadge: null,
+    kickoffISO: prediction.kickoffISO,
+    kickoff: valid ? date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '—',
+    dayLabel: valid
+      ? date.toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: 'short' })
+      : '—',
+    venue: null,
+    status: 'upcoming',
+    score: null,
+    odds: null,
+    prediction,
+  }
+}
+
 export default function Matches() {
   const navigate = useNavigate()
   const { add, has } = useBasket()
 
-  const [mode, setMode] = useState('live') // 'live' = données réelles, 'demo' = jeu local
+  const [mode, setMode] = useState('live')
   const [leagueId, setLeagueId] = useState('epl')
-  const [state, setState] = useState({ matches: [], source: 'idle', cached: false, error: null })
+  const [data, setData] = useState({ items: [], source: 'idle', error: null, generatedAt: null, cached: false })
   const [loading, setLoading] = useState(false)
 
   const load = useCallback(
     async (force = false) => {
       setLoading(true)
+
+      // 1. Prévisions précalculées (fichier statique, aucun appel API)
+      const previsions = await loadPrevisions({ force })
+      const predictions = leaguePredictions(previsions, leagueId)
+      if (predictions.length) {
+        setData({
+          items: predictions.filter((p) => !p.kickoffISO || new Date(p.kickoffISO) > Date.now() - 3 * 3600e3).map((p) => fromPrediction(p, leagueId)),
+          source: 'previsions',
+          error: null,
+          generatedAt: previsions.generatedAt,
+          cached: false,
+        })
+        setLoading(false)
+        return
+      }
+
+      // 2. Sinon, API en direct
       const result = await fetchLeagueFixtures(leagueId, { force })
-      setState(result)
+      setData({
+        items: result.matches,
+        source: result.source,
+        error: result.error,
+        generatedAt: result.fetchedAt,
+        cached: result.cached,
+      })
       setLoading(false)
     },
     [leagueId],
@@ -61,20 +122,14 @@ export default function Matches() {
         home: match.home,
         away: match.away,
         competition: leagues.find((l) => l.id === match.leagueId)?.name || 'Autre',
+        stats: match.prediction?.inputStats || null,
       },
     })
   }
 
-  const sourceLabel =
-    {
-      thesportsdb: 'Direct · TheSportsDB',
-      openfootball: 'Direct · OpenFootball',
-      offline: 'Hors ligne',
-      unavailable: 'Non couverte',
-      idle: 'En attente',
-    }[state.source] || 'Direct'
-
-  const isLive = state.source === 'thesportsdb' || state.source === 'openfootball'
+  const sourceLabel = SOURCE_LABEL[data.source] || 'Direct'
+  const isLive = ['previsions', 'thesportsdb', 'openfootball'].includes(data.source)
+  const age = ageInHours(data.generatedAt)
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -90,30 +145,25 @@ export default function Matches() {
             Tous les matchs
           </h1>
           <p className="mt-1 max-w-xl text-[0.8rem] text-gray-500">
-            Calendriers réels importés depuis une API publique, avec les écussons officiels.
-            Sélectionnez un match pour lancer son analyse statistique.
+            Calendriers réels et probabilités calculées à partir des résultats de la saison.
+            Sélectionnez un match pour lancer son analyse complète.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] ${
-              state.error
+              data.error
                 ? 'border-accent-gold/30 bg-accent-gold/10 text-accent-gold'
                 : isLive
                   ? 'border-accent-green/30 bg-accent-green/10 text-accent-green'
                   : 'border-white/10 text-gray-400'
             }`}
           >
-            {state.error ? (
-              <WifiOff className="h-3 w-3" />
-            ) : isLive ? (
-              <Wifi className="h-3 w-3" />
-            ) : (
-              <Radio className="h-3 w-3" />
-            )}
+            {data.error ? <WifiOff className="h-3 w-3" /> : isLive ? <Wifi className="h-3 w-3" /> : <Radio className="h-3 w-3" />}
             {sourceLabel}
-            {state.cached && isLive ? ' · cache' : ''}
+            {data.source === 'previsions' && age !== null ? ` · ${age < 1 ? "moins d'1 h" : `${age} h`}` : ''}
+            {data.cached && isLive ? ' · cache' : ''}
           </span>
 
           <button
@@ -166,19 +216,21 @@ export default function Matches() {
       </div>
 
       {/* Messages */}
-      {mode === 'live' && !state.error && state.matches.length > 0 && (
+      {mode === 'live' && !data.error && data.items.length > 0 && (
         <p className="mt-3 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-600">
-          {state.matches.length} matchs · calendrier réel · les cotes ne sont pas fournies par ces
-          API (l'analyseur utilisera les moyennes de référence)
+          {data.items.length} matchs ·{' '}
+          {data.source === 'previsions'
+            ? 'probabilités calculées depuis les résultats de la saison'
+            : 'calendrier réel · cotes non fournies par ces API'}
         </p>
       )}
 
-      {state.error && mode === 'live' && (
+      {data.error && mode === 'live' && (
         <div className="mt-4 flex items-start gap-2 rounded-xl border border-accent-gold/25 bg-accent-gold/[0.06] p-3 text-[0.74rem] leading-relaxed text-gray-300">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-accent-gold" />
           <span>
-            Données réelles indisponibles ({state.error}). Vérifiez votre connexion, ou passez en
-            mode démo pour continuer à tester avec les cotes.
+            Données indisponibles ({data.error}). Vérifiez votre connexion, ou passez en mode démo
+            pour continuer à tester avec les cotes.
           </span>
         </div>
       )}
@@ -188,17 +240,17 @@ export default function Matches() {
         loading ? (
           <div className="mt-5 space-y-2.5">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="card h-[86px] animate-pulse bg-white/[0.02]" />
+              <div key={i} className="card h-[110px] animate-pulse bg-white/[0.02]" />
             ))}
           </div>
-        ) : state.matches.length === 0 ? (
+        ) : data.items.length === 0 ? (
           <p className="mt-8 text-center text-sm text-gray-500">
-            Aucun match à venir trouvé pour cette compétition. Essayez une autre ligue.
+            Aucun match à venir pour cette compétition. Essayez une autre ligue.
           </p>
         ) : (
           <div className="mt-5 space-y-2.5">
-            {state.matches.map((m) => (
-              <RealFixtureCard key={m.id} match={m} onAnalyse={() => openAnalysis(m)} />
+            {data.items.map((m) => (
+              <FixtureCard key={m.id} match={m} onAnalyse={() => openAnalysis(m)} />
             ))}
           </div>
         )
@@ -213,10 +265,12 @@ export default function Matches() {
   )
 }
 
-/* --------------------------------------------------------- carte « réelle » */
+/* -------------------------------------------------- carte avec pronostics */
 
-function RealFixtureCard({ match, onAnalyse }) {
+function FixtureCard({ match, onAnalyse }) {
   const league = leagues.find((l) => l.id === match.leagueId)
+  const prediction = match.prediction
+
   return (
     <div className="card overflow-hidden">
       <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2">
@@ -229,9 +283,7 @@ function RealFixtureCard({ match, onAnalyse }) {
           <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-gray-500">
             {match.leagueName || league?.name}
           </span>
-          {match.round && (
-            <span className="font-mono text-[0.52rem] text-gray-600">J{match.round}</span>
-          )}
+          {match.round && <span className="font-mono text-[0.52rem] text-gray-600">J{match.round}</span>}
         </div>
         <div className="flex items-center gap-2">
           <span className="font-mono text-[0.55rem] uppercase tracking-wide text-gray-500">
@@ -242,7 +294,7 @@ function RealFixtureCard({ match, onAnalyse }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-3 px-4 py-3">
-        <div className="min-w-[190px] flex-1 space-y-1.5">
+        <div className="min-w-[180px] flex-1 space-y-1.5">
           <div className="flex items-center gap-2">
             <TeamCrest name={match.home} src={match.homeBadge} size={20} />
             <span className="truncate text-[0.84rem] font-semibold text-white">{match.home}</span>
@@ -253,11 +305,65 @@ function RealFixtureCard({ match, onAnalyse }) {
           </div>
         </div>
 
-        {match.venue && (
-          <div className="hidden items-center gap-1.5 font-mono text-[0.55rem] text-gray-500 sm:flex">
-            <MapPin className="h-3 w-3" />
-            <span className="max-w-[140px] truncate">{match.venue}</span>
+        {prediction ? (
+          <div className="flex items-center gap-2">
+            <div className="flex h-9 overflow-hidden rounded-md border border-white/8">
+              {[
+                { k: '1', p: prediction.probs.home, color: '#2ECC71' },
+                { k: 'N', p: prediction.probs.draw, color: '#F2B01E' },
+                { k: '2', p: prediction.probs.away, color: '#E53935' },
+              ].map((o) => (
+                <div
+                  key={o.k}
+                  className="flex w-12 flex-col items-center justify-center"
+                  style={{ background: `${o.color}18` }}
+                  title={`${o.k} : ${(o.p * 100).toFixed(1)} %`}
+                >
+                  <span className="font-mono text-[0.5rem]" style={{ color: o.color }}>
+                    {o.k}
+                  </span>
+                  <span className="font-mono text-[0.68rem] font-bold text-white">
+                    {Math.round(o.p * 100)}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="hidden flex-col items-end sm:flex">
+              <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
+                +2,5 buts
+              </span>
+              <span className="font-mono text-[0.7rem] font-bold text-gray-300">
+                {Math.round(prediction.probs.over25 * 100)} %
+              </span>
+            </div>
+
+            <div className="flex flex-col items-end">
+              <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
+                conf.
+              </span>
+              <span
+                className="font-mono text-[0.7rem] font-bold"
+                style={{
+                  color:
+                    prediction.confidence >= 55
+                      ? '#2ECC71'
+                      : prediction.confidence >= 40
+                        ? '#F2B01E'
+                        : '#8A8FA0',
+                }}
+              >
+                {prediction.confidence}
+              </span>
+            </div>
           </div>
+        ) : (
+          match.venue && (
+            <div className="hidden items-center gap-1.5 font-mono text-[0.55rem] text-gray-500 sm:flex">
+              <MapPin className="h-3 w-3" />
+              <span className="max-w-[140px] truncate">{match.venue}</span>
+            </div>
+          )
         )}
 
         <button
@@ -267,6 +373,21 @@ function RealFixtureCard({ match, onAnalyse }) {
           <Calculator className="h-3 w-3" /> Analyser
         </button>
       </div>
+
+      {prediction?.teamStats && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/[0.05] bg-black/20 px-4 py-1.5 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-gray-600">
+          <span>
+            {prediction.teamStats.home.played} matchs joués · forme {prediction.teamStats.home.last5.join('')}
+          </span>
+          <span className="text-gray-700">vs</span>
+          <span>
+            {prediction.teamStats.away.played} matchs · forme {prediction.teamStats.away.last5.join('')}
+          </span>
+          <span className="ml-auto flex items-center gap-1 text-accent-red/70">
+            <Sparkles className="h-2.5 w-2.5" /> Poisson sur stats réelles
+          </span>
+        </div>
+      )}
     </div>
   )
 }

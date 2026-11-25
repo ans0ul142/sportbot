@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite'
 
 // Prototype Pronobot — configuration Vite minimale et modifiable.
 export default defineConfig({
+  // GitHub Pages sert le site sous /<depot>/ : la CI passe VITE_BASE.
+  base: process.env.VITE_BASE || '/',
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,

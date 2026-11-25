@@ -9,6 +9,7 @@
     "build": "node scripts/vite-run.mjs build",
     "preview": "node scripts/vite-run.mjs preview",
     "build:single": "node scripts/vite-run.mjs build:single",
+    "update:predictions": "node scripts/update-predictions.mjs",
     "test": "node --test tests/"
   },
   "dependencies": {

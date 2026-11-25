@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+# Les prévisions sont régénérées chaque nuit : inutile de crawler le JSON.
+Disallow: /data/
+
+Sitemap: /sitemap.xml

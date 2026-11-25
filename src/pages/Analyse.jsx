@@ -211,14 +211,36 @@ export default function Analyse() {
   const { add: addToBasket } = useBasket()
   const location = useLocation()
 
-  // Pré-remplissage depuis la page Matchs (données réelles) : { home, away, competition }.
+  // Pré-remplissage depuis la page Matchs (données réelles) : { home, away, competition, stats }.
   useEffect(() => {
     const seed = location.state
     if (!seed?.home || !seed?.away) return
+
     const competition = leagues.some((l) => l.name === seed.competition) ? seed.competition : 'Autre'
-    setForm((f) => ({ ...f, home: seed.home, away: seed.away, competition }))
-    setSeeded({ home: seed.home, away: seed.away })
-    setDirty(true)
+    const stats = seed.stats
+      ? {
+          home: { ...form.stats.home, ...seed.stats.home },
+          away: { ...form.stats.away, ...seed.stats.away },
+        }
+      : form.stats
+
+    const next = { ...form, home: seed.home, away: seed.away, competition, stats }
+    setForm(next)
+    setSeeded({ home: seed.home, away: seed.away, withStats: Boolean(seed.stats) })
+
+    if (seed.stats) {
+      // Les moyennes réelles suffisent : on calcule directement le résultat.
+      const prediction = predictMatch({
+        teams: { home: next.home, away: next.away, competition: next.competition },
+        stats: next.stats,
+        referee: next.referee,
+        intensity: next.intensity,
+        absences: next.absences,
+      })
+      applyPrediction(prediction, next)
+    } else {
+      setDirty(true)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.state])
 
@@ -422,7 +444,10 @@ export default function Analyse() {
                 <strong className="text-white">
                   {seeded.home} – {seeded.away}
                 </strong>
-                . Complétez les statistiques si vous les avez, puis lancez le calcul.
+                .{' '}
+                {seeded.withStats
+                  ? 'Les moyennes de buts de la saison sont déjà remplies — complétez les fautes, tirs et corners si vous les avez.'
+                  : 'Complétez les statistiques si vous les avez, puis lancez le calcul.'}
               </p>
               <button
                 onClick={() => setSeeded(null)}

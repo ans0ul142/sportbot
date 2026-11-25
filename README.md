@@ -18,7 +18,7 @@ sont fictives, l'authentification et le paiement sont simulés.
 | Dashboard | `/dashboard` | Les 13 combinés du jour, filtres, recherche, paywall |
 | **Analyse de match** | `/dashboard/analyse` | **Moteur de probabilités : formulaire complet + 7 familles de marchés (1N2, buts/BTTS, mi-temps, fautes, tirs, corners, cartons)** |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
-| Matchs | `/dashboard/matchs` | **Calendriers réels importés d'API publiques** (écussons, stades, horaires) + mode démo avec cotes |
+| Matchs | `/dashboard/matchs` | **Calendriers réels + probabilités calculées** (1N2, +2,5, confiance) ; mode démo avec cotes |
 | Live | `/dashboard/live` | Scores, stats, opportunités IA temps réel |
 | Pronos | `/dashboard/pronos` | Générateur de combiné personnalisé |
 | Panier | `/basket` | Composition du coupon, mise, gain potentiel |
@@ -179,12 +179,14 @@ cartes se mettent à jour partout (landing, dashboard, détail).
 npm test
 ```
 
-19 tests couvrent le moteur : normalisation des probabilités (1N2, double chance,
+29 tests couvrent le moteur : normalisation des probabilités (1N2, double chance,
 Over/Under, mi-temps), bornes de confiance, effets de l'arbitre, du derby et des
 absences, déterminisme du calcul et cas extrêmes. 10 tests supplémentaires portent
 sur la couche réseau (normalisation des deux fournisseurs, saison courante,
-sélection des matchs à venir) — **29 tests, aucune requête réseau**. Ils tournent
-en moins d'une seconde.
+sélection des matchs à venir) et 12 sur les statistiques d'équipe et les
+prévisions (lissage bayésien, rapprochement des noms, cohérence des
+probabilités) — **41 tests, aucune requête réseau**. Ils tournent en moins d'une
+seconde.
 
 ---
 
@@ -195,13 +197,20 @@ pronobot-clone/
 ├── index.html
 ├── package.json
 ├── vite.config.js
+├── vercel.json / netlify.toml   # configuration d'hébergement
 ├── README.md / ANALYSE.md / MODELE.md
 ├── scripts/
-│   └── vite-run.mjs           # lanceur Vite (dev, build, build:single)
+│   ├── vite-run.mjs           # lanceur Vite (dev, build, build:single)
+│   └── update-predictions.mjs # génère public/data/previsions.json
+├── .github/workflows/
+│   ├── deploy.yml             # publication GitHub Pages
+│   └── update-predictions.yml # cron quotidien 02:10 UTC
 ├── tests/
 │   ├── prediction.test.mjs    # 19 tests du moteur
-│   └── api.test.mjs           # 10 tests de la couche réseau
+│   ├── api.test.mjs           # 10 tests de la couche réseau
+│   └── predictions.test.mjs   # 12 tests stats + prévisions
 ├── public/
+│   ├── data/previsions.json   # 📅 prévisions du jour (régénérées chaque nuit)
 │   ├── manifest.json          # PWA
 │   └── icons/
 └── src/
@@ -212,6 +221,9 @@ pronobot-clone/
     ├── data/                  # 📊 données de démonstration
     ├── lib/
     │   ├── api.js             # 🌐 fournisseurs réseau (TheSportsDB, OpenFootball)
+    │   ├── stats.js           # 📈 stats d'équipe depuis les résultats réels
+    │   ├── predictions.js     # 🔮 matchs à venir → probabilités
+    │   ├── previsions.js      # 📥 chargement de public/data/previsions.json
     │   ├── prediction.js      # 🧮 moteur Poisson / Dixon-Coles / marchés
     │   ├── auth.jsx           # authentification locale
     │   ├── basket.jsx         # panier persistant
@@ -268,13 +280,124 @@ src/lib/api.js
 **Profil → Connexion aux données** : bouton « Tester la connexion » (latence de
 chaque fournisseur), dernière synchronisation, purge du cache.
 
+### Prévisions des matchs à venir
+
+Les API publiques ne donnent ni cotes ni statistiques. Le site calcule donc ses
+propres stats **à partir des résultats réels de la saison** :
+
+```
+résultats joués (OpenFootball)
+        ↓
+moyennes de buts par équipe, lissées vers la moyenne du championnat
+        ↓
+moteur de Poisson → 1N2, Over 2.5, BTTS, score projeté, confiance
+        ↓
+public/data/previsions.json
+```
+
+Le fichier est ensuite servi en statique : la page Matchs affiche les
+probabilités **sans aucun appel réseau**, et « Analyser » pré-remplit l'analyseur
+avec les moyennes réelles et lance le calcul.
+
+```bash
+npm run update:predictions
+```
+
+Sortie typique :
+
+```
+✓ Premier League   45 matchs joués · 10 prévisions
+✓ La Liga          64 matchs joués · 10 prévisions
+→ 49 prévisions sur 5 ligues écrites dans public/data/previsions.json (1,7 s)
+```
+
+**Lissage bayésien** : après 4 journées, une équipe qui a marqué 1 but n'est pas
+une équipe à 0,25 but/match. On mélange ses réalisations avec un prior de
+6 matchs à 1,35 but (`PRIOR_MATCHES` dans `src/lib/stats.js`). Plus la saison
+avance, plus le poids des données réelles augmente.
+
+**Automatiser la mise à jour**, au choix :
+
+| Méthode | Mise en place |
+|---|---|
+| GitHub Action (fourni) | `.github/workflows/update-predictions.yml` — chaque nuit à 02:10 UTC |
+| Cron Linux | `10 2 * * * cd /var/www/pronobot && npm run update:predictions && npm run build` |
+| Windows | Planificateur de tâches → programme `npm.cmd`, arguments `run update:predictions` |
+| Manuel | `npm run update:predictions` avant chaque déploiement |
+
+> Le fichier est versionné : un déploiement sans réseau conserve les dernières
+> prévisions connues.
+
 > ⚠️ Un appel d'API depuis le navigateur expose la clé à l'utilisateur. Pour un
 > fournisseur payant en production, passez par un proxy serveur (route API) qui
 > garde la clé côté serveur.
 
 ---
 
-## 7. Accessibilité et robustesse
+## 7. Hébergement
+
+Le site est **entièrement statique** : `npm run build` produit `dist/`, déployable
+sur n'importe quel hébergeur. Aucun serveur applicatif n'est nécessaire.
+
+### Vercel (recommandé)
+
+1. Pousser le dépôt sur GitHub.
+2. [vercel.com](https://vercel.com) → **Add New Project** → importer le dépôt.
+3. Laisser les valeurs détectées (`Vite`, `npm run build`, `dist`) puis **Deploy**.
+
+En ligne de commande :
+
+```bash
+npx vercel          # préversion (URL de test)
+npx vercel --prod   # production
+```
+
+`vercel.json` fournit la réécriture SPA (toutes les routes → `index.html`) et les
+en-têtes de cache/sécurité.
+
+### Netlify
+
+```bash
+npm run build
+npx netlify deploy --prod --dir=dist
+```
+
+Ou glisser-déposer le dossier `dist/` sur [app.netlify.com/drop](https://app.netlify.com/drop).
+`netlify.toml` gère le build, le repli SPA et les en-têtes.
+
+### GitHub Pages (gratuit)
+
+1. Dépôt → **Settings → Pages → Source : GitHub Actions**.
+2. Pousser sur `main`.
+
+Le workflow `.github/workflows/deploy.yml` installe, teste, régénère les
+prévisions, construit et publie. Il passe `VITE_BASE=/<nom-du-depot>/` et copie
+`index.html` en `404.html` (repli SPA).
+
+### Serveur personnel (VPS, Docker)
+
+```bash
+npm ci
+npm run build
+# servir dist/ — exemple nginx :
+#   server {
+#     listen 80;
+#     root /var/www/pronobot/dist;
+#     location / { try_files $uri $uri/ /index.html; }
+#   }
+```
+
+### Vérifier avant de publier
+
+```bash
+npm test
+npm run build
+npm run preview     # http://localhost:4173
+```
+
+---
+
+## 8. Accessibilité et robustesse
 
 - **Skip link** « Aller au contenu » sur les deux layouts (premier élément focusable).
 - **Contour de focus** visible uniquement au clavier (`:focus-visible`), pas de
@@ -291,7 +414,7 @@ chaque fournisseur), dernière synchronisation, purge du cache.
 
 ---
 
-## 8. Stack technique
+## 9. Stack technique
 - **React 19** + **React Router 7**
 - **Vite 6** (build ultra-rapide)
 - **Tailwind CSS 4** (thème par variables CSS, aucun fichier de config)
@@ -303,7 +426,7 @@ chaque fournisseur), dernière synchronisation, purge du cache.
 
 ---
 
-## 9. Outils utilisés pour l'analyse
+## 10. Outils utilisés pour l'analyse
 
 L'analyse du site original a été faite avec un navigateur piloté (Playwright), pour
 capturer les pages réelles, parcourir le tunnel et relever les styles calculés.
@@ -327,7 +450,7 @@ npx playwright install chromium
 
 ---
 
-## 10. Notes de sécurité (avant toute mise en ligne)
+## 11. Notes de sécurité (avant toute mise en ligne)
 
 Ce prototype n'est **pas** prêt pour la production tel quel :
 
