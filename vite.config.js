@@ -8,5 +8,22 @@ export default defineConfig({
   server: {
     port: 5173,
     open: false,
+    watch: {
+      /**
+       * Certains éditeurs (et outils d'écriture atomique) créent des fichiers
+       * temporaires `.nom.1234.tmpdir/nom.tmp` puis les renomment. Chokidar
+       * tentait de les surveiller et Vite plantait en `EBUSY` sur Windows.
+       * On ignore donc les temporaires et les dossiers de build.
+       */
+      ignored: [
+        '**/.git/**',
+        '**/node_modules/**',
+        '**/dist/**',
+        '**/dist-single/**',
+        '**/.tmp/**',
+        '**/*.tmp',
+        '**/.*.tmpdir/**',
+      ],
+    },
   },
 })

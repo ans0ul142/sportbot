@@ -104,12 +104,17 @@ npm test               # 19 tests du moteur de prédiction (node:test)
 inlinés) : il s'ouvre par double-clic, sans serveur ni installation. Le routeur
 bascule automatiquement en mode `#/` quand la page est ouverte en `file://`.
 
-### Note sur le dossier temporaire (Windows)
+### Notes Windows (build et serveur de dev)
 
 Les scripts passent par `scripts/vite-run.mjs`, qui redirige `TEMP`/`TMP` vers
 `.tmp/` avant de lancer Vite. Cela évite l'erreur esbuild
 `remove ... Accès refusé` que l'on rencontre quand l'antivirus ou une stratégie
 de contrôle verrouille le dossier temporaire système.
+
+`vite.config.js` ignore en plus les fichiers temporaires (`.nom.1234.tmpdir/`,
+`*.tmp`) dans le watcher : certains éditeurs écrivent de façon atomique, et Vite
+plantait en `EBUSY` sur ces fichiers sous Windows. Si votre éditeur utilise un
+autre schéma de fichier temporaire, ajoutez son motif dans `server.watch.ignored`.
 
 ---
 
