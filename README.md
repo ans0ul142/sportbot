@@ -68,9 +68,9 @@ Le détail des formules est dans [MODELE.md](MODELE.md).
 |---|---|
 | ![Analyse](docs/05-analyse.png) | ![Abonnement](docs/04-abonnement.png) |
 
-| Vitrine |
-|---|
-| ![Vitrine](docs/03-vitrine.png) |
+| Vitrine | Générateur de pronos |
+|---|---|
+| ![Vitrine](docs/03-vitrine.png) | ![Pronos](docs/06-pronos.png) |
 
 ---
 
