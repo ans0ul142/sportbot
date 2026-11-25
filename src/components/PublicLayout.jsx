@@ -15,6 +15,9 @@ export default function PublicLayout() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-dark-bg">
+      <a href="#contenu" className="skip-link">
+        Aller au contenu
+      </a>
       <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-dark-bg/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           <Logo size="md" />
@@ -78,7 +81,7 @@ export default function PublicLayout() {
         )}
       </header>
 
-      <main className="flex-1">
+      <main id="contenu" tabIndex={-1} className="flex-1">
         <Outlet />
       </main>
 

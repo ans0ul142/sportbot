@@ -34,6 +34,9 @@ export default function AppLayout() {
 
   return (
     <div className="flex min-h-dvh bg-dark-bg">
+      <a href="#contenu" className="skip-link">
+        Aller au contenu
+      </a>
       {/* Sidebar desktop */}
       <aside className="sticky top-0 hidden h-dvh w-[236px] flex-shrink-0 flex-col border-r border-white/[0.07] bg-[#0a0a11] lg:flex">
         <div className="px-5 pb-5 pt-6">
@@ -139,7 +142,7 @@ export default function AppLayout() {
           </div>
         </header>
 
-        <main className="flex-1 px-4 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-7">
+        <main id="contenu" tabIndex={-1} className="flex-1 px-4 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-7">
           <Outlet />
         </main>
       </div>

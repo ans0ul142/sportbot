@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './lib/auth'
 import { BasketProvider } from './lib/basket'
 import AppLayout from './components/AppLayout'
 import PublicLayout from './components/PublicLayout'
+import RouteTitle from './components/RouteTitle'
 
 import Funnel from './pages/Funnel'
 import Auth from './pages/Auth'
@@ -35,6 +36,7 @@ export default function App() {
   return (
     <AuthProvider>
       <BasketProvider>
+        <RouteTitle />
         <Routes>
           {/* Tunnel public */}
           <Route path="/" element={<Funnel />} />

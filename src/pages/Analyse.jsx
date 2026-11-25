@@ -5,7 +5,9 @@ import {
   Brain,
   Calculator,
   ChevronDown,
+  Check,
   CircleDot,
+  Copy,
   Flag,
   Goal,
   History,
@@ -106,6 +108,27 @@ const ABSENCE_OPTIONS = [
   { id: 'plusieurs', label: 'Plusieurs' },
 ]
 
+/* --------------------------------------------------------- presse-papier */
+
+/** Résumé texte de l'analyse, destiné au partage (WhatsApp, Telegram…). */
+function summaryToText(result, narrative) {
+  const { meta, result: r, goals, expected, halves, fouls, shots, corners, cards } = result
+  const lines = [
+    `PRONOBOT — ${meta.home} vs ${meta.away} (${meta.competition})`,
+    '',
+    `Score projeté : ${num(expected.homeGoals)} – ${num(expected.awayGoals)} (${num(expected.totalGoals)} buts)`,
+    `1N2 : ${pct(r.home)} / ${pct(r.draw)} / ${pct(r.away)}`,
+    `Double chance : 1X ${pct(result.doubleChance['1X'])} · 12 ${pct(result.doubleChance['12'])} · X2 ${pct(result.doubleChance.X2)}`,
+    `Buts : +2,5 ${pct(goals.over25)} · BTTS ${pct(goals.bttsYes)}`,
+    `2e mi-temps plus prolifique : ${pct(halves.secondMore)}`,
+    `Fautes ${num(fouls.total, 1)} · Tirs ${num(shots.total, 1)} · Corners ${num(corners.total, 1)} · Cartons ${num(cards.total, 1)}`,
+    `Confiance globale : ${result.confidence.global}/100`,
+  ]
+  if (narrative) lines.push('', narrative)
+  lines.push('', 'Outil statistique — pas une garantie de résultat. 18+')
+  return lines.join('\n')
+}
+
 /* ------------------------------------------------------- historique local */
 
 const HISTORY_KEY = 'pronobot:analyses'
@@ -179,6 +202,7 @@ export default function Analyse() {
   const [llmState, setLlmState] = useState({ status: 'idle', message: '' })
   const [llm, setLlm] = useState({ provider: 'openai', key: '' })
   const [showLlm, setShowLlm] = useState(false)
+  const [copied, setCopied] = useState(false)
   const [history, setHistory] = useState(readHistory)
   const { add: addToBasket } = useBasket()
 
@@ -287,6 +311,29 @@ export default function Analyse() {
     setLlmState({ status: 'idle', message: '' })
   }
 
+  const copySummary = async () => {
+    if (!result) return
+    const text = summaryToText(result, narrative)
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2200)
+    } catch {
+      // Repli : sélection d'un champ temporaire (navigateurs sans clipboard API)
+      const area = document.createElement('textarea')
+      area.value = text
+      document.body.appendChild(area)
+      area.select()
+      try {
+        document.execCommand('copy')
+        setCopied(true)
+        setTimeout(() => setCopied(false), 2200)
+      } finally {
+        document.body.removeChild(area)
+      }
+    }
+  }
+
   const generateNarrative = async () => {
     if (!result) return
     setLlmState({ status: 'loading', message: '' })
@@ -322,12 +369,30 @@ export default function Analyse() {
             les champs vides utilisent des moyennes de référence.
           </p>
         </div>
-        <button
-          onClick={loadExample}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-accent-red/30 bg-accent-red/[0.06] px-3 py-2 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-accent-red transition hover:bg-accent-red/10"
-        >
-          <Wand2 className="h-3.5 w-3.5" /> Charger un match exemple
-        </button>
+        <div className="flex flex-wrap gap-2">
+          {result && (
+            <button
+              onClick={copySummary}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-gray-300 transition hover:bg-white/5"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-accent-green" /> Copié
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" /> Copier le résumé
+                </>
+              )}
+            </button>
+          )}
+          <button
+            onClick={loadExample}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-accent-red/30 bg-accent-red/[0.06] px-3 py-2 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-accent-red transition hover:bg-accent-red/10"
+          >
+            <Wand2 className="h-3.5 w-3.5" /> Charger un match exemple
+          </button>
+        </div>
       </div>
 
       <div className="mt-6 grid gap-5 xl:grid-cols-[400px_1fr]">
@@ -520,6 +585,7 @@ export default function Analyse() {
             </button>
             <button
               onClick={reset}
+              aria-label="Réinitialiser le formulaire"
               className="rounded-xl border border-white/10 px-3 text-gray-400 transition hover:text-white"
               title="Réinitialiser"
             >
@@ -545,7 +611,7 @@ export default function Analyse() {
                 <button
                   onClick={clearHistory}
                   className="text-gray-600 transition hover:text-accent-red"
-                  title="Effacer l'historique"
+                  aria-label="Effacer l'historique des analyses"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -599,7 +665,9 @@ export default function Analyse() {
             </Card>
           ) : (
             <div className="space-y-4">
-              <Summary result={result} />
+              <div aria-live="polite">
+                <Summary result={result} />
+              </div>
               <TopPicks
                 result={result}
                 onAdd={(pick) =>
@@ -674,6 +742,7 @@ function StatRow({ row, home, away, onHome, onAway }) {
         value={home}
         onChange={(e) => onHome(e.target.value)}
         placeholder="—"
+        aria-label={`${row.label} — équipe à domicile`}
         className="field !rounded-md !px-1.5 !py-1 text-center !text-[0.72rem]"
       />
       <input
@@ -683,6 +752,7 @@ function StatRow({ row, home, away, onHome, onAway }) {
         value={away}
         onChange={(e) => onAway(e.target.value)}
         placeholder="—"
+        aria-label={`${row.label} — équipe à l'extérieur`}
         className="field !rounded-md !px-1.5 !py-1 text-center !text-[0.72rem]"
       />
     </>

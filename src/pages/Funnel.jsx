@@ -22,6 +22,7 @@ import { Badge, Button, LiveDot, Logo, Progress } from '../components/ui'
 import { formatMoney } from '../lib/format'
 
 const TOTAL_STEPS = 10
+const FUNNEL_KEY = 'pronobot:funnel'
 
 const CLUBS = [
   { name: 'Real Madrid', emoji: '⚪' },
@@ -86,7 +87,16 @@ export default function Funnel() {
   const navigate = useNavigate()
   const { user, signIn, signUp, subscribe, onboarding, updateOnboarding } = useAuth()
 
-  const [step, setStep] = useState(1)
+  const [step, setStep] = useState(() => {
+    // Reprise du tunnel après un rafraîchissement ou une coupure réseau.
+    try {
+      const raw = localStorage.getItem(FUNNEL_KEY)
+      const saved = raw ? JSON.parse(raw)?.step : 1
+      return Number.isInteger(saved) && saved >= 1 && saved <= TOTAL_STEPS ? saved : 1
+    } catch {
+      return 1
+    }
+  })
   const [club, setClub] = useState(onboarding.club || null)
   const [passion, setPassion] = useState(onboarding.passion ?? 7)
   const [profile, setProfile] = useState(onboarding.profile || null)
@@ -100,6 +110,15 @@ export default function Funnel() {
 
   const next = () => setStep((s) => Math.min(TOTAL_STEPS, s + 1))
   const back = () => setStep((s) => Math.max(1, s - 1))
+
+  // Mémorise l'étape en cours pour pouvoir reprendre le parcours.
+  useEffect(() => {
+    try {
+      localStorage.setItem(FUNNEL_KEY, JSON.stringify({ step }))
+    } catch {
+      /* stockage indisponible : on continue sans reprise */
+    }
+  }, [step])
 
   // Persiste le tunnel pour le réutiliser dans l'app.
   useEffect(() => {
@@ -123,6 +142,11 @@ export default function Funnel() {
   const handleSubscribe = () => {
     const plan = site.plans.find((p) => p.id === planId)
     subscribe(plan.id, plan.name)
+    try {
+      localStorage.removeItem(FUNNEL_KEY)
+    } catch {
+      /* ignore */
+    }
     navigate('/payment-success')
   }
 

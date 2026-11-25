@@ -48,6 +48,8 @@ La page `/dashboard/analyse` implémente le cahier des charges « data scientist
   équitable (`1 / probabilité`) et ajout direct au panier.
 - **Analyses récentes** : les 6 dernières analyses sont conservées (`localStorage`)
   et rechargeables en un clic.
+- **Copier le résumé** : exporte un texte prêt à partager (WhatsApp, Telegram)
+  avec score projeté, marchés principaux et confiance.
 - **Section « Facteurs clés & limites de fiabilité »** et note de jeu responsable.
 
 Le générateur de la page `/dashboard/pronos` s'appuie sur le même moteur : il
@@ -215,8 +217,24 @@ pronobot-clone/
 
 ---
 
-## 6. Stack technique
+## 6. Accessibilité et robustesse
 
+- **Skip link** « Aller au contenu » sur les deux layouts (premier élément focusable).
+- **Contour de focus** visible uniquement au clavier (`:focus-visible`), pas de
+  suppression d'outline.
+- **Libellés** sur les champs de statistiques (`aria-label` par équipe) et sur les
+  boutons icônes (réinitialiser, vider l'historique).
+- **`aria-live`** sur le résumé d'analyse : le résultat est annoncé aux lecteurs d'écran.
+- **ErrorBoundary** : une erreur d'exécution affiche un écran lisible avec le message
+  et un bouton de rechargement, au lieu d'une page blanche.
+- **Titres de page** par route (`src/components/RouteTitle.jsx`), utiles au partage
+  et à l'historique.
+- **Reprise du tunnel** : l'étape en cours est mémorisée, un rafraîchissement ne
+  renvoie plus à l'étape 1.
+
+---
+
+## 7. Stack technique
 - **React 19** + **React Router 7**
 - **Vite 6** (build ultra-rapide)
 - **Tailwind CSS 4** (thème par variables CSS, aucun fichier de config)
@@ -228,7 +246,7 @@ pronobot-clone/
 
 ---
 
-## 7. Outils utilisés pour l'analyse
+## 8. Outils utilisés pour l'analyse
 
 L'analyse du site original a été faite avec un navigateur piloté (Playwright), pour
 capturer les pages réelles, parcourir le tunnel et relever les styles calculés.
@@ -252,7 +270,7 @@ npx playwright install chromium
 
 ---
 
-## 8. Notes de sécurité (avant toute mise en ligne)
+## 9. Notes de sécurité (avant toute mise en ligne)
 
 Ce prototype n'est **pas** prêt pour la production tel quel :
 
