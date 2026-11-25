@@ -33,7 +33,19 @@ Pour tester la console admin : se connecter avec un e-mail commençant par `admi
 
 ---
 
-## 2. Installation
+## 2. Aperçus
+
+| Tunnel (mobile) | Dashboard |
+|---|---|
+| ![Tunnel](docs/01-tunnel.png) | ![Dashboard](docs/02-dashboard.png) |
+
+| Vitrine | Abonnement |
+|---|---|
+| ![Vitrine](docs/03-vitrine.png) | ![Abonnement](docs/04-abonnement.png) |
+
+---
+
+## 3. Installation
 
 Prérequis : **Node.js 20+** et **npm**.
 
@@ -59,7 +71,7 @@ npm run preview   # sert le build en local pour vérification
 
 ---
 
-## 3. Où modifier quoi
+## 4. Où modifier quoi
 
 ### Changer l'identité (nom, contacts, prix, réseaux)
 
@@ -112,7 +124,7 @@ cartes se mettent à jour partout (landing, dashboard, détail).
 
 ---
 
-## 4. Structure du projet
+## 5. Structure du projet
 
 ```
 pronobot-clone/
@@ -135,7 +147,7 @@ pronobot-clone/
 
 ---
 
-## 5. Stack technique
+## 6. Stack technique
 
 - **React 19** + **React Router 7**
 - **Vite 6** (build ultra-rapide)
@@ -145,7 +157,31 @@ pronobot-clone/
 
 ---
 
-## 6. Notes de sécurité (avant toute mise en ligne)
+## 7. Outils utilisés pour l'analyse
+
+L'analyse du site original a été faite avec un navigateur piloté (Playwright), pour
+capturer les pages réelles, parcourir le tunnel et relever les styles calculés.
+
+```bash
+# Node.js (si absent) — winget
+winget install OpenJS.NodeJS.LTS
+
+# Git (si absent)
+winget install --id Git.Git -e --accept-source-agreements --accept-package-agreements
+
+# Playwright + Chromium (analyse / captures)
+mkdir outils && cd outils
+npm init -y
+npm install playwright
+npx playwright install chromium
+```
+
+> `pnpm` n'est pas nécessaire : le projet fonctionne avec **npm**. Sur cette machine,
+> `pnpm.exe` est bloqué par une stratégie de contrôle d'application, utilisez npm.
+
+---
+
+## 8. Notes de sécurité (avant toute mise en ligne)
 
 Ce prototype n'est **pas** prêt pour la production tel quel :
 
