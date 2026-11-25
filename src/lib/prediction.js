@@ -169,10 +169,21 @@ export function halfTimeMarkets(lambdaTotal, firstHalfShare) {
   const MAX = 8
   const p1 = []
   const p2 = []
+  let s1 = 0
+  let s2 = 0
   for (let k = 0; k <= MAX; k++) {
     p1[k] = poissonPmf(k, l1)
     p2[k] = poissonPmf(k, l2)
+    s1 += p1[k]
+    s2 += p2[k]
   }
+  // Renormalisation : la troncature à 8 buts laisse une queue résiduelle,
+  // qu'on répartit proportionnellement pour garantir un total de 100 %.
+  for (let k = 0; k <= MAX; k++) {
+    p1[k] /= s1
+    p2[k] /= s2
+  }
+
   let firstMore = 0
   let secondMore = 0
   let equal = 0
@@ -319,8 +330,10 @@ export function predictMatch(input) {
 
   lambdaH *= inten.goals
   lambdaA *= inten.goals
-  lambdaH = clamp(lambdaH, 0.15, 4.5)
-  lambdaA = clamp(lambdaA, 0.15, 4.5)
+  // Bornes : aucun modèle crédible ne descend sous 0,2 ni ne dépasse 3,8 buts
+  // attendus pour une équipe, même sur des statistiques extrêmes.
+  lambdaH = clamp(lambdaH, 0.2, 3.8)
+  lambdaA = clamp(lambdaA, 0.2, 3.8)
 
   const lambdaTotal = lambdaH + lambdaA
 
@@ -539,8 +552,67 @@ export function predictMatch(input) {
   }
 }
 
-/** Libellé de niveau pour un indice de confiance. */
-export function confidenceLevel(value) {
+/* ===================== INVERSION DES COTES DU MARCHÉ ==================== */
+
+/**
+ * Retrouve les buts attendus (λ) les plus compatibles avec une cote 1X2.
+ * Recherche sur grille : on minimise l'écart entre les probabilités du modèle
+ * et les probabilités implicites du bookmaker (marge retirée).
+ *
+ * Utile quand on n'a pas les statistiques d'une équipe :
+ * le marché lui-même devient l'estimation de force.
+ */
+export function lambdasFromOdds(odds) {
+  const inv = [1 / odds.home, 1 / odds.draw, 1 / odds.away].map((v) => (Number.isFinite(v) ? v : 0))
+  const total = inv.reduce((a, b) => a + b, 0) || 1
+  const implied = {
+    home: inv[0] / total,
+    draw: inv[1] / total,
+    away: inv[2] / total,
+  }
+
+  let best = { lambdaH: 1.4, lambdaA: 1.1, error: Infinity }
+  for (let lh = 0.2; lh <= 3.6001; lh += 0.1) {
+    for (let la = 0.2; la <= 3.6001; la += 0.1) {
+      const m = marketsFromMatrix(scoreMatrix(lh, la))
+      const error =
+        (m.result.home - implied.home) ** 2 +
+        (m.result.draw - implied.draw) ** 2 +
+        (m.result.away - implied.away) ** 2
+      if (error < best.error) best = { lambdaH: lh, lambdaA: la, error }
+    }
+  }
+
+  return { ...best, implied }
+}
+
+/**
+ * Prédiction complète à partir des seules cotes du marché.
+ * Renvoie la même structure de marchés que `predictMatch` (sans les marchés
+ * de volume, qui exigent des statistiques de fautes / tirs / corners).
+ */
+export function predictFromOdds({ home, away, competition, odds }) {
+  const { lambdaH, lambdaA, implied, error } = lambdasFromOdds(odds)
+  const matrix = scoreMatrix(lambdaH, lambdaA)
+  const markets = marketsFromMatrix(matrix)
+
+  // Confiance : d'autant plus haute que le modèle colle au marché.
+  const fit = clamp(1 - Math.sqrt(error), 0, 1)
+  const edge = Math.abs(markets.result.home - 0.5) * 2
+  const confidence = Math.round(clamp(45 + 25 * fit + 15 * edge, 35, 85))
+
+  return {
+    meta: { home, away, competition, lambdaH, lambdaA, implied, fit },
+    expected: { homeGoals: lambdaH, awayGoals: lambdaA, totalGoals: lambdaH + lambdaA },
+    result: markets.result,
+    doubleChance: markets.doubleChance,
+    goals: markets.goals,
+    topScores: markets.topScores,
+    confidence,
+  }
+}
+
+/** Libellé de niveau pour un indice de confiance. */export function confidenceLevel(value) {
   if (value >= 70) return { label: 'Élevée', color: '#2ECC71' }
   if (value >= 55) return { label: 'Moyenne', color: '#F2B01E' }
   return { label: 'Faible', color: '#8A8FA0' }

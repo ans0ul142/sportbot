@@ -113,7 +113,34 @@ Résultat borné à `[20, 90]`, avec trois niveaux : **Élevée** (≥ 70),
 - **Assumption d'indépendance** entre les buts des deux équipes : discutable en fin
   de match, c'est la limite principale du modèle de Poisson.
 
-## 7. Comment ajuster
+## 7. Inversion des cotes (générateur de pronos)
+
+Le générateur de la page `/dashboard/pronos` ne dispose pas des statistiques
+détaillées : il part des **cotes 1X2 du marché** et retrouve les λ compatibles.
+
+1. On convertit les cotes en probabilités implicites et on retire la marge
+   (`p_i = (1/cote_i) / Σ(1/cote)`).
+2. On cherche, sur une grille `λ_dom × λ_ext ∈ [0,2 ; 3,6]` (pas de 0,1), le couple
+   qui minimise `Σ (P_modèle(i) − p_i)²`.
+3. Le modèle de Poisson reprend ensuite la main pour produire tous les marchés.
+
+Autrement dit : le marché donne le niveau, le modèle donne la structure
+(répartition des scores, Over/Under, BTTS).
+
+Le générateur choisit ensuite, par match, la sélection dont la **cote équitable**
+(`1 / probabilité`) est la plus proche d'une cible de profil :
+
+| Profil | Sélections | Probabilité minimale | Cote cible par pari |
+|---|---|---|---|
+| Prudent | 2 | 68 % | 1,35 |
+| Équilibré | 3 | 55 % | 1,70 |
+| Audacieux | 4 | 42 % | 2,10 |
+
+Un seul pari par match, pour éviter les corrélations.
+
+---
+
+## 8. Comment ajuster
 
 | Réglage | Où |
 |---|---|

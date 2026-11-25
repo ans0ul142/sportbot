@@ -44,7 +44,15 @@ La page `/dashboard/analyse` implémente le cahier des charges « data scientist
   probabilités en %, barres de progression, badges de niveau et indice de confiance.
 - **Commentaire** : rédigé localement à partir des facteurs calculés ; une clé
   OpenAI ou Gemini permet de le remplacer par une synthèse LLM (facultatif).
+- **Sélections les plus lisibles** : les 3 meilleures opportunités, avec cote
+  équitable (`1 / probabilité`) et ajout direct au panier.
+- **Analyses récentes** : les 6 dernières analyses sont conservées (`localStorage`)
+  et rechargeables en un clic.
 - **Section « Facteurs clés & limites de fiabilité »** et note de jeu responsable.
+
+Le générateur de la page `/dashboard/pronos` s'appuie sur le même moteur : il
+déduit les forces des équipes à partir des cotes du marché (inversion), puis
+compose un combiné adapté au profil choisi pendant le tunnel.
 
 Le détail des formules est dans [MODELE.md](MODELE.md).
 
@@ -89,6 +97,7 @@ Ouvrir ensuite **http://localhost:5173**.
 npm run build          # génère le dossier dist/ (hébergement classique)
 npm run preview        # sert le build en local pour vérification
 npm run build:single   # génère UN SEUL fichier : dist-single/index.html
+npm test               # 19 tests du moteur de prédiction (node:test)
 ```
 
 `npm run build:single` produit un `index.html` autonome (~515 ko, CSS et JS
@@ -157,6 +166,16 @@ cartes se mettent à jour partout (landing, dashboard, détail).
 | Moteur de prédiction | `src/lib/prediction.js` (constantes `SHRINK`, `LEAGUE_AVG_GOALS`, `ABSENCES`…) |
 | Commentaire LLM | `src/pages/Analyse.jsx` → fonction `callLLM` (modèles et endpoints) |
 
+### Lancer les tests
+
+```bash
+npm test
+```
+
+19 tests couvrent le moteur : normalisation des probabilités (1N2, double chance,
+Over/Under, mi-temps), bornes de confiance, effets de l'arbitre, du derby et des
+absences, déterminisme du calcul et cas extrêmes. Ils tournent en moins d'une seconde.
+
 ---
 
 ## 5. Structure du projet
@@ -169,6 +188,8 @@ pronobot-clone/
 ├── README.md / ANALYSE.md / MODELE.md
 ├── scripts/
 │   └── vite-run.mjs           # lanceur Vite (dev, build, build:single)
+├── tests/
+│   └── prediction.test.mjs    # 19 tests du moteur (node:test)
 ├── public/
 │   ├── manifest.json          # PWA
 │   └── icons/

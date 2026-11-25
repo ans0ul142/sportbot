@@ -8,12 +8,15 @@ import {
   CircleDot,
   Flag,
   Goal,
+  History,
   Info,
   Layers,
+  Plus,
   RefreshCw,
   ShieldAlert,
   Sparkles,
   Target,
+  Trash2,
   Wand2,
   Zap,
 } from 'lucide-react'
@@ -23,6 +26,7 @@ import {
   probabilityLevel,
 } from '../lib/prediction'
 import { Badge, ConfidenceRing } from '../components/ui'
+import { useBasket } from '../lib/basket'
 import { leagues } from '../data/leagues'
 
 /* ------------------------------------------------------------------ outils */
@@ -102,6 +106,61 @@ const ABSENCE_OPTIONS = [
   { id: 'plusieurs', label: 'Plusieurs' },
 ]
 
+/* ------------------------------------------------------- historique local */
+
+const HISTORY_KEY = 'pronobot:analyses'
+const HISTORY_MAX = 6
+
+function readHistory() {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY)
+    const list = raw ? JSON.parse(raw) : []
+    return Array.isArray(list) ? list : []
+  } catch {
+    return []
+  }
+}
+
+function writeHistory(list) {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, HISTORY_MAX)))
+  } catch {
+    /* stockage indisponible : on ignore */
+  }
+}
+
+/** Trois sélections les plus lisibles, issues de familles différentes. */
+function buildTopPicks(result) {
+  const c = result.confidence
+  const candidates = [
+    { market: '1X2', selection: `Victoire ${result.meta.home}`, p: result.result.home, conf: c.result },
+    { market: '1X2', selection: 'Match nul', p: result.result.draw, conf: c.result },
+    { market: '1X2', selection: `Victoire ${result.meta.away}`, p: result.result.away, conf: c.result },
+    { market: 'Double chance', selection: '1X — domicile ou nul', p: result.doubleChance['1X'], conf: c.result },
+    { market: 'Double chance', selection: '12 — pas de nul', p: result.doubleChance['12'], conf: c.result },
+    { market: 'Double chance', selection: 'X2 — extérieur ou nul', p: result.doubleChance.X2, conf: c.result },
+    { market: 'Buts', selection: 'Plus de 2,5 buts', p: result.goals.over25, conf: c.goals },
+    { market: 'Buts', selection: 'Moins de 2,5 buts', p: 1 - result.goals.over25, conf: c.goals },
+    { market: 'BTTS', selection: 'Les deux équipes marquent', p: result.goals.bttsYes, conf: c.goals },
+    { market: 'BTTS', selection: 'Au moins une équipe ne marque pas', p: result.goals.bttsNo, conf: c.goals },
+    { market: 'Fautes', selection: `Plus de ${result.fouls.lines[1].line} fautes`, p: result.fouls.lines[1].over, conf: c.fouls },
+    { market: 'Tirs', selection: `Plus de ${result.shots.lines[1].line} tirs`, p: result.shots.lines[1].over, conf: c.shots },
+    { market: 'Corners', selection: `Plus de ${result.corners.lines[1].line} corners`, p: result.corners.lines[1].over, conf: c.corners },
+    { market: 'Cartons', selection: `Moins de ${result.cards.lines[1].line} cartons`, p: result.cards.lines[1].under, conf: c.cards },
+  ]
+
+  const picked = []
+  const usedMarkets = new Set()
+  for (const candidate of [...candidates].sort((a, b) => b.p - a.p)) {
+    if (candidate.conf < 50) continue
+    if (usedMarkets.has(candidate.market)) continue
+    picked.push(candidate)
+    usedMarkets.add(candidate.market)
+    if (picked.length === 3) break
+  }
+  return picked
+}
+
 /* =================================================================== page */
 
 export default function Analyse() {
@@ -120,6 +179,55 @@ export default function Analyse() {
   const [llmState, setLlmState] = useState({ status: 'idle', message: '' })
   const [llm, setLlm] = useState({ provider: 'openai', key: '' })
   const [showLlm, setShowLlm] = useState(false)
+  const [history, setHistory] = useState(readHistory)
+  const { add: addToBasket } = useBasket()
+
+  /** Applique un résultat et l'enregistre dans l'historique. */
+  const applyPrediction = (prediction, inputForm) => {
+    setResult(prediction)
+    setNarrative(localNarrative(prediction))
+    setDirty(false)
+    setLlmState({ status: 'idle', message: '' })
+
+    const entry = {
+      id: `${Date.now()}`,
+      at: new Date().toISOString(),
+      home: prediction.meta.home,
+      away: prediction.meta.away,
+      competition: prediction.meta.competition,
+      homeP: prediction.result.home,
+      confidence: prediction.confidence.global,
+      form: JSON.parse(JSON.stringify(inputForm)),
+    }
+    setHistory((prev) => {
+      const next = [entry, ...prev.filter((h) => !(h.home === entry.home && h.away === entry.away))].slice(
+        0,
+        HISTORY_MAX,
+      )
+      writeHistory(next)
+      return next
+    })
+  }
+
+  const clearHistory = () => {
+    setHistory([])
+    writeHistory([])
+  }
+
+  const reuse = (entry) => {
+    setForm(JSON.parse(JSON.stringify(entry.form)))
+    const prediction = predictMatch({
+      teams: { home: entry.form.home, away: entry.form.away, competition: entry.form.competition },
+      stats: entry.form.stats,
+      referee: entry.form.referee,
+      intensity: entry.form.intensity,
+      absences: entry.form.absences,
+    })
+    setResult(prediction)
+    setNarrative(localNarrative(prediction))
+    setDirty(false)
+    setLlmState({ status: 'idle', message: '' })
+  }
 
   const canSubmit = form.home.trim().length > 1 && form.away.trim().length > 1
 
@@ -139,18 +247,16 @@ export default function Analyse() {
   }
 
   const loadExample = () => {
-    setForm(JSON.parse(JSON.stringify(EXAMPLE)))
+    const next = JSON.parse(JSON.stringify(EXAMPLE))
+    setForm(next)
     const prediction = predictMatch({
-      teams: { home: EXAMPLE.home, away: EXAMPLE.away, competition: EXAMPLE.competition },
-      stats: EXAMPLE.stats,
-      referee: EXAMPLE.referee,
-      intensity: EXAMPLE.intensity,
-      absences: EXAMPLE.absences,
+      teams: { home: next.home, away: next.away, competition: next.competition },
+      stats: next.stats,
+      referee: next.referee,
+      intensity: next.intensity,
+      absences: next.absences,
     })
-    setResult(prediction)
-    setNarrative(localNarrative(prediction))
-    setDirty(false)
-    setLlmState({ status: 'idle', message: '' })
+    applyPrediction(prediction, next)
   }
 
   const compute = () => {
@@ -162,10 +268,7 @@ export default function Analyse() {
       intensity: form.intensity,
       absences: form.absences,
     })
-    setResult(prediction)
-    setNarrative(localNarrative(prediction))
-    setDirty(false)
-    setLlmState({ status: 'idle', message: '' })
+    applyPrediction(prediction, form)
   }
 
   const reset = () => {
@@ -429,6 +532,48 @@ export default function Analyse() {
               Paramètres modifiés — relancez le calcul
             </p>
           )}
+
+          {history.length > 0 && (
+            <Card className="p-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <History className="h-3.5 w-3.5 text-accent-red" />
+                  <span className="font-archivo text-[0.8rem] font-bold text-white">
+                    Analyses récentes
+                  </span>
+                </div>
+                <button
+                  onClick={clearHistory}
+                  className="text-gray-600 transition hover:text-accent-red"
+                  title="Effacer l'historique"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
+              <div className="mt-2 space-y-1">
+                {history.map((h) => (
+                  <button
+                    key={h.id}
+                    onClick={() => reuse(h)}
+                    className="flex w-full items-center gap-2 rounded-md border border-white/[0.06] bg-white/[0.02] px-2 py-1.5 text-left transition hover:border-accent-red/30"
+                  >
+                    <span className="min-w-0 flex-1 truncate text-[0.7rem] text-gray-300">
+                      {h.home} – {h.away}
+                    </span>
+                    <span className="font-mono text-[0.56rem] text-gray-600">
+                      {new Date(h.at).toLocaleTimeString('fr-FR', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })}
+                    </span>
+                    <span className="font-mono text-[0.6rem] font-bold text-accent-green">
+                      {h.confidence}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </Card>
+          )}
         </div>
 
         {/* ---------------------------------------------------------- résultats */}
@@ -455,6 +600,20 @@ export default function Analyse() {
           ) : (
             <div className="space-y-4">
               <Summary result={result} />
+              <TopPicks
+                result={result}
+                onAdd={(pick) =>
+                  addToBasket({
+                    matchId: `analyse-${result.meta.home}-${result.meta.away}`,
+                    market: pick.market,
+                    selection: pick.selection,
+                    odds: Number((1 / pick.p).toFixed(2)),
+                    home: result.meta.home,
+                    away: result.meta.away,
+                    kickoff: '—',
+                  })
+                }
+              />
               <ResultNarrative text={narrative} />
               <MarketResult result={result} />
               <MarketGoals result={result} />
@@ -621,6 +780,60 @@ function Summary({ result }) {
         <Mini label="λ domicile" value={num(meta.lambdaH, 2)} />
         <Mini label="λ extérieur" value={num(meta.lambdaA, 2)} />
         <Mini label="Confiance globale" value={level.label} color={level.color} />
+      </div>
+    </Card>
+  )
+}
+
+/** Trois sélections les plus lisibles, avec ajout au panier. */
+function TopPicks({ result, onAdd }) {
+  const picks = buildTopPicks(result)
+  if (!picks.length) return null
+
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
+        <div className="flex items-center gap-2">
+          <Sparkles className="h-3.5 w-3.5 text-accent-red" />
+          <span className="font-archivo text-[0.86rem] font-bold text-white">
+            Sélections les plus lisibles
+          </span>
+        </div>
+        <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
+          cote équitable
+        </span>
+      </div>
+      <div className="divide-y divide-white/[0.05]">
+        {picks.map((pick, i) => {
+          const level = probabilityLevel(pick.p)
+          return (
+            <div key={i} className="flex items-center gap-3 px-4 py-2.5">
+              <span
+                className="h-1.5 w-1.5 flex-shrink-0 rounded-full"
+                style={{ background: level.color }}
+              />
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-[0.76rem] font-medium text-white">
+                  {pick.selection}
+                </div>
+                <div className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
+                  {pick.market}
+                </div>
+              </div>
+              <span className="font-mono text-[0.72rem] font-bold text-white">{pct(pick.p)}</span>
+              <span className="w-11 text-right font-mono text-[0.7rem] text-accent-green">
+                {(1 / pick.p).toFixed(2)}
+              </span>
+              <button
+                onClick={() => onAdd(pick)}
+                className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md border border-white/10 text-gray-400 transition hover:border-accent-red/40 hover:text-white"
+                title="Ajouter au panier"
+              >
+                <Plus className="h-3 w-3" />
+              </button>
+            </div>
+          )
+        })}
       </div>
     </Card>
   )
