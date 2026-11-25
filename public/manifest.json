@@ -1,0 +1,27 @@
+{
+  "name": "PRONOBOT — Pronostics football IA",
+  "short_name": "PRONOBOT",
+  "description": "Pronostics football par IA : 13 combinés analysés chaque jour dans plus de 30 compétitions.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#07070C",
+  "theme_color": "#07070C",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "id": "/",
+  "categories": ["sports", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

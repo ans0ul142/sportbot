@@ -1,0 +1,109 @@
+import { Check, Lock } from 'lucide-react'
+import { comboStyles } from '../data/combos'
+import { matchById } from '../data/matches'
+import { leagueById } from '../data/leagues'
+import TeamCrest from './TeamCrest'
+import { formatOdds } from '../lib/format'
+
+/**
+ * Carte de combiné — utilisée sur la landing (étape 1), le dashboard
+ * et la page détail. `locked` masque les sélections (paywall).
+ */
+export default function CouponCard({
+  combo,
+  locked = false,
+  compact = false,
+  showConfidence = true,
+  className = '',
+}) {
+  const style = comboStyles[combo.styleKey] || comboStyles.equilibre
+  const picks = combo.picks || []
+
+  return (
+    <div
+      className={`overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d14] ${className}`}
+      style={{ boxShadow: `0 20px 50px -30px ${style.glow}` }}
+    >
+      {/* En-tête */}
+      <div className="flex items-center justify-between px-4 pb-3 pt-3.5">
+        <div className="flex items-center gap-2">
+          <span
+            className="font-archivo text-[0.95rem] font-extrabold uppercase tracking-wide"
+            style={{ color: style.accent }}
+          >
+            {combo.label}
+          </span>
+        </div>
+        {combo.status === 'won' ? (
+          <span className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-[0.6rem] font-bold uppercase tracking-[0.08em] text-accent-green">
+            <Check className="h-3.5 w-3.5" strokeWidth={3} /> Validé
+          </span>
+        ) : (
+          <span className="whitespace-nowrap font-mono text-[0.6rem] uppercase tracking-[0.1em] text-gray-500">
+            {combo.picks.length} sélections
+          </span>
+        )}
+      </div>
+
+      {/* Sélections */}
+      <div className="px-4">
+        {picks.map((pick, i) => {
+          const m = matchById(pick.matchId)
+          const league = m ? leagueById(m.leagueId) : null
+          return (
+            <div key={i} className="relative">
+              <div className="flex items-start gap-3 py-2.5">
+                <div className="w-9 pt-0.5 font-mono text-[0.6rem] leading-tight text-gray-500">
+                  {m?.kickoff}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <div className="mb-1 truncate font-mono text-[0.54rem] uppercase tracking-[0.1em] text-gray-600">
+                    {league?.name || '—'}
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <TeamCrest name={m?.home} size={14} />
+                    <span className="truncate text-[0.76rem] font-semibold text-white">{m?.home}</span>
+                  </div>
+                  <div className="mt-0.5 flex items-center gap-1.5">
+                    <TeamCrest name={m?.away} size={14} />
+                    <span className="truncate text-[0.76rem] font-semibold text-white">{m?.away}</span>
+                  </div>
+                  <div className="mt-1.5 text-[0.72rem] font-medium text-gray-300">
+                    {locked ? <span className="blur-[3px] select-none">Victoire équipe</span> : pick.selection}
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-end pt-0.5">
+                  <span className="font-mono text-[0.85rem] font-bold text-white">
+                    {locked ? '?.??' : formatOdds(pick.odds)}
+                  </span>
+                  <span className="font-mono text-[0.6rem] text-gray-500">{pick.confidence}%</span>
+                </div>
+              </div>
+              {i < picks.length - 1 && <div className="h-px w-full bg-white/[0.06]" />}
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Pied : cote totale */}
+      <div className="mt-1 flex items-center justify-between border-t border-white/[0.07] bg-black/40 px-4 py-3">
+        <div className="flex items-center gap-2">
+          {locked && <Lock className="h-3.5 w-3.5 text-gray-600" />}
+          <span className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-gray-500">
+            Cote
+          </span>
+        </div>
+        <div className="flex items-center gap-4">
+          {showConfidence && (
+            <span className="font-mono text-[0.62rem] text-gray-500">{combo.confidence}% conf.</span>
+          )}
+          <span className="font-archivo text-xl font-black leading-none text-accent-green">
+            {locked ? '??.??' : formatOdds(combo.totalOdds)}
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}

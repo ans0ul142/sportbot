@@ -1,0 +1,164 @@
+# Pronobot — prototype modifiable
+
+Réplique fonctionnelle du site **pronobot.ai** (pronostics football par IA), reconstruite
+en React + Vite + Tailwind CSS 4. Tout tourne **en local, sans backend** : les données
+sont fictives, l'authentification et le paiement sont simulés.
+
+> Ce projet est un **prototype pédagogique**. Ce n'est pas le site officiel, aucun
+> argent n'est engagé, et les pronostics affichés sont des données de démonstration.
+
+---
+
+## 1. Ce que contient le prototype
+
+| Zone | Route | Contenu |
+|---|---|---|
+| Tunnel d'inscription | `/` | Les 10 étapes du funnel réel (club, passion, profil, ligues, match cible, analyse, révélation, compte, abonnement) |
+| Connexion | `/login` | Connexion / inscription locale |
+| Dashboard | `/dashboard` | Les 13 combinés du jour, filtres, recherche, paywall |
+| Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
+| Matchs | `/dashboard/matchs` | Cotes 1X2 + marchés secondaires, ajout au panier |
+| Live | `/dashboard/live` | Scores, stats, opportunités IA temps réel |
+| Pronos | `/dashboard/pronos` | Générateur de combiné personnalisé |
+| Panier | `/basket` | Composition du coupon, mise, gain potentiel |
+| Profil | `/dashboard/profil` | Compte, abonnement, préférences |
+| Abonnement | `/abonnement` | Formules + Mobile Money (simulé) |
+| Blog | `/blog` | 8 articles rédigés + pages article |
+| Légal | `/cgu` … | CGU, confidentialité, mentions, remboursement, partenaires |
+| Vitrine | `/presentation` | Page marketing (features, tarifs, FAQ) |
+| Installation | `/install` | Instructions PWA Android / iOS |
+| Admin | `/admin` | Console : KPI, abonnés, combinés |
+
+Pour tester la console admin : se connecter avec un e-mail commençant par `admin@`.
+
+---
+
+## 2. Installation
+
+Prérequis : **Node.js 20+** et **npm**.
+
+```bash
+# 1. se placer dans le dossier
+cd pronobot-clone
+
+# 2. installer les dépendances
+npm install
+
+# 3. lancer le serveur de développement
+npm run dev
+```
+
+Ouvrir ensuite **http://localhost:5173**.
+
+### Production
+
+```bash
+npm run build     # génère le dossier dist/
+npm run preview   # sert le build en local pour vérification
+```
+
+---
+
+## 3. Où modifier quoi
+
+### Changer l'identité (nom, contacts, prix, réseaux)
+
+➡️ `src/config/site.js`
+
+```js
+brandPrefix: 'PRONO',      // partie blanche du logo
+brandSuffix: 'BOT',        // partie rouge
+email: 'contact@pronobot.ai',
+plans: [...],              // formules d'abonnement
+paymentMethods: [...],     // Wave, Orange Money, ...
+```
+
+### Changer les couleurs et les polices
+
+➡️ `src/index.css`, bloc `@theme` en haut du fichier
+
+```css
+--color-dark-bg: #07070c;      /* fond général */
+--color-accent-red: #e53935;   /* couleur principale */
+--color-accent-green: #2ecc71; /* cotes / gains */
+--font-display: "Bebas Neue";
+--font-archivo: "Archivo";     /* titres */
+```
+
+Toutes les classes `bg-dark-bg`, `text-accent-red`, `font-archivo`… en découlent.
+
+### Changer les données (matchs, combinés, articles)
+
+| Fichier | Contenu |
+|---|---|
+| `src/data/matches.js` | Matchs, cotes, scores live, forme |
+| `src/data/combos.js` | Les 13 combinés + styles par famille |
+| `src/data/leagues.js` | Compétitions couvertes |
+| `src/data/articles.js` | Articles du blog |
+| `src/config/site.js` | Textes marketing, statistiques, FAQ |
+
+Un combiné référence ses sélections par `matchId` : modifiez `matches.js` et les
+cartes se mettent à jour partout (landing, dashboard, détail).
+
+### Brancher un vrai backend
+
+| Besoin | Fichier à remplacer |
+|---|---|
+| Authentification | `src/lib/auth.jsx` (`signIn`, `signUp`, `subscribe`) |
+| Panier persistant | `src/lib/basket.jsx` |
+| Pronostics IA | `src/pages/Pronos.jsx` → fonction `buildCombo` |
+| Données sportives | `src/data/matches.js` (remplacer par un fetch SportMonks / API-Football) |
+| Paiement | `src/pages/Subscription.jsx` (`pay`) |
+
+---
+
+## 4. Structure du projet
+
+```
+pronobot-clone/
+├── index.html
+├── package.json
+├── vite.config.js
+├── public/
+│   ├── manifest.json          # PWA
+│   └── icons/
+└── src/
+    ├── main.jsx               # point d'entrée + router
+    ├── App.jsx                # toutes les routes
+    ├── index.css              # thème Tailwind (@theme) + composants
+    ├── config/site.js         # ⚙️ configuration éditoriale
+    ├── data/                  # 📊 données de démonstration
+    ├── lib/                   # auth, panier, helpers
+    ├── components/            # UI réutilisable
+    └── pages/                 # une page par route
+```
+
+---
+
+## 5. Stack technique
+
+- **React 19** + **React Router 7**
+- **Vite 6** (build ultra-rapide)
+- **Tailwind CSS 4** (thème par variables CSS, aucun fichier de config)
+- **lucide-react** (icônes)
+- Persistance : `localStorage` uniquement
+
+---
+
+## 6. Notes de sécurité (avant toute mise en ligne)
+
+Ce prototype n'est **pas** prêt pour la production tel quel :
+
+- les mots de passe ne sont pas hachés (auth locale de démonstration) ;
+- aucune vérification serveur : un utilisateur peut modifier son statut d'abonnement
+  dans `localStorage` ;
+- aucun contrôle d'âge réel, aucune limitation de jeu ;
+- le paiement est simulé.
+
+Pour un déploiement réel : backend authentifié (Supabase, Firebase…), webhooks de
+paiement signés, vérification d'abonnement côté serveur, et conformité à la
+réglementation locale sur les jeux d'argent.
+
+---
+
+18+ · Jouer comporte des risques · Pronostics indicatifs sans garantie.

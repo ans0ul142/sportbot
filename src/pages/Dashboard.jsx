@@ -1,0 +1,193 @@
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowUpRight, Flame, Lock, Search, Sparkles, TrendingUp } from 'lucide-react'
+import { combos } from '../data/combos'
+import { matchById } from '../data/matches'
+import { useAuth } from '../lib/auth'
+import CouponCard from '../components/CouponCard'
+import { Button, LiveDot } from '../components/ui'
+
+const TABS = [
+  { id: 'all', label: 'Tous' },
+  { id: 'classique', label: 'Classiques' },
+  { id: 'mycombi', label: 'MyCombi' },
+  { id: 'ia', label: 'IA Premium' },
+]
+
+const CLASSIC = ['ultra-safe', 'safe', 'equilibre', 'agressif', 'daily-combo']
+
+export default function Dashboard() {
+  const { user } = useAuth()
+  const [tab, setTab] = useState('all')
+  const [query, setQuery] = useState('')
+
+  const hasAccess = Boolean(user?.plan)
+
+  const filtered = useMemo(() => {
+    let list = combos
+    if (tab === 'classique') list = list.filter((c) => CLASSIC.includes(c.styleKey))
+    if (tab === 'mycombi') list = list.filter((c) => c.styleKey === 'mycombi')
+    if (tab === 'ia') list = list.filter((c) => c.styleKey === 'ia')
+
+    if (query.trim()) {
+      const q = query.toLowerCase()
+      list = list.filter(
+        (c) =>
+          c.label.toLowerCase().includes(q) ||
+          c.picks.some((p) => {
+            const m = matchById(p.matchId)
+            return m && (m.home.toLowerCase().includes(q) || m.away.toLowerCase().includes(q))
+          }),
+      )
+    }
+    return list
+  }, [tab, query])
+
+  const today = new Date().toLocaleDateString('fr-FR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  })
+
+  return (
+    <div className="mx-auto max-w-6xl">
+      {/* En-tête */}
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <LiveDot />
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-accent-red">
+              Combinés du jour
+            </span>
+          </div>
+          <h1 className="mt-2 font-archivo text-2xl font-black tracking-tight text-white sm:text-3xl">
+            Salut {user?.name || 'toi'} 👋
+          </h1>
+          <p className="mt-1 text-[0.8rem] capitalize text-gray-500">
+            {today} · mise à jour 02:00 UTC
+          </p>
+        </div>
+
+        <div className="flex gap-2">
+          <div className="rounded-xl border border-white/8 bg-white/[0.02] px-4 py-2.5">
+            <div className="font-mono text-[0.52rem] uppercase tracking-[0.14em] text-gray-500">
+              Combinés
+            </div>
+            <div className="font-archivo text-lg font-black leading-tight text-white">13</div>
+          </div>
+          <div className="rounded-xl border border-white/8 bg-white/[0.02] px-4 py-2.5">
+            <div className="font-mono text-[0.52rem] uppercase tracking-[0.14em] text-gray-500">
+              Réussite 30j
+            </div>
+            <div className="flex items-center gap-1 font-archivo text-lg font-black leading-tight text-accent-green">
+              67% <TrendingUp className="h-3 w-3" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bandeau abonnement */}
+      {!hasAccess && (
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent-red/20 bg-accent-red/[0.05] px-4 py-3">
+          <div className="flex items-center gap-2 text-[0.78rem] text-gray-300">
+            <Lock className="h-4 w-4 text-accent-red" />
+            Accès limité : les 2 premiers combinés sont visibles.
+          </div>
+          <Button to="/abonnement" className="!px-4 !py-2 !text-[0.75rem]">
+            Débloquer tout <ArrowUpRight className="h-3.5 w-3.5" />
+          </Button>
+        </div>
+      )}
+
+      {/* Filtres */}
+      <div className="mt-6 flex flex-wrap items-center gap-2">
+        <div className="flex rounded-lg border border-white/8 bg-white/[0.02] p-1">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              onClick={() => setTab(t.id)}
+              className={`rounded-md px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.1em] transition ${
+                tab === t.id ? 'bg-accent-red text-white' : 'text-gray-400 hover:text-white'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative ml-auto w-full sm:w-64">
+          <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-600" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Rechercher une équipe..."
+            className="field !py-2 !pl-9 !text-[0.78rem]"
+          />
+        </div>
+      </div>
+
+      {/* Grille de combinés (colonnes masonry : pas de trous) */}
+      <div className="mt-5 columns-1 gap-4 sm:columns-2 xl:columns-3">
+        {filtered.map((combo, i) => {
+          const locked = !hasAccess && i >= 2
+          if (locked) {
+            return (
+              <div key={combo.id} className="relative mb-4 break-inside-avoid">
+                <div className="pointer-events-none opacity-40 blur-[2px]">
+                  <CouponCard combo={combo} locked />
+                </div>
+                <Link
+                  to="/abonnement"
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-2xl bg-dark-bg/40"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-accent-red/30 bg-dark-bg/90">
+                    <Lock className="h-4 w-4 text-accent-red" />
+                  </div>
+                  <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-gray-300">
+                    Débloquer
+                  </span>
+                </Link>
+              </div>
+            )
+          }
+          return (
+            <Link
+              key={combo.id}
+              to={`/combines/${combo.id}`}
+              className="group mb-4 block break-inside-avoid"
+            >
+              <CouponCard
+                combo={combo}
+                className="transition group-hover:-translate-y-1 group-hover:border-accent-red/30"
+              />
+            </Link>
+          )
+        })}
+      </div>
+
+      {filtered.length === 0 && (
+        <p className="mt-10 text-center text-sm text-gray-500">Aucun combiné ne correspond.</p>
+      )}
+
+      {/* Bloc IA */}
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/8 bg-gradient-to-r from-accent-red/[0.08] to-transparent p-5">
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-red/12">
+            <Sparkles className="h-5 w-5 text-accent-red" />
+          </div>
+          <div>
+            <div className="font-archivo text-[0.95rem] font-bold text-white">
+              Combine personnalisé
+            </div>
+            <p className="mt-0.5 max-w-md text-[0.72rem] text-gray-400">
+              Génère un combiné sur mesure à partir de tes ligues et de ton profil de parieur.
+            </p>
+          </div>
+        </div>
+        <Button to="/dashboard/pronos" variant="ghost" className="!px-4 !py-2 !text-[0.75rem]">
+          <Flame className="h-3.5 w-3.5 text-accent-red" /> Générer
+        </Button>
+      </div>
+    </div>
+  )
+}

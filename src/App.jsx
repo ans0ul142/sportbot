@@ -1,0 +1,80 @@
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { AuthProvider, useAuth } from './lib/auth'
+import { BasketProvider } from './lib/basket'
+import AppLayout from './components/AppLayout'
+import PublicLayout from './components/PublicLayout'
+
+import Funnel from './pages/Funnel'
+import Auth from './pages/Auth'
+import Dashboard from './pages/Dashboard'
+import ComboDetail from './pages/ComboDetail'
+import Matches from './pages/Matches'
+import Live from './pages/Live'
+import Pronos from './pages/Pronos'
+import Profile from './pages/Profile'
+import Basket from './pages/Basket'
+import Subscription from './pages/Subscription'
+import PaymentSuccess from './pages/PaymentSuccess'
+import Blog from './pages/Blog'
+import BlogArticle from './pages/BlogArticle'
+import Legal from './pages/Legal'
+import Presentation from './pages/Presentation'
+import Install from './pages/Install'
+import Admin from './pages/Admin'
+import NotFound from './pages/NotFound'
+
+function RequireAuth({ children }) {
+  const { user } = useAuth()
+  const location = useLocation()
+  if (!user) return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname)}`} replace />
+  return children
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BasketProvider>
+        <Routes>
+          {/* Tunnel public */}
+          <Route path="/" element={<Funnel />} />
+          <Route path="/login" element={<Auth />} />
+
+          {/* Site vitrine + blog + légal */}
+          <Route element={<PublicLayout />}>
+            <Route path="/presentation" element={<Presentation />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogArticle />} />
+            <Route path="/cgu" element={<Legal />} />
+            <Route path="/confidentialite" element={<Legal />} />
+            <Route path="/mentions-legales" element={<Legal />} />
+            <Route path="/remboursement" element={<Legal />} />
+            <Route path="/partenaires/conditions" element={<Legal />} />
+            <Route path="/abonnement" element={<Subscription />} />
+            <Route path="/install" element={<Install />} />
+          </Route>
+
+          {/* Application connectée */}
+          <Route
+            element={
+              <RequireAuth>
+                <AppLayout />
+              </RequireAuth>
+            }
+          >
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/dashboard/matchs" element={<Matches />} />
+            <Route path="/dashboard/live" element={<Live />} />
+            <Route path="/dashboard/pronos" element={<Pronos />} />
+            <Route path="/dashboard/profil" element={<Profile />} />
+            <Route path="/combines/:id" element={<ComboDetail />} />
+            <Route path="/basket" element={<Basket />} />
+            <Route path="/admin" element={<Admin />} />
+          </Route>
+
+          <Route path="/payment-success" element={<PaymentSuccess />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BasketProvider>
+    </AuthProvider>
+  )
+}

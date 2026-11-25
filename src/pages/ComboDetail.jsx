@@ -1,0 +1,202 @@
+import { Link, useParams } from 'react-router-dom'
+import { ArrowLeft, Check, Clock, ShieldCheck, ShoppingBag, X } from 'lucide-react'
+import { comboById, comboStyles } from '../data/combos'
+import { leagueById } from '../data/leagues'
+import { matchById } from '../data/matches'
+import { useBasket } from '../lib/basket'
+import CouponCard from '../components/CouponCard'
+import TeamCrest from '../components/TeamCrest'
+import { Badge, Button, ConfidenceRing, SectionHead } from '../components/ui'
+import { frNumber } from '../lib/format'
+
+export default function ComboDetail() {
+  const { id } = useParams()
+  const combo = comboById(id)
+  const { add, has } = useBasket()
+
+  if (!combo) {
+    return (
+      <div className="mx-auto max-w-2xl py-20 text-center">
+        <p className="text-sm text-gray-400">Ce combiné n'existe pas.</p>
+        <Button to="/dashboard" className="mt-5">
+          Retour au dashboard
+        </Button>
+      </div>
+    )
+  }
+
+  const style = comboStyles[combo.styleKey]
+
+  return (
+    <div className="mx-auto max-w-5xl">
+      <Link
+        to="/dashboard"
+        className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-gray-500 transition hover:text-white"
+      >
+        <ArrowLeft className="h-3 w-3" /> Tous les combinés
+      </Link>
+
+      <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <span
+              className="font-archivo text-2xl font-black uppercase tracking-wide"
+              style={{ color: style.accent }}
+            >
+              {combo.label}
+            </span>
+            {combo.status === 'won' && (
+              <Badge color="green">
+                <Check className="h-2.5 w-2.5" strokeWidth={4} /> Validé
+              </Badge>
+            )}
+          </div>
+          <p className="mt-1 text-[0.82rem] text-gray-400">{combo.tagline}</p>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <div className="relative flex items-center justify-center">
+            <ConfidenceRing value={combo.confidence} size={54} color={style.accent} />
+            <span className="absolute font-mono text-[0.6rem] font-bold text-white">
+              {combo.confidence}%
+            </span>
+          </div>
+          <div>
+            <div className="font-mono text-[0.52rem] uppercase tracking-[0.14em] text-gray-500">
+              Cote totale
+            </div>
+            <div className="font-archivo text-2xl font-black leading-tight text-accent-green">
+              {frNumber(combo.totalOdds)}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_320px]">
+        {/* Sélections */}
+        <div className="space-y-3">
+          {combo.picks.map((pick, i) => {
+            const m = matchById(pick.matchId)
+            const league = leagueById(m?.leagueId)
+            const inBasket = has(`${pick.matchId}-${pick.market}`)
+            return (
+              <div key={i} className="card p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-gray-500">
+                    <span>{league?.name}</span>
+                    <span className="text-gray-700">·</span>
+                    <Clock className="h-3 w-3" />
+                    <span>{m?.kickoff}</span>
+                  </div>
+                  <Badge color={pick.status === 'won' ? 'green' : 'muted'}>{pick.status}</Badge>
+                </div>
+
+                <div className="mt-3 flex items-center gap-3">
+                  <div className="flex-1 space-y-1.5">
+                    <div className="flex items-center gap-2">
+                      <TeamCrest name={m?.home} size={20} />
+                      <span className="text-[0.88rem] font-semibold text-white">{m?.home}</span>
+                      {m?.status === 'live' && (
+                        <span className="font-mono text-[0.6rem] text-accent-red">
+                          {m.score?.home}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <TeamCrest name={m?.away} size={20} />
+                      <span className="text-[0.88rem] font-semibold text-white">{m?.away}</span>
+                      {m?.status === 'live' && (
+                        <span className="font-mono text-[0.6rem] text-accent-red">
+                          {m.score?.away}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2 text-right">
+                    <div className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-500">
+                      {pick.market}
+                    </div>
+                    <div className="mt-0.5 text-[0.8rem] font-semibold text-white">
+                      {pick.selection}
+                    </div>
+                    <div className="mt-1 flex items-center justify-end gap-2">
+                      <span className="font-mono text-[0.82rem] font-bold text-accent-green">
+                        {frNumber(pick.odds)}
+                      </span>
+                      <span className="font-mono text-[0.55rem] text-gray-500">
+                        {pick.confidence}%
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() =>
+                    add({
+                      matchId: pick.matchId,
+                      market: pick.market,
+                      selection: pick.selection,
+                      odds: pick.odds,
+                      home: m?.home,
+                      away: m?.away,
+                      kickoff: m?.kickoff,
+                    })
+                  }
+                  disabled={inBasket}
+                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/8 py-2 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-gray-400 transition hover:border-accent-red/40 hover:text-white disabled:opacity-40"
+                >
+                  {inBasket ? (
+                    <>
+                      <Check className="h-3 w-3 text-accent-green" /> Dans le panier
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingBag className="h-3 w-3" /> Ajouter au panier
+                    </>
+                  )}
+                </button>
+              </div>
+            )
+          })}
+        </div>
+
+        {/* Colonne récap */}
+        <div className="space-y-3">
+          <CouponCard combo={combo} showConfidence={false} />
+
+          <div className="card p-4">
+            <div className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-500">
+              Mise conseillée
+            </div>
+            <div className="mt-1 font-archivo text-xl font-black text-white">
+              {frNumber(combo.stake, 0)} FCFA
+            </div>
+            <div className="mt-3 space-y-1.5 border-t border-white/8 pt-3 text-[0.72rem]">
+              <Row label="Gain potentiel" value={`${frNumber(combo.stake * combo.totalOdds, 0)} FCFA`} green />
+              <Row label="Sélections" value={String(combo.picks.length)} />
+              <Row label="Confiance IA" value={`${combo.confidence}%`} />
+            </div>
+          </div>
+
+          <div className="flex items-start gap-2 rounded-xl border border-white/8 bg-white/[0.02] p-3 text-[0.66rem] leading-relaxed text-gray-500">
+            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-gray-600" />
+            Pronostic indicatif. Aucun gain n'est garanti — jouez avec modération (18+).
+          </div>
+        </div>
+      </div>
+
+    </div>
+  )
+}
+
+function Row({ label, value, green }) {
+  return (
+    <div className="flex items-center justify-between">
+      <span className="text-gray-500">{label}</span>
+      <span className={`font-mono font-bold ${green ? 'text-accent-green' : 'text-white'}`}>
+        {value}
+      </span>
+    </div>
+  )
+}
