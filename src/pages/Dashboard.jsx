@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Flame, Lock, Search, Sparkles, TrendingUp } from 'lucide-react'
+import { ArrowUpRight, Calculator, Flame, Lock, Search, Sparkles, TrendingUp } from 'lucide-react'
 import { combos } from '../data/combos'
 import { matchById } from '../data/matches'
 import { useAuth } from '../lib/auth'
@@ -98,6 +98,24 @@ export default function Dashboard() {
           </Button>
         </div>
       )}
+
+      {/* Accès analyseur */}
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-accent-red/20 bg-gradient-to-r from-accent-red/[0.07] to-transparent p-4">
+        <div className="flex items-start gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-red/12">
+            <Calculator className="h-4 w-4 text-accent-red" />
+          </div>
+          <div>
+            <div className="font-archivo text-[0.9rem] font-bold text-white">Analyse de match</div>
+            <p className="mt-0.5 max-w-lg text-[0.72rem] leading-relaxed text-gray-400">
+              Probabilités 1N2, buts, fautes, tirs, corners et cartons pour n'importe quel match.
+            </p>
+          </div>
+        </div>
+        <Button to="/dashboard/analyse" variant="ghost" className="!px-4 !py-2 !text-[0.75rem]">
+          <Calculator className="h-3.5 w-3.5 text-accent-red" /> Ouvrir l'analyseur
+        </Button>
+      </div>
 
       {/* Filtres */}
       <div className="mt-6 flex flex-wrap items-center gap-2">

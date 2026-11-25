@@ -16,6 +16,7 @@ sont fictives, l'authentification et le paiement sont simulés.
 | Tunnel d'inscription | `/` | Les 10 étapes du funnel réel (club, passion, profil, ligues, match cible, analyse, révélation, compte, abonnement) |
 | Connexion | `/login` | Connexion / inscription locale |
 | Dashboard | `/dashboard` | Les 13 combinés du jour, filtres, recherche, paywall |
+| **Analyse de match** | `/dashboard/analyse` | **Moteur de probabilités : formulaire complet + 7 familles de marchés (1N2, buts/BTTS, mi-temps, fautes, tirs, corners, cartons)** |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
 | Matchs | `/dashboard/matchs` | Cotes 1X2 + marchés secondaires, ajout au panier |
 | Live | `/dashboard/live` | Scores, stats, opportunités IA temps réel |
@@ -31,6 +32,22 @@ sont fictives, l'authentification et le paiement sont simulés.
 
 Pour tester la console admin : se connecter avec un e-mail commençant par `admin@`.
 
+### L'analyseur de match
+
+La page `/dashboard/analyse` implémente le cahier des charges « data scientist » :
+
+- **Formulaire** : équipes + compétition, 8 statistiques par équipe (buts, xG/xGA,
+  fautes commises/subies, tirs, corners), sévérité de l'arbitre, intensité de
+  l'enjeu, absences (0 / 1 / plusieurs titulaires), clé API LLM optionnelle.
+- **Bouton « Charger un match exemple »** pour voir immédiatement le rendu.
+- **Résultats** : 7 familles de marchés, chacune avec valeur projetée,
+  probabilités en %, barres de progression, badges de niveau et indice de confiance.
+- **Commentaire** : rédigé localement à partir des facteurs calculés ; une clé
+  OpenAI ou Gemini permet de le remplacer par une synthèse LLM (facultatif).
+- **Section « Facteurs clés & limites de fiabilité »** et note de jeu responsable.
+
+Le détail des formules est dans [MODELE.md](MODELE.md).
+
 ---
 
 ## 2. Aperçus
@@ -39,9 +56,13 @@ Pour tester la console admin : se connecter avec un e-mail commençant par `admi
 |---|---|
 | ![Tunnel](docs/01-tunnel.png) | ![Dashboard](docs/02-dashboard.png) |
 
-| Vitrine | Abonnement |
+| Analyse de match | Abonnement |
 |---|---|
-| ![Vitrine](docs/03-vitrine.png) | ![Abonnement](docs/04-abonnement.png) |
+| ![Analyse](docs/05-analyse.png) | ![Abonnement](docs/04-abonnement.png) |
+
+| Vitrine |
+|---|
+| ![Vitrine](docs/03-vitrine.png) |
 
 ---
 
@@ -65,9 +86,21 @@ Ouvrir ensuite **http://localhost:5173**.
 ### Production
 
 ```bash
-npm run build     # génère le dossier dist/
-npm run preview   # sert le build en local pour vérification
+npm run build          # génère le dossier dist/ (hébergement classique)
+npm run preview        # sert le build en local pour vérification
+npm run build:single   # génère UN SEUL fichier : dist-single/index.html
 ```
+
+`npm run build:single` produit un `index.html` autonome (~515 ko, CSS et JS
+inlinés) : il s'ouvre par double-clic, sans serveur ni installation. Le routeur
+bascule automatiquement en mode `#/` quand la page est ouverte en `file://`.
+
+### Note sur le dossier temporaire (Windows)
+
+Les scripts passent par `scripts/vite-run.mjs`, qui redirige `TEMP`/`TMP` vers
+`.tmp/` avant de lancer Vite. Cela évite l'erreur esbuild
+`remove ... Accès refusé` que l'on rencontre quand l'antivirus ou une stratégie
+de contrôle verrouille le dossier temporaire système.
 
 ---
 
@@ -121,6 +154,8 @@ cartes se mettent à jour partout (landing, dashboard, détail).
 | Pronostics IA | `src/pages/Pronos.jsx` → fonction `buildCombo` |
 | Données sportives | `src/data/matches.js` (remplacer par un fetch SportMonks / API-Football) |
 | Paiement | `src/pages/Subscription.jsx` (`pay`) |
+| Moteur de prédiction | `src/lib/prediction.js` (constantes `SHRINK`, `LEAGUE_AVG_GOALS`, `ABSENCES`…) |
+| Commentaire LLM | `src/pages/Analyse.jsx` → fonction `callLLM` (modèles et endpoints) |
 
 ---
 
@@ -131,18 +166,25 @@ pronobot-clone/
 ├── index.html
 ├── package.json
 ├── vite.config.js
+├── README.md / ANALYSE.md / MODELE.md
+├── scripts/
+│   └── vite-run.mjs           # lanceur Vite (dev, build, build:single)
 ├── public/
 │   ├── manifest.json          # PWA
 │   └── icons/
 └── src/
-    ├── main.jsx               # point d'entrée + router
+    ├── main.jsx               # point d'entrée + router (HashRouter en file://)
     ├── App.jsx                # toutes les routes
     ├── index.css              # thème Tailwind (@theme) + composants
     ├── config/site.js         # ⚙️ configuration éditoriale
     ├── data/                  # 📊 données de démonstration
-    ├── lib/                   # auth, panier, helpers
+    ├── lib/
+    │   ├── prediction.js      # 🧮 moteur Poisson / Dixon-Coles / marchés
+    │   ├── auth.jsx           # authentification locale
+    │   ├── basket.jsx         # panier persistant
+    │   └── format.js          # helpers d'affichage
     ├── components/            # UI réutilisable
-    └── pages/                 # une page par route
+    └── pages/                 # une page par route (dont Analyse.jsx)
 ```
 
 ---
@@ -153,7 +195,10 @@ pronobot-clone/
 - **Vite 6** (build ultra-rapide)
 - **Tailwind CSS 4** (thème par variables CSS, aucun fichier de config)
 - **lucide-react** (icônes)
+- **vite-plugin-singlefile** (export en un seul `index.html`)
+- **Statistiques** : Poisson bivarié + Dixon-Coles + binomiale négative, écrits à la main
 - Persistance : `localStorage` uniquement
+- Aucune dépendance de calcul (pas de bibliothèque mathématique externe)
 
 ---
 
@@ -189,7 +234,10 @@ Ce prototype n'est **pas** prêt pour la production tel quel :
 - aucune vérification serveur : un utilisateur peut modifier son statut d'abonnement
   dans `localStorage` ;
 - aucun contrôle d'âge réel, aucune limitation de jeu ;
-- le paiement est simulé.
+- le paiement est simulé ;
+- la clé API LLM saisie dans l'analyseur reste en mémoire de l'onglet, mais un appel
+  direct depuis le navigateur expose la clé au réseau local (proxy serveur recommandé
+  en production).
 
 Pour un déploiement réel : backend authentifié (Supabase, Firebase…), webhooks de
 paiement signés, vérification d'abonnement côté serveur, et conformité à la

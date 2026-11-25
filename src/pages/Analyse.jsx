@@ -1,0 +1,1115 @@
+import { useMemo, useState } from 'react'
+import {
+  Activity,
+  AlertTriangle,
+  Brain,
+  Calculator,
+  ChevronDown,
+  CircleDot,
+  Flag,
+  Goal,
+  Info,
+  Layers,
+  RefreshCw,
+  ShieldAlert,
+  Sparkles,
+  Target,
+  Wand2,
+  Zap,
+} from 'lucide-react'
+import {
+  confidenceLevel,
+  predictMatch,
+  probabilityLevel,
+} from '../lib/prediction'
+import { Badge, ConfidenceRing } from '../components/ui'
+import { leagues } from '../data/leagues'
+
+/* ------------------------------------------------------------------ outils */
+
+const pct = (p) => `${(p * 100).toFixed(1).replace('.', ',')} %`
+const num = (v, digits = 2) => Number(v).toFixed(digits).replace('.', ',')
+const line = (l) => (l > 0 ? `+${l}` : `${l}`)
+
+const EMPTY_STATS = {
+  goalsFor: '',
+  goalsAgainst: '',
+  xg: '',
+  xga: '',
+  foulsCommitted: '',
+  foulsWon: '',
+  shots: '',
+  corners: '',
+}
+
+const EXAMPLE = {
+  competition: 'Premier League',
+  home: 'Arsenal',
+  away: 'Brentford',
+  referee: 'moyenne',
+  intensity: 'normal',
+  absences: { home: 'aucune', away: 'un' },
+  stats: {
+    home: {
+      goalsFor: 2.1,
+      goalsAgainst: 0.9,
+      xg: 1.95,
+      xga: 0.85,
+      foulsCommitted: 10.8,
+      foulsWon: 12.4,
+      shots: 15.8,
+      corners: 6.4,
+    },
+    away: {
+      goalsFor: 1.25,
+      goalsAgainst: 1.55,
+      xg: 1.15,
+      xga: 1.6,
+      foulsCommitted: 12.6,
+      foulsWon: 10.9,
+      shots: 11.2,
+      corners: 4.3,
+    },
+  },
+}
+
+const STAT_ROWS = [
+  { key: 'goalsFor', label: 'Buts marqués / match', placeholder: 'ex. 1.8' },
+  { key: 'goalsAgainst', label: 'Buts encaissés / match', placeholder: 'ex. 1.1' },
+  { key: 'xg', label: 'xG récents', placeholder: 'ex. 1.6' },
+  { key: 'xga', label: 'xGA récents', placeholder: 'ex. 1.2' },
+  { key: 'foulsCommitted', label: 'Fautes commises / match', placeholder: 'ex. 12' },
+  { key: 'foulsWon', label: 'Fautes subies / match', placeholder: 'ex. 11' },
+  { key: 'shots', label: 'Tirs / match', placeholder: 'ex. 13' },
+  { key: 'corners', label: 'Corners / match', placeholder: 'ex. 5.5' },
+]
+
+const REFEREES = [
+  { id: 'faible', label: 'Faible' },
+  { id: 'moyenne', label: 'Moyenne' },
+  { id: 'elevee', label: 'Élevée' },
+]
+
+const INTENSITIES = [
+  { id: 'normal', label: 'Normal' },
+  { id: 'derby', label: 'Derby' },
+  { id: 'decisif', label: 'Décisif' },
+]
+
+const ABSENCE_OPTIONS = [
+  { id: 'aucune', label: 'Aucune' },
+  { id: 'un', label: '1 titulaire' },
+  { id: 'plusieurs', label: 'Plusieurs' },
+]
+
+/* =================================================================== page */
+
+export default function Analyse() {
+  const [form, setForm] = useState(() => ({
+    competition: 'Premier League',
+    home: '',
+    away: '',
+    referee: 'moyenne',
+    intensity: 'normal',
+    absences: { home: 'aucune', away: 'aucune' },
+    stats: { home: { ...EMPTY_STATS }, away: { ...EMPTY_STATS } },
+  }))
+  const [result, setResult] = useState(null)
+  const [dirty, setDirty] = useState(false)
+  const [narrative, setNarrative] = useState('')
+  const [llmState, setLlmState] = useState({ status: 'idle', message: '' })
+  const [llm, setLlm] = useState({ provider: 'openai', key: '' })
+  const [showLlm, setShowLlm] = useState(false)
+
+  const canSubmit = form.home.trim().length > 1 && form.away.trim().length > 1
+
+  const setField = (patch) => {
+    setForm((f) => ({ ...f, ...patch }))
+    setDirty(true)
+  }
+
+  const setStat = (side, key, value) => {
+    setForm((f) => ({ ...f, stats: { ...f.stats, [side]: { ...f.stats[side], [key]: value } } }))
+    setDirty(true)
+  }
+
+  const setAbsence = (side, value) => {
+    setForm((f) => ({ ...f, absences: { ...f.absences, [side]: value } }))
+    setDirty(true)
+  }
+
+  const loadExample = () => {
+    setForm(JSON.parse(JSON.stringify(EXAMPLE)))
+    const prediction = predictMatch({
+      teams: { home: EXAMPLE.home, away: EXAMPLE.away, competition: EXAMPLE.competition },
+      stats: EXAMPLE.stats,
+      referee: EXAMPLE.referee,
+      intensity: EXAMPLE.intensity,
+      absences: EXAMPLE.absences,
+    })
+    setResult(prediction)
+    setNarrative(localNarrative(prediction))
+    setDirty(false)
+    setLlmState({ status: 'idle', message: '' })
+  }
+
+  const compute = () => {
+    if (!canSubmit) return
+    const prediction = predictMatch({
+      teams: { home: form.home, away: form.away, competition: form.competition },
+      stats: form.stats,
+      referee: form.referee,
+      intensity: form.intensity,
+      absences: form.absences,
+    })
+    setResult(prediction)
+    setNarrative(localNarrative(prediction))
+    setDirty(false)
+    setLlmState({ status: 'idle', message: '' })
+  }
+
+  const reset = () => {
+    setForm({
+      competition: 'Premier League',
+      home: '',
+      away: '',
+      referee: 'moyenne',
+      intensity: 'normal',
+      absences: { home: 'aucune', away: 'aucune' },
+      stats: { home: { ...EMPTY_STATS }, away: { ...EMPTY_STATS } },
+    })
+    setResult(null)
+    setNarrative('')
+    setDirty(false)
+    setLlmState({ status: 'idle', message: '' })
+  }
+
+  const generateNarrative = async () => {
+    if (!result) return
+    setLlmState({ status: 'loading', message: '' })
+    try {
+      const text = await callLLM(llm, result)
+      setNarrative(text)
+      setLlmState({ status: 'ok', message: 'Analyse rédigée par le modèle.' })
+    } catch (error) {
+      setNarrative(localNarrative(result))
+      setLlmState({
+        status: 'error',
+        message: `${error.message} — commentaire local affiché.`,
+      })
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-6xl">
+      {/* En-tête */}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div className="flex items-center gap-2">
+            <Calculator className="h-4 w-4 text-accent-red" />
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-accent-red">
+              Analyse de match
+            </span>
+          </div>
+          <h1 className="mt-2 font-archivo text-2xl font-black tracking-tight text-white sm:text-3xl">
+            Moteur de probabilités
+          </h1>
+          <p className="mt-1 max-w-xl text-[0.8rem] leading-relaxed text-gray-500">
+            Poisson bivarié + pondérations contextuelles. Renseignez les statistiques disponibles :
+            les champs vides utilisent des moyennes de référence.
+          </p>
+        </div>
+        <button
+          onClick={loadExample}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-accent-red/30 bg-accent-red/[0.06] px-3 py-2 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-accent-red transition hover:bg-accent-red/10"
+        >
+          <Wand2 className="h-3.5 w-3.5" /> Charger un match exemple
+        </button>
+      </div>
+
+      <div className="mt-6 grid gap-5 xl:grid-cols-[400px_1fr]">
+        {/* ------------------------------------------------------- formulaire */}
+        <div className="space-y-4">
+          <Card className="p-4">
+            <FormSection icon={Flag} title="Le match">
+              <label className="block">
+                <span className="mb-1 block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
+                  Compétition
+                </span>
+                <select
+                  value={form.competition}
+                  onChange={(e) => setField({ competition: e.target.value })}
+                  className="field !py-2 !text-[0.8rem]"
+                >
+                  {leagues.map((l) => (
+                    <option key={l.id} value={l.name}>
+                      {l.name}
+                    </option>
+                  ))}
+                  <option value="Autre">Autre</option>
+                </select>
+              </label>
+
+              <div className="grid grid-cols-2 gap-2">
+                <label className="block">
+                  <span className="mb-1 block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
+                    Domicile
+                  </span>
+                  <input
+                    value={form.home}
+                    onChange={(e) => setField({ home: e.target.value })}
+                    placeholder="Arsenal"
+                    className="field !py-2 !text-[0.8rem]"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
+                    Extérieur
+                  </span>
+                  <input
+                    value={form.away}
+                    onChange={(e) => setField({ away: e.target.value })}
+                    placeholder="Brentford"
+                    className="field !py-2 !text-[0.8rem]"
+                  />
+                </label>
+              </div>
+            </FormSection>
+          </Card>
+
+          <Card className="p-4">
+            <FormSection
+              icon={Activity}
+              title="Statistiques moyennes"
+              hint="facultatif — par match"
+            >
+              <div className="grid grid-cols-[1fr_62px_62px] items-center gap-x-2 gap-y-1.5">
+                <span />
+                <span className="text-center font-mono text-[0.5rem] uppercase tracking-[0.08em] text-gray-600">
+                  Dom.
+                </span>
+                <span className="text-center font-mono text-[0.5rem] uppercase tracking-[0.08em] text-gray-600">
+                  Ext.
+                </span>
+
+                {STAT_ROWS.map((row) => (
+                  <StatRow
+                    key={row.key}
+                    row={row}
+                    home={form.stats.home[row.key]}
+                    away={form.stats.away[row.key]}
+                    onHome={(v) => setStat('home', row.key, v)}
+                    onAway={(v) => setStat('away', row.key, v)}
+                  />
+                ))}
+              </div>
+            </FormSection>
+          </Card>
+
+          <Card className="p-4">
+            <FormSection icon={ShieldAlert} title="Contexte">
+              <Segmented
+                label="Sévérité de l'arbitre"
+                options={REFEREES}
+                value={form.referee}
+                onChange={(v) => setField({ referee: v })}
+              />
+              <Segmented
+                label="Intensité / enjeu"
+                options={INTENSITIES}
+                value={form.intensity}
+                onChange={(v) => setField({ intensity: v })}
+              />
+              <div className="space-y-2">
+                <span className="block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
+                  Absences clés
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <span className="mb-1 block text-[0.6rem] text-gray-600">Domicile</span>
+                    <Select
+                      options={ABSENCE_OPTIONS}
+                      value={form.absences.home}
+                      onChange={(v) => setAbsence('home', v)}
+                    />
+                  </div>
+                  <div>
+                    <span className="mb-1 block text-[0.6rem] text-gray-600">Extérieur</span>
+                    <Select
+                      options={ABSENCE_OPTIONS}
+                      value={form.absences.away}
+                      onChange={(v) => setAbsence('away', v)}
+                    />
+                  </div>
+                </div>
+              </div>
+            </FormSection>
+          </Card>
+
+          {/* LLM optionnel */}
+          <Card className="p-4">
+            <button
+              onClick={() => setShowLlm((s) => !s)}
+              className="flex w-full items-center justify-between"
+            >
+              <span className="flex items-center gap-2">
+                <Brain className="h-3.5 w-3.5 text-accent-red" />
+                <span className="font-archivo text-[0.82rem] font-bold text-white">
+                  Commentaire IA (optionnel)
+                </span>
+              </span>
+              <ChevronDown
+                className={`h-4 w-4 text-gray-500 transition-transform ${showLlm ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {showLlm && (
+              <div className="mt-3 space-y-2">
+                <div className="flex gap-2">
+                  <Select
+                    options={[
+                      { id: 'openai', label: 'OpenAI' },
+                      { id: 'gemini', label: 'Gemini' },
+                    ]}
+                    value={llm.provider}
+                    onChange={(v) => setLlm((l) => ({ ...l, provider: v }))}
+                  />
+                </div>
+                <input
+                  type="password"
+                  value={llm.key}
+                  onChange={(e) => setLlm((l) => ({ ...l, key: e.target.value }))}
+                  placeholder="Clé API (stockée nulle part)"
+                  className="field !py-2 !text-[0.75rem]"
+                  autoComplete="off"
+                />
+                <button
+                  onClick={generateNarrative}
+                  disabled={!result || !llm.key || llmState.status === 'loading'}
+                  className="w-full rounded-lg border border-white/10 py-2 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-gray-300 transition hover:bg-white/5 disabled:opacity-35"
+                >
+                  {llmState.status === 'loading' ? 'Génération…' : 'Générer le commentaire'}
+                </button>
+                <p className="text-[0.62rem] leading-relaxed text-gray-600">
+                  Sans clé, un commentaire local est généré à partir des facteurs calculés. La clé
+                  reste en mémoire de l'onglet et n'est jamais enregistrée.
+                </p>
+                {llmState.message && (
+                  <p
+                    className={`text-[0.62rem] leading-relaxed ${
+                      llmState.status === 'error' ? 'text-accent-gold' : 'text-accent-green'
+                    }`}
+                  >
+                    {llmState.message}
+                  </p>
+                )}
+              </div>
+            )}
+          </Card>
+
+          <div className="flex gap-2">
+            <button
+              onClick={compute}
+              disabled={!canSubmit}
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-red-hi to-accent-red-deep py-3 font-archivo text-[0.85rem] font-bold text-white shadow-[0_10px_30px_-14px_rgba(229,57,53,0.9)] transition active:scale-[0.99] disabled:opacity-35"
+            >
+              <Zap className="h-4 w-4" /> Calculer les probabilités
+            </button>
+            <button
+              onClick={reset}
+              className="rounded-xl border border-white/10 px-3 text-gray-400 transition hover:text-white"
+              title="Réinitialiser"
+            >
+              <RefreshCw className="h-4 w-4" />
+            </button>
+          </div>
+
+          {dirty && result && (
+            <p className="text-center font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-gold">
+              Paramètres modifiés — relancez le calcul
+            </p>
+          )}
+        </div>
+
+        {/* ---------------------------------------------------------- résultats */}
+        <div className="min-w-0">
+          {!result ? (
+            <Card className="flex flex-col items-center justify-center px-6 py-20 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-red/10">
+                <Target className="h-6 w-6 text-accent-red" />
+              </div>
+              <h2 className="mt-4 font-archivo text-lg font-bold text-white">
+                Aucune analyse pour l'instant
+              </h2>
+              <p className="mt-2 max-w-sm text-[0.78rem] leading-relaxed text-gray-500">
+                Renseignez les deux équipes puis lancez le calcul — ou chargez le match exemple pour
+                voir les 7 familles de marchés.
+              </p>
+              <button
+                onClick={loadExample}
+                className="mt-5 inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-gray-300 hover:bg-white/5"
+              >
+                <Wand2 className="h-3.5 w-3.5" /> Charger un match exemple
+              </button>
+            </Card>
+          ) : (
+            <div className="space-y-4">
+              <Summary result={result} />
+              <ResultNarrative text={narrative} />
+              <MarketResult result={result} />
+              <MarketGoals result={result} />
+              <MarketHalves result={result} />
+              <MarketFouls result={result} />
+              <MarketShots result={result} />
+              <MarketCorners result={result} />
+              <MarketCards result={result} />
+              <TopScores result={result} />
+              <Factors result={result} />
+              <p className="rounded-xl border border-white/8 bg-white/[0.02] p-3.5 text-[0.68rem] leading-relaxed text-gray-500">
+                <AlertTriangle className="mr-1.5 inline h-3.5 w-3.5 text-accent-gold" />
+                Outil statistique d'analyse personnelle — <strong className="text-gray-300">pas une
+                garantie de résultat</strong>. Jouer comporte des risques (18+). Les probabilités
+                reflètent un modèle, pas la réalité.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------- formulaire */
+
+function Card({ children, className = '' }) {
+  return <div className={`card ${className}`}>{children}</div>
+}
+
+function FormSection({ icon: Icon, title, hint, children }) {
+  return (
+    <div>
+      <div className="mb-3 flex items-center justify-between">
+        <div className="flex items-center gap-1.5">
+          <Icon className="h-3.5 w-3.5 text-accent-red" />
+          <span className="font-archivo text-[0.82rem] font-bold text-white">{title}</span>
+        </div>
+        {hint && (
+          <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
+            {hint}
+          </span>
+        )}
+      </div>
+      <div className="space-y-2.5">{children}</div>
+    </div>
+  )
+}
+
+function StatRow({ row, home, away, onHome, onAway }) {
+  return (
+    <>
+      <span className="text-[0.68rem] text-gray-400">{row.label}</span>
+      <input
+        type="number"
+        step="0.1"
+        min="0"
+        value={home}
+        onChange={(e) => onHome(e.target.value)}
+        placeholder="—"
+        className="field !rounded-md !px-1.5 !py-1 text-center !text-[0.72rem]"
+      />
+      <input
+        type="number"
+        step="0.1"
+        min="0"
+        value={away}
+        onChange={(e) => onAway(e.target.value)}
+        placeholder="—"
+        className="field !rounded-md !px-1.5 !py-1 text-center !text-[0.72rem]"
+      />
+    </>
+  )
+}
+
+function Segmented({ label, options, value, onChange }) {
+  return (
+    <div>
+      <span className="mb-1 block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
+        {label}
+      </span>
+      <div className="flex gap-1 rounded-lg border border-white/8 bg-white/[0.02] p-1">
+        {options.map((o) => (
+          <button
+            key={o.id}
+            onClick={() => onChange(o.id)}
+            className={`flex-1 rounded-md py-1.5 text-[0.68rem] font-medium transition ${
+              value === o.id ? 'bg-accent-red text-white' : 'text-gray-400 hover:text-white'
+            }`}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Select({ options, value, onChange }) {
+  return (
+    <select
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="field !py-1.5 !text-[0.72rem]"
+    >
+      {options.map((o) => (
+        <option key={o.id} value={o.id}>
+          {o.label}
+        </option>
+      ))}
+    </select>
+  )
+}
+
+/* -------------------------------------------------------------- résultats */
+
+function Summary({ result }) {
+  const { meta, result: r, confidence } = result
+  const level = confidenceLevel(confidence.global)
+  const favorite = r.home > r.away ? meta.home : r.away > r.home ? meta.away : 'Match nul'
+
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.06] p-4">
+        <div>
+          <div className="font-mono text-[0.52rem] uppercase tracking-[0.14em] text-gray-500">
+            {meta.competition}
+          </div>
+          <div className="mt-1 flex items-center gap-2 font-archivo text-lg font-black text-white">
+            {meta.home}
+            <span className="font-mono text-[0.7rem] font-normal text-gray-600">vs</span>
+            {meta.away}
+          </div>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            <Badge color={favorite === 'Match nul' ? 'muted' : 'red'}>{favorite}</Badge>
+            <Badge color="muted">{meta.dataScore < 0.5 ? 'Données partielles' : 'Données complètes'}</Badge>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <div className="text-right">
+            <div className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-500">
+              Score projeté
+            </div>
+            <div className="font-archivo text-2xl font-black text-white">
+              {num(result.expected.homeGoals, 2)}
+              <span className="mx-1 text-gray-600">–</span>
+              {num(result.expected.awayGoals, 2)}
+            </div>
+            <div className="font-mono text-[0.52rem] text-gray-600">
+              {num(result.expected.totalGoals, 2)} buts attendus
+            </div>
+          </div>
+          <div className="relative flex items-center justify-center">
+            <ConfidenceRing value={confidence.global} size={58} color={level.color} />
+            <span className="absolute font-mono text-[0.62rem] font-bold text-white">
+              {confidence.global}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-3 divide-x divide-white/[0.06]">
+        <Mini label="λ domicile" value={num(meta.lambdaH, 2)} />
+        <Mini label="λ extérieur" value={num(meta.lambdaA, 2)} />
+        <Mini label="Confiance globale" value={level.label} color={level.color} />
+      </div>
+    </Card>
+  )
+}
+
+function Mini({ label, value, color }) {
+  return (
+    <div className="px-4 py-2.5 text-center">
+      <div className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-500">
+        {label}
+      </div>
+      <div className="mt-0.5 font-mono text-[0.85rem] font-bold" style={{ color: color || '#fff' }}>
+        {value}
+      </div>
+    </div>
+  )
+}
+
+function ResultNarrative({ text }) {
+  if (!text) return null
+  return (
+    <Card className="border-accent-red/15 bg-accent-red/[0.03] p-4">
+      <div className="flex items-center gap-2 font-mono text-[0.52rem] uppercase tracking-[0.16em] text-accent-red">
+        <Sparkles className="h-3 w-3" /> Lecture du match
+      </div>
+      <p className="mt-2 text-[0.8rem] leading-relaxed text-gray-300">{text}</p>
+    </Card>
+  )
+}
+
+/** Carte de marché générique avec badge de confiance. */
+function Section({ icon: Icon, title, confidence, children, subtitle }) {
+  const level = confidenceLevel(confidence)
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
+        <div className="flex items-center gap-2">
+          <Icon className="h-3.5 w-3.5 text-accent-red" />
+          <span className="font-archivo text-[0.86rem] font-bold text-white">{title}</span>
+          {subtitle && (
+            <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-600">
+              {subtitle}
+            </span>
+          )}
+        </div>
+        <span
+          className="rounded-full border px-2 py-0.5 font-mono text-[0.52rem] uppercase tracking-[0.08em]"
+          style={{ color: level.color, borderColor: `${level.color}44`, background: `${level.color}12` }}
+        >
+          conf. {confidence}
+        </span>
+      </div>
+      <div className="p-4">{children}</div>
+    </Card>
+  )
+}
+
+/** Ligne « libellé · probabilité · barre · badge ». */
+function ProbRow({ label, value, probability, accent }) {
+  const level = probabilityLevel(probability)
+  return (
+    <div className="flex items-center gap-2.5 py-1">
+      <span className="w-[132px] flex-shrink-0 truncate text-[0.72rem] text-gray-400">{label}</span>
+      <span className="w-[52px] flex-shrink-0 text-right font-mono text-[0.66rem] text-gray-500">
+        {value}
+      </span>
+      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+        <div
+          className="h-full rounded-full transition-all duration-500"
+          style={{ width: `${probability * 100}%`, background: accent || level.color }}
+        />
+      </div>
+      <span className="w-[46px] flex-shrink-0 text-right font-mono text-[0.66rem] font-bold text-white">
+        {pct(probability)}
+      </span>
+    </div>
+  )
+}
+
+/** Ligne Over/Under d'un palier. */
+function OverUnderRow({ label, line: l, over, under }) {
+  const best = over >= under ? over : under
+  const level = probabilityLevel(best)
+  return (
+    <div className="flex items-center gap-2.5 py-1">
+      <span className="w-[92px] flex-shrink-0 font-mono text-[0.68rem] text-gray-400">
+        {line(l)}
+      </span>
+      <div className="flex flex-1 items-center gap-1.5">
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+          <div
+            className="h-full rounded-full"
+            style={{ width: `${over * 100}%`, background: level.color }}
+          />
+        </div>
+        <span className="w-[82px] text-right font-mono text-[0.64rem] text-gray-400">
+          O {pct(over)}
+        </span>
+        <span className="w-[82px] text-right font-mono text-[0.64rem] text-gray-500">
+          U {pct(under)}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+function MarketResult({ result }) {
+  const { result: r, doubleChance: dc, meta } = result
+  return (
+    <Section icon={Layers} title="Résultat & double chance" confidence={result.confidence.result}>
+      <div className="mb-3 flex h-2 overflow-hidden rounded-full">
+        <div style={{ width: `${r.home * 100}%`, background: '#2ECC71' }} />
+        <div style={{ width: `${r.draw * 100}%`, background: '#F2B01E' }} />
+        <div style={{ width: `${r.away * 100}%`, background: '#E53935' }} />
+      </div>
+
+      <div className="space-y-0.5">
+        <ProbRow label={`Victoire ${meta.home}`} value="1" probability={r.home} accent="#2ECC71" />
+        <ProbRow label="Match nul" value="N" probability={r.draw} accent="#F2B01E" />
+        <ProbRow label={`Victoire ${meta.away}`} value="2" probability={r.away} accent="#E53935" />
+      </div>
+
+      <div className="my-3 border-t border-white/[0.06] pt-2.5">
+        <div className="mb-1 font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-600">
+          Double chance
+        </div>
+        <div className="space-y-0.5">
+          <ProbRow label="Domicile ou nul" value="1X" probability={dc['1X']} />
+          <ProbRow label="Pas de match nul" value="12" probability={dc['12']} />
+          <ProbRow label="Extérieur ou nul" value="X2" probability={dc.X2} />
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+function MarketGoals({ result }) {
+  const { goals, expected, meta } = result
+  return (
+    <Section
+      icon={Goal}
+      title="Buts & BTTS"
+      confidence={result.confidence.goals}
+      subtitle={`${num(expected.totalGoals, 2)} buts projetés`}
+    >
+      <div className="mb-3 grid grid-cols-3 gap-2">
+        <Tile label={meta.home} value={num(expected.homeGoals, 2)} suffix="buts" />
+        <Tile label={meta.away} value={num(expected.awayGoals, 2)} suffix="buts" />
+        <Tile label="Total" value={num(expected.totalGoals, 2)} suffix="buts" accent />
+      </div>
+      <ProbRow label="Over 1,5 buts" value="+1,5" probability={goals.over15} />
+      <ProbRow label="Under 1,5 buts" value="-1,5" probability={1 - goals.over15} />
+      <ProbRow label="Over 2,5 buts" value="+2,5" probability={goals.over25} />
+      <ProbRow label="Under 2,5 buts" value="-2,5" probability={1 - goals.over25} />
+      <ProbRow label="Over 3,5 buts" value="+3,5" probability={goals.over35} />
+      <ProbRow label="BTTS — les deux marquent" value="Oui" probability={goals.bttsYes} />
+      <ProbRow label="BTTS — au moins une ne marque pas" value="Non" probability={goals.bttsNo} />
+    </Section>
+  )
+}
+
+function MarketHalves({ result }) {
+  const h = result.halves
+  return (
+    <Section
+      icon={Activity}
+      title="Mi-temps avec le plus de buts"
+      confidence={result.confidence.halves}
+    >
+      <div className="mb-3 grid grid-cols-2 gap-2">
+        <Tile label="1re mi-temps" value={num(h.lambdaFirst, 2)} suffix="buts" />
+        <Tile label="2e mi-temps" value={num(h.lambdaSecond, 2)} suffix="buts" />
+      </div>
+      <ProbRow label="Plus de buts en 1re MT" value={pct(h.firstMore)} probability={h.firstMore} />
+      <ProbRow label="Plus de buts en 2e MT" value={pct(h.secondMore)} probability={h.secondMore} />
+      <ProbRow label="Autant de buts dans les 2" value={pct(h.equal)} probability={h.equal} />
+      <p className="mt-2 text-[0.64rem] leading-relaxed text-gray-600">
+        Répartition estimée : {Math.round(result.meta.firstHalfShare * 100)} % des buts avant la
+        pause. Les matchs à enjeu réduisent légèrement cette part.
+      </p>
+    </Section>
+  )
+}
+
+function MarketFouls({ result }) {
+  const f = result.fouls
+  return (
+    <Section
+      icon={ShieldAlert}
+      title="Fautes"
+      confidence={result.confidence.fouls}
+      subtitle={`${num(f.total, 1)} fautes projetées`}
+    >
+      <div className="mb-3 grid grid-cols-3 gap-2">
+        <Tile label={result.meta.home} value={num(f.home, 1)} suffix="fautes" />
+        <Tile label={result.meta.away} value={num(f.away, 1)} suffix="fautes" />
+        <Tile label="Total" value={num(f.total, 1)} suffix="fautes" accent />
+      </div>
+      {f.lines.map((l) => (
+        <OverUnderRow key={l.line} label="Fautes" line={l.line} over={l.over} under={l.under} />
+      ))}
+      <p className="mt-2 text-[0.64rem] leading-relaxed text-gray-600">
+        Modèle binomial négatif (sur-dispersion 1,28) : l'écart-type réel des fautes est élevé, la
+        confiance est donc mécaniquement plus basse que sur les buts.
+      </p>
+    </Section>
+  )
+}
+
+function MarketShots({ result }) {
+  const s = result.shots
+  return (
+    <Section
+      icon={Target}
+      title="Tirs & tirs cadrés"
+      confidence={result.confidence.shots}
+      subtitle={`${num(s.total, 1)} tirs projetés`}
+    >
+      <div className="mb-3 grid grid-cols-4 gap-2">
+        <Tile label="Tirs dom." value={num(s.home, 1)} />
+        <Tile label="Tirs ext." value={num(s.away, 1)} />
+        <Tile label="Cadrés dom." value={num(s.onTargetHome, 1)} />
+        <Tile label="Cadrés ext." value={num(s.onTargetAway, 1)} />
+      </div>
+
+      <div className="mb-1 font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-600">
+        Total tirs
+      </div>
+      {s.lines.map((l) => (
+        <OverUnderRow key={`s${l.line}`} label="Tirs" line={l.line} over={l.over} under={l.under} />
+      ))}
+
+      <div className="mb-1 mt-3 font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-600">
+        Total tirs cadrés ({num(s.onTargetTotal, 1)})
+      </div>
+      {s.onTargetLines.map((l) => (
+        <OverUnderRow
+          key={`sot${l.line}`}
+          label="Cadrés"
+          line={l.line}
+          over={l.over}
+          under={l.under}
+        />
+      ))}
+    </Section>
+  )
+}
+
+function MarketCorners({ result }) {
+  const c = result.corners
+  return (
+    <Section
+      icon={CircleDot}
+      title="Corners"
+      confidence={result.confidence.corners}
+      subtitle={`${num(c.total, 1)} corners projetés`}
+    >
+      <div className="mb-3 grid grid-cols-3 gap-2">
+        <Tile label={result.meta.home} value={num(c.home, 1)} />
+        <Tile label={result.meta.away} value={num(c.away, 1)} />
+        <Tile label="Total" value={num(c.total, 1)} accent />
+      </div>
+      {c.lines.map((l) => (
+        <OverUnderRow key={l.line} label="Corners" line={l.line} over={l.over} under={l.under} />
+      ))}
+    </Section>
+  )
+}
+
+function MarketCards({ result }) {
+  const c = result.cards
+  return (
+    <Section
+      icon={Flag}
+      title="Cartons"
+      confidence={result.confidence.cards}
+      subtitle={`${num(c.total, 1)} cartons projetés`}
+    >
+      <div className="mb-3 grid grid-cols-3 gap-2">
+        <Tile label={result.meta.home} value={num(c.home, 1)} suffix="jaunes" />
+        <Tile label={result.meta.away} value={num(c.away, 1)} suffix="jaunes" />
+        <Tile label="Rouge" value={pct(c.redProb)} accent />
+      </div>
+      {c.lines.map((l) => (
+        <OverUnderRow key={l.line} label="Cartons" line={l.line} over={l.over} under={l.under} />
+      ))}
+      <p className="mt-2 text-[0.64rem] leading-relaxed text-gray-600">
+        Cartons jaunes estimés à partir des fautes projetées, de la sévérité de l'arbitre et de
+        l'intensité. Le rouge est une probabilité indépendante, non incluse dans le total.
+      </p>
+    </Section>
+  )
+}
+
+function TopScores({ result }) {
+  return (
+    <Section icon={Goal} title="Scores exacts les plus probables" confidence={result.confidence.result}>
+      <div className="flex flex-wrap gap-2">
+        {result.topScores.map((s) => (
+          <div
+            key={`${s.home}-${s.away}`}
+            className="flex items-center gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-3 py-1.5"
+          >
+            <span className="font-mono text-[0.8rem] font-bold text-white">
+              {s.home}–{s.away}
+            </span>
+            <span className="font-mono text-[0.6rem] text-gray-500">{pct(s.p)}</span>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+function Factors({ result }) {
+  return (
+    <Card className="overflow-hidden">
+      <div className="border-b border-white/[0.06] px-4 py-2.5">
+        <div className="flex items-center gap-2">
+          <Info className="h-3.5 w-3.5 text-accent-gold" />
+          <span className="font-archivo text-[0.86rem] font-bold text-white">
+            Facteurs clés & limites de fiabilité
+          </span>
+        </div>
+      </div>
+      <div className="grid gap-4 p-4 md:grid-cols-2">
+        <div>
+          <div className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-600">
+            Ce qui pèse sur le calcul
+          </div>
+          <ul className="mt-2 space-y-2">
+            {result.factors.map((f, i) => (
+              <li key={i} className="flex items-start gap-2 text-[0.72rem] leading-relaxed">
+                <span
+                  className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full"
+                  style={{
+                    background:
+                      f.type === 'plus' ? '#2ECC71' : f.type === 'minus' ? '#E53935' : '#F2B01E',
+                  }}
+                />
+                <span className="text-gray-400">{f.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <div className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-600">
+            Limites du modèle
+          </div>
+          <ul className="mt-2 space-y-2">
+            {result.limits.map((l, i) => (
+              <li key={i} className="flex items-start gap-2 text-[0.72rem] leading-relaxed">
+                <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gray-600" />
+                <span className="text-gray-500">{l}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Card>
+  )
+}
+
+function Tile({ label, value, suffix, accent }) {
+  return (
+    <div className="rounded-lg border border-white/8 bg-white/[0.02] px-2.5 py-2 text-center">
+      <div className="truncate font-mono text-[0.48rem] uppercase tracking-[0.08em] text-gray-500">
+        {label}
+      </div>
+      <div
+        className={`mt-0.5 font-archivo text-[0.95rem] font-black leading-tight ${
+          accent ? 'text-accent-red' : 'text-white'
+        }`}
+      >
+        {value}
+      </div>
+      {suffix && <div className="font-mono text-[0.45rem] text-gray-600">{suffix}</div>}
+    </div>
+  )
+}
+
+/* --------------------------------------------------------- commentaire local */
+
+function localNarrative(result) {
+  const { meta, result: r, goals, expected } = result
+  const favorite = r.home > r.away ? meta.home : r.away > r.home ? meta.away : null
+  const parts = []
+
+  parts.push(
+    `${meta.home} – ${meta.away} : le modèle projette ${num(expected.homeGoals, 2)} but(s) pour ${meta.home} et ${num(expected.awayGoals, 2)} pour ${meta.away}, soit ${num(expected.totalGoals, 2)} au total.`,
+  )
+
+  if (favorite) {
+    const p = favorite === meta.home ? r.home : r.away
+    parts.push(
+      `${favorite} est favori à ${pct(p)}, avec un nul à ${pct(r.draw)}. La double chance la plus sûre reste ${pct(Math.max(result.doubleChance['1X'], result.doubleChance.X2))}.`,
+    )
+  } else {
+    parts.push(`Match trop équilibré pour dégager un favori net (nul à ${pct(r.draw)}).`)
+  }
+
+  if (goals.over25 > 0.55) {
+    parts.push(
+      `Le scénario de buts est crédible : Over 2,5 à ${pct(goals.over25)} et BTTS à ${pct(goals.bttsYes)}.`,
+    )
+  } else if (goals.over25 < 0.45) {
+    parts.push(
+      `Le scénario est plutôt fermé : Under 2,5 à ${pct(1 - goals.over25)}, BTTS Non à ${pct(goals.bttsNo)}.`,
+    )
+  } else {
+    parts.push(`Total de buts indécis : Over 2,5 à ${pct(goals.over25)} seulement.`)
+  }
+
+  parts.push(
+    `Sur les marchés de volume, ${num(result.fouls.total, 1)} fautes, ${num(result.shots.total, 1)} tirs et ${num(result.corners.total, 1)} corners sont attendus — des marchés plus volatils que le résultat.`,
+  )
+
+  parts.push(
+    `Indice de confiance global : ${result.confidence.global}/100 (${confidenceLevel(result.confidence.global).label.toLowerCase()}), avec ${Math.round(meta.dataScore * 100)} % des statistiques renseignées.`,
+  )
+
+  return parts.join(' ')
+}
+
+/* ---------------------------------------------------------------- appel LLM */
+
+async function callLLM({ provider, key }, result) {
+  if (!key) throw new Error('Clé API absente')
+
+  const resume = {
+    match: `${result.meta.home} vs ${result.meta.away}`,
+    competition: result.meta.competition,
+    butsAttendus: result.expected.totalGoals.toFixed(2),
+    resultat: {
+      domicile: (result.result.home * 100).toFixed(1),
+      nul: (result.result.draw * 100).toFixed(1),
+      exterieur: (result.result.away * 100).toFixed(1),
+    },
+    over25: (result.goals.over25 * 100).toFixed(1),
+    btts: (result.goals.bttsYes * 100).toFixed(1),
+    fautes: result.fouls.total.toFixed(1),
+    tirs: result.shots.total.toFixed(1),
+    corners: result.corners.total.toFixed(1),
+    cartons: result.cards.total.toFixed(1),
+  }
+
+  const prompt =
+    "Tu es analyste statistique football. Rédige en français 3 phrases maximum, ton sobre et " +
+    "professionnel, à partir de ces probabilités calculées. Ne promets aucun gain. Données : " +
+    JSON.stringify(resume)
+
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 20000)
+
+  try {
+    if (provider === 'gemini') {
+      const url =
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=' +
+        encodeURIComponent(key)
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+      })
+      if (!res.ok) throw new Error(`Gemini ${res.status}`)
+      const data = await res.json()
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text
+      if (!text) throw new Error('Réponse vide')
+      return text.trim()
+    }
+
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+      signal: controller.signal,
+      body: JSON.stringify({
+        model: 'gpt-4o-mini',
+        messages: [{ role: 'user', content: prompt }],
+        temperature: 0.4,
+        max_tokens: 220,
+      }),
+    })
+    if (!res.ok) throw new Error(`OpenAI ${res.status}`)
+    const data = await res.json()
+    const text = data?.choices?.[0]?.message?.content
+    if (!text) throw new Error('Réponse vide')
+    return text.trim()
+  } finally {
+    clearTimeout(timer)
+  }
+}

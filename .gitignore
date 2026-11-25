@@ -1,6 +1,8 @@
 node_modules/
 dist/
+dist-single/
 dist-ssr/
+.tmp/
 *.local
 .env
 .env.*

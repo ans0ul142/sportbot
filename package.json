@@ -3,11 +3,12 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Prototype modifiable de Pronobot — pronostics football par IA",
+  "description": "Prototype modifiable de Pronobot — pronostics football par IA + analyseur statistique",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "node scripts/vite-run.mjs dev",
+    "build": "node scripts/vite-run.mjs build",
+    "preview": "node scripts/vite-run.mjs preview",
+    "build:single": "node scripts/vite-run.mjs build:single"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -19,9 +20,7 @@
     "@tailwindcss/vite": "^4.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "tailwindcss": "^4.0.0",
-    "vite": "^6.0.7"
-  },
-  "allowScripts": {
-    "esbuild@0.25.12": true
+    "vite": "^6.0.7",
+    "vite-plugin-singlefile": "^2.4.0"
   }
 }

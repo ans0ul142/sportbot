@@ -1,15 +1,14 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
-  BarChart3,
+  Calculator,
   CalendarDays,
   Flame,
   LayoutGrid,
   LogOut,
   Radio,
-  Settings,
   Shield,
-  Sparkles,
   ShoppingBag,
+  Sparkles,
   User,
 } from 'lucide-react'
 import { useAuth } from '../lib/auth'
@@ -18,12 +17,16 @@ import { formatDateFR } from '../lib/format'
 
 const NAV = [
   { to: '/dashboard', label: 'Combinés', icon: LayoutGrid, end: true },
+  { to: '/dashboard/analyse', label: 'Analyse', icon: Calculator },
   { to: '/dashboard/matchs', label: 'Matchs', icon: CalendarDays },
   { to: '/dashboard/live', label: 'Live', icon: Radio, live: true },
   { to: '/dashboard/pronos', label: 'Pronos', icon: Flame },
   { to: '/basket', label: 'Panier', icon: ShoppingBag },
   { to: '/dashboard/profil', label: 'Profil', icon: User },
 ]
+
+/** Barre mobile : on retire « Pronos » (accessible depuis le dashboard). */
+const MOBILE_NAV = NAV.filter((item) => item.to !== '/dashboard/pronos')
 
 export default function AppLayout() {
   const { user, signOut } = useAuth()
@@ -144,7 +147,7 @@ export default function AppLayout() {
       {/* Barre de navigation mobile */}
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.07] bg-[#0a0a11]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
         <div className="mx-auto flex max-w-lg items-stretch justify-between px-1">
-          {NAV.map((item) => (
+          {MOBILE_NAV.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
