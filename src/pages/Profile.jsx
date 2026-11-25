@@ -1,6 +1,19 @@
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { CalendarCheck, CreditCard, LogOut, RotateCcw, Shield, User } from 'lucide-react'
+import {
+  CalendarCheck,
+  CreditCard,
+  Database,
+  LogOut,
+  RefreshCw,
+  RotateCcw,
+  Shield,
+  Trash2,
+  User,
+  Wifi,
+} from 'lucide-react'
 import { useAuth } from '../lib/auth'
+import { clearApiCache, lastSync, testConnection } from '../lib/api'
 import { Badge, Button } from '../components/ui'
 import { formatDateFR } from '../lib/format'
 
@@ -101,6 +114,9 @@ export default function Profile() {
         </Button>
       </div>
 
+      {/* Connexion aux données */}
+      <DataConnection />
+
       {/* Zone technique */}
       <div className="mt-4 flex flex-wrap gap-2">
         <button
@@ -119,6 +135,95 @@ export default function Profile() {
           <LogOut className="h-3 w-3" /> Déconnexion
         </button>
       </div>
+    </div>
+  )
+}
+
+/* ---------------------------------------------------- connexion aux données */
+
+function DataConnection() {
+  const [sync, setSync] = useState(lastSync)
+  const [state, setState] = useState({ status: 'idle', message: '' })
+
+  const test = async () => {
+    setState({ status: 'loading', message: '' })
+    const result = await testConnection()
+    const summary = result.checks
+      .map((c) => `${c.provider} ${c.ok ? '✓' : '✗'} ${c.latency} ms${c.ok ? '' : ` (${c.detail})`}`)
+      .join(' · ')
+    if (result.ok) {
+      setState({ status: 'ok', message: summary })
+      setSync(lastSync())
+    } else {
+      setState({ status: 'error', message: summary })
+    }
+  }
+
+  const clear = () => {
+    clearApiCache()
+    setSync(null)
+    setState({ status: 'ok', message: 'Cache vidé. Les prochains chargements iront sur le réseau.' })
+  }
+
+  return (
+    <div className="card mt-4 p-5">
+      <div className="flex items-center gap-2 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-500">
+        <Database className="h-3.5 w-3.5" /> Connexion aux données
+      </div>
+
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <span className="flex items-center gap-1.5 text-[0.82rem] font-semibold text-white">
+          <Wifi className="h-3.5 w-3.5 text-accent-green" /> TheSportsDB + OpenFootball
+        </span>
+        <Badge color="green">API publiques</Badge>
+        <span className="font-mono text-[0.55rem] uppercase tracking-wide text-gray-600">
+          sans clé
+        </span>
+      </div>
+
+      <p className="mt-1.5 text-[0.7rem] leading-relaxed text-gray-500">
+        Calendriers et écussons importés en direct, avec bascule automatique entre deux
+        fournisseurs si l'un est indisponible. Cache de 15 minutes, aucune donnée personnelle
+        transmise.
+      </p>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button
+          onClick={test}
+          disabled={state.status === 'loading'}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 font-mono text-[0.58rem] uppercase tracking-wide text-gray-300 transition hover:bg-white/5 disabled:opacity-40"
+        >
+          <RefreshCw className={`h-3 w-3 ${state.status === 'loading' ? 'animate-spin' : ''}`} />
+          Tester la connexion
+        </button>
+        <button
+          onClick={clear}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 font-mono text-[0.58rem] uppercase tracking-wide text-gray-400 transition hover:text-white"
+        >
+          <Trash2 className="h-3 w-3" /> Vider le cache
+        </button>
+        <span className="font-mono text-[0.55rem] uppercase tracking-wide text-gray-600">
+          Dernière synchro :{' '}
+          {sync?.at
+            ? new Date(sync.at).toLocaleString('fr-FR', {
+                day: '2-digit',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit',
+              })
+            : 'jamais'}
+        </span>
+      </div>
+
+      {state.message && (
+        <p
+          className={`mt-2 text-[0.68rem] ${
+            state.status === 'error' ? 'text-accent-gold' : 'text-accent-green'
+          }`}
+        >
+          {state.message}
+        </p>
+      )}
     </div>
   )
 }

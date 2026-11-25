@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import {
   Activity,
   AlertTriangle,
@@ -20,6 +21,8 @@ import {
   Target,
   Trash2,
   Wand2,
+  Wifi,
+  X,
   Zap,
 } from 'lucide-react'
 import {
@@ -203,8 +206,21 @@ export default function Analyse() {
   const [llm, setLlm] = useState({ provider: 'openai', key: '' })
   const [showLlm, setShowLlm] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [seeded, setSeeded] = useState(null)
   const [history, setHistory] = useState(readHistory)
   const { add: addToBasket } = useBasket()
+  const location = useLocation()
+
+  // Pré-remplissage depuis la page Matchs (données réelles) : { home, away, competition }.
+  useEffect(() => {
+    const seed = location.state
+    if (!seed?.home || !seed?.away) return
+    const competition = leagues.some((l) => l.name === seed.competition) ? seed.competition : 'Autre'
+    setForm((f) => ({ ...f, home: seed.home, away: seed.away, competition }))
+    setSeeded({ home: seed.home, away: seed.away })
+    setDirty(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.state])
 
   /** Applique un résultat et l'enregistre dans l'historique. */
   const applyPrediction = (prediction, inputForm) => {
@@ -398,6 +414,25 @@ export default function Analyse() {
       <div className="mt-6 grid gap-5 xl:grid-cols-[400px_1fr]">
         {/* ------------------------------------------------------- formulaire */}
         <div className="space-y-4">
+          {seeded && (
+            <div className="flex items-start gap-2 rounded-xl border border-accent-green/25 bg-accent-green/[0.06] p-3">
+              <Wifi className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-accent-green" />
+              <p className="flex-1 text-[0.7rem] leading-relaxed text-gray-300">
+                Match importé du calendrier réel :{' '}
+                <strong className="text-white">
+                  {seeded.home} – {seeded.away}
+                </strong>
+                . Complétez les statistiques si vous les avez, puis lancez le calcul.
+              </p>
+              <button
+                onClick={() => setSeeded(null)}
+                aria-label="Masquer ce message"
+                className="text-gray-500 transition hover:text-white"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
           <Card className="p-4">
             <FormSection icon={Flag} title="Le match">
               <label className="block">

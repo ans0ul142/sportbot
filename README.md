@@ -18,7 +18,7 @@ sont fictives, l'authentification et le paiement sont simulés.
 | Dashboard | `/dashboard` | Les 13 combinés du jour, filtres, recherche, paywall |
 | **Analyse de match** | `/dashboard/analyse` | **Moteur de probabilités : formulaire complet + 7 familles de marchés (1N2, buts/BTTS, mi-temps, fautes, tirs, corners, cartons)** |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
-| Matchs | `/dashboard/matchs` | Cotes 1X2 + marchés secondaires, ajout au panier |
+| Matchs | `/dashboard/matchs` | **Calendriers réels importés d'API publiques** (écussons, stades, horaires) + mode démo avec cotes |
 | Live | `/dashboard/live` | Scores, stats, opportunités IA temps réel |
 | Pronos | `/dashboard/pronos` | Générateur de combiné personnalisé |
 | Panier | `/basket` | Composition du coupon, mise, gain potentiel |
@@ -181,7 +181,10 @@ npm test
 
 19 tests couvrent le moteur : normalisation des probabilités (1N2, double chance,
 Over/Under, mi-temps), bornes de confiance, effets de l'arbitre, du derby et des
-absences, déterminisme du calcul et cas extrêmes. Ils tournent en moins d'une seconde.
+absences, déterminisme du calcul et cas extrêmes. 10 tests supplémentaires portent
+sur la couche réseau (normalisation des deux fournisseurs, saison courante,
+sélection des matchs à venir) — **29 tests, aucune requête réseau**. Ils tournent
+en moins d'une seconde.
 
 ---
 
@@ -196,7 +199,8 @@ pronobot-clone/
 ├── scripts/
 │   └── vite-run.mjs           # lanceur Vite (dev, build, build:single)
 ├── tests/
-│   └── prediction.test.mjs    # 19 tests du moteur (node:test)
+│   ├── prediction.test.mjs    # 19 tests du moteur
+│   └── api.test.mjs           # 10 tests de la couche réseau
 ├── public/
 │   ├── manifest.json          # PWA
 │   └── icons/
@@ -207,6 +211,7 @@ pronobot-clone/
     ├── config/site.js         # ⚙️ configuration éditoriale
     ├── data/                  # 📊 données de démonstration
     ├── lib/
+    │   ├── api.js             # 🌐 fournisseurs réseau (TheSportsDB, OpenFootball)
     │   ├── prediction.js      # 🧮 moteur Poisson / Dixon-Coles / marchés
     │   ├── auth.jsx           # authentification locale
     │   ├── basket.jsx         # panier persistant
@@ -217,7 +222,59 @@ pronobot-clone/
 
 ---
 
-## 6. Accessibilité et robustesse
+## 6. Connexion Internet
+
+Le site est **connecté à de vraies API football**, sans clé à créer :
+
+| Fournisseur | Ce qu'il apporte | Limite |
+|---|---|---|
+| **TheSportsDB** (`json/123`) | Calendriers, écussons des clubs et des ligues, stades | Quota public ~30 req/min |
+| **OpenFootball** (JSON sur GitHub) | Saisons complètes (5 grands championnats), résultats | Pas d'écussons |
+
+La page `/dashboard/matchs` bascule automatiquement de l'un à l'autre :
+**TheSportsDB → OpenFootball → cache → mode démo**. L'application ne tombe donc
+jamais en erreur, même sans réseau.
+
+```
+src/lib/api.js
+├── LEAGUE_SOURCES        correspondance ligue interne → identifiant fournisseur
+├── normalizeSportsDbEvent / normalizeOpenFootballMatch   (fonctions pures, testées)
+├── fetchLeagueFixtures()  bascule multi-fournisseurs + cache 15 min
+├── fetchLeagueResults()   matchs terminés avec score
+├── testConnection()       diagnostic affiché dans Profil
+└── clearApiCache()        purge du cache
+```
+
+### Ce qui est réel, ce qui ne l'est pas
+
+| Élément | Statut |
+|---|---|
+| Calendrier, horaires, stades, écussons | ✅ réel |
+| Résultats (scores) | ✅ réel quand la source les publie |
+| Cotes des bookmakers | ❌ aucune API publique gratuite → mode démo |
+| Statistiques d'équipe (xG, fautes, tirs) | ❌ non fournies → saisie manuelle dans l'analyseur |
+
+### Ajouter un fournisseur payant
+
+1. Ouvrir `src/lib/api.js`.
+2. Écrire `async function fetchFromMonFournisseur(leagueId, id, limit)` qui renvoie
+   des objets au format des normaliseurs existants.
+3. L'insérer dans la chaîne de `fetchLeagueFixtures`, avant le repli.
+4. Stocker la clé dans une variable d'environnement Vite (`import.meta.env.VITE_…`)
+   — jamais en dur dans le code.
+
+### Diagnostic
+
+**Profil → Connexion aux données** : bouton « Tester la connexion » (latence de
+chaque fournisseur), dernière synchronisation, purge du cache.
+
+> ⚠️ Un appel d'API depuis le navigateur expose la clé à l'utilisateur. Pour un
+> fournisseur payant en production, passez par un proxy serveur (route API) qui
+> garde la clé côté serveur.
+
+---
+
+## 7. Accessibilité et robustesse
 
 - **Skip link** « Aller au contenu » sur les deux layouts (premier élément focusable).
 - **Contour de focus** visible uniquement au clavier (`:focus-visible`), pas de
@@ -234,7 +291,7 @@ pronobot-clone/
 
 ---
 
-## 7. Stack technique
+## 8. Stack technique
 - **React 19** + **React Router 7**
 - **Vite 6** (build ultra-rapide)
 - **Tailwind CSS 4** (thème par variables CSS, aucun fichier de config)
@@ -246,7 +303,7 @@ pronobot-clone/
 
 ---
 
-## 8. Outils utilisés pour l'analyse
+## 9. Outils utilisés pour l'analyse
 
 L'analyse du site original a été faite avec un navigateur piloté (Playwright), pour
 capturer les pages réelles, parcourir le tunnel et relever les styles calculés.
@@ -270,7 +327,7 @@ npx playwright install chromium
 
 ---
 
-## 9. Notes de sécurité (avant toute mise en ligne)
+## 10. Notes de sécurité (avant toute mise en ligne)
 
 Ce prototype n'est **pas** prêt pour la production tel quel :
 
