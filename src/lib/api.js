@@ -16,8 +16,8 @@
  * ============================================================================
  */
 
-const CACHE_PREFIX = 'pronobot:api:v1:'
-const META_KEY = 'pronobot:api:meta'
+const CACHE_PREFIX = 'sportbot:api:v1:'
+const META_KEY = 'sportbot:api:meta'
 const TTL_MS = 15 * 60 * 1000
 const TIMEOUT_MS = 9000
 
@@ -38,6 +38,13 @@ export const LEAGUE_SOURCES = {
   ligamx: { thesportsdb: '4350' },
   primeira: { thesportsdb: '4344' },
 }
+
+/**
+ * Sports pour lesquels les fournisseurs publics exposent un calendrier réel.
+ * Les autres disciplines restent couvertes par les données de démonstration.
+ */
+export const LIVE_FIXTURE_SPORTS = ['football']
+export const supportsLiveFixtures = (sportId) => LIVE_FIXTURE_SPORTS.includes(sportId)
 
 /** Saison en cours au format openfootball (« 2026-27 »). */
 export function currentSeason(date = new Date()) {

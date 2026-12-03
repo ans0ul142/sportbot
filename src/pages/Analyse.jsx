@@ -8,6 +8,7 @@ import {
   ChevronDown,
   Check,
   CircleDot,
+  Clock,
   Copy,
   Flag,
   Goal,
@@ -20,6 +21,7 @@ import {
   Sparkles,
   Target,
   Trash2,
+  Trophy,
   Wand2,
   Wifi,
   X,
@@ -30,26 +32,18 @@ import {
   predictMatch,
   probabilityLevel,
 } from '../lib/prediction'
+import { predictSport } from '../lib/sportAnalysis'
 import { Badge, ConfidenceRing } from '../components/ui'
+import SportSelector from '../components/SportSelector'
 import { useBasket } from '../lib/basket'
 import { leagues } from '../data/leagues'
+import { sportById, sportName } from '../data/sports'
 
 /* ------------------------------------------------------------------ outils */
 
 const pct = (p) => `${(p * 100).toFixed(1).replace('.', ',')} %`
 const num = (v, digits = 2) => Number(v).toFixed(digits).replace('.', ',')
 const line = (l) => (l > 0 ? `+${l}` : `${l}`)
-
-const EMPTY_STATS = {
-  goalsFor: '',
-  goalsAgainst: '',
-  xg: '',
-  xga: '',
-  foulsCommitted: '',
-  foulsWon: '',
-  shots: '',
-  corners: '',
-}
 
 const EXAMPLE = {
   competition: 'Premier League',
@@ -111,13 +105,140 @@ const ABSENCE_OPTIONS = [
   { id: 'plusieurs', label: 'Plusieurs' },
 ]
 
+/**
+ * Formulaire et modèle par discipline.
+ * `stats` pilote les champs affichés, `example` le bouton « chargé un match
+ * exemple », `contact` l'affichage arbitre/intensité (sports de contact).
+ */
+const SPORT_FORMS = {
+  football: {
+    model: 'Poisson bivarié + pondérations contextuelles (buts, fautes, tirs, corners, cartons)',
+    competition: 'Premier League',
+    contact: true,
+    stats: STAT_ROWS,
+    example: EXAMPLE,
+  },
+  basketball: {
+    model: 'Modèle de score normal : points, marge, quart-temps et mi-temps',
+    competition: 'NBA',
+    contact: false,
+    stats: [
+      { key: 'pointsFor', label: 'Points marqués / match', placeholder: 'ex. 114' },
+      { key: 'pointsAgainst', label: 'Points encaissés / match', placeholder: 'ex. 108' },
+      { key: 'pace', label: 'Possessions / match', placeholder: 'ex. 100' },
+      { key: 'rebounds', label: 'Rebonds / match', placeholder: 'ex. 44' },
+      { key: 'assists', label: 'Passes décisives / match', placeholder: 'ex. 26' },
+    ],
+    example: {
+      competition: 'NBA',
+      home: 'Boston Celtics',
+      away: 'New York Knicks',
+      referee: 'moyenne',
+      intensity: 'normal',
+      absences: { home: 'aucune', away: 'un' },
+      stats: {
+        home: { pointsFor: 116.4, pointsAgainst: 109.8, pace: 101.2, rebounds: 45.1, assists: 26.3 },
+        away: { pointsFor: 111.6, pointsAgainst: 112.9, pace: 99.4, rebounds: 43.8, assists: 24.6 },
+      },
+    },
+  },
+  volleyball: {
+    model: 'Chaîne de Markov sur les sets (meilleur des 5) + total de points',
+    competition: 'SuperLega',
+    contact: false,
+    stats: [
+      { key: 'pointsFor', label: 'Points marqués / set', placeholder: 'ex. 22.5' },
+      { key: 'pointsAgainst', label: 'Points concédés / set', placeholder: 'ex. 21' },
+      { key: 'aces', label: 'Aces / set', placeholder: 'ex. 1.4' },
+      { key: 'blocks', label: 'Blocs / set', placeholder: 'ex. 2.3' },
+      { key: 'reception', label: 'Réception positive (%)', placeholder: 'ex. 55' },
+    ],
+    example: {
+      competition: 'SuperLega',
+      home: 'Itas Trentino',
+      away: 'Sir Safety Perugia',
+      referee: 'moyenne',
+      intensity: 'normal',
+      absences: { home: 'aucune', away: 'aucune' },
+      stats: {
+        home: { pointsFor: 22.6, pointsAgainst: 21.1, aces: 1.3, blocks: 2.4, reception: 56 },
+        away: { pointsFor: 22.9, pointsAgainst: 21.5, aces: 1.5, blocks: 2.2, reception: 54 },
+      },
+    },
+  },
+  tennis: {
+    model: 'Probabilités de set et de jeu à partir du service / retour, total de jeux et tie-break',
+    competition: 'ATP Masters 1000',
+    contact: false,
+    stats: [
+      { key: 'servePointsWon', label: 'Points gagnés au service (%)', placeholder: 'ex. 68' },
+      { key: 'returnPointsWon', label: 'Points gagnés au retour (%)', placeholder: 'ex. 36' },
+      { key: 'firstServe', label: '1re balle (%)', placeholder: 'ex. 63' },
+      { key: 'doubleFaults', label: 'Doubles fautes / match', placeholder: 'ex. 3' },
+    ],
+    example: {
+      competition: 'ATP Masters 1000',
+      home: 'Jannik Sinner',
+      away: 'Carlos Alcaraz',
+      referee: 'moyenne',
+      intensity: 'normal',
+      absences: { home: 'aucune', away: 'aucune' },
+      stats: {
+        home: { servePointsWon: 72, returnPointsWon: 32, firstServe: 65, doubleFaults: 2 },
+        away: { servePointsWon: 69, returnPointsWon: 34, firstServe: 62, doubleFaults: 3 },
+      },
+    },
+  },
+  hockey: {
+    model: 'Poisson sur les buts + découpage par périodes et gestion de la prolongation',
+    competition: 'NHL',
+    contact: true,
+    stats: [
+      { key: 'goalsFor', label: 'Buts marqués / match', placeholder: 'ex. 3.2' },
+      { key: 'goalsAgainst', label: 'Buts encaissés / match', placeholder: 'ex. 2.8' },
+      { key: 'shots', label: 'Tirs / match', placeholder: 'ex. 31' },
+      { key: 'powerPlay', label: 'Power-play (%)', placeholder: 'ex. 21' },
+      { key: 'savePct', label: 'Arrêts du gardien (%)', placeholder: 'ex. 90.5' },
+    ],
+    example: {
+      competition: 'NHL',
+      home: 'Boston Bruins',
+      away: 'Toronto Maple Leafs',
+      referee: 'moyenne',
+      intensity: 'normal',
+      absences: { home: 'aucune', away: 'aucune' },
+      stats: {
+        home: { goalsFor: 3.3, goalsAgainst: 2.7, shots: 31.4, powerPlay: 22.5, savePct: 91.2 },
+        away: { goalsFor: 3.1, goalsAgainst: 3.2, shots: 29.8, powerPlay: 19.4, savePct: 89.6 },
+      },
+    },
+  },
+}
+
+const defaultForm = (sportId) => {
+  const config = SPORT_FORMS[sportId] || SPORT_FORMS.football
+  const stats = {}
+  for (const row of config.stats) stats[row.key] = ''
+  return {
+    sport: SPORT_FORMS[sportId] ? sportId : 'football',
+    competition: config.competition,
+    home: '',
+    away: '',
+    referee: 'moyenne',
+    intensity: 'normal',
+    absences: { home: 'aucune', away: 'aucune' },
+    stats: { home: { ...stats }, away: { ...stats } },
+  }
+}
+
 /* --------------------------------------------------------- presse-papier */
 
 /** Résumé texte de l'analyse, destiné au partage (WhatsApp, Telegram…). */
 function summaryToText(result, narrative) {
+  if (result.sport && result.sport !== 'football') return sportSummaryToText(result, narrative)
   const { meta, result: r, goals, expected, halves, fouls, shots, corners, cards } = result
   const lines = [
-    `PRONOBOT — ${meta.home} vs ${meta.away} (${meta.competition})`,
+    `SPORTBOT — ${meta.home} vs ${meta.away} (${meta.competition})`,
     '',
     `Score projeté : ${num(expected.homeGoals)} – ${num(expected.awayGoals)} (${num(expected.totalGoals)} buts)`,
     `1N2 : ${pct(r.home)} / ${pct(r.draw)} / ${pct(r.away)}`,
@@ -132,9 +253,34 @@ function summaryToText(result, narrative) {
   return lines.join('\n')
 }
 
+/** Résumé texte multi-sport (points, sets, jeux, périodes). */
+function sportSummaryToText(result, narrative) {
+  const { meta, result: r, expected, sections } = result
+  const lines = [
+    `SPORTBOT — ${sportName(result.sport)} — ${meta.home} vs ${meta.away} (${meta.competition})`,
+    '',
+    `Projection : ${num(expected.home, 1)} – ${num(expected.away, 1)} (${num(expected.total, 1)} ${expected.unit})`,
+    `Vainqueur : ${meta.home} ${pct(r.home)} · ${meta.away} ${pct(r.away)}`,
+    '',
+    ...sections.flatMap((section) => [
+      `— ${section.title}`,
+      ...section.rows.map((row) =>
+        row.kind === 'ou'
+          ? `   ${row.label} ${line(row.line)} : + ${pct(row.over)} / - ${pct(row.under)}`
+          : `   ${row.label}${row.value ? ` (${row.value})` : ''} : ${pct(row.p)}`,
+      ),
+    ]),
+    '',
+    `Confiance globale : ${result.confidence.global}/100`,
+  ]
+  if (narrative) lines.push('', narrative)
+  lines.push('', 'Outil statistique — pas une garantie de résultat. 18+')
+  return lines.join('\n')
+}
+
 /* ------------------------------------------------------- historique local */
 
-const HISTORY_KEY = 'pronobot:analyses'
+const HISTORY_KEY = 'sportbot:analyses'
 const HISTORY_MAX = 6
 
 function readHistory() {
@@ -157,6 +303,7 @@ function writeHistory(list) {
 
 /** Trois sélections les plus lisibles, issues de familles différentes. */
 function buildTopPicks(result) {
+  if (Array.isArray(result.topPicks) && result.topPicks.length) return result.topPicks
   const c = result.confidence
   const candidates = [
     { market: '1X2', selection: `Victoire ${result.meta.home}`, p: result.result.home, conf: c.result },
@@ -190,15 +337,9 @@ function buildTopPicks(result) {
 /* =================================================================== page */
 
 export default function Analyse() {
-  const [form, setForm] = useState(() => ({
-    competition: 'Premier League',
-    home: '',
-    away: '',
-    referee: 'moyenne',
-    intensity: 'normal',
-    absences: { home: 'aucune', away: 'aucune' },
-    stats: { home: { ...EMPTY_STATS }, away: { ...EMPTY_STATS } },
-  }))
+  const location = useLocation()
+  const initialSport = SPORT_FORMS[location.state?.sport] ? location.state.sport : 'football'
+  const [form, setForm] = useState(() => defaultForm(initialSport))
   const [result, setResult] = useState(null)
   const [dirty, setDirty] = useState(false)
   const [narrative, setNarrative] = useState('')
@@ -209,51 +350,86 @@ export default function Analyse() {
   const [seeded, setSeeded] = useState(null)
   const [history, setHistory] = useState(readHistory)
   const { add: addToBasket } = useBasket()
-  const location = useLocation()
+  const sportId = form.sport
+  const config = SPORT_FORMS[sportId] || SPORT_FORMS.football
+  const sport = sportById(sportId)
 
-  // Pré-remplissage depuis la page Matchs (données réelles) : { home, away, competition, stats }.
+  // Pré-remplissage depuis la page Matchs : { home, away, competition, sport, stats }.
   useEffect(() => {
     const seed = location.state
     if (!seed?.home || !seed?.away) return
 
-    const competition = leagues.some((l) => l.name === seed.competition) ? seed.competition : 'Autre'
+    const targetSport = SPORT_FORMS[seed.sport] ? seed.sport : form.sport
+    const base = defaultForm(targetSport)
+    const competition = leagues.some((l) => l.name === seed.competition && l.sport === targetSport)
+      ? seed.competition
+      : base.competition
     const stats = seed.stats
       ? {
-          home: { ...form.stats.home, ...seed.stats.home },
-          away: { ...form.stats.away, ...seed.stats.away },
+          home: { ...base.stats.home, ...seed.stats.home },
+          away: { ...base.stats.away, ...seed.stats.away },
         }
-      : form.stats
+      : base.stats
 
-    const next = { ...form, home: seed.home, away: seed.away, competition, stats }
+    const next = { ...base, home: seed.home, away: seed.away, competition, stats }
     setForm(next)
-    setSeeded({ home: seed.home, away: seed.away, withStats: Boolean(seed.stats) })
+    setSeeded({
+      home: seed.home,
+      away: seed.away,
+      sport: targetSport,
+      withStats: Boolean(seed.stats),
+    })
 
     if (seed.stats) {
-      // Les moyennes réelles suffisent : on calcule directement le résultat.
-      const prediction = predictMatch({
-        teams: { home: next.home, away: next.away, competition: next.competition },
-        stats: next.stats,
-        referee: next.referee,
-        intensity: next.intensity,
-        absences: next.absences,
-      })
-      applyPrediction(prediction, next)
+      // Les moyennes disponibles suffisent : on calcule directement le résultat.
+      applyPrediction(runPrediction(next), next)
     } else {
+      setResult(null)
       setDirty(true)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.state])
 
+  /** Lance le moteur correspondant à la discipline du formulaire. */
+  const runPrediction = (inputForm) => {
+    if (inputForm.sport === 'football') {
+      return {
+        ...predictMatch({
+          teams: { home: inputForm.home, away: inputForm.away, competition: inputForm.competition },
+          stats: inputForm.stats,
+          referee: inputForm.referee,
+          intensity: inputForm.intensity,
+          absences: inputForm.absences,
+        }),
+        sport: 'football',
+      }
+    }
+
+    return predictSport({
+      sport: inputForm.sport,
+      teams: { home: inputForm.home, away: inputForm.away, competition: inputForm.competition },
+      stats: inputForm.stats,
+      intensity: inputForm.intensity,
+      referee: inputForm.referee,
+      absences: inputForm.absences,
+    })
+  }
+
+  /** Commentaire local : chaque moteur a sa lecture. */
+  const narrativeFor = (prediction) =>
+    prediction.sport === 'football' ? localNarrative(prediction) : localNarrativeSport(prediction)
+
   /** Applique un résultat et l'enregistre dans l'historique. */
   const applyPrediction = (prediction, inputForm) => {
     setResult(prediction)
-    setNarrative(localNarrative(prediction))
+    setNarrative(narrativeFor(prediction))
     setDirty(false)
     setLlmState({ status: 'idle', message: '' })
 
     const entry = {
       id: `${Date.now()}`,
       at: new Date().toISOString(),
+      sport: prediction.sport || inputForm.sport || 'football',
       home: prediction.meta.home,
       away: prediction.meta.away,
       competition: prediction.meta.competition,
@@ -277,16 +453,14 @@ export default function Analyse() {
   }
 
   const reuse = (entry) => {
-    setForm(JSON.parse(JSON.stringify(entry.form)))
-    const prediction = predictMatch({
-      teams: { home: entry.form.home, away: entry.form.away, competition: entry.form.competition },
-      stats: entry.form.stats,
-      referee: entry.form.referee,
-      intensity: entry.form.intensity,
-      absences: entry.form.absences,
-    })
+    const restored = {
+      ...JSON.parse(JSON.stringify(entry.form)),
+      sport: entry.sport || entry.form.sport || 'football',
+    }
+    setForm(restored)
+    const prediction = runPrediction(restored)
     setResult(prediction)
-    setNarrative(localNarrative(prediction))
+    setNarrative(narrativeFor(prediction))
     setDirty(false)
     setLlmState({ status: 'idle', message: '' })
   }
@@ -308,41 +482,29 @@ export default function Analyse() {
     setDirty(true)
   }
 
+  /** Change de discipline : formulaire, exemple et marchés suivent. */
+  const changeSport = (id) => {
+    setForm(defaultForm(id))
+    setResult(null)
+    setNarrative('')
+    setDirty(false)
+    setSeeded(null)
+    setLlmState({ status: 'idle', message: '' })
+  }
+
   const loadExample = () => {
-    const next = JSON.parse(JSON.stringify(EXAMPLE))
+    const next = { ...JSON.parse(JSON.stringify(config.example)), sport: sportId }
     setForm(next)
-    const prediction = predictMatch({
-      teams: { home: next.home, away: next.away, competition: next.competition },
-      stats: next.stats,
-      referee: next.referee,
-      intensity: next.intensity,
-      absences: next.absences,
-    })
-    applyPrediction(prediction, next)
+    applyPrediction(runPrediction(next), next)
   }
 
   const compute = () => {
     if (!canSubmit) return
-    const prediction = predictMatch({
-      teams: { home: form.home, away: form.away, competition: form.competition },
-      stats: form.stats,
-      referee: form.referee,
-      intensity: form.intensity,
-      absences: form.absences,
-    })
-    applyPrediction(prediction, form)
+    applyPrediction(runPrediction(form), form)
   }
 
   const reset = () => {
-    setForm({
-      competition: 'Premier League',
-      home: '',
-      away: '',
-      referee: 'moyenne',
-      intensity: 'normal',
-      absences: { home: 'aucune', away: 'aucune' },
-      stats: { home: { ...EMPTY_STATS }, away: { ...EMPTY_STATS } },
-    })
+    setForm(defaultForm(sportId))
     setResult(null)
     setNarrative('')
     setDirty(false)
@@ -380,7 +542,7 @@ export default function Analyse() {
       setNarrative(text)
       setLlmState({ status: 'ok', message: 'Analyse rédigée par le modèle.' })
     } catch (error) {
-      setNarrative(localNarrative(result))
+      setNarrative(narrativeFor(result))
       setLlmState({
         status: 'error',
         message: `${error.message} — commentaire local affiché.`,
@@ -403,8 +565,8 @@ export default function Analyse() {
             Moteur de probabilités
           </h1>
           <p className="mt-1 max-w-xl text-[0.8rem] leading-relaxed text-gray-500">
-            Poisson bivarié + pondérations contextuelles. Renseignez les statistiques disponibles :
-            les champs vides utilisent des moyennes de référence.
+            {config.model}. Renseignez les statistiques disponibles : les champs vides utilisent
+            des moyennes de référence.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -446,7 +608,7 @@ export default function Analyse() {
                 </strong>
                 .{' '}
                 {seeded.withStats
-                  ? 'Les moyennes de buts de la saison sont déjà remplies — complétez les fautes, tirs et corners si vous les avez.'
+                  ? 'Les moyennes disponibles ont été préremplies — complétez les champs manquants si vous les avez.'
                   : 'Complétez les statistiques si vous les avez, puis lancez le calcul.'}
               </p>
               <button
@@ -459,6 +621,12 @@ export default function Analyse() {
             </div>
           )}
           <Card className="p-4">
+            <FormSection icon={Trophy} title="Discipline" hint={sport?.name}>
+              <SportSelector value={sportId} onChange={changeSport} compact />
+            </FormSection>
+          </Card>
+
+          <Card className="p-4">
             <FormSection icon={Flag} title="Le match">
               <label className="block">
                 <span className="mb-1 block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
@@ -469,11 +637,13 @@ export default function Analyse() {
                   onChange={(e) => setField({ competition: e.target.value })}
                   className="field !py-2 !text-[0.8rem]"
                 >
-                  {leagues.map((l) => (
-                    <option key={l.id} value={l.name}>
-                      {l.name}
-                    </option>
-                  ))}
+                  {leagues
+                    .filter((l) => l.sport === sportId)
+                    .map((l) => (
+                      <option key={l.id} value={l.name}>
+                        {l.name}
+                      </option>
+                    ))}
                   <option value="Autre">Autre</option>
                 </select>
               </label>
@@ -486,7 +656,7 @@ export default function Analyse() {
                   <input
                     value={form.home}
                     onChange={(e) => setField({ home: e.target.value })}
-                    placeholder="Arsenal"
+                    placeholder={config.example.home}
                     className="field !py-2 !text-[0.8rem]"
                   />
                 </label>
@@ -497,7 +667,7 @@ export default function Analyse() {
                   <input
                     value={form.away}
                     onChange={(e) => setField({ away: e.target.value })}
-                    placeholder="Brentford"
+                    placeholder={config.example.away}
                     className="field !py-2 !text-[0.8rem]"
                   />
                 </label>
@@ -520,7 +690,7 @@ export default function Analyse() {
                   Ext.
                 </span>
 
-                {STAT_ROWS.map((row) => (
+                {config.stats.map((row) => (
                   <StatRow
                     key={row.key}
                     row={row}
@@ -536,18 +706,22 @@ export default function Analyse() {
 
           <Card className="p-4">
             <FormSection icon={ShieldAlert} title="Contexte">
-              <Segmented
-                label="Sévérité de l'arbitre"
-                options={REFEREES}
-                value={form.referee}
-                onChange={(v) => setField({ referee: v })}
-              />
-              <Segmented
-                label="Intensité / enjeu"
-                options={INTENSITIES}
-                value={form.intensity}
-                onChange={(v) => setField({ intensity: v })}
-              />
+              {config.contact && (
+                <>
+                  <Segmented
+                    label="Sévérité de l'arbitre"
+                    options={REFEREES}
+                    value={form.referee}
+                    onChange={(v) => setField({ referee: v })}
+                  />
+                  <Segmented
+                    label="Intensité / enjeu"
+                    options={INTENSITIES}
+                    value={form.intensity}
+                    onChange={(v) => setField({ intensity: v })}
+                  />
+                </>
+              )}
               <div className="space-y-2">
                 <span className="block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
                   Absences clés
@@ -684,6 +858,9 @@ export default function Analyse() {
                     className="flex w-full items-center gap-2 rounded-md border border-white/[0.06] bg-white/[0.02] px-2 py-1.5 text-left transition hover:border-accent-red/30"
                   >
                     <span className="min-w-0 flex-1 truncate text-[0.7rem] text-gray-300">
+                      <span aria-hidden="true" className="mr-1">
+                        {sportById(h.sport)?.emoji || '🏆'}
+                      </span>
                       {h.home} – {h.away}
                     </span>
                     <span className="font-mono text-[0.56rem] text-gray-600">
@@ -714,7 +891,7 @@ export default function Analyse() {
               </h2>
               <p className="mt-2 max-w-sm text-[0.78rem] leading-relaxed text-gray-500">
                 Renseignez les deux équipes puis lancez le calcul — ou chargez le match exemple pour
-                voir les 7 familles de marchés.
+                voir les marchés {sport?.name.toLowerCase()}.
               </p>
               <button
                 onClick={loadExample}
@@ -726,7 +903,11 @@ export default function Analyse() {
           ) : (
             <div className="space-y-4">
               <div aria-live="polite">
-                <Summary result={result} />
+                {result.sport === 'football' ? (
+                  <Summary result={result} />
+                ) : (
+                  <SportSummary result={result} />
+                )}
               </div>
               <TopPicks
                 result={result}
@@ -743,14 +924,22 @@ export default function Analyse() {
                 }
               />
               <ResultNarrative text={narrative} />
-              <MarketResult result={result} />
-              <MarketGoals result={result} />
-              <MarketHalves result={result} />
-              <MarketFouls result={result} />
-              <MarketShots result={result} />
-              <MarketCorners result={result} />
-              <MarketCards result={result} />
-              <TopScores result={result} />
+              {result.sport === 'football' ? (
+                <>
+                  <MarketResult result={result} />
+                  <MarketGoals result={result} />
+                  <MarketHalves result={result} />
+                  <MarketFouls result={result} />
+                  <MarketShots result={result} />
+                  <MarketCorners result={result} />
+                  <MarketCards result={result} />
+                  <TopScores result={result} />
+                </>
+              ) : (
+                result.sections.map((section) => (
+                  <SportSection key={section.key} section={section} />
+                ))
+              )}
               <Factors result={result} />
               <p className="rounded-xl border border-white/8 bg-white/[0.02] p-3.5 text-[0.68rem] leading-relaxed text-gray-500">
                 <AlertTriangle className="mr-1.5 inline h-3.5 w-3.5 text-accent-gold" />
@@ -912,6 +1101,113 @@ function Summary({ result }) {
         <Mini label="Confiance globale" value={level.label} color={level.color} />
       </div>
     </Card>
+  )
+}
+
+const SECTION_ICONS = {
+  trophy: Trophy,
+  activity: Activity,
+  clock: Clock,
+  target: Target,
+  layers: Layers,
+}
+
+/** Bandeau de synthèse pour les sports hors football (points, sets, jeux, buts). */
+function SportSummary({ result }) {
+  const { meta, result: r, expected } = result
+  const level = confidenceLevel(result.confidence.global)
+  const sport = sportById(result.sport)
+  const favourite = r.home >= r.away ? meta.home : meta.away
+  const secondary = expected.secondary
+
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.06] p-4">
+        <div>
+          <div className="flex items-center gap-2 font-mono text-[0.52rem] uppercase tracking-[0.14em] text-gray-500">
+            <span className="text-[0.7rem]" aria-hidden="true">
+              {sport?.emoji}
+            </span>
+            {meta.competition} · {sport?.name}
+          </div>
+          <div className="mt-1 flex items-center gap-2 font-archivo text-lg font-black text-white">
+            {meta.home}
+            <span className="font-mono text-[0.7rem] font-normal text-gray-600">vs</span>
+            {meta.away}
+          </div>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            <Badge color="red">{favourite}</Badge>
+            <Badge color="muted">
+              {meta.dataScore < 0.5 ? 'Données partielles' : 'Données complètes'}
+            </Badge>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <div className="text-right">
+            <div className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-500">
+              Projection
+            </div>
+            <div className="font-archivo text-2xl font-black text-white">
+              {num(expected.home, 1)}
+              <span className="mx-1 text-gray-600">–</span>
+              {num(expected.away, 1)}
+            </div>
+            <div className="max-w-[220px] font-mono text-[0.52rem] leading-snug text-gray-600">
+              {expected.label.toLowerCase()} · {num(expected.total, 1)} {expected.unit}
+              {secondary
+                ? ` · ${secondary.label.toLowerCase()} ${num(secondary.value, 1)} ${secondary.unit}`
+                : ''}
+            </div>
+          </div>
+          <div className="relative flex items-center justify-center">
+            <ConfidenceRing value={result.confidence.global} size={58} color={level.color} />
+            <span className="absolute font-mono text-[0.62rem] font-bold text-white">
+              {result.confidence.global}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-3 divide-x divide-white/[0.06]">
+        <Mini
+          label={`${meta.home} gagne`}
+          value={pct(r.home)}
+          color={r.home >= r.away ? '#2ECC71' : undefined}
+        />
+        <Mini label={`${meta.away} gagne`} value={pct(r.away)} />
+        <Mini label="Confiance globale" value={level.label} color={level.color} />
+      </div>
+    </Card>
+  )
+}
+
+/** Une famille de marchés propre au sport (points, sets, jeux, périodes…). */
+function SportSection({ section }) {
+  const Icon = SECTION_ICONS[section.icon] || Activity
+
+  return (
+    <Section
+      icon={Icon}
+      title={section.title}
+      confidence={section.confidence}
+      subtitle={section.subtitle}
+    >
+      <div className="space-y-1.5">
+        {section.rows.map((row, i) =>
+          row.kind === 'ou' ? (
+            <div key={`${row.label}-${row.line}-${i}`}>
+              <div className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-600">
+                {row.label}
+              </div>
+              <OverUnderRow line={row.line} over={row.over} under={row.under} />
+            </div>
+          ) : (
+            <ProbRow key={`${row.label}-${i}`} label={row.label} value={row.value} probability={row.p} />
+          ),
+        )}
+      </div>
+    </Section>
   )
 }
 
@@ -1388,31 +1684,94 @@ function localNarrative(result) {
   return parts.join(' ')
 }
 
+/** Commentaire local pour les sports hors football. */
+function localNarrativeSport(result) {
+  const { meta, expected, topPicks } = result
+  const homeP = result.result.home
+  const awayP = result.result.away
+  const favourite = homeP >= awayP ? meta.home : meta.away
+  const favouriteP = Math.max(homeP, awayP)
+  const secondary = expected.secondary
+  const parts = []
+
+  parts.push(
+    `${meta.home} – ${meta.away} : le modèle projette ${num(expected.home, 1)} ${expected.unit} pour ${meta.home} et ${num(expected.away, 1)} pour ${meta.away}${
+      secondary ? `, avec ${num(secondary.value, 1)} ${secondary.unit} (${secondary.label.toLowerCase()})` : ''
+    }.`,
+  )
+
+  parts.push(`${favourite} est favori à ${pct(favouriteP)} sur ce format de match.`)
+
+  if (topPicks.length) {
+    const best = topPicks[0]
+    parts.push(
+      `La sélection la plus lisible : ${best.selection} (${pct(best.p)}, confiance ${best.conf}).`,
+    )
+  }
+
+  parts.push(
+    `Indice de confiance global : ${result.confidence.global}/100 (${confidenceLevel(
+      result.confidence.global,
+    ).label.toLowerCase()}), avec ${Math.round(meta.dataScore * 100)} % des statistiques renseignées.`,
+  )
+
+  return parts.join(' ')
+}
+
 /* ---------------------------------------------------------------- appel LLM */
 
 async function callLLM({ provider, key }, result) {
   if (!key) throw new Error('Clé API absente')
 
-  const resume = {
-    match: `${result.meta.home} vs ${result.meta.away}`,
-    competition: result.meta.competition,
-    butsAttendus: result.expected.totalGoals.toFixed(2),
-    resultat: {
-      domicile: (result.result.home * 100).toFixed(1),
-      nul: (result.result.draw * 100).toFixed(1),
-      exterieur: (result.result.away * 100).toFixed(1),
-    },
-    over25: (result.goals.over25 * 100).toFixed(1),
-    btts: (result.goals.bttsYes * 100).toFixed(1),
-    fautes: result.fouls.total.toFixed(1),
-    tirs: result.shots.total.toFixed(1),
-    corners: result.corners.total.toFixed(1),
-    cartons: result.cards.total.toFixed(1),
-  }
+  const isFootball = !result.sport || result.sport === 'football'
+
+  const resume = isFootball
+    ? {
+        match: `${result.meta.home} vs ${result.meta.away}`,
+        competition: result.meta.competition,
+        butsAttendus: result.expected.totalGoals.toFixed(2),
+        resultat: {
+          domicile: (result.result.home * 100).toFixed(1),
+          nul: (result.result.draw * 100).toFixed(1),
+          exterieur: (result.result.away * 100).toFixed(1),
+        },
+        over25: (result.goals.over25 * 100).toFixed(1),
+        btts: (result.goals.bttsYes * 100).toFixed(1),
+        fautes: result.fouls.total.toFixed(1),
+        tirs: result.shots.total.toFixed(1),
+        corners: result.corners.total.toFixed(1),
+        cartons: result.cards.total.toFixed(1),
+      }
+    : {
+        sport: sportName(result.sport),
+        match: `${result.meta.home} vs ${result.meta.away}`,
+        competition: result.meta.competition,
+        projection: {
+          domicile: Number(result.expected.home.toFixed(1)),
+          exterieur: Number(result.expected.away.toFixed(1)),
+          total: Number(result.expected.total.toFixed(1)),
+          unite: result.expected.unit,
+        },
+        resultat: {
+          domicile: Number((result.result.home * 100).toFixed(1)),
+          exterieur: Number((result.result.away * 100).toFixed(1)),
+        },
+        marches: result.sections.map((section) => ({
+          famille: section.title,
+          lignes: section.rows.map((row) => ({
+            libelle: row.label,
+            probabilite: Number(
+              ((row.kind === 'ou' ? Math.max(row.over, row.under) : row.p) * 100).toFixed(1),
+            ),
+          })),
+        })),
+        confiance: result.confidence.global,
+      }
 
   const prompt =
-    "Tu es analyste statistique football. Rédige en français 3 phrases maximum, ton sobre et " +
-    "professionnel, à partir de ces probabilités calculées. Ne promets aucun gain. Données : " +
+    `Tu es analyste statistique ${isFootball ? 'football' : sportName(result.sport)}. Rédige en ` +
+    'français 3 phrases maximum, ton sobre et professionnel, à partir de ces probabilités ' +
+    'calculées. Ne promets aucun gain. Données : ' +
     JSON.stringify(resume)
 
   const controller = new AbortController()

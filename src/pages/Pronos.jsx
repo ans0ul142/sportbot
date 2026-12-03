@@ -3,17 +3,24 @@ import { RefreshCw, Sparkles, Wand2, Zap } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { matches } from '../data/matches'
 import { leagueById } from '../data/leagues'
+import { DEFAULT_SPORT, sportById } from '../data/sports'
 import { predictFromOdds } from '../lib/prediction'
 import { comboStyles } from '../data/combos'
+import SportSelector from '../components/SportSelector'
 import CouponCard from '../components/CouponCard'
 import { Badge, Button } from '../components/ui'
 import { frNumber } from '../lib/format'
 
 /**
  * Générateur local de combiné.
- * Pour chaque match, les λ sont déduites des cotes du marché (inversion),
- * puis le modèle de Poisson produit les probabilités. Le profil choisi
- * pendant le tunnel détermine le nombre de sélections et le seuil de probabilité.
+ *
+ *  · Football : les λ sont déduites des cotes du marché (inversion), puis le
+ *    modèle de Poisson produit les probabilités.
+ *  · Autres sports : les marchés statistiques du jour (handicap, total, sets,
+ *    jeux, période…) fournissent directement probabilité et cote cible.
+ *
+ * Le profil choisi pendant le tunnel détermine le nombre de sélections et le
+ * seuil de probabilité.
  */
 
 const PROFILES = {
@@ -22,7 +29,7 @@ const PROFILES = {
   audacieux: { picks: 4, threshold: 0.42, targetOdds: 2.1, label: 'AGRESSIF', styleKey: 'agressif' },
 }
 
-/** Toutes les sélections possibles d'un match, avec leur probabilité. */
+/** Toutes les sélections possibles d'un match de football, avec leur probabilité. */
 function candidatesFor(match) {
   const p = predictFromOdds({
     home: match.home,
@@ -51,16 +58,15 @@ function candidatesFor(match) {
 }
 
 /**
- * Construit un combiné.
- * Pour chaque match on retient la sélection dont la cote équitable est la plus
- * proche de la cote cible du profil, sous contrainte de probabilité minimale.
- * Un seul pari par match (pas de corrélation), puis on garde les N meilleures.
+ * Combiné football (Poisson) : pour chaque match on retient la sélection dont la
+ * cote équitable est la plus proche de la cote cible du profil, sous contrainte
+ * de probabilité minimale. Un seul pari par match, puis on garde les N meilleurs.
  */
-function buildCombo(profile = 'equilibre', seed = 0) {
+function buildFootballCombo(profile = 'equilibre', seed = 0) {
   const rule = PROFILES[profile] || PROFILES.equilibre
 
   const pool = matches
-    .filter((m) => m.status !== 'finished')
+    .filter((m) => m.sport === 'football' && m.status !== 'finished')
     .map((match) => {
       const best = candidatesFor(match)
         .filter((c) => c.prob >= rule.threshold)
@@ -88,6 +94,53 @@ function buildCombo(profile = 'equilibre', seed = 0) {
     probability: entry.pick.prob,
   }))
 
+  return finaliseCombo(picks, rule, 'football')
+}
+
+/**
+ * Combiné multi-sport : sélectionne les marchés du jour les plus proches de la
+ * cote cible du profil, sur des matchs distincts (pas de corrélation).
+ */
+function buildMarketCombo(sportId, profile = 'equilibre', seed = 0) {
+  const rule = PROFILES[profile] || PROFILES.equilibre
+
+  const entries = matches
+    .filter((m) => m.sport === sportId && m.status !== 'finished')
+    .flatMap((match) => (match.markets || []).map((market) => ({ match, ...market })))
+    .filter((entry) => entry.probability >= rule.threshold)
+    .sort(
+      (a, b) =>
+        Math.abs(1 / a.probability - rule.targetOdds) -
+        Math.abs(1 / b.probability - rule.targetOdds),
+    )
+
+  // Un seul marché par match, en tournant d'une génération à l'autre.
+  const offset = entries.length ? seed % entries.length : 0
+  const rotated = [...entries.slice(offset), ...entries.slice(0, offset)]
+  const used = new Set()
+  const chosen = []
+  for (const entry of rotated) {
+    if (chosen.length >= rule.picks) break
+    if (used.has(entry.match.id)) continue
+    used.add(entry.match.id)
+    chosen.push(entry)
+  }
+
+  const picks = chosen.map((entry) => ({
+    matchId: entry.match.id,
+    market: entry.market,
+    selection: entry.selection,
+    odds: Number((1 / entry.probability).toFixed(2)),
+    confidence: Math.round(entry.probability * 100),
+    status: 'pending',
+    probability: entry.probability,
+  }))
+
+  return finaliseCombo(picks, rule, sportId)
+}
+
+/** Assemble l'objet combiné consommé par CouponCard. */
+function finaliseCombo(picks, rule, sportId) {
   const totalOdds = picks.reduce((acc, p) => acc * p.odds, 1)
   const totalProb = picks.reduce((acc, p) => acc * p.probability, 1)
   const confidence = Math.round(
@@ -95,7 +148,8 @@ function buildCombo(profile = 'equilibre', seed = 0) {
   )
 
   return {
-    id: 'generated',
+    id: `generated-${sportId}`,
+    sport: sportId,
     label: rule.label,
     styleKey: rule.styleKey,
     tagline: 'Combiné généré sur mesure',
@@ -107,40 +161,61 @@ function buildCombo(profile = 'equilibre', seed = 0) {
   }
 }
 
+function buildCombo(sportId, profile, seed) {
+  return sportId === 'football'
+    ? buildFootballCombo(profile, seed)
+    : buildMarketCombo(sportId, profile, seed)
+}
+
 export default function Pronos() {
   const { onboarding } = useAuth()
+  const [sportId, setSportId] = useState(onboarding.sport || DEFAULT_SPORT)
   const [seed, setSeed] = useState(0)
-  const [combo, setCombo] = useState(() => buildCombo(onboarding.profile || 'equilibre', 0))
+  const profile = onboarding.profile || 'equilibre'
+  const [combo, setCombo] = useState(() => buildCombo(onboarding.sport || DEFAULT_SPORT, profile, 0))
+
+  const changeSport = (id) => {
+    setSportId(id)
+    setSeed(0)
+    setCombo(buildCombo(id, profile, 0))
+  }
 
   const regenerate = () => {
     const nextSeed = seed + 1
     setSeed(nextSeed)
-    setCombo(buildCombo(onboarding.profile || 'equilibre', nextSeed))
+    setCombo(buildCombo(sportId, profile, nextSeed))
   }
 
-  const style = comboStyles[combo.styleKey]
+  const style = comboStyles[combo.styleKey] || comboStyles.equilibre
+  const sport = sportById(sportId)
+  const rule = PROFILES[profile] || PROFILES.equilibre
 
   return (
     <div className="mx-auto max-w-4xl">
       <div className="flex items-center gap-2">
         <Wand2 className="h-4 w-4 text-accent-red" />
         <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-accent-red">
-          Générateur IA
+          Générateur IA · {sport?.name}
         </span>
       </div>
       <h1 className="mt-2 font-archivo text-2xl font-black tracking-tight text-white sm:text-3xl">
         Mes pronos sur mesure
       </h1>
       <p className="mt-1 max-w-xl text-[0.8rem] text-gray-500">
-        Le générateur part des cotes réelles du marché, en déduit les buts attendus de chaque équipe,
-        puis retient les sélections qui correspondent à ton profil.
+        {sportId === 'football'
+          ? "Le générateur part des cotes réelles du marché, en déduit les buts attendus de chaque équipe, puis retient les sélections qui correspondent à ton profil."
+          : `Le générateur retient les marchés statistiques ${sport?.name.toLowerCase()} du jour (handicap, total, période…) les plus proches de la cote cible de ton profil.`}
       </p>
 
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-5">
+        <SportSelector value={sportId} onChange={changeSport} />
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2">
         <Badge color="muted">Profil : {onboarding.profile || 'équilibré'}</Badge>
         <Badge color="muted">Passion : {onboarding.passion}/10</Badge>
-        {onboarding.club && <Badge color="muted">Club : {onboarding.club}</Badge>}
-        <Badge color="muted">{onboarding.leagues?.length || 0} ligue(s) suivie(s)</Badge>
+        {onboarding.club && <Badge color="muted">Favori : {onboarding.club}</Badge>}
+        <Badge color="muted">{onboarding.leagues?.length || 0} compétition(s) suivie(s)</Badge>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -161,10 +236,21 @@ export default function Pronos() {
               <Sparkles className="h-3 w-3 text-accent-red" /> Le calcul
             </div>
             <ul className="mt-3 space-y-2 text-[0.72rem] leading-relaxed text-gray-400">
-              <li>· Cotes 1X2 converties en probabilités, marge du bookmaker retirée.</li>
-              <li>· λ recherchés par inversion : le couple qui colle le mieux au marché.</li>
-              <li>· Seuil de sélection : {Math.round((PROFILES[onboarding.profile] || PROFILES.equilibre).threshold * 100)} % minimum.</li>
-              <li>· Un seul pari par match, pour éviter les corrélations.</li>
+              {sportId === 'football' ? (
+                <>
+                  <li>· Cotes 1X2 converties en probabilités, marge du bookmaker retirée.</li>
+                  <li>· λ recherchés par inversion : le couple qui colle le mieux au marché.</li>
+                  <li>· Seuil de sélection : {Math.round(rule.threshold * 100)} % minimum.</li>
+                  <li>· Un seul pari par match, pour éviter les corrélations.</li>
+                </>
+              ) : (
+                <>
+                  <li>· Marchés du jour triés par proximité avec la cote cible ({frNumber(rule.targetOdds)}).</li>
+                  <li>· Probabilité minimale : {Math.round(rule.threshold * 100)} %.</li>
+                  <li>· Un seul marché par match, pour éviter les corrélations.</li>
+                  <li>· Cote retenue : la cote du marché quand elle est disponible.</li>
+                </>
+              )}
             </ul>
           </div>
 
@@ -176,8 +262,9 @@ export default function Pronos() {
               {(combo.totalProb * 100).toFixed(1).replace('.', ',')} %
             </div>
             <p className="mt-1 text-[0.66rem] leading-relaxed text-gray-500">
-              {combo.picks.length} sélections indépendantes. Plus la cote est élevée, plus cette
-              probabilité baisse : c'est mécanique.
+              {combo.picks.length} sélection{combo.picks.length > 1 ? 's' : ''} indépendante
+              {combo.picks.length > 1 ? 's' : ''}. Plus la cote est élevée, plus cette probabilité
+              baisse : c'est mécanique.
             </p>
             <div className="mt-2 flex items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-wide text-gray-600">
               <Zap className="h-3 w-3 text-accent-gold" /> Gain potentiel :{' '}

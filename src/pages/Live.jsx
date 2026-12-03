@@ -40,7 +40,8 @@ export default function Live() {
       </h1>
       <p className="mt-1 max-w-xl text-[0.8rem] text-gray-500">
         L'IA continue d'analyser pendant les matchs : possession, tirs, pression, scénarios
-        favorables recalculés en continu.
+        favorables recalculés en continu. Le direct est alimenté par le football ; les autres
+        sports sont couverts dans les pages Combinés et Matchs.
       </p>
 
       {liveMatches.length === 0 ? (

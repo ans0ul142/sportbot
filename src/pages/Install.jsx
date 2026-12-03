@@ -11,7 +11,7 @@ const TABS = {
       'Ouvre le site dans Chrome.',
       'Appuie sur le menu ⋮ en haut à droite.',
       'Choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',
-      'Confirme : l’icône Pronobot apparaît avec les autres applications.',
+      'Confirme : l’icône Sportbot apparaît avec les autres applications.',
     ],
   },
   ios: {
@@ -35,8 +35,8 @@ export default function Install() {
     <div className="mx-auto max-w-2xl px-5 py-12">
       <SectionHead
         label="Application"
-        title="Installer Pronobot sur ton téléphone"
-        description="Pronobot est une Progressive Web App : elle s’installe comme une application native, sans passer par un store."
+        title="Installer Sportbot sur ton téléphone"
+        description="Sportbot est une Progressive Web App : elle s’installe comme une application native, sans passer par un store — et couvre les 5 sports depuis le même écran d’accueil."
         center
       />
 

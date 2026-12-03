@@ -100,6 +100,7 @@ export default function PublicLayout() {
               links={[
                 { to: '/presentation', label: 'Le service' },
                 { to: '/abonnement', label: 'Tarifs' },
+                { to: '/partenaires', label: 'Parrainage' },
                 { to: '/install', label: 'Application' },
                 { to: '/blog', label: 'Blog' },
               ]}
@@ -111,6 +112,7 @@ export default function PublicLayout() {
                 { to: '/confidentialite', label: 'Confidentialité' },
                 { to: '/mentions-legales', label: 'Mentions légales' },
                 { to: '/remboursement', label: 'Remboursement' },
+                { to: '/partenaires/conditions', label: 'Programme partenaires' },
               ]}
             />
             <div>

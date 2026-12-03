@@ -5,7 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
  * Persisté dans localStorage — remplacez par votre back-end si besoin.
  */
 
-const KEY = 'pronobot:basket'
+const KEY = 'sportbot:basket'
 const BasketContext = createContext(null)
 
 const readBasket = () => {

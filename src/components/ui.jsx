@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import site from '../config/site'
 
-/** Logo texte PRONO|BOT — modifiable via src/config/site.js */
+/** Logo texte SPORT|BOT — modifiable via src/config/site.js */
 export function Logo({ size = 'md', to = '/', className = '' }) {
   const sizes = {
     sm: 'text-lg',

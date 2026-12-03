@@ -1,42 +1,44 @@
 /**
  * ============================================================================
- *  CONFIGURATION DU SITE — point d'entrée pour personnaliser le prototype.
+ *  CONFIGURATION DU SITE — point d'entrée pour personnaliser l'application.
  * ============================================================================
  *  Tout ce qui est « éditorial » (nom, contacts, prix, textes marketing)
  *  se règle ici, sans toucher aux composants.
  *
+ *  Le catalogue des sports se règle dans  src/data/sports.js.
  *  Les couleurs et les polices se règlent dans  src/index.css  (bloc @theme).
  */
 
 export const site = {
   // --- Identité -------------------------------------------------------------
-  brandPrefix: 'PRONO', // affiché en blanc
+  brandPrefix: 'SPORT', // affiché en blanc
   brandSuffix: 'BOT', // affiché en rouge
-  fullName: 'Pronobot',
-  tagline: 'Pronostics football intelligents',
+  fullName: 'Sportbot',
+  tagline: 'Pronostics multi-sport par IA',
   claim: "L'IA qui analyse. Vous pariez avec méthode.",
   description:
-    "Pronobot génère chaque jour des combinés football basés sur l'intelligence artificielle, les cotes réelles du marché et l'analyse statistique de centaines de matchs dans plus de 30 compétitions majeures.",
+    "Sportbot génère chaque jour des combinés sur 5 sports — football, basketball, volleyball, tennis et hockey sur glace — à partir de l'intelligence artificielle, des cotes réelles du marché et de l'analyse statistique de centaines de matchs.",
+  sportsLine: 'Football · Basketball · Volleyball · Tennis · Hockey sur glace',
 
   // --- Contact & réseaux ----------------------------------------------------
-  email: 'contact@pronobot.ai',
+  email: 'contact@sportbot.ai',
   socials: [
-    { label: 'Facebook', href: 'https://www.facebook.com/people/PronoBot-ai/61590909931910/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/people/SportBot-ai/61590909931910/' },
     { label: 'WhatsApp', href: 'https://whatsapp.com/channel/0029VbBwoTE6LwHbYWGCI611' },
-    { label: 'Telegram', href: 'https://t.me/pronobotai' },
-    { label: 'TikTok', href: 'https://www.tiktok.com/@pronobot.ai' },
+    { label: 'Telegram', href: 'https://t.me/sportbotai' },
+    { label: 'TikTok', href: 'https://www.tiktok.com/@sportbot.ai' },
   ],
 
   // --- Chiffres affichés sur la landing ------------------------------------
   stats: [
+    { value: '5', label: 'Sports couverts' },
     { value: '67 %', label: '% Taux de réussite' },
-    { value: '31', label: 'Ligues surveillées' },
-    { value: '4 200+', label: 'Matchs analysés / mois' },
+    { value: '65', label: 'Combinés analysés / jour' },
   ],
 
   heroBadges: [
-    '+30 ligues analysées',
-    '4 types de coupons',
+    '5 sports analysés',
+    '65 coupons / jour',
     'Mis à jour chaque jour',
   ],
 
@@ -50,8 +52,8 @@ export const site = {
       period: 'semaine',
       highlight: false,
       features: [
-        'Tous les combinés du jour',
-        '13 coupons (classiques + IA)',
+        'Tous les combinés des 5 sports',
+        '65 coupons (13 par sport)',
         'Analyse LIVE en temps réel',
         'Sans engagement',
       ],
@@ -65,8 +67,8 @@ export const site = {
       highlight: true,
       badge: 'Le plus choisi',
       features: [
-        'Tous les combinés du jour',
-        '13 coupons (classiques + IA)',
+        'Tous les combinés des 5 sports',
+        '65 coupons (13 par sport)',
         'Analyse LIVE en temps réel',
         'Historique & statistiques',
         'Programme partenaire',
@@ -83,7 +85,7 @@ export const site = {
 
   // --- Réseaux / mentions légales ------------------------------------------
   legal: {
-    company: 'Pronobot SAS',
+    company: 'Sportbot SAS',
     country: "Côte d'Ivoire",
     warning: '18+ · Jouer comporte des risques · Pronostics indicatifs sans garantie',
   },

@@ -3,6 +3,7 @@ import { ArrowLeft, Check, Clock, ShieldCheck, ShoppingBag, X } from 'lucide-rea
 import { comboById, comboStyles } from '../data/combos'
 import { leagueById } from '../data/leagues'
 import { matchById } from '../data/matches'
+import { sportById } from '../data/sports'
 import { useBasket } from '../lib/basket'
 import CouponCard from '../components/CouponCard'
 import TeamCrest from '../components/TeamCrest'
@@ -26,6 +27,7 @@ export default function ComboDetail() {
   }
 
   const style = comboStyles[combo.styleKey]
+  const sport = sportById(combo.sport)
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -52,6 +54,14 @@ export default function ComboDetail() {
             )}
           </div>
           <p className="mt-1 text-[0.82rem] text-gray-400">{combo.tagline}</p>
+          {sport && (
+            <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
+              <span className="rounded border border-white/8 px-1.5 py-0.5">
+                <span aria-hidden="true">{sport.emoji}</span> {sport.name}
+              </span>
+              <span>{combo.picks.length} sélection{combo.picks.length > 1 ? 's' : ''}</span>
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-3">

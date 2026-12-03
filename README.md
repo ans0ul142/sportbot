@@ -1,8 +1,9 @@
-# Pronobot — prototype modifiable
+# Sportbot — prototype modifiable
 
-Réplique fonctionnelle du site **pronobot.ai** (pronostics football par IA), reconstruite
-en React + Vite + Tailwind CSS 4. Tout tourne **en local, sans backend** : les données
-sont fictives, l'authentification et le paiement sont simulés.
+Réplique fonctionnelle du site **pronobot.ai**, reconstruite en React + Vite + Tailwind CSS 4
+et étendue au **multi-sport** : football, basketball, volleyball, tennis et hockey sur glace.
+Tout tourne **en local, sans backend** : les données sont fictives, l'authentification et le
+paiement sont simulés.
 
 > Ce projet est un **prototype pédagogique**. Ce n'est pas le site officiel, aucun
 > argent n'est engagé, et les pronostics affichés sont des données de démonstration.
@@ -13,10 +14,10 @@ sont fictives, l'authentification et le paiement sont simulés.
 
 | Zone | Route | Contenu |
 |---|---|---|
-| Tunnel d'inscription | `/` | Les 10 étapes du funnel réel (club, passion, profil, ligues, match cible, analyse, révélation, compte, abonnement) |
+| Tunnel d'inscription | `/` | Les 10 étapes du funnel réel (sport, équipe, passion, profil, compétitions, match cible, analyse, révélation, compte, abonnement) |
 | Connexion | `/login` | Connexion / inscription locale |
-| Dashboard | `/dashboard` | Les 13 combinés du jour, filtres, recherche, paywall |
-| **Analyse de match** | `/dashboard/analyse` | **Moteur de probabilités : formulaire complet + 7 familles de marchés (1N2, buts/BTTS, mi-temps, fautes, tirs, corners, cartons)** |
+| Dashboard | `/dashboard` | Les 13 combinés du jour **par sport** (65 au total), filtre par sport, filtres, recherche, paywall |
+| **Analyse de match** | `/dashboard/analyse` | **Moteur de probabilités multi-sport : formulaire et marchés adaptés à la discipline (football, basketball, volleyball, tennis, hockey)** |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
 | Matchs | `/dashboard/matchs` | **Calendriers réels + probabilités calculées** (1N2, +2,5, confiance) ; mode démo avec cotes |
 | Live | `/dashboard/live` | Scores, stats, opportunités IA temps réel |
@@ -34,22 +35,31 @@ Pour tester la console admin : se connecter avec un e-mail commençant par `admi
 
 ### L'analyseur de match
 
-La page `/dashboard/analyse` implémente le cahier des charges « data scientist » :
+La page `/dashboard/analyse` implémente le cahier des charges « data scientist »,
+avec un **sélecteur de discipline** : le formulaire, les statistiques demandées et
+les marchés affichés changent avec le sport choisi.
 
-- **Formulaire** : équipes + compétition, 8 statistiques par équipe (buts, xG/xGA,
-  fautes commises/subies, tirs, corners), sévérité de l'arbitre, intensité de
-  l'enjeu, absences (0 / 1 / plusieurs titulaires), clé API LLM optionnelle.
+- **Football** : Poisson bivarié + Dixon-Coles → 1N2, buts/BTTS, mi-temps, fautes,
+  tirs, corners, cartons (8 statistiques par équipe, arbitre, enjeu, absences).
+- **Basketball** : modèle de score normal → points, marge, quart-temps, mi-temps,
+  écart final (points marqués/encaissés, rythme de possessions).
+- **Volleyball** : chaîne de Markov sur les sets → 3-0/3-1/3-2, total de sets,
+  total de points, handicap de sets, 1er set.
+- **Tennis** : probabilités de set et de jeu → total de jeux, tie-break,
+  handicap de sets, score en sets (service / retour / 1re balle).
+- **Hockey** : Poisson sur les buts → 1X2 du temps réglementaire, prolongation,
+  périodes, total de buts, BTTS, handicap et score exact.
 - **Bouton « Charger un match exemple »** pour voir immédiatement le rendu.
-- **Résultats** : 7 familles de marchés, chacune avec valeur projetée,
+- **Résultats** : familles de marchés propres au sport, avec valeur projetée,
   probabilités en %, barres de progression, badges de niveau et indice de confiance.
 - **Commentaire** : rédigé localement à partir des facteurs calculés ; une clé
   OpenAI ou Gemini permet de le remplacer par une synthèse LLM (facultatif).
 - **Sélections les plus lisibles** : les 3 meilleures opportunités, avec cote
   équitable (`1 / probabilité`) et ajout direct au panier.
 - **Analyses récentes** : les 6 dernières analyses sont conservées (`localStorage`)
-  et rechargeables en un clic.
+  et rechargeables en un clic, avec leur sport.
 - **Copier le résumé** : exporte un texte prêt à partager (WhatsApp, Telegram)
-  avec score projeté, marchés principaux et confiance.
+  avec projection, marchés principaux et confiance.
 - **Section « Facteurs clés & limites de fiabilité »** et note de jeu responsable.
 
 Le générateur de la page `/dashboard/pronos` s'appuie sur le même moteur : il
@@ -127,11 +137,11 @@ autre schéma de fichier temporaire, ajoutez son motif dans `server.watch.ignore
 ➡️ `src/config/site.js`
 
 ```js
-brandPrefix: 'PRONO',      // partie blanche du logo
+brandPrefix: 'SPORT',      // partie blanche du logo
 brandSuffix: 'BOT',        // partie rouge
-email: 'contact@pronobot.ai',
+email: 'contact@sportbot.ai',
 plans: [...],              // formules d'abonnement
-paymentMethods: [...],     // Wave, Orange Money, ...
+paymentMethods: [...],     // Wave, Orange Money, MTN, Moov
 ```
 
 ### Changer les couleurs et les polices
@@ -152,14 +162,17 @@ Toutes les classes `bg-dark-bg`, `text-accent-red`, `font-archivo`… en découl
 
 | Fichier | Contenu |
 |---|---|
-| `src/data/matches.js` | Matchs, cotes, scores live, forme |
-| `src/data/combos.js` | Les 13 combinés + styles par famille |
-| `src/data/leagues.js` | Compétitions couvertes |
-| `src/data/articles.js` | Articles du blog |
-| `src/config/site.js` | Textes marketing, statistiques, FAQ |
+| `src/data/sports.js` | **Catalogue des 5 sports** : identité, marchés statistiques (`kind`), indicateurs mis en avant |
+| `src/data/matches.js` | Matchs par sport, cotes, marchés, scores live, forme |
+| `src/data/combos.js` | Les 13 combinés par sport (65) + styles par famille |
+| `src/data/leagues.js` | Compétitions couvertes, rattachées à un sport |
+| `src/data/articles.js` | Articles du blog (avec leur sport) |
+| `src/config/site.js` | Textes marketing, statistiques, tarifs, FAQ |
 
 Un combiné référence ses sélections par `matchId` : modifiez `matches.js` et les
-cartes se mettent à jour partout (landing, dashboard, détail).
+cartes se mettent à jour partout (landing, dashboard, détail). Pour ajouter un sport :
+déclarez-le dans `sports.js`, ajoutez ses compétitions dans `leagues.js` et ses matchs
+dans `matches.js` — les 13 combinés sont générés automatiquement pour lui.
 
 ### Brancher un vrai backend
 
@@ -173,20 +186,70 @@ cartes se mettent à jour partout (landing, dashboard, détail).
 | Moteur de prédiction | `src/lib/prediction.js` (constantes `SHRINK`, `LEAGUE_AVG_GOALS`, `ABSENCES`…) |
 | Commentaire LLM | `src/pages/Analyse.jsx` → fonction `callLLM` (modèles et endpoints) |
 
+### Brancher Supabase (authentification, abonnement, affiliation)
+
+1. Copier `.env.example` en `.env.local`, puis renseigner :
+   `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (clé **anon** uniquement).
+2. Exécuter [`supabase/schema.sql`](supabase/schema.sql) dans le SQL Editor du projet :
+   tables `profiles`, `subscriptions`, `affiliate_commissions`, trigger de création
+   de profil, politiques RLS et génération du code de parrainage.
+3. Relancer `npm run dev` (ou `npm run build`).
+
+**Sans ces variables, rien ne change** : l'application reste en mode démo local,
+sans requête réseau, avec l'authentification et le paiement simulés.
+
+Avec Supabase, ce qui bascule automatiquement :
+
+| Zone | Comportement |
+|---|---|
+| `src/lib/supabase.js` | Client, détection des variables, capture de `?ref=CODE` |
+| `src/lib/auth.jsx` | `signUp` (métadonnée `referral_code`), `signInWithPassword`, `signOut`, `onAuthStateChange` ; profil `public.profiles` ; abonnement actif `public.subscriptions` (`expires_at > now()`) |
+| `/partenaires` | Lien `/?ref=CODE`, filleuls (`profiles.referred_by`), commissions (`affiliate_commissions`) |
+| `/admin` | Utilisateurs, abonnements actifs et commissions réels (compte `is_admin`) |
+
+### Paiement hybride (Mobile Money)
+
+`VITE_PAYMENT_MODE` pilote trois flux, centralisés dans
+[`src/lib/payments.js`](src/lib/payments.js) :
+
+| Mode | Comportement |
+|---|---|
+| `manual` | Numéro ou lien marchand (`VITE_MERCHANT_WAVE`, `…_ORANGE`, `…_MTN`, `…_MOOV`), montant exact et **référence SMS obligatoire** → insertion dans `payment_transactions` (`status: pending`) → écran « Paiement en cours de vérification (activation sous quelques minutes) ». |
+| `aggregator` | `supabase.functions.invoke('create-payment', { body })` (compatible FedaPay / CinetPay) → redirection vers l'URL de paiement renvoyée. |
+| `demo` | Paiement simulé local (aucune base, aucun réseau). |
+
+Règles de repli : mode absent → `manual` si Supabase est connecté, sinon `demo` ;
+`manual`/`aggregator` sans Supabase retombent automatiquement en `demo`. Le tunnel
+d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pour
+éviter tout contournement.
+
+- **Validation** : table `payment_transactions` + fonction
+  `approve_manual_payment(p_tx_id)` dans [`supabase/schema.sql`](supabase/schema.sql).
+  La fonction (réservée aux admins) passe la transaction à `approved` et crée
+  l'abonnement actif (7 jours en hebdo, 30 en mensuel).
+- **Console admin** : onglet **Paiements** listant les transactions `pending`
+  (utilisateur, formule, opérateur, montant, référence SMS) avec le bouton
+  « Valider et activer ».
+- **Edge Function attendue** `create-payment` : corps
+  `{ user_id, plan_id, plan_label, amount_fcfa, currency: 'XOF', payment_method, return_url }`,
+  réponse `{ payment_url }` (ou `{ url }`, y compris sous `data`).
+
 ### Lancer les tests
 
 ```bash
 npm test
 ```
 
-29 tests couvrent le moteur : normalisation des probabilités (1N2, double chance,
-Over/Under, mi-temps), bornes de confiance, effets de l'arbitre, du derby et des
-absences, déterminisme du calcul et cas extrêmes. 10 tests supplémentaires portent
-sur la couche réseau (normalisation des deux fournisseurs, saison courante,
-sélection des matchs à venir) et 12 sur les statistiques d'équipe et les
-prévisions (lissage bayésien, rapprochement des noms, cohérence des
-probabilités) — **41 tests, aucune requête réseau**. Ils tournent en moins d'une
-seconde.
+**81 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
+déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
+statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
+discipline, absence des marchés football hors football), **données des 5 sports et
+combinés** (13 familles × 5 sports, cohérence des cotes), **couche Supabase**
+(normalisation du code de parrainage, lien `?ref=`, abonnement actif, fusion profil
++ abonnement, cumul des commissions, repli démo) et **couche paiement** (résolution
+`manual`/`aggregator`/`demo`, numéros marchands, référence SMS, payloads de
+transaction et d'agrégateur, extraction d'URL FedaPay/CinetPay).
 
 ---
 
@@ -206,9 +269,16 @@ pronobot-clone/
 │   ├── deploy.yml             # publication GitHub Pages
 │   └── update-predictions.yml # cron quotidien 02:10 UTC
 ├── tests/
-│   ├── prediction.test.mjs    # 19 tests du moteur
-│   ├── api.test.mjs           # 10 tests de la couche réseau
-│   └── predictions.test.mjs   # 12 tests stats + prévisions
+│   ├── prediction.test.mjs      # moteur football (Poisson, marchés)
+│   ├── api.test.mjs             # couche réseau
+│   ├── predictions.test.mjs     # stats d'équipe + prévisions
+│   ├── sports.test.mjs          # données des 5 sports + combinés
+│   ├── sportAnalysis.test.mjs   # moteur basket / volley / tennis / hockey
+│   ├── supabase.test.mjs        # parrainage, abonnement, commissions
+│   └── payments.test.mjs        # modes de paiement, référence SMS, payloads
+├── supabase/
+│   └── schema.sql             # 🗄️ tables, trigger de profil, RLS, paiements
+├── .env.example               # variables VITE_SUPABASE_* (copier en .env.local)
 ├── public/
 │   ├── data/previsions.json   # 📅 prévisions du jour (régénérées chaque nuit)
 │   ├── manifest.json          # PWA
@@ -225,11 +295,14 @@ pronobot-clone/
     │   ├── predictions.js     # 🔮 matchs à venir → probabilités
     │   ├── previsions.js      # 📥 chargement de public/data/previsions.json
     │   ├── prediction.js      # 🧮 moteur Poisson / Dixon-Coles / marchés
-    │   ├── auth.jsx           # authentification locale
+    │   ├── sportAnalysis.js   # 🏀🏐🎾🏒 modèles basket, volley, tennis, hockey
+    │   ├── supabase.js        # 🔌 client Supabase + repli démo + parrainage
+    │   ├── payments.js        # 💳 modes manual / aggregator / demo
+    │   ├── auth.jsx           # authentification Supabase ou locale
     │   ├── basket.jsx         # panier persistant
     │   └── format.js          # helpers d'affichage
     ├── components/            # UI réutilisable
-    └── pages/                 # une page par route (dont Analyse.jsx)
+    └── pages/                 # une page par route (Analyse, Partner, Admin…)
 ```
 
 ---
@@ -470,3 +543,5 @@ réglementation locale sur les jeux d'argent.
 ---
 
 18+ · Jouer comporte des risques · Pronostics indicatifs sans garantie.
+#   s p o r t b o t  
+ 

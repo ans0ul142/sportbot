@@ -1,10 +1,12 @@
 import { CheckCircle2, Sparkles } from 'lucide-react'
 import { useAuth } from '../lib/auth'
+import site from '../config/site'
 import { Button } from '../components/ui'
 import { formatDateFR } from '../lib/format'
 
 export default function PaymentSuccess() {
   const { user } = useAuth()
+  const pending = Boolean(user?.pendingPlan && !user?.plan)
 
   return (
     <div className="relative flex min-h-dvh items-center justify-center bg-dark-bg px-5 py-14">
@@ -16,12 +18,22 @@ export default function PaymentSuccess() {
         </div>
 
         <h1 className="mt-6 font-archivo text-3xl font-black tracking-tight text-white">
-          Paiement confirmé
+          {pending ? 'Demande enregistrée' : 'Paiement confirmé'}
         </h1>
         <p className="mt-2 text-[0.85rem] leading-relaxed text-gray-400">
-          Ton abonnement {user?.planLabel || 'Pronobot'} est actif
-          {user?.subscribedUntil ? ` jusqu'au ${formatDateFR(user.subscribedUntil)}` : ''}. Les 13
-          combinés du jour sont débloqués.
+          {pending ? (
+            <>
+              Ta demande d'abonnement{' '}
+              <strong className="text-white">{user?.pendingPlanLabel || ''}</strong> est enregistrée.
+              L'accès aux 65 combinés sera activé dès confirmation du paiement par l'opérateur.
+            </>
+          ) : (
+            <>
+              Ton abonnement {user?.planLabel || site.fullName} est actif
+              {user?.subscribedUntil ? ` jusqu'au ${formatDateFR(user.subscribedUntil)}` : ''}. Les
+              65 combinés du jour sont débloqués.
+            </>
+          )}
         </p>
 
         <div className="card mt-6 p-4 text-left">
@@ -30,7 +42,7 @@ export default function PaymentSuccess() {
           </div>
           <ul className="mt-2.5 space-y-1.5 text-[0.76rem] text-gray-300">
             {[
-              'Tous les combinés du jour (13)',
+              'Tous les combinés des 5 sports (65)',
               'Analyse LIVE en temps réel',
               'Historique et statistiques',
               'Programme partenaire',

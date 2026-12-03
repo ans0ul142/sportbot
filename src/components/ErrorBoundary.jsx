@@ -16,7 +16,7 @@ export default class ErrorBoundary extends Component {
 
   componentDidCatch(error, info) {
     // En production, envoyez plutôt l'erreur à votre service de monitoring.
-    console.error('[Pronobot] erreur non gérée :', error, info?.componentStack)
+    console.error('[Sportbot] erreur non gérée :', error, info?.componentStack)
   }
 
   render() {

@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight, Calculator, Flame, Lock, Search, Sparkles, TrendingUp } from 'lucide-react'
 import { combos } from '../data/combos'
 import { matchById } from '../data/matches'
+import { DEFAULT_SPORT, SPORTS, sportById } from '../data/sports'
 import { useAuth } from '../lib/auth'
 import CouponCard from '../components/CouponCard'
+import SportSelector from '../components/SportSelector'
 import { Button, LiveDot } from '../components/ui'
 
 const TABS = [
@@ -18,13 +20,20 @@ const CLASSIC = ['ultra-safe', 'safe', 'equilibre', 'agressif', 'daily-combo']
 
 export default function Dashboard() {
   const { user } = useAuth()
+  const [sportId, setSportId] = useState(DEFAULT_SPORT)
   const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
 
   const hasAccess = Boolean(user?.plan)
+  const sport = sportById(sportId)
+
+  const sportCombos = useMemo(
+    () => combos.filter((c) => c.sport === sportId),
+    [sportId],
+  )
 
   const filtered = useMemo(() => {
-    let list = combos
+    let list = sportCombos
     if (tab === 'classique') list = list.filter((c) => CLASSIC.includes(c.styleKey))
     if (tab === 'mycombi') list = list.filter((c) => c.styleKey === 'mycombi')
     if (tab === 'ia') list = list.filter((c) => c.styleKey === 'ia')
@@ -41,7 +50,7 @@ export default function Dashboard() {
       )
     }
     return list
-  }, [tab, query])
+  }, [sportCombos, tab, query])
 
   const today = new Date().toLocaleDateString('fr-FR', {
     weekday: 'long',
@@ -64,7 +73,7 @@ export default function Dashboard() {
             Salut {user?.name || 'toi'} 👋
           </h1>
           <p className="mt-1 text-[0.8rem] capitalize text-gray-500">
-            {today} · mise à jour 02:00 UTC
+            {today} · {sport ? sport.name : 'multi-sport'} · mise à jour 02:00 UTC
           </p>
         </div>
 
@@ -73,7 +82,9 @@ export default function Dashboard() {
             <div className="font-mono text-[0.52rem] uppercase tracking-[0.14em] text-gray-500">
               Combinés
             </div>
-            <div className="font-archivo text-lg font-black leading-tight text-white">13</div>
+            <div className="font-archivo text-lg font-black leading-tight text-white">
+              {sportCombos.length}
+            </div>
           </div>
           <div className="rounded-xl border border-white/8 bg-white/[0.02] px-4 py-2.5">
             <div className="font-mono text-[0.52rem] uppercase tracking-[0.14em] text-gray-500">
@@ -84,6 +95,19 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Sélecteur de sport */}
+      <div className="mt-5">
+        <div className="mb-2 flex items-center justify-between">
+          <span className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-500">
+            Sport · {SPORTS.length} disciplines
+          </span>
+          <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-600">
+            13 combinés / sport
+          </span>
+        </div>
+        <SportSelector value={sportId} onChange={setSportId} />
       </div>
 
       {/* Bandeau abonnement */}
@@ -184,7 +208,9 @@ export default function Dashboard() {
       </div>
 
       {filtered.length === 0 && (
-        <p className="mt-10 text-center text-sm text-gray-500">Aucun combiné ne correspond.</p>
+        <p className="mt-10 text-center text-sm text-gray-500">
+          Aucun combiné ne correspond à ce sport et ce filtre.
+        </p>
       )}
 
       {/* Bloc IA */}

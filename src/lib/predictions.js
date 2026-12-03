@@ -12,6 +12,7 @@
  */
 
 import { predictMatch } from './prediction.js'
+import { predictSport } from './sportAnalysis.js'
 import { buildTeamStats, statsReliability, toPredictionStats } from './stats.js'
 
 /**
@@ -98,12 +99,76 @@ export function predictFixture(fixture, statsMap, { minMatches = 3 } = {}) {
  * Prédit une liste de matchs à venir.
  * @param {Array} fixtures — matchs à venir normalisés
  * @param {Array} playedMatches — matchs déjà joués (avec score)
+ * @param {object} [options] — `sport` permet de basculer sur un autre modèle
  */
 export function predictUpcoming(fixtures, playedMatches, options = {}) {
+  if (options.sport && options.sport !== 'football') {
+    return (fixtures || [])
+      .map((fixture) => predictFixtureForSport(fixture, { ...options, playedMatches }))
+      .filter(Boolean)
+  }
+
   const statsMap = buildTeamStats(playedMatches)
   return (fixtures || [])
     .map((fixture) => predictFixture(fixture, statsMap, options))
     .filter(Boolean)
+}
+
+/** Sports disposant d'un moteur de prévision (football inclus). */
+export const PREDICTION_SPORTS = ['football', 'basketball', 'volleyball', 'tennis', 'hockey']
+
+/**
+ * Prédiction d'un match à venir, quel que soit le sport.
+ *
+ * · Football : Poisson sur les résultats de la saison (`statsMap`).
+ * · Autres sports : modèle dédié (src/lib/sportAnalysis.js) à partir des
+ *   statistiques fournies dans `fixture.stats` — des moyennes de référence
+ *   prennent le relais si elles sont absentes.
+ *
+ * Le résultat expose les mêmes clés que `predictFixture`, plus `sport`,
+ * `markets` (familles de marchés du sport) et `topPicks`.
+ */
+export function predictFixtureForSport(fixture, options = {}) {
+  if (!fixture) return null
+  const sport = options.sport || fixture.sport || 'football'
+
+  if (sport === 'football') {
+    const statsMap = options.statsMap || buildTeamStats(options.playedMatches || [])
+    const prediction = predictFixture(fixture, statsMap, options)
+    return prediction ? { ...prediction, sport } : null
+  }
+
+  const prediction = predictSport({
+    sport,
+    teams: {
+      home: fixture.home,
+      away: fixture.away,
+      competition: fixture.leagueName || '',
+    },
+    stats: fixture.stats || { home: {}, away: {} },
+    intensity: options.intensity || 'normal',
+    absences: options.absences || {},
+  })
+
+  return {
+    fixtureId: fixture.id || fixture.fixtureId,
+    sport,
+    home: fixture.home,
+    away: fixture.away,
+    leagueId: fixture.leagueId,
+    leagueName: fixture.leagueName,
+    kickoffISO: fixture.kickoffISO,
+    probs: {
+      home: prediction.result.home,
+      draw: prediction.result.draw,
+      away: prediction.result.away,
+    },
+    expected: prediction.expected,
+    markets: prediction.sections,
+    marketsCount: prediction.sections.reduce((acc, s) => acc + s.rows.length, 0),
+    topPicks: prediction.topPicks,
+    confidence: prediction.confidence.global,
+  }
 }
 
 /** Sélection la plus probable d'une prédiction (pour l'affichage compact). */

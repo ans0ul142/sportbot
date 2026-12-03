@@ -15,10 +15,12 @@ import {
 } from 'lucide-react'
 import { leagues } from '../data/leagues'
 import { matches as demoMatches } from '../data/matches'
-import { LEAGUE_SOURCES, fetchLeagueFixtures } from '../lib/api'
+import { DEFAULT_SPORT, sportById } from '../data/sports'
+import { LEAGUE_SOURCES, fetchLeagueFixtures, supportsLiveFixtures } from '../lib/api'
 import { ageInHours, leaguePredictions, loadPrevisions } from '../lib/previsions'
 import { useBasket } from '../lib/basket'
 import TeamCrest from '../components/TeamCrest'
+import SportSelector from '../components/SportSelector'
 import { Badge, LiveDot } from '../components/ui'
 import { frNumber } from '../lib/format'
 
@@ -41,6 +43,7 @@ function fromPrediction(prediction, leagueId) {
 
   return {
     id: prediction.fixtureId,
+    sport: 'football',
     home: prediction.home,
     away: prediction.away,
     leagueId,
@@ -66,9 +69,24 @@ export default function Matches() {
   const { add, has } = useBasket()
 
   const [mode, setMode] = useState('live')
+  const [sportId, setSportId] = useState(DEFAULT_SPORT)
   const [leagueId, setLeagueId] = useState('epl')
   const [data, setData] = useState({ items: [], source: 'idle', error: null, generatedAt: null, cached: false })
   const [loading, setLoading] = useState(false)
+
+  const sport = sportById(sportId)
+  const liveSupported = supportsLiveFixtures(sportId)
+  const effectiveMode = liveSupported ? mode : 'demo'
+
+  const sportLeagues = useMemo(() => leagues.filter((l) => l.sport === sportId), [sportId])
+  const filterLeagues =
+    effectiveMode === 'live' ? CONNECTED_LEAGUES : sportLeagues
+
+  const selectSport = (id) => {
+    setSportId(id)
+    const first = leagues.find((l) => l.sport === id)
+    setLeagueId(first ? first.id : 'all')
+  }
 
   const load = useCallback(
     async (force = false) => {
@@ -104,21 +122,23 @@ export default function Matches() {
   )
 
   useEffect(() => {
-    if (mode !== 'live') return
+    if (effectiveMode !== 'live') return
     load(false)
-  }, [mode, load])
+  }, [effectiveMode, load])
 
   const demoList = useMemo(
     () =>
-      (leagueId === 'all' ? demoMatches : demoMatches.filter((m) => m.leagueId === leagueId)).filter(
-        (m) => m.status !== 'finished',
-      ),
-    [leagueId],
+      demoMatches
+        .filter((m) => m.sport === sportId)
+        .filter((m) => leagueId === 'all' || m.leagueId === leagueId)
+        .filter((m) => m.status !== 'finished'),
+    [sportId, leagueId],
   )
 
   const openAnalysis = (match) => {
     navigate('/dashboard/analyse', {
       state: {
+        sport: match.sport || 'football',
         home: match.home,
         away: match.away,
         competition: leagues.find((l) => l.id === match.leagueId)?.name || 'Autre',
@@ -138,7 +158,7 @@ export default function Matches() {
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-accent-red" />
             <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-accent-red">
-              Matchs à venir
+              Matchs à venir · {sport?.name || 'multi-sport'}
             </span>
           </div>
           <h1 className="mt-2 font-archivo text-2xl font-black tracking-tight text-white sm:text-3xl">
@@ -153,17 +173,25 @@ export default function Matches() {
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] ${
-              data.error
+              data.error && effectiveMode === 'live'
                 ? 'border-accent-gold/30 bg-accent-gold/10 text-accent-gold'
-                : isLive
+                : effectiveMode === 'live' && isLive
                   ? 'border-accent-green/30 bg-accent-green/10 text-accent-green'
                   : 'border-white/10 text-gray-400'
             }`}
           >
-            {data.error ? <WifiOff className="h-3 w-3" /> : isLive ? <Wifi className="h-3 w-3" /> : <Radio className="h-3 w-3" />}
-            {sourceLabel}
-            {data.source === 'previsions' && age !== null ? ` · ${age < 1 ? "moins d'1 h" : `${age} h`}` : ''}
-            {data.cached && isLive ? ' · cache' : ''}
+            {data.error && effectiveMode === 'live' ? (
+              <WifiOff className="h-3 w-3" />
+            ) : effectiveMode === 'live' && isLive ? (
+              <Wifi className="h-3 w-3" />
+            ) : (
+              <Radio className="h-3 w-3" />
+            )}
+            {effectiveMode === 'live' ? sourceLabel : 'Démo · cotes'}
+            {effectiveMode === 'live' && data.source === 'previsions' && age !== null
+              ? ` · ${age < 1 ? "moins d'1 h" : `${age} h`}`
+              : ''}
+            {effectiveMode === 'live' && data.cached && isLive ? ' · cache' : ''}
           </span>
 
           <button
@@ -176,21 +204,28 @@ export default function Matches() {
         </div>
       </div>
 
+      {/* Sélecteur de sport */}
+      <div className="mt-5">
+        <SportSelector value={sportId} onChange={selectSport} />
+      </div>
+
       {/* Bascule direct / démo */}
-      <div className="mt-5 flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         <div className="flex rounded-lg border border-white/8 bg-white/[0.02] p-1">
           <button
             onClick={() => setMode('live')}
+            disabled={!liveSupported}
+            title={liveSupported ? undefined : 'Le direct est disponible en football'}
             className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-[0.58rem] uppercase tracking-[0.1em] transition ${
-              mode === 'live' ? 'bg-accent-red text-white' : 'text-gray-400'
-            }`}
+              effectiveMode === 'live' ? 'bg-accent-red text-white' : 'text-gray-400'
+            } ${liveSupported ? '' : 'cursor-not-allowed opacity-40'}`}
           >
             <Wifi className="h-3 w-3" /> Données réelles
           </button>
           <button
             onClick={() => setMode('demo')}
             className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-[0.58rem] uppercase tracking-[0.1em] transition ${
-              mode === 'demo' ? 'bg-accent-red text-white' : 'text-gray-400'
+              effectiveMode === 'demo' ? 'bg-accent-red text-white' : 'text-gray-400'
             }`}
           >
             <Radio className="h-3 w-3" /> Démo (avec cotes)
@@ -199,7 +234,7 @@ export default function Matches() {
 
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           <Filter className="h-3.5 w-3.5 flex-shrink-0 text-gray-600" />
-          {(mode === 'live' ? CONNECTED_LEAGUES : leagues.slice(0, 9)).map((l) => (
+          {[{ id: 'all', name: 'Toutes' }, ...filterLeagues].map((l) => (
             <button
               key={l.id}
               onClick={() => setLeagueId(l.id)}
@@ -215,8 +250,19 @@ export default function Matches() {
         </div>
       </div>
 
+      {/* Note quand le direct n'est pas disponible pour ce sport */}
+      {!liveSupported && (
+        <div className="mt-4 flex items-start gap-2 rounded-xl border border-white/8 bg-white/[0.02] p-3 text-[0.72rem] leading-relaxed text-gray-400">
+          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-accent-gold" />
+          <span>
+            Le calendrier en direct des fournisseurs publics n'est disponible qu'en football.
+            Les matchs {sport?.name.toLowerCase()} ci-dessous sont des données de démonstration avec cotes.
+          </span>
+        </div>
+      )}
+
       {/* Messages */}
-      {mode === 'live' && !data.error && data.items.length > 0 && (
+      {effectiveMode === 'live' && !data.error && data.items.length > 0 && (
         <p className="mt-3 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-600">
           {data.items.length} matchs ·{' '}
           {data.source === 'previsions'
@@ -225,7 +271,7 @@ export default function Matches() {
         </p>
       )}
 
-      {data.error && mode === 'live' && (
+      {data.error && effectiveMode === 'live' && (
         <div className="mt-4 flex items-start gap-2 rounded-xl border border-accent-gold/25 bg-accent-gold/[0.06] p-3 text-[0.74rem] leading-relaxed text-gray-300">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-accent-gold" />
           <span>
@@ -236,7 +282,7 @@ export default function Matches() {
       )}
 
       {/* Liste */}
-      {mode === 'live' ? (
+      {effectiveMode === 'live' ? (
         loading ? (
           <div className="mt-5 space-y-2.5">
             {[0, 1, 2, 3].map((i) => (
@@ -259,6 +305,11 @@ export default function Matches() {
           {demoList.map((m) => (
             <DemoMatchCard key={m.id} match={m} add={add} has={has} onAnalyse={() => openAnalysis(m)} />
           ))}
+          {demoList.length === 0 && (
+            <p className="mt-8 text-center text-sm text-gray-500">
+              Aucun match de démonstration pour cette compétition.
+            </p>
+          )}
         </div>
       )}
     </div>
@@ -394,8 +445,23 @@ function FixtureCard({ match, onAnalyse }) {
 
 /* ---------------------------------------------------------- carte « démo » */
 
+/** Une sélection par marché distinct (évite de répéter 1/N/2 côte à côte). */
+function distinctMarkets(match, limit = 3) {
+  const seen = new Set()
+  const out = []
+  for (const market of match.markets || []) {
+    if (seen.has(market.market)) continue
+    seen.add(market.market)
+    out.push(market)
+    if (out.length >= limit) break
+  }
+  return out
+}
+
 function DemoMatchCard({ match, add, has, onAnalyse }) {
   const league = leagues.find((l) => l.id === match.leagueId)
+  const isFootball = match.sport === 'football' && Boolean(match.odds)
+
   return (
     <div className="card overflow-hidden">
       <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2">
@@ -424,78 +490,121 @@ function DemoMatchCard({ match, add, has, onAnalyse }) {
           </div>
         </div>
 
-        <div className="flex gap-1.5">
-          {[
-            { key: 'home', label: '1', value: match.odds.home },
-            { key: 'draw', label: 'X', value: match.odds.draw },
-            { key: 'away', label: '2', value: match.odds.away },
-          ].map((o) => {
-            const id = `${match.id}-1x2-${o.key}`
-            const active = has(id)
-            return (
-              <button
-                key={o.key}
-                onClick={() =>
-                  add({
-                    matchId: match.id,
-                    market: '1X2',
-                    selection: o.key === 'home' ? match.home : o.key === 'away' ? match.away : 'Match nul',
-                    odds: o.value,
-                    home: match.home,
-                    away: match.away,
-                    kickoff: match.kickoff,
-                  })
-                }
-                className={`flex w-14 flex-col items-center rounded-lg border py-1.5 transition ${
-                  active
-                    ? 'border-accent-green/50 bg-accent-green/10'
-                    : 'border-white/8 bg-white/[0.02] hover:border-accent-red/40'
-                }`}
-              >
-                <span className="font-mono text-[0.5rem] text-gray-500">{o.label}</span>
-                <span className="font-mono text-[0.72rem] font-bold text-white">
-                  {frNumber(o.value)}
-                </span>
-              </button>
-            )
-          })}
-        </div>
+        {isFootball ? (
+          <>
+            <div className="flex gap-1.5">
+              {[
+                { key: 'home', label: '1', value: match.odds.home },
+                { key: 'draw', label: 'X', value: match.odds.draw },
+                { key: 'away', label: '2', value: match.odds.away },
+              ].map((o) => {
+                const id = `${match.id}-1x2-${o.key}`
+                const active = has(id)
+                return (
+                  <button
+                    key={o.key}
+                    onClick={() =>
+                      add({
+                        matchId: match.id,
+                        market: '1X2',
+                        selection: o.key === 'home' ? match.home : o.key === 'away' ? match.away : 'Match nul',
+                        odds: o.value,
+                        home: match.home,
+                        away: match.away,
+                        kickoff: match.kickoff,
+                      })
+                    }
+                    className={`flex w-14 flex-col items-center rounded-lg border py-1.5 transition ${
+                      active
+                        ? 'border-accent-green/50 bg-accent-green/10'
+                        : 'border-white/8 bg-white/[0.02] hover:border-accent-red/40'
+                    }`}
+                  >
+                    <span className="font-mono text-[0.5rem] text-gray-500">{o.label}</span>
+                    <span className="font-mono text-[0.72rem] font-bold text-white">
+                      {frNumber(o.value)}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
 
-        <div className="flex gap-1.5">
-          {[
-            { market: 'Over/Under 2.5', selection: '+2,5 buts', value: match.odds.over25, label: '+2,5' },
-            { market: 'Les deux équipes marquent', selection: 'Oui', value: match.odds.btts, label: 'BTTS' },
-          ].map((o) => {
-            const active = has(`${match.id}-${o.market}`)
-            return (
-              <button
-                key={o.market}
-                onClick={() =>
-                  add({
-                    matchId: match.id,
-                    market: o.market,
-                    selection: o.selection,
-                    odds: o.value,
-                    home: match.home,
-                    away: match.away,
-                    kickoff: match.kickoff,
-                  })
-                }
-                className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-2 transition ${
-                  active
-                    ? 'border-accent-green/50 bg-accent-green/10'
-                    : 'border-white/8 bg-white/[0.02] hover:border-accent-red/40'
-                }`}
-              >
-                <ShoppingBag className="h-3 w-3 text-gray-500" />
-                <span className="font-mono text-[0.6rem] text-gray-400">{o.label}</span>
-                <span className="font-mono text-[0.7rem] font-bold text-white">
-                  {frNumber(o.value)}
-                </span>
-              </button>
-            )
-          })}
-        </div>
+            <div className="flex gap-1.5">
+              {[
+                { market: 'Over/Under 2.5', selection: '+2,5 buts', value: match.odds.over25, label: '+2,5' },
+                { market: 'Les deux équipes marquent', selection: 'Oui', value: match.odds.btts, label: 'BTTS' },
+              ].map((o) => {
+                const active = has(`${match.id}-${o.market}`)
+                return (
+                  <button
+                    key={o.market}
+                    onClick={() =>
+                      add({
+                        matchId: match.id,
+                        market: o.market,
+                        selection: o.selection,
+                        odds: o.value,
+                        home: match.home,
+                        away: match.away,
+                        kickoff: match.kickoff,
+                      })
+                    }
+                    className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-2 transition ${
+                      active
+                        ? 'border-accent-green/50 bg-accent-green/10'
+                        : 'border-white/8 bg-white/[0.02] hover:border-accent-red/40'
+                    }`}
+                  >
+                    <ShoppingBag className="h-3 w-3 text-gray-500" />
+                    <span className="font-mono text-[0.6rem] text-gray-400">{o.label}</span>
+                    <span className="font-mono text-[0.7rem] font-bold text-white">
+                      {frNumber(o.value)}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </>
+        ) : (
+          <div className="flex flex-wrap gap-1.5">
+            {distinctMarkets(match).map((market) => {
+              const id = `${match.id}-${market.market}`
+              const active = has(id)
+              return (
+                <button
+                  key={id}
+                  onClick={() =>
+                    add({
+                      matchId: match.id,
+                      market: market.market,
+                      selection: market.selection,
+                      odds: market.odds,
+                      home: match.home,
+                      away: match.away,
+                      kickoff: match.kickoff,
+                    })
+                  }
+                  className={`flex max-w-[190px] flex-col items-start rounded-lg border px-2.5 py-1.5 text-left transition ${
+                    active
+                      ? 'border-accent-green/50 bg-accent-green/10'
+                      : 'border-white/8 bg-white/[0.02] hover:border-accent-red/40'
+                  }`}
+                  title={`${market.market} — ${market.selection}`}
+                >
+                  <span className="w-full truncate font-mono text-[0.5rem] uppercase tracking-[0.06em] text-gray-500">
+                    {market.market}
+                  </span>
+                  <span className="flex w-full items-center justify-between gap-2">
+                    <span className="truncate text-[0.66rem] text-gray-300">{market.selection}</span>
+                    <span className="font-mono text-[0.7rem] font-bold text-white">
+                      {frNumber(market.odds)}
+                    </span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        )}
 
         <div className="rounded-lg border border-accent-red/20 bg-accent-red/[0.06] px-2.5 py-1.5 text-center">
           <div className="font-mono text-[0.48rem] uppercase tracking-[0.1em] text-gray-500">
@@ -509,6 +618,7 @@ function DemoMatchCard({ match, add, has, onAnalyse }) {
         <button
           onClick={onAnalyse}
           aria-label={`Analyser ${match.home} contre ${match.away}`}
+          title="Analyser ce match"
           className="rounded-lg border border-white/10 p-2 text-gray-400 transition hover:text-white"
         >
           <Calculator className="h-3.5 w-3.5" />

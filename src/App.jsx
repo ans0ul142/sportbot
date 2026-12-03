@@ -23,11 +23,23 @@ import Legal from './pages/Legal'
 import Presentation from './pages/Presentation'
 import Install from './pages/Install'
 import Admin from './pages/Admin'
+import Partner from './pages/Partner'
 import NotFound from './pages/NotFound'
 
 function RequireAuth({ children }) {
-  const { user } = useAuth()
+  const { user, loading } = useAuth()
   const location = useLocation()
+
+  if (loading) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center bg-dark-bg">
+        <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-gray-500">
+          Chargement de la session…
+        </span>
+      </div>
+    )
+  }
+
   if (!user) return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname)}`} replace />
   return children
 }
@@ -72,6 +84,7 @@ export default function App() {
             <Route path="/dashboard/profil" element={<Profile />} />
             <Route path="/combines/:id" element={<ComboDetail />} />
             <Route path="/basket" element={<Basket />} />
+            <Route path="/partenaires" element={<Partner />} />
             <Route path="/admin" element={<Admin />} />
           </Route>
 

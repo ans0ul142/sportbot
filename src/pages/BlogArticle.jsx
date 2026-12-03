@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Clock } from 'lucide-react'
 import { articleBySlug, articles } from '../data/articles'
+import { sportById } from '../data/sports'
 import { Button } from '../components/ui'
 import { formatDateFR } from '../lib/format'
 
@@ -19,7 +20,19 @@ export default function BlogArticle() {
     )
   }
 
-  const related = articles.filter((a) => a.slug !== article.slug).slice(0, 3)
+  const related = articles
+    .filter((a) => a.slug !== article.slug)
+    .sort((a, b) => {
+      const sameA = a.sport === article.sport ? 0 : 1
+      const sameB = b.sport === article.sport ? 0 : 1
+      return sameA - sameB
+    })
+    .slice(0, 3)
+
+  const sport =
+    article.sport === 'multi'
+      ? { emoji: '🌐', name: 'Multi-sport' }
+      : sportById(article.sport)
 
   return (
     <article className="mx-auto max-w-2xl px-5 py-12">
@@ -32,6 +45,10 @@ export default function BlogArticle() {
 
       <div className="mt-5 flex flex-wrap items-center gap-3 font-mono text-[0.55rem] uppercase tracking-[0.14em] text-gray-500">
         <span className="text-accent-red">{article.category}</span>
+        <span className="text-gray-700">·</span>
+        <span>
+          {sport?.emoji} {sport?.name}
+        </span>
         <span className="text-gray-700">·</span>
         <span>{formatDateFR(article.date)}</span>
         <span className="flex items-center gap-1">
@@ -64,10 +81,11 @@ export default function BlogArticle() {
           Les combinés du jour sont déjà prêts.
         </h3>
         <p className="mt-1 text-[0.78rem] text-gray-400">
-          13 coupons analysés chaque nuit, publiés à 02:00 UTC dans ton tableau de bord.
+          13 coupons par sport (65 au total) analysés chaque nuit, publiés à 02:00 UTC dans ton
+          tableau de bord.
         </p>
         <Button to="/" className="mt-4 !py-2.5 !text-[0.78rem]">
-          Découvrir Pronobot
+          Découvrir Sportbot
         </Button>
       </div>
 

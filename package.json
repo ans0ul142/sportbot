@@ -1,9 +1,9 @@
 {
-  "name": "pronobot-clone",
+  "name": "sportbot-clone",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "Prototype modifiable de Pronobot — pronostics football par IA + analyseur statistique",
+  "description": "Prototype modifiable de Sportbot — pronostics multi-sport par IA (football, basketball, volleyball, tennis, hockey) + analyseur statistique",
   "scripts": {
     "dev": "node scripts/vite-run.mjs dev",
     "build": "node scripts/vite-run.mjs build",
@@ -13,6 +13,7 @@
     "test": "node --test tests/"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "lucide-react": "^0.468.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -23,6 +24,6 @@
     "@vitejs/plugin-react": "^4.3.4",
     "tailwindcss": "^4.0.0",
     "vite": "^6.0.7",
-    "vite-plugin-singlefile": "^2.4.0"
+    "vite-plugin-singlefile": "^2.3.4"
   }
 }

@@ -3,31 +3,33 @@ import { ChevronDown, Smartphone } from 'lucide-react'
 import site from '../config/site'
 import { Badge, Button, SectionHead } from '../components/ui'
 import { comboStyles } from '../data/combos'
+import { SPORTS } from '../data/sports'
+import { leagues } from '../data/leagues'
 
 const FEATURES = [
   {
     n: '01',
     icon: '🤖',
-    title: 'Analyse statistique',
-    text: "Chaque match est passé au crible : forme récente, xG, confrontations, absences, calendrier. Aucun match n'est ignoré.",
+    title: 'Analyse tous sports',
+    text: 'Football, basketball, volleyball, tennis et hockey sur glace : chaque match est passé au crible (forme, xG, pace, service, power-play, absences).',
   },
   {
     n: '02',
     icon: '🎯',
     title: 'Value betting',
-    text: "L'IA compare ses estimations aux cotes réelles du marché et ne retient que les paris où l'opportunité est réelle.",
+    text: "L'IA compare ses estimations aux cotes réelles du marché — 1X2, handicap, total, sets, jeux, périodes — et ne retient que les paris où l'opportunité est réelle.",
   },
   {
     n: '03',
     icon: '⚡',
     title: 'Publication automatique',
-    text: 'Les 13 combinés du jour sont publiés à 02:00 UTC dans ton tableau de bord, prêts à être joués.',
+    text: 'Les 13 combinés de chaque sport (65 au total) sont publiés à 02:00 UTC dans ton tableau de bord, prêts à être joués.',
   },
   {
     n: '04',
     icon: '📡',
     title: 'Analyse LIVE',
-    text: "Pendant les matchs, l'analyse continue : possession, tirs, pression, opportunités recalculées en temps réel.",
+    text: "Pendant les matchs de football, l'analyse continue : possession, tirs, pression, opportunités recalculées en temps réel.",
   },
 ]
 
@@ -37,20 +39,28 @@ const FAQ = [
     a: "Non. Aucun système de paris sportifs ne peut garantir des gains. Nous maximisons les probabilités via l'analyse statistique et le value betting, mais le risque zéro n'existe pas.",
   },
   {
-    q: 'Combien de combinés par jour ?',
-    a: '10 combinés classiques (ULTRA SAFE, SAFE, EQUILIBRE, AGRESSIF, DAILY COMBO, MyCombi 1-5) + 3 premium IA. Mise à jour à 02:00 UTC.',
+    q: 'Quels sports sont couverts ?',
+    a: "Cinq disciplines : football, basketball, volleyball, tennis et hockey sur glace. Chacune a ses propres marchés statistiques (buts, points, sets, jeux, périodes) et ses propres combinés.",
   },
   {
-    q: 'Quelles ligues sont couvertes ?',
-    a: 'Plus de 30 compétitions : Premier League, La Liga, Bundesliga, Ligue 1, Serie A, Champions League, MLS et les principales ligues africaines.',
+    q: 'Combien de combinés par jour ?',
+    a: '13 combinés par sport : 10 classiques (ULTRA SAFE, SAFE, EQUILIBRE, AGRESSIF, DAILY COMBO, MyCombi 1-5) + 3 premium IA (COMBINE IA, COUPON FUN, TOTAL MATCH). Soit 65 coupons au total, mis à jour à 02:00 UTC.',
+  },
+  {
+    q: 'Quelles compétitions sont couvertes ?',
+    a: `${leagues.length} compétitions : Premier League, La Liga, Bundesliga, Ligue 1, Serie A, Champions League, CAN, NBA, EuroLigue, Betclic Élite, Ligue A, SuperLega, ATP/WTA, NHL, KHL, SHL, Ligue Magnus…`,
   },
   {
     q: 'Comment payer ?',
-    a: 'Mobile Money (Wave, Orange Money, MTN Money, Moov Money). Le paiement est confirmé rapidement, sans engagement.',
+    a: 'Mobile Money : Wave, Orange Money, MTN Money et Moov Money. Le paiement est confirmé rapidement, sans engagement.',
+  },
+  {
+    q: 'Comment fonctionne le programme partenaire ?',
+    a: 'Tu touches une commission sur chaque filleul abonné, pendant 12 mois, avec un tableau de bord dédié et des retraits via Wave, Orange Money, MTN Money ou Moov Money sous 48 h. Les conditions complètes sont détaillées dans la page Partenaires.',
   },
   {
     q: 'Que se passe-t-il si aucun coupon n’est disponible ?',
-    a: "L'IA ne force aucune sélection. Si les conditions ne sont pas réunies, aucun coupon n'est publié ce jour-là.",
+    a: "L'IA ne force aucune sélection. Si les conditions ne sont pas réunies pour un sport, aucun coupon n'est publié pour ce sport ce jour-là.",
   },
 ]
 
@@ -65,7 +75,7 @@ export default function Presentation() {
         <div className="relative mx-auto max-w-3xl text-center">
           <div className="section-label mb-4 justify-center">
             <span className="h-px w-6 bg-accent-red/60" />
-            IA · Football · Value betting
+            IA · 5 sports · Value betting
           </div>
           <h1 className="font-archivo text-[2.4rem] font-black leading-[1.03] tracking-tight text-white sm:text-6xl">
             {site.claim}
@@ -74,7 +84,7 @@ export default function Presentation() {
             {site.description}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button to="/">Accéder à Pronobot</Button>
+            <Button to="/">Accéder à {site.fullName}</Button>
             <Button href="#comment" variant="ghost">
               Comment ça marche
             </Button>
@@ -111,12 +121,63 @@ export default function Presentation() {
         </div>
       </section>
 
+      {/* Les 5 sports */}
+      <section id="sports" className="mx-auto max-w-6xl px-5 py-20">
+        <SectionHead
+          label="Les disciplines"
+          title="Cinq sports, un seul moteur d'analyse."
+          description="Chaque sport a ses marchés statistiques propres : les combinés sont construits avec les cotes du marché correspondant, pas avec une formule générique."
+        />
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {SPORTS.map((sport) => (
+            <div
+              key={sport.id}
+              className="card group relative overflow-hidden p-5 transition hover:-translate-y-1 hover:border-accent-red/25"
+            >
+              <div className="flex items-center gap-3">
+                <span
+                  className="flex h-10 w-10 items-center justify-center rounded-xl text-xl"
+                  style={{ background: `${sport.accent}1f` }}
+                  aria-hidden="true"
+                >
+                  {sport.emoji}
+                </span>
+                <div>
+                  <div className="font-archivo text-[0.98rem] font-bold text-white">{sport.name}</div>
+                  <div className="font-mono text-[0.52rem] uppercase tracking-[0.12em] text-gray-500">
+                    {sport.markets.length} marchés · {sport.participants}
+                  </div>
+                </div>
+              </div>
+              <ul className="mt-4 space-y-1">
+                {sport.markets.slice(0, 4).map((market) => (
+                  <li key={market.key} className="flex items-center gap-2 text-[0.7rem] text-gray-400">
+                    <span className="h-1 w-1 rounded-full" style={{ background: sport.accent }} />
+                    {market.label}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex flex-wrap gap-1">
+                {sport.highlights.slice(0, 2).map((h) => (
+                  <span
+                    key={h}
+                    className="rounded border border-white/8 px-1.5 py-0.5 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-gray-500"
+                  >
+                    {h}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Fonctionnalités */}
       <section id="comment" className="mx-auto max-w-6xl px-5 py-20">
         <SectionHead
           label="Notre approche"
           title="Des pronostics prêts à jouer, en quelques secondes."
-          description="Pronobot analyse tous les matchs du jour : performances récentes, confrontations passées, forme des joueurs, contexte global."
+          description="Sportbot analyse tous les matchs du jour, quel que soit le sport : performances récentes, confrontations passées, forme des joueurs, contexte global."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f) => (
@@ -137,8 +198,8 @@ export default function Presentation() {
         <div className="mx-auto max-w-6xl">
           <SectionHead
             label="Les coupons"
-            title="13 combinés, du plus sûr au plus fou"
-            description="Chaque profil de parieur trouve sa formule, du pari unique sécurisé au coupon de la chance."
+            title="13 combinés par sport, du plus sûr au plus fou"
+            description="Chaque profil de parieur trouve sa formule, du pari unique sécurisé au coupon de la chance — et ce sur les cinq disciplines."
           />
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {Object.entries(comboStyles).map(([key, s]) => (
@@ -156,6 +217,9 @@ export default function Presentation() {
               </div>
             ))}
           </div>
+          <p className="mt-6 text-center font-mono text-[0.58rem] uppercase tracking-[0.14em] text-gray-600">
+            13 formules × 5 sports = 65 coupons publiés chaque jour
+          </p>
         </div>
       </section>
 
@@ -202,10 +266,49 @@ export default function Presentation() {
             </div>
           ))}
         </div>
+
+        {/* Moyens de paiement */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+          <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-gray-600">
+            Paiement
+          </span>
+          {site.paymentMethods.map((m) => (
+            <span
+              key={m.id}
+              className="flex items-center gap-1.5 rounded-md border border-white/8 bg-white/[0.02] px-2.5 py-1 font-mono text-[0.55rem] text-gray-400"
+            >
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: m.color }} />
+              {m.name}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* Programme partenaires */}
+      <section id="partenaires" className="bg-dark-card px-5 py-16">
+        <div className="mx-auto max-w-4xl">
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-accent-gold/25 bg-accent-gold/[0.04] p-6">
+            <div>
+              <div className="flex items-center gap-2">
+                <Badge color="gold">Programme partenaires</Badge>
+              </div>
+              <h2 className="mt-3 font-archivo text-xl font-black text-white sm:text-2xl">
+                Recommande {site.fullName}, touche une commission.
+              </h2>
+              <p className="mt-2 max-w-xl text-[0.78rem] leading-relaxed text-gray-400">
+                Commission sur chaque filleul abonné pendant 12 mois, tableau de bord dédié et
+                retraits via Wave, Orange Money, MTN Money ou Moov Money sous 48 heures.
+              </p>
+            </div>
+            <Button to="/partenaires" variant="ghost">
+              Mon espace partenaire
+            </Button>
+          </div>
+        </div>
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-5 pb-20">
+      <section className="mx-auto max-w-3xl px-5 py-20">
         <SectionHead label="FAQ" title="Questions fréquentes" center />
         <div className="mt-8">
           {FAQ.map((item, i) => (
@@ -223,7 +326,7 @@ export default function Presentation() {
               </button>
               <div
                 className={`overflow-hidden text-[0.8rem] leading-relaxed text-gray-400 transition-all ${
-                  open === i ? 'max-h-40 pb-4 opacity-100' : 'max-h-0 opacity-0'
+                  open === i ? 'max-h-56 pb-4 opacity-100' : 'max-h-0 opacity-0'
                 }`}
               >
                 {item.a}

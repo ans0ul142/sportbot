@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
+  ArrowUpRight,
   CalendarCheck,
   CreditCard,
   Database,
@@ -10,6 +11,7 @@ import {
   Shield,
   Trash2,
   User,
+  Users,
   Wifi,
 } from 'lucide-react'
 import { useAuth } from '../lib/auth'
@@ -21,9 +23,14 @@ export default function Profile() {
   const { user, onboarding, signOut } = useAuth()
   const navigate = useNavigate()
 
-  const reset = () => {
-    localStorage.removeItem('pronobot:onboarding')
-    localStorage.removeItem('pronobot:basket')
+  const reset = async () => {
+    try {
+      await signOut()
+    } catch {
+      /* la déconnexion locale suffit */
+    }
+    localStorage.removeItem('sportbot:onboarding')
+    localStorage.removeItem('sportbot:basket')
     window.location.href = '/'
   }
 
@@ -65,7 +72,7 @@ export default function Profile() {
           <p className="mt-1 text-[0.7rem] text-gray-500">
             {user?.subscribedUntil
               ? `Renouvellement le ${formatDateFR(user.subscribedUntil)}`
-              : 'Souscris pour débloquer les 13 combinés.'}
+              : 'Souscris pour débloquer les 65 combinés.'}
           </p>
           <Button to="/abonnement" variant="ghost" className="mt-3 !px-3 !py-1.5 !text-[0.7rem]">
             Gérer
@@ -92,6 +99,32 @@ export default function Profile() {
           )}
         </div>
       </div>
+
+      {/* Parrainage */}
+      <Link
+        to="/partenaires"
+        className="card mt-4 flex flex-wrap items-center justify-between gap-3 p-5 transition hover:border-accent-gold/30"
+      >
+        <div className="flex items-start gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-gold/10">
+            <Users className="h-4 w-4 text-accent-gold" />
+          </span>
+          <div>
+            <div className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-500">
+              Programme partenaires
+            </div>
+            <div className="mt-1 font-archivo text-[0.95rem] font-bold text-white">
+              Mon espace affiliation
+            </div>
+            <p className="mt-1 text-[0.72rem] leading-relaxed text-gray-500">
+              Lien de parrainage, filleuls inscrits et commissions cumulées.
+            </p>
+          </div>
+        </div>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-accent-gold">
+          Ouvrir <ArrowUpRight className="h-3.5 w-3.5" />
+        </span>
+      </Link>
 
       {/* Préférences du tunnel */}
       <div className="card mt-4 p-5">

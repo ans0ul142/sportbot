@@ -6,6 +6,7 @@ import {
   LayoutGrid,
   LogOut,
   Radio,
+  Share2,
   Shield,
   ShoppingBag,
   Sparkles,
@@ -22,6 +23,7 @@ const NAV = [
   { to: '/dashboard/live', label: 'Live', icon: Radio, live: true },
   { to: '/dashboard/pronos', label: 'Pronos', icon: Flame },
   { to: '/basket', label: 'Panier', icon: ShoppingBag },
+  { to: '/partenaires', label: 'Parrain', icon: Share2 },
   { to: '/dashboard/profil', label: 'Profil', icon: User },
 ]
 
@@ -42,7 +44,7 @@ export default function AppLayout() {
         <div className="px-5 pb-5 pt-6">
           <Logo size="md" />
           <div className="mt-1 font-mono text-[0.5rem] uppercase tracking-[0.2em] text-gray-600">
-            Pronostics IA
+            Pronostics multi-sport
           </div>
         </div>
 

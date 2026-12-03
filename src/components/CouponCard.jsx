@@ -2,6 +2,7 @@ import { Check, Lock } from 'lucide-react'
 import { comboStyles } from '../data/combos'
 import { matchById } from '../data/matches'
 import { leagueById } from '../data/leagues'
+import { sportById } from '../data/sports'
 import TeamCrest from './TeamCrest'
 import { formatOdds } from '../lib/format'
 
@@ -18,6 +19,7 @@ export default function CouponCard({
 }) {
   const style = comboStyles[combo.styleKey] || comboStyles.equilibre
   const picks = combo.picks || []
+  const sport = sportById(combo.sport)
 
   return (
     <div
@@ -26,13 +28,21 @@ export default function CouponCard({
     >
       {/* En-tête */}
       <div className="flex items-center justify-between px-4 pb-3 pt-3.5">
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           <span
             className="font-archivo text-[0.95rem] font-extrabold uppercase tracking-wide"
             style={{ color: style.accent }}
           >
             {combo.label}
           </span>
+          {sport && (
+            <span
+              className="flex-shrink-0 rounded border border-white/8 px-1.5 py-0.5 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-gray-500"
+              title={sport.name}
+            >
+              <span aria-hidden="true">{sport.emoji}</span> {sport.short}
+            </span>
+          )}
         </div>
         {combo.status === 'won' ? (
           <span className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-[0.6rem] font-bold uppercase tracking-[0.08em] text-accent-green">

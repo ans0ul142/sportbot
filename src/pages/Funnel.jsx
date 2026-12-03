@@ -14,30 +14,18 @@ import {
 import site from '../config/site'
 import { useAuth } from '../lib/auth'
 import { leagues } from '../data/leagues'
-import { matches } from '../data/matches'
-import { comboStyles } from '../data/combos'
+import { matches, matchesBySport } from '../data/matches'
+import { comboById } from '../data/combos'
+import { DEFAULT_SPORT, SPORTS, sportById } from '../data/sports'
+import { paymentConfig } from '../lib/payments'
+import SportSelector from '../components/SportSelector'
 import CouponCard from '../components/CouponCard'
 import TeamCrest from '../components/TeamCrest'
 import { Badge, Button, LiveDot, Logo, Progress } from '../components/ui'
 import { formatMoney } from '../lib/format'
 
 const TOTAL_STEPS = 10
-const FUNNEL_KEY = 'pronobot:funnel'
-
-const CLUBS = [
-  { name: 'Real Madrid', emoji: '⚪' },
-  { name: 'FC Barcelone', emoji: '🔴' },
-  { name: 'PSG', emoji: '🔵' },
-  { name: 'Liverpool', emoji: '🔴' },
-  { name: 'Man City', emoji: '🩵' },
-  { name: 'Man United', emoji: '🔴' },
-  { name: 'Arsenal', emoji: '🔴' },
-  { name: 'Chelsea', emoji: '🔵' },
-  { name: 'Bayern Munich', emoji: '🔴' },
-  { name: 'Juventus', emoji: '⚫' },
-  { name: 'Inter Milan', emoji: '🔵' },
-  { name: 'Flamengo', emoji: '🔴' },
-]
+const FUNNEL_KEY = 'sportbot:funnel'
 
 const PROFILES = [
   { id: 'prudent', label: 'Prudent', desc: 'Petites cotes, hautes probabilités', emoji: '🛡️' },
@@ -45,42 +33,21 @@ const PROFILES = [
   { id: 'audacieux', label: 'Audacieux', desc: 'Grosses cotes, gros frissons', emoji: '🔥' },
 ]
 
-const FUNNEL_LEAGUES = [
-  'Premier League',
-  'Ligue 1',
-  'La Liga',
-  'Bundesliga',
-  'Serie A',
-  'UEFA Champions League',
-  'UEFA Europa League',
-  'Saudi Pro League',
-  'Eredivisie',
-  'Africa Cup of Nations',
-  'Championship',
-  'Liga MX',
-  'Ligue 2',
-  'Brasileirão',
-]
+/** Compétitions proposées à l'étape 5, filtrées par le sport choisi. */
+const funnelLeagues = (sportId) => leagues.filter((l) => l.sport === sportId)
 
-/** Combiné de démonstration affiché dès la première étape. */
-function useYesterdayCoupon() {
-  return useMemo(
-    () => ({
-      id: 'demo',
-      label: 'ÉQUILIBRÉ',
-      styleKey: 'equilibre',
-      confidence: 74,
-      totalOdds: 12.84,
+/** Combiné de démonstration affiché dès la première étape (un par sport). */
+function useYesterdayCoupon(sportId) {
+  return useMemo(() => {
+    const base = comboById(sportId === 'football' ? 'equilibre' : `${sportId}-equilibre`)
+    if (!base) return null
+    return {
+      ...base,
+      id: `demo-${sportId}`,
       status: 'won',
-      picks: [
-        { matchId: 'm1', market: '1X2', selection: 'Arsenal', odds: 1.45, confidence: 78, status: 'won' },
-        { matchId: 'm2', market: 'Over/Under 2.5', selection: '+2,5 buts', odds: 1.65, confidence: 74, status: 'won' },
-        { matchId: 'm5', market: '1X2', selection: 'Paris SG', odds: 1.32, confidence: 82, status: 'won' },
-        { matchId: 'm11', market: 'Double chance', selection: 'PSV ou nul', odds: 1.22, confidence: 85, status: 'won' },
-      ],
-    }),
-    [],
-  )
+      picks: base.picks.map((pick) => ({ ...pick, status: 'won' })),
+    }
+  }, [sportId])
 }
 
 export default function Funnel() {
@@ -97,6 +64,7 @@ export default function Funnel() {
       return 1
     }
   })
+  const [sportId, setSportId] = useState(onboarding.sport || DEFAULT_SPORT)
   const [club, setClub] = useState(onboarding.club || null)
   const [passion, setPassion] = useState(onboarding.passion ?? 7)
   const [profile, setProfile] = useState(onboarding.profile || null)
@@ -105,8 +73,16 @@ export default function Funnel() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [planId, setPlanId] = useState('monthly')
+  const [authError, setAuthError] = useState('')
 
-  const demoCoupon = useYesterdayCoupon()
+  const demoCoupon = useYesterdayCoupon(sportId)
+
+  /** Changer de sport réinitialise les compétitions et matchs sélectionnés. */
+  const changeSport = (id) => {
+    setSportId(id)
+    setSelectedLeagues([])
+    setSelectedMatches([])
+  }
 
   const next = () => setStep((s) => Math.min(TOTAL_STEPS, s + 1))
   const back = () => setStep((s) => Math.max(1, s - 1))
@@ -122,8 +98,15 @@ export default function Funnel() {
 
   // Persiste le tunnel pour le réutiliser dans l'app.
   useEffect(() => {
-    updateOnboarding({ club, passion, profile, leagues: selectedLeagues, matches: selectedMatches })
-  }, [club, passion, profile, selectedLeagues, selectedMatches, updateOnboarding])
+    updateOnboarding({
+      sport: sportId,
+      club,
+      passion,
+      profile,
+      leagues: selectedLeagues,
+      matches: selectedMatches,
+    })
+  }, [sportId, club, passion, profile, selectedLeagues, selectedMatches, updateOnboarding])
 
   const canContinue = {
     2: Boolean(club),
@@ -134,14 +117,33 @@ export default function Funnel() {
     9: email.includes('@') && password.length >= 6,
   }[step]
 
-  const handleAuth = () => {
-    signUp(email, password)
-    next()
+  const handleAuth = async () => {
+    setAuthError('')
+    try {
+      const result = await signUp(email, password)
+      if (result?.requiresConfirmation) {
+        setAuthError(
+          'Compte créé. Confirmez votre adresse e-mail, puis reconnectez-vous pour finaliser.',
+        )
+        return
+      }
+      next()
+    } catch (error) {
+      setAuthError(error?.message || 'Inscription impossible pour le moment.')
+    }
   }
 
-  const handleSubscribe = () => {
+  const handleSubscribe = async () => {
     const plan = site.plans.find((p) => p.id === planId)
-    subscribe(plan.id, plan.name)
+
+    // Paiement réel (manuel ou agrégateur) : on passe par la page d'abonnement,
+    // qui gère le numéro marchand / la redirection. La démo reste locale.
+    if (paymentConfig.mode !== 'demo') {
+      navigate('/abonnement')
+      return
+    }
+
+    await subscribe(plan.id, plan.name, { demo: true })
     try {
       localStorage.removeItem(FUNNEL_KEY)
     } catch {
@@ -182,15 +184,29 @@ export default function Funnel() {
       {/* Contenu */}
       <main className="relative z-10 flex flex-1 flex-col px-5 pb-48 pt-6">
         <div className="mx-auto w-full max-w-md flex-1">
-          {step === 1 && <StepHook coupon={demoCoupon} />}
-          {step === 2 && <StepClub club={club} setClub={setClub} />}
-          {step === 3 && <StepPassion value={passion} setValue={setPassion} />}
+          {step === 1 && (
+            <StepHook coupon={demoCoupon} sportId={sportId} onChangeSport={changeSport} />
+          )}
+          {step === 2 && <StepClub club={club} setClub={setClub} sportId={sportId} />}
+          {step === 3 && (
+            <StepPassion value={passion} setValue={setPassion} sportId={sportId} />
+          )}
           {step === 4 && <StepProfile value={profile} setValue={setProfile} />}
           {step === 5 && (
-            <StepLeagues selected={selectedLeagues} setSelected={setSelectedLeagues} />
+            <StepLeagues
+              selected={selectedLeagues}
+              setSelected={setSelectedLeagues}
+              sportId={sportId}
+              onChangeSport={changeSport}
+            />
           )}
           {step === 6 && (
-            <StepMatch selected={selectedMatches} setSelected={setSelectedMatches} />
+            <StepMatch
+              selected={selectedMatches}
+              setSelected={setSelectedMatches}
+              sportId={sportId}
+              onChangeSport={changeSport}
+            />
           )}
           {step === 7 && (
             <StepAnalyse
@@ -274,6 +290,11 @@ export default function Funnel() {
           <p className="mt-3 text-center font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-600">
             {site.legal.warning}
           </p>
+          {authError && (
+            <p className="mt-2 text-center text-[0.7rem] leading-relaxed text-accent-red">
+              {authError}
+            </p>
+          )}
         </div>
       </div>
     </div>
@@ -296,8 +317,9 @@ function CtaButton({ children, onClick, disabled }) {
 
 /* ---------------------------------------------------------------- Étape 1 */
 
-function StepHook({ coupon }) {
+function StepHook({ coupon, sportId, onChangeSport }) {
   const [count, setCount] = useState(22330)
+  const sport = sportById(sportId)
 
   useEffect(() => {
     const id = setInterval(() => setCount((c) => c + Math.floor(Math.random() * 3)), 4000)
@@ -314,13 +336,20 @@ function StepHook({ coupon }) {
 
   return (
     <div className="animate-fade-up">
-      <div className="section-label mb-3 text-[0.6rem]">IA · FOOTBALL</div>
+      <div className="section-label mb-3 text-[0.6rem]">IA · MULTI-SPORT</div>
 
       <h1 className="font-archivo text-[2.1rem] font-black leading-[1.05] tracking-tight text-white sm:text-[2.6rem]">
         L'IA qui prédit
         <br />
         tes matchs.
       </h1>
+
+      <div className="mt-5">
+        <div className="mb-2 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-600">
+          Choisis ton sport
+        </div>
+        <SportSelector value={sportId} onChange={onChangeSport} compact />
+      </div>
 
       <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-accent-red/25 bg-accent-red/[0.07] px-3 py-1.5">
         <LiveDot />
@@ -333,16 +362,14 @@ function StepHook({ coupon }) {
       </div>
 
       <p className="mt-5 text-[0.8rem] text-gray-400">
-        Hier soir ({yesterday}), l'IA a validé :
+        Hier soir ({yesterday}), en {sport?.name.toLowerCase()}, l'IA a validé :
       </p>
 
-      <div className="mt-3">
-        <CouponCard combo={coupon} />
-      </div>
+      <div className="mt-3">{coupon && <CouponCard combo={coupon} />}</div>
 
       <div className="mt-4 flex items-center gap-2 text-[0.7rem] text-gray-500">
         <Sparkles className="h-3.5 w-3.5 text-accent-red" />
-        13 combinés analysés chaque nuit dans plus de 30 compétitions.
+        13 combinés par sport, {SPORTS.length} disciplines couvertes chaque jour.
       </div>
     </div>
   )
@@ -350,18 +377,29 @@ function StepHook({ coupon }) {
 
 /* ---------------------------------------------------------------- Étape 2 */
 
-function StepClub({ club, setClub }) {
+/** Équipes / joueurs du jour pour un sport donné. */
+const participantsFor = (sportId) => {
+  const names = matchesBySport(sportId).flatMap((m) => [m.home, m.away])
+  return [...new Set(names)].sort((a, b) => a.localeCompare(b, 'fr'))
+}
+
+function StepClub({ club, setClub, sportId }) {
   const [query, setQuery] = useState('')
-  const list = CLUBS.filter((c) => c.name.toLowerCase().includes(query.toLowerCase()))
+  const sport = sportById(sportId)
+  const noun = sport?.participants === 'joueurs' ? 'joueur' : 'équipe'
+  const list = participantsFor(sportId)
+    .map((name) => ({ name }))
+    .filter((c) => c.name.toLowerCase().includes(query.toLowerCase()))
 
   return (
     <div className="animate-fade-up">
       <div className="section-label mb-3 text-[0.6rem]">Personnalisation</div>
       <h2 className="font-archivo text-[1.9rem] font-black leading-tight text-white">
-        Ton club préféré ?
+        Ton {noun} préféré ?
       </h2>
       <p className="mt-2 text-[0.82rem] text-gray-400">
-        L'IA en tiendra compte pour prioriser les matchs qui t'intéressent.
+        L'IA en tiendra compte pour prioriser les matchs de {sport?.name.toLowerCase() || 'ton sport'} qui
+        t'intéressent.
       </p>
 
       <div className="relative mt-5">
@@ -369,7 +407,7 @@ function StepClub({ club, setClub }) {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Rechercher une équipe..."
+          placeholder={`Rechercher un ${noun}...`}
           className="field !pl-9"
         />
       </div>
@@ -406,14 +444,17 @@ function StepClub({ club, setClub }) {
 
 /* ---------------------------------------------------------------- Étape 3 */
 
-function StepPassion({ value, setValue }) {
+function StepPassion({ value, setValue, sportId }) {
+  const sport = sportById(sportId)
+  const discipline = sport ? sport.name.toLowerCase() : 'sport'
+
   return (
     <div className="animate-fade-up">
       <div className="section-label mb-3 text-[0.6rem]">Personnalisation</div>
       <h2 className="font-archivo text-[1.9rem] font-black leading-tight text-white">
         Sur 1 à 10,
         <br />
-        ta passion foot ?
+        ta passion {discipline} ?
       </h2>
       <p className="mt-2 text-[0.82rem] text-gray-400">
         Aide l'IA à te proposer les combos qui te correspondent.
@@ -504,7 +545,8 @@ function StepProfile({ value, setValue }) {
 
 /* ---------------------------------------------------------------- Étape 5 */
 
-function StepLeagues({ selected, setSelected }) {
+function StepLeagues({ selected, setSelected, sportId, onChangeSport }) {
+  const competitions = funnelLeagues(sportId)
   const toggle = (name) =>
     setSelected((prev) => (prev.includes(name) ? prev.filter((x) => x !== name) : [...prev, name]))
 
@@ -515,15 +557,19 @@ function StepLeagues({ selected, setSelected }) {
         Tes terrains de jeu ?
       </h2>
       <p className="mt-2 text-[0.82rem] text-gray-400">
-        Choisis au moins une ligue — l'IA concentrera ses analyses dessus.
+        Choisis au moins une compétition — l'IA concentrera ses analyses dessus.
       </p>
 
+      <div className="mt-4">
+        <SportSelector value={sportId} onChange={onChangeSport} compact />
+      </div>
+
       <div className="mt-5 flex flex-wrap gap-2">
-        {FUNNEL_LEAGUES.map((name) => {
+        {competitions.map(({ id, name, emoji }) => {
           const active = selected.includes(name)
           return (
             <button
-              key={name}
+              key={id}
               onClick={() => toggle(name)}
               className={`rounded-lg border px-3 py-2 text-[0.75rem] font-medium transition ${
                 active
@@ -532,6 +578,7 @@ function StepLeagues({ selected, setSelected }) {
               }`}
             >
               {active && <Check className="mr-1 inline h-3 w-3 text-accent-red" strokeWidth={3} />}
+              <span aria-hidden="true" className="mr-1">{emoji}</span>
               {name}
             </button>
           )
@@ -539,7 +586,7 @@ function StepLeagues({ selected, setSelected }) {
       </div>
 
       <p className="mt-4 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-gray-600">
-        {selected.length} ligue{selected.length > 1 ? 's' : ''} sélectionnée
+        {selected.length} compétition{selected.length > 1 ? 's' : ''} sélectionnée
         {selected.length > 1 ? 's' : ''}
       </p>
     </div>
@@ -548,8 +595,11 @@ function StepLeagues({ selected, setSelected }) {
 
 /* ---------------------------------------------------------------- Étape 6 */
 
-function StepMatch({ selected, setSelected }) {
-  const pool = matches.filter((m) => m.status === 'upcoming').slice(0, 12)
+function StepMatch({ selected, setSelected, sportId, onChangeSport }) {
+  const sport = sportById(sportId)
+  const pool = matchesBySport(sportId)
+    .filter((m) => m.status !== 'finished')
+    .slice(0, 12)
 
   const toggle = (id) =>
     setSelected((prev) => {
@@ -567,8 +617,12 @@ function StepMatch({ selected, setSelected }) {
         tu veux prédire ?
       </h2>
       <p className="mt-2 text-[0.82rem] text-gray-400">
-        Matchs à venir · choisis-en jusqu'à 5 ({selected.length}/5)
+        Matchs à venir · {sport?.name || 'tous sports'} · choisis-en jusqu'à 5 ({selected.length}/5)
       </p>
+
+      <div className="mt-4">
+        <SportSelector value={sportId} onChange={onChangeSport} compact />
+      </div>
 
       <div className="mt-4 space-y-2">
         {pool.map((m) => {
@@ -703,7 +757,7 @@ function StepReveal({ coupon }) {
 
       <div className="relative mt-5">
         <div className="pointer-events-none opacity-60 blur-[1.5px]">
-          <CouponCard combo={coupon} locked />
+          {coupon ? <CouponCard combo={coupon} locked /> : <div className="card h-40" />}
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
           <div className="flex h-12 w-12 items-center justify-center rounded-full border border-accent-red/30 bg-dark-bg/90">
@@ -717,8 +771,8 @@ function StepReveal({ coupon }) {
 
       <div className="mt-5 grid grid-cols-3 gap-2">
         {[
-          { k: '13', v: 'combinés / jour' },
-          { k: '31', v: 'ligues' },
+          { k: '13', v: 'combinés / sport' },
+          { k: String(SPORTS.length), v: 'sports' },
           { k: '02:00', v: 'mise à jour' },
         ].map((s) => (
           <div key={s.v} className="rounded-xl border border-white/8 bg-white/[0.02] p-3 text-center">

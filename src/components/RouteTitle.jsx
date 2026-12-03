@@ -7,7 +7,7 @@ import site from '../config/site'
  * Complétez la table pour vos nouvelles pages.
  */
 const TITLES = {
-  '/': "L'IA qui prédit tes matchs",
+  '/': 'Pronostics multi-sport par IA',
   '/login': 'Connexion',
   '/presentation': 'Le service',
   '/dashboard': 'Combinés du jour',
@@ -26,6 +26,7 @@ const TITLES = {
   '/confidentialite': 'Confidentialité',
   '/mentions-legales': 'Mentions légales',
   '/remboursement': 'Remboursement',
+  '/partenaires': 'Espace partenaire',
   '/partenaires/conditions': 'Programme partenaires',
 }
 
@@ -35,7 +36,7 @@ export default function RouteTitle() {
   useEffect(() => {
     const key = pathname.startsWith('/blog/') && pathname !== '/blog' ? '/blog-article' : pathname
     const label = TITLES[key] || (key === '/blog-article' ? 'Article' : null)
-    document.title = label ? `${label} · ${site.fullName}` : `${site.fullName} — Pronostics football IA`
+    document.title = label ? `${label} · ${site.fullName}` : `${site.fullName} — Pronostics multi-sport IA`
   }, [pathname])
 
   return null
