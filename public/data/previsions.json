@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T10:37:21.508Z",
+  "generatedAt": "2026-12-06T10:16:42.213Z",
   "season": "2026-27",
   "source": "openfootball",
   "leagues": {
@@ -8,67 +8,68 @@
       "playedMatches": 45,
       "fixtures": [
         {
-          "fixtureId": "of-2026-12-05-Tottenham_Hotspur_FC-Arsenal_FC",
-          "home": "Tottenham Hotspur FC",
-          "away": "Arsenal FC",
-          "kickoffISO": "2026-12-05T15:00:00",
+          "fixtureId": "of-2026-12-12-Sunderland_AFC-Nottingham_Forest_FC",
+          "home": "Sunderland AFC",
+          "away": "Nottingham Forest FC",
+          "kickoffISO": "2026-12-12T15:00:00",
           "probs": {
-            "home": 0.2218629623319552,
-            "draw": 0.26110017890770154,
-            "away": 0.5170368587603436,
-            "over25": 0.5350220652643485,
-            "btts": 0.5562016667197623
+            "home": 0.35779264249781506,
+            "draw": 0.28000694154087685,
+            "away": 0.36220041596130753,
+            "over25": 0.5266151232325909,
+            "btts": 0.5777169829983093
           },
           "expectedGoals": {
-            "homeGoals": 1.077159097415836,
-            "awayGoals": 1.7416723143757957,
-            "totalGoals": 2.8188314117916318,
-            "homeShots": 11.279668929069858,
-            "awayShots": 13.050300471069983,
-            "homeShotsOnTarget": 3.8350874358837523,
-            "awayShotsOnTarget": 4.4371021601637946,
-            "homeCorners": 4.554200340426488,
-            "awayCorners": 5.19971509191004,
+            "homeGoals": 1.3869273449093877,
+            "awayGoals": 1.3966206500694673,
+            "totalGoals": 2.7835479949788553,
+            "homeShots": 12.139251903946183,
+            "awayShots": 11.76951031902054,
+            "homeShotsOnTarget": 4.127345647341703,
+            "awayShotsOnTarget": 4.001633508466984,
+            "homeCorners": 4.868644955601477,
+            "awayCorners": 4.733646312031287,
             "homeFouls": 11.5,
             "awayFouls": 11.5
           },
-          "confidence": 20,
+          "confidence": 30,
           "teamStats": {
             "home": {
-              "played": 3,
-              "last5": [
-                "D",
-                "D",
-                "D"
-              ],
-              "goalsFor": 0.6666666666666666,
-              "goalsAgainst": 2.6666666666666665
-            },
-            "away": {
               "played": 5,
               "last5": [
+                "D",
                 "V",
-                "V",
-                "V",
+                "N",
+                "D",
+                "D"
+              ],
+              "goalsFor": 1.2,
+              "goalsAgainst": 2
+            },
+            "away": {
+              "played": 4,
+              "last5": [
+                "D",
+                "N",
                 "V",
                 "D"
               ],
-              "goalsFor": 1.6,
-              "goalsAgainst": 0.8
+              "goalsFor": 1,
+              "goalsAgainst": 1.25
             }
           },
           "inputStats": {
             "home": {
-              "goalsFor": 1.12,
-              "goalsAgainst": 1.79,
+              "goalsFor": 1.28,
+              "goalsAgainst": 1.65,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
               "corners": ""
             },
             "away": {
-              "goalsFor": 1.46,
-              "goalsAgainst": 1.1,
+              "goalsFor": 1.21,
+              "goalsAgainst": 1.31,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -77,33 +78,44 @@
           }
         },
         {
-          "fixtureId": "of-2026-12-05-Manchester_United_FC-Coventry_City_FC",
-          "home": "Manchester United FC",
-          "away": "Coventry City FC",
-          "kickoffISO": "2026-12-05T15:00:00",
+          "fixtureId": "of-2026-12-12-Crystal_Palace_FC-Manchester_United_FC",
+          "home": "Crystal Palace FC",
+          "away": "Manchester United FC",
+          "kickoffISO": "2026-12-12T15:00:00",
           "probs": {
-            "home": 0.5827057373325444,
-            "draw": 0.24602928310017852,
-            "away": 0.17126497956727735,
-            "over25": 0.5291496446358863,
-            "btts": 0.5226109587685296
+            "home": 0.3382531081314012,
+            "draw": 0.2430317141913138,
+            "away": 0.4187151776772855,
+            "over25": 0.6750350075431989,
+            "btts": 0.6880052503175342
           },
           "expectedGoals": {
-            "homeGoals": 1.8667460855810774,
-            "awayGoals": 0.9274083434007946,
-            "totalGoals": 2.794154428981872,
-            "homeShots": 13.050300471069983,
-            "awayShots": 10,
-            "homeShotsOnTarget": 4.4371021601637946,
-            "awayShotsOnTarget": 3.4000000000000004,
-            "homeCorners": 5.19971509191004,
-            "awayCorners": 3.920506392083855,
+            "homeGoals": 1.6409981348710134,
+            "awayGoals": 1.8368526708978519,
+            "totalGoals": 3.477850805768865,
+            "homeShots": 12.802563904101246,
+            "awayShots": 13.050300471069983,
+            "homeShotsOnTarget": 4.352871727394424,
+            "awayShotsOnTarget": 4.4371021601637946,
+            "homeCorners": 5.109903238918631,
+            "awayCorners": 5.19971509191004,
             "homeFouls": 11.5,
             "awayFouls": 11.5
           },
-          "confidence": 29,
+          "confidence": 28,
           "teamStats": {
             "home": {
+              "played": 4,
+              "last5": [
+                "D",
+                "D",
+                "V",
+                "D"
+              ],
+              "goalsFor": 1.5,
+              "goalsAgainst": 2.75
+            },
+            "away": {
               "played": 5,
               "last5": [
                 "D",
@@ -114,499 +126,123 @@
               ],
               "goalsFor": 1.6,
               "goalsAgainst": 1.6
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "D",
-                "D",
-                "D",
-                "D",
-                "V"
-              ],
-              "goalsFor": 0.2,
-              "goalsAgainst": 2
             }
           },
           "inputStats": {
             "home": {
-              "goalsFor": 1.46,
-              "goalsAgainst": 1.46,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 0.83,
-              "goalsAgainst": 1.65,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-05-Leeds_United_FC-Ipswich_Town_FC",
-          "home": "Leeds United FC",
-          "away": "Ipswich Town FC",
-          "kickoffISO": "2026-12-05T15:00:00",
-          "probs": {
-            "home": 0.5682126002217405,
-            "draw": 0.23565709137318308,
-            "away": 0.19613030840507653,
-            "over25": 0.6034985316072194,
-            "btts": 0.593013891899791
-          },
-          "expectedGoals": {
-            "homeGoals": 2.0044284287197662,
-            "awayGoals": 1.1172061786440373,
-            "totalGoals": 3.1216346073638035,
-            "homeShots": 13.294247547165948,
-            "awayShots": 12.601514754874552,
-            "homeShotsOnTarget": 4.520044166036423,
-            "awayShotsOnTarget": 4.284515016657348,
-            "homeCorners": 5.28800179301813,
-            "awayCorners": 5.036900869619172,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 29,
-          "teamStats": {
-            "home": {
-              "played": 4,
-              "last5": [
-                "V",
-                "N",
-                "N",
-                "V"
-              ],
-              "goalsFor": 1.75,
-              "goalsAgainst": 0.75
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "V",
-                "D",
-                "D",
-                "V",
-                "D"
-              ],
-              "goalsFor": 1.4,
-              "goalsAgainst": 2.2
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.51,
-              "goalsAgainst": 1.11,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.37,
-              "goalsAgainst": 1.74,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-05-Newcastle_United_FC-Sunderland_AFC",
-          "home": "Newcastle United FC",
-          "away": "Sunderland AFC",
-          "kickoffISO": "2026-12-05T15:00:00",
-          "probs": {
-            "home": 0.4979906977743996,
-            "draw": 0.24021778571407862,
-            "away": 0.26179151651152094,
-            "over25": 0.6505216214177344,
-            "btts": 0.6556071092742755
-          },
-          "expectedGoals": {
-            "homeGoals": 1.9605950421241345,
-            "awayGoals": 1.3894463710293887,
-            "totalGoals": 3.350041413153523,
-            "homeShots": 13.486798666730357,
-            "awayShots": 12.139251903946183,
-            "homeShotsOnTarget": 4.585511546688322,
-            "awayShotsOnTarget": 4.127345647341703,
-            "homeCorners": 5.357583756107197,
-            "awayCorners": 4.868644955601477,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 28,
-          "teamStats": {
-            "home": {
-              "played": 5,
-              "last5": [
-                "N",
-                "V",
-                "N",
-                "D",
-                "V"
-              ],
-              "goalsFor": 1.8,
-              "goalsAgainst": 1.8
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "D",
-                "V",
-                "N",
-                "D",
-                "D"
-              ],
-              "goalsFor": 1.2,
-              "goalsAgainst": 2
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.55,
-              "goalsAgainst": 1.55,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.28,
-              "goalsAgainst": 1.65,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-05-Chelsea_FC-Liverpool_FC",
-          "home": "Chelsea FC",
-          "away": "Liverpool FC",
-          "kickoffISO": "2026-12-05T15:00:00",
-          "probs": {
-            "home": 0.3313450026007077,
-            "draw": 0.2451223474073713,
-            "away": 0.4235326499919217,
-            "over25": 0.6647641220394029,
-            "btts": 0.6797117812763727
-          },
-          "expectedGoals": {
-            "homeGoals": 1.6002944948712647,
-            "awayGoals": 1.8231760685784781,
-            "totalGoals": 3.423470563449743,
-            "homeShots": 13.958624023332325,
-            "awayShots": 13.294247547165948,
-            "homeShotsOnTarget": 4.745932167932991,
-            "awayShotsOnTarget": 4.520044166036423,
-            "homeCorners": 5.527707983925666,
-            "awayCorners": 5.28800179301813,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 29,
-          "teamStats": {
-            "home": {
-              "played": 5,
-              "last5": [
-                "V",
-                "V",
-                "D",
-                "N",
-                "D"
-              ],
-              "goalsFor": 2,
-              "goalsAgainst": 2.4
-            },
-            "away": {
-              "played": 4,
-              "last5": [
-                "N",
-                "N",
-                "V",
-                "V"
-              ],
-              "goalsFor": 1.75,
-              "goalsAgainst": 1
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.65,
-              "goalsAgainst": 1.83,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.51,
-              "goalsAgainst": 1.21,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-05-Brentford_FC-Manchester_City_FC",
-          "home": "Brentford FC",
-          "away": "Manchester City FC",
-          "kickoffISO": "2026-12-05T15:00:00",
-          "probs": {
-            "home": 0.3928691060019711,
-            "draw": 0.26496050995399034,
-            "away": 0.3421703840440385,
-            "over25": 0.5859559634017022,
-            "btts": 0.6219989017251499
-          },
-          "expectedGoals": {
-            "homeGoals": 1.5785720752445869,
-            "awayGoals": 1.462536220986405,
-            "totalGoals": 3.041108296230992,
-            "homeShots": 13.958624023332325,
-            "awayShots": 15.171974920033316,
-            "homeShotsOnTarget": 4.745932167932991,
-            "awayShotsOnTarget": 5.1584714728113275,
-            "homeCorners": 5.527707983925666,
-            "awayCorners": 5.962847939999438,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 29,
-          "teamStats": {
-            "home": {
-              "played": 5,
-              "last5": [
-                "V",
-                "N",
-                "N",
-                "N",
-                "V"
-              ],
-              "goalsFor": 2,
-              "goalsAgainst": 0.8
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "V",
-                "V",
-                "V",
-                "V",
-                "V"
-              ],
-              "goalsFor": 2.6,
-              "goalsAgainst": 1
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.65,
-              "goalsAgainst": 1.1,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.92,
-              "goalsAgainst": 1.19,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-05-AFC_Bournemouth-Hull_City_AFC",
-          "home": "AFC Bournemouth",
-          "away": "Hull City AFC",
-          "kickoffISO": "2026-12-05T15:00:00",
-          "probs": {
-            "home": 0.32838569680960833,
-            "draw": 0.2824515730391427,
-            "away": 0.38916273015124864,
-            "over25": 0.5140940618247506,
-            "btts": 0.5669765461125416
-          },
-          "expectedGoals": {
-            "homeGoals": 1.299496912807045,
-            "awayGoals": 1.4321438267965205,
-            "totalGoals": 2.7316407396035656,
-            "homeShots": 12.139251903946183,
-            "awayShots": 12.802563904101246,
-            "homeShotsOnTarget": 4.127345647341703,
-            "awayShotsOnTarget": 4.352871727394424,
-            "homeCorners": 4.868644955601477,
-            "awayCorners": 5.109903238918631,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 30,
-          "teamStats": {
-            "home": {
-              "played": 5,
-              "last5": [
-                "D",
-                "N",
-                "N",
-                "N",
-                "D"
-              ],
-              "goalsFor": 1.2,
-              "goalsAgainst": 1.6
-            },
-            "away": {
-              "played": 4,
-              "last5": [
-                "V",
-                "V",
-                "N",
-                "D"
-              ],
-              "goalsFor": 1.5,
-              "goalsAgainst": 1
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.28,
-              "goalsAgainst": 1.46,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.41,
-              "goalsAgainst": 1.21,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-05-Aston_Villa_FC-Crystal_Palace_FC",
-          "home": "Aston Villa FC",
-          "away": "Crystal Palace FC",
-          "kickoffISO": "2026-12-05T15:00:00",
-          "probs": {
-            "home": 0.4133587794728053,
-            "draw": 0.24518780575144034,
-            "away": 0.34145341477575436,
-            "over25": 0.6668913746674775,
-            "btts": 0.6822134930674716
-          },
-          "expectedGoals": {
-            "homeGoals": 1.8043070170646076,
-            "awayGoals": 1.6303246841839811,
-            "totalGoals": 3.4346317012485885,
-            "homeShots": 11.76951031902054,
-            "awayShots": 12.802563904101246,
-            "homeShotsOnTarget": 4.001633508466984,
-            "awayShotsOnTarget": 4.352871727394424,
-            "homeCorners": 4.733646312031287,
-            "awayCorners": 5.109903238918631,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 28,
-          "teamStats": {
-            "home": {
-              "played": 4,
-              "last5": [
-                "D",
-                "D",
-                "D",
-                "V"
-              ],
-              "goalsFor": 1,
-              "goalsAgainst": 2.25
-            },
-            "away": {
-              "played": 4,
-              "last5": [
-                "D",
-                "D",
-                "V",
-                "D"
-              ],
-              "goalsFor": 1.5,
-              "goalsAgainst": 2.75
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.21,
-              "goalsAgainst": 1.71,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
               "goalsFor": 1.41,
               "goalsAgainst": 1.91,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
               "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.46,
+              "goalsAgainst": 1.46,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
             }
           }
         },
         {
-          "fixtureId": "of-2026-12-05-Nottingham_Forest_FC-Brighton_&_Hove_Albion_FC",
-          "home": "Nottingham Forest FC",
-          "away": "Brighton & Hove Albion FC",
-          "kickoffISO": "2026-12-05T15:00:00",
+          "fixtureId": "of-2026-12-12-Hull_City_AFC-Tottenham_Hotspur_FC",
+          "home": "Hull City AFC",
+          "away": "Tottenham Hotspur FC",
+          "kickoffISO": "2026-12-12T15:00:00",
           "probs": {
-            "home": 0.23632730864534496,
-            "draw": 0.2478079780401508,
-            "away": 0.5158647133145059,
-            "over25": 0.599743264203143,
-            "btts": 0.6096173783183536
+            "home": 0.5774802404778441,
+            "draw": 0.24027623808954307,
+            "away": 0.182243521432613,
+            "over25": 0.5668619976739401,
+            "btts": 0.5576642976419499
           },
           "expectedGoals": {
-            "homeGoals": 1.2240850259909917,
-            "awayGoals": 1.8801143223723278,
-            "totalGoals": 3.1041993483633195,
-            "homeShots": 11.76951031902054,
-            "awayShots": 16.25,
-            "homeShotsOnTarget": 4.001633508466984,
-            "awayShotsOnTarget": 5.525,
-            "homeCorners": 4.733646312031287,
-            "awayCorners": 6.368324391514266,
+            "homeGoals": 1.9394484073044187,
+            "awayGoals": 1.016483664016793,
+            "totalGoals": 2.955932071321212,
+            "homeShots": 12.802563904101246,
+            "awayShots": 11.279668929069858,
+            "homeShotsOnTarget": 4.352871727394424,
+            "awayShotsOnTarget": 3.8350874358837523,
+            "homeCorners": 5.109903238918631,
+            "awayCorners": 4.554200340426488,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 20,
+          "teamStats": {
+            "home": {
+              "played": 4,
+              "last5": [
+                "V",
+                "V",
+                "N",
+                "D"
+              ],
+              "goalsFor": 1.5,
+              "goalsAgainst": 1
+            },
+            "away": {
+              "played": 3,
+              "last5": [
+                "D",
+                "D",
+                "D"
+              ],
+              "goalsFor": 0.6666666666666666,
+              "goalsAgainst": 2.6666666666666665
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.41,
+              "goalsAgainst": 1.21,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.12,
+              "goalsAgainst": 1.79,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-12-Brighton_&_Hove_Albion_FC-Everton_FC",
+          "home": "Brighton & Hove Albion FC",
+          "away": "Everton FC",
+          "kickoffISO": "2026-12-12T15:00:00",
+          "probs": {
+            "home": 0.5189194286571048,
+            "draw": 0.2477870369630716,
+            "away": 0.2332935343798235,
+            "over25": 0.5970380181050625,
+            "btts": 0.6064318827018865
+          },
+          "expectedGoals": {
+            "homeGoals": 1.8806504840314031,
+            "awayGoals": 1.2110603955069696,
+            "totalGoals": 3.0917108795383728,
+            "homeShots": 16.25,
+            "awayShots": 12.802563904101246,
+            "homeShotsOnTarget": 5.525,
+            "awayShotsOnTarget": 4.352871727394424,
+            "homeCorners": 6.368324391514266,
+            "awayCorners": 5.109903238918631,
             "homeFouls": 11.5,
             "awayFouls": 11.5
           },
           "confidence": 29,
           "teamStats": {
             "home": {
-              "played": 4,
-              "last5": [
-                "D",
-                "N",
-                "V",
-                "D"
-              ],
-              "goalsFor": 1,
-              "goalsAgainst": 1.25
-            },
-            "away": {
               "played": 5,
               "last5": [
                 "V",
@@ -617,55 +253,8 @@
               ],
               "goalsFor": 3.2,
               "goalsAgainst": 1
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.21,
-              "goalsAgainst": 1.31,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
             },
             "away": {
-              "goalsFor": 2.19,
-              "goalsAgainst": 1.19,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-05-Everton_FC-Fulham_FC",
-          "home": "Everton FC",
-          "away": "Fulham FC",
-          "kickoffISO": "2026-12-05T15:00:00",
-          "probs": {
-            "home": 0.5258191897753004,
-            "draw": 0.2574563446309301,
-            "away": 0.21672446559376984,
-            "over25": 0.5435376986257265,
-            "btts": 0.5600677642592174
-          },
-          "expectedGoals": {
-            "homeGoals": 1.77801722520748,
-            "awayGoals": 1.0769236791799786,
-            "totalGoals": 2.8549409043874583,
-            "homeShots": 12.802563904101246,
-            "awayShots": 12.294918463022107,
-            "homeShotsOnTarget": 4.352871727394424,
-            "awayShotsOnTarget": 4.180272277427517,
-            "homeCorners": 5.109903238918631,
-            "awayCorners": 4.925368946511445,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 29,
-          "teamStats": {
-            "home": {
               "played": 4,
               "last5": [
                 "V",
@@ -675,8 +264,407 @@
               ],
               "goalsFor": 1.5,
               "goalsAgainst": 0.75
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 2.19,
+              "goalsAgainst": 1.19,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
             },
             "away": {
+              "goalsFor": 1.41,
+              "goalsAgainst": 1.11,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-12-Ipswich_Town_FC-Newcastle_United_FC",
+          "home": "Ipswich Town FC",
+          "away": "Newcastle United FC",
+          "kickoffISO": "2026-12-12T15:00:00",
+          "probs": {
+            "home": 0.3565376495063193,
+            "draw": 0.24414627136613368,
+            "away": 0.3993160791275469,
+            "over25": 0.6736660784376928,
+            "btts": 0.688208750772953
+          },
+          "expectedGoals": {
+            "homeGoals": 1.6833015793158674,
+            "awayGoals": 1.7872281543192734,
+            "totalGoals": 3.470529733635141,
+            "homeShots": 12.601514754874552,
+            "awayShots": 13.486798666730357,
+            "homeShotsOnTarget": 4.284515016657348,
+            "awayShotsOnTarget": 4.585511546688322,
+            "homeCorners": 5.036900869619172,
+            "awayCorners": 5.357583756107197,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 28,
+          "teamStats": {
+            "home": {
+              "played": 5,
+              "last5": [
+                "V",
+                "D",
+                "D",
+                "V",
+                "D"
+              ],
+              "goalsFor": 1.4,
+              "goalsAgainst": 2.2
+            },
+            "away": {
+              "played": 5,
+              "last5": [
+                "N",
+                "V",
+                "N",
+                "D",
+                "V"
+              ],
+              "goalsFor": 1.8,
+              "goalsAgainst": 1.8
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.37,
+              "goalsAgainst": 1.74,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.55,
+              "goalsAgainst": 1.55,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-12-Coventry_City_FC-Aston_Villa_FC",
+          "home": "Coventry City FC",
+          "away": "Aston Villa FC",
+          "kickoffISO": "2026-12-12T15:00:00",
+          "probs": {
+            "home": 0.3115184863834833,
+            "draw": 0.2896041599534371,
+            "away": 0.3988773536630788,
+            "over25": 0.4831574156420794,
+            "btts": 0.5418048021680344
+          },
+          "expectedGoals": {
+            "homeGoals": 1.2097062364518794,
+            "awayGoals": 1.3966206500694673,
+            "totalGoals": 2.6063268865213467,
+            "homeShots": 10,
+            "awayShots": 11.76951031902054,
+            "homeShotsOnTarget": 3.4000000000000004,
+            "awayShotsOnTarget": 4.001633508466984,
+            "homeCorners": 3.920506392083855,
+            "awayCorners": 4.733646312031287,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 29,
+          "teamStats": {
+            "home": {
+              "played": 5,
+              "last5": [
+                "D",
+                "D",
+                "D",
+                "D",
+                "V"
+              ],
+              "goalsFor": 0.2,
+              "goalsAgainst": 2
+            },
+            "away": {
+              "played": 4,
+              "last5": [
+                "D",
+                "D",
+                "D",
+                "V"
+              ],
+              "goalsFor": 1,
+              "goalsAgainst": 2.25
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 0.83,
+              "goalsAgainst": 1.65,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.21,
+              "goalsAgainst": 1.71,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-12-Arsenal_FC-AFC_Bournemouth",
+          "home": "Arsenal FC",
+          "away": "AFC Bournemouth",
+          "kickoffISO": "2026-12-12T15:00:00",
+          "probs": {
+            "home": 0.510798904404965,
+            "draw": 0.26655702642555357,
+            "away": 0.22264406916948104,
+            "over25": 0.5154941630826959,
+            "btts": 0.542223151938175
+          },
+          "expectedGoals": {
+            "homeGoals": 1.6885648976873469,
+            "awayGoals": 1.0488461735842964,
+            "totalGoals": 2.7374110712716435,
+            "homeShots": 13.050300471069983,
+            "awayShots": 12.139251903946183,
+            "homeShotsOnTarget": 4.4371021601637946,
+            "awayShotsOnTarget": 4.127345647341703,
+            "homeCorners": 5.19971509191004,
+            "awayCorners": 4.868644955601477,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 29,
+          "teamStats": {
+            "home": {
+              "played": 5,
+              "last5": [
+                "V",
+                "V",
+                "V",
+                "V",
+                "D"
+              ],
+              "goalsFor": 1.6,
+              "goalsAgainst": 0.8
+            },
+            "away": {
+              "played": 5,
+              "last5": [
+                "D",
+                "N",
+                "N",
+                "N",
+                "D"
+              ],
+              "goalsFor": 1.2,
+              "goalsAgainst": 1.6
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.46,
+              "goalsAgainst": 1.1,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.28,
+              "goalsAgainst": 1.46,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-12-Manchester_City_FC-Chelsea_FC",
+          "home": "Manchester City FC",
+          "away": "Chelsea FC",
+          "kickoffISO": "2026-12-12T15:00:00",
+          "probs": {
+            "home": 0.619748303164211,
+            "draw": 0.1950356159248647,
+            "away": 0.18521608091092465,
+            "over25": 0.7501552700257659,
+            "btts": 0.6967154723120349
+          },
+          "expectedGoals": {
+            "homeGoals": 2.5438762133213366,
+            "awayGoals": 1.3776629020316393,
+            "totalGoals": 3.921539115352976,
+            "homeShots": 15.171974920033316,
+            "awayShots": 13.958624023332325,
+            "homeShotsOnTarget": 5.1584714728113275,
+            "awayShotsOnTarget": 4.745932167932991,
+            "homeCorners": 5.962847939999438,
+            "awayCorners": 5.527707983925666,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 28,
+          "teamStats": {
+            "home": {
+              "played": 5,
+              "last5": [
+                "V",
+                "V",
+                "V",
+                "V",
+                "V"
+              ],
+              "goalsFor": 2.6,
+              "goalsAgainst": 1
+            },
+            "away": {
+              "played": 5,
+              "last5": [
+                "V",
+                "V",
+                "D",
+                "N",
+                "D"
+              ],
+              "goalsFor": 2,
+              "goalsAgainst": 2.4
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.92,
+              "goalsAgainst": 1.19,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.65,
+              "goalsAgainst": 1.83,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-12-Liverpool_FC-Leeds_United_FC",
+          "home": "Liverpool FC",
+          "away": "Leeds United FC",
+          "kickoffISO": "2026-12-12T15:00:00",
+          "probs": {
+            "home": 0.37739931134803284,
+            "draw": 0.28573828564239795,
+            "away": 0.3368624030095692,
+            "over25": 0.5027267510650121,
+            "btts": 0.5588703928236778
+          },
+          "expectedGoals": {
+            "homeGoals": 1.3864525558996819,
+            "awayGoals": 1.2986817024000767,
+            "totalGoals": 2.6851342582997586,
+            "homeShots": 13.294247547165948,
+            "awayShots": 13.294247547165948,
+            "homeShotsOnTarget": 4.520044166036423,
+            "awayShotsOnTarget": 4.520044166036423,
+            "homeCorners": 5.28800179301813,
+            "awayCorners": 5.28800179301813,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 31,
+          "teamStats": {
+            "home": {
+              "played": 4,
+              "last5": [
+                "N",
+                "N",
+                "V",
+                "V"
+              ],
+              "goalsFor": 1.75,
+              "goalsAgainst": 1
+            },
+            "away": {
+              "played": 4,
+              "last5": [
+                "V",
+                "N",
+                "N",
+                "V"
+              ],
+              "goalsFor": 1.75,
+              "goalsAgainst": 0.75
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.51,
+              "goalsAgainst": 1.21,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.51,
+              "goalsAgainst": 1.11,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-12-Fulham_FC-Brentford_FC",
+          "home": "Fulham FC",
+          "away": "Brentford FC",
+          "kickoffISO": "2026-12-12T15:00:00",
+          "probs": {
+            "home": 0.2533962939334559,
+            "draw": 0.25789395096648815,
+            "away": 0.48870975510005554,
+            "over25": 0.5745742203457072,
+            "btts": 0.5972890178561224
+          },
+          "expectedGoals": {
+            "homeGoals": 1.2248517797950065,
+            "awayGoals": 1.7651908752873835,
+            "totalGoals": 2.99004265508239,
+            "homeShots": 12.294918463022107,
+            "awayShots": 13.958624023332325,
+            "homeShotsOnTarget": 4.180272277427517,
+            "awayShotsOnTarget": 4.745932167932991,
+            "homeCorners": 4.925368946511445,
+            "awayCorners": 5.527707983925666,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 29,
+          "teamStats": {
+            "home": {
               "played": 4,
               "last5": [
                 "D",
@@ -686,20 +674,32 @@
               ],
               "goalsFor": 1.25,
               "goalsAgainst": 2
+            },
+            "away": {
+              "played": 5,
+              "last5": [
+                "V",
+                "N",
+                "N",
+                "N",
+                "V"
+              ],
+              "goalsFor": 2,
+              "goalsAgainst": 0.8
             }
           },
           "inputStats": {
             "home": {
-              "goalsFor": 1.41,
-              "goalsAgainst": 1.11,
+              "goalsFor": 1.31,
+              "goalsAgainst": 1.61,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
               "corners": ""
             },
             "away": {
-              "goalsFor": 1.31,
-              "goalsAgainst": 1.61,
+              "goalsFor": 1.65,
+              "goalsAgainst": 1.1,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -714,187 +714,33 @@
       "playedMatches": 64,
       "fixtures": [
         {
-          "fixtureId": "of-2026-12-06-CA_Osasuna-Elche_CF",
-          "home": "CA Osasuna",
-          "away": "Elche CF",
-          "kickoffISO": "2026-12-06T00:00:00",
+          "fixtureId": "of-2026-12-13-RCD_Espanyol_de_Barcelona-RC_Celta_de_Vigo",
+          "home": "RCD Espanyol de Barcelona",
+          "away": "RC Celta de Vigo",
+          "kickoffISO": "2026-12-13T00:00:00",
           "probs": {
-            "home": 0.39002856839107086,
-            "draw": 0.24262000935610276,
-            "away": 0.36735142225282674,
-            "over25": 0.681005288468435,
-            "btts": 0.6940822715316746
+            "home": 0.3717019143466089,
+            "draw": 0.27477794628482277,
+            "away": 0.3535201393685683,
+            "over25": 0.5474066941046547,
+            "btts": 0.5934720620685111
           },
           "expectedGoals": {
-            "homeGoals": 1.7827043027367064,
-            "awayGoals": 1.727341563939258,
-            "totalGoals": 3.5100458666759646,
-            "homeShots": 11.60811078776065,
-            "awayShots": 13.099387048157492,
-            "homeShotsOnTarget": 3.946757667838621,
-            "awayShotsOnTarget": 4.453791596373548,
-            "homeCorners": 4.674596437325029,
-            "awayCorners": 5.21749194749951,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 28,
-          "teamStats": {
-            "home": {
-              "played": 6,
-              "last5": [
-                "V",
-                "D",
-                "D",
-                "D",
-                "N"
-              ],
-              "goalsFor": 1,
-              "goalsAgainst": 2.1666666666666665
-            },
-            "away": {
-              "played": 7,
-              "last5": [
-                "D",
-                "D",
-                "N",
-                "D",
-                "V"
-              ],
-              "goalsFor": 1.5714285714285714,
-              "goalsAgainst": 2.4285714285714284
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.18,
-              "goalsAgainst": 1.76,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.47,
-              "goalsAgainst": 1.93,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-06-Sevilla_FC-Málaga_CF",
-          "home": "Sevilla FC",
-          "away": "Málaga CF",
-          "kickoffISO": "2026-12-06T00:00:00",
-          "probs": {
-            "home": 0.5694154000209536,
-            "draw": 0.2514938723953429,
-            "away": 0.17909072758370384,
-            "over25": 0.5202401257588862,
-            "btts": 0.5216395365006541
-          },
-          "expectedGoals": {
-            "homeGoals": 1.8197210568830442,
-            "awayGoals": 0.9373121844423562,
-            "totalGoals": 2.7570332413254004,
+            "homeGoals": 1.4560067375425998,
+            "awayGoals": 1.4154648828562433,
+            "totalGoals": 2.871471620398843,
             "homeShots": 12.70236478137824,
-            "awayShots": 10.183382625387969,
+            "awayShots": 13.050300471069983,
             "homeShotsOnTarget": 4.3188040256686016,
-            "awayShotsOnTarget": 3.4623500926319095,
+            "awayShotsOnTarget": 4.4371021601637946,
             "homeCorners": 5.073533358591499,
-            "awayCorners": 4.149966532662911,
+            "awayCorners": 5.19971509191004,
             "homeFouls": 11.5,
             "awayFouls": 11.5
           },
-          "confidence": 29,
+          "confidence": 30,
           "teamStats": {
             "home": {
-              "played": 7,
-              "last5": [
-                "D",
-                "N",
-                "V",
-                "V",
-                "D"
-              ],
-              "goalsFor": 1.4285714285714286,
-              "goalsAgainst": 1.2857142857142858
-            },
-            "away": {
-              "played": 6,
-              "last5": [
-                "N",
-                "D",
-                "N",
-                "D",
-                "D"
-              ],
-              "goalsFor": 0.5,
-              "goalsAgainst": 2
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.39,
-              "goalsAgainst": 1.32,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 0.93,
-              "goalsAgainst": 1.68,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-06-Deportivo_Alavés-RCD_Espanyol_de_Barcelona",
-          "home": "Deportivo Alavés",
-          "away": "RCD Espanyol de Barcelona",
-          "kickoffISO": "2026-12-06T00:00:00",
-          "probs": {
-            "home": 0.49065923565806746,
-            "draw": 0.2606100569157266,
-            "away": 0.24873070742620632,
-            "over25": 0.5605069482830352,
-            "btts": 0.5854225046310154
-          },
-          "expectedGoals": {
-            "homeGoals": 1.7393895295912258,
-            "awayGoals": 1.1887020273481572,
-            "totalGoals": 2.928091556939383,
-            "homeShots": 13.677126341718301,
-            "awayShots": 12.70236478137824,
-            "homeShotsOnTarget": 4.650222956184223,
-            "awayShotsOnTarget": 4.3188040256686016,
-            "homeCorners": 5.426273532033235,
-            "awayCorners": 5.073533358591499,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 29,
-          "teamStats": {
-            "home": {
-              "played": 6,
-              "last5": [
-                "N",
-                "V",
-                "V",
-                "D",
-                "D"
-              ],
-              "goalsFor": 1.8333333333333333,
-              "goalsAgainst": 1
-            },
-            "away": {
               "played": 7,
               "last5": [
                 "D",
@@ -905,207 +751,6 @@
               ],
               "goalsFor": 1.4285714285714286,
               "goalsAgainst": 1.4285714285714286
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.59,
-              "goalsAgainst": 1.18,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.39,
-              "goalsAgainst": 1.39,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-06-Club_Atlético_de_Madrid-Real_Betis_Balompié",
-          "home": "Club Atlético de Madrid",
-          "away": "Real Betis Balompié",
-          "kickoffISO": "2026-12-06T00:00:00",
-          "probs": {
-            "home": 0.49551870415684857,
-            "draw": 0.2651508916112722,
-            "away": 0.23933040423187937,
-            "over25": 0.535640694011809,
-            "btts": 0.5638137542243788
-          },
-          "expectedGoals": {
-            "homeGoals": 1.6979130323616993,
-            "awayGoals": 1.123527730429741,
-            "totalGoals": 2.8214407627914406,
-            "homeShots": 14.865204595986162,
-            "awayShots": 12.34645001518422,
-            "homeShotsOnTarget": 5.054169562635296,
-            "awayShotsOnTarget": 4.197793005162635,
-            "homeCorners": 5.853140973807077,
-            "awayCorners": 4.944132324730442,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 29,
-          "teamStats": {
-            "home": {
-              "played": 7,
-              "last5": [
-                "V",
-                "D",
-                "V",
-                "V",
-                "V"
-              ],
-              "goalsFor": 2.2857142857142856,
-              "goalsAgainst": 1
-            },
-            "away": {
-              "played": 7,
-              "last5": [
-                "D",
-                "V",
-                "V",
-                "V",
-                "N"
-              ],
-              "goalsFor": 1.2857142857142858,
-              "goalsAgainst": 1
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.85,
-              "goalsAgainst": 1.16,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.32,
-              "goalsAgainst": 1.16,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-06-Real_Racing_Club_de_Santander-RC_Deportivo_La_Coruña",
-          "home": "Real Racing Club de Santander",
-          "away": "RC Deportivo La Coruña",
-          "kickoffISO": "2026-12-06T00:00:00",
-          "probs": {
-            "home": 0.27543854536623874,
-            "draw": 0.23556033901197834,
-            "away": 0.48900111562178317,
-            "over25": 0.6783787836752544,
-            "btts": 0.6799225616531877
-          },
-          "expectedGoals": {
-            "homeGoals": 1.4852004414750892,
-            "awayGoals": 2.0106345102148127,
-            "totalGoals": 3.495834951689902,
-            "homeShots": 13.099387048157492,
-            "awayShots": 12.70236478137824,
-            "homeShotsOnTarget": 4.453791596373548,
-            "awayShotsOnTarget": 4.3188040256686016,
-            "homeCorners": 5.21749194749951,
-            "awayCorners": 5.073533358591499,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 28,
-          "teamStats": {
-            "home": {
-              "played": 7,
-              "last5": [
-                "V",
-                "D",
-                "V",
-                "D",
-                "D"
-              ],
-              "goalsFor": 1.5714285714285714,
-              "goalsAgainst": 3
-            },
-            "away": {
-              "played": 7,
-              "last5": [
-                "V",
-                "V",
-                "N",
-                "D",
-                "N"
-              ],
-              "goalsFor": 1.4285714285714286,
-              "goalsAgainst": 1.1428571428571428
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.47,
-              "goalsAgainst": 2.24,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.39,
-              "goalsAgainst": 1.24,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-06-FC_Barcelona-RC_Celta_de_Vigo",
-          "home": "FC Barcelona",
-          "away": "RC Celta de Vigo",
-          "kickoffISO": "2026-12-06T00:00:00",
-          "probs": {
-            "home": 0.6868952984924709,
-            "draw": 0.1743390038826676,
-            "away": 0.1387656976248616,
-            "over25": 0.7565276549848385,
-            "btts": 0.666507943201101
-          },
-          "expectedGoals": {
-            "homeGoals": 2.7435682909734895,
-            "awayGoals": 1.220344685328441,
-            "totalGoals": 3.9639129763019305,
-            "homeShots": 16.25,
-            "awayShots": 13.050300471069983,
-            "homeShotsOnTarget": 5.525,
-            "awayShotsOnTarget": 4.4371021601637946,
-            "homeCorners": 6.5,
-            "awayCorners": 5.19971509191004,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 29,
-          "teamStats": {
-            "home": {
-              "played": 7,
-              "last5": [
-                "V",
-                "V",
-                "V",
-                "V",
-                "V"
-              ],
-              "goalsFor": 4.428571428571429,
-              "goalsAgainst": 1
             },
             "away": {
               "played": 5,
@@ -1122,8 +767,8 @@
           },
           "inputStats": {
             "home": {
-              "goalsFor": 3.01,
-              "goalsAgainst": 1.16,
+              "goalsFor": 1.39,
+              "goalsAgainst": 1.39,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -1140,69 +785,69 @@
           }
         },
         {
-          "fixtureId": "of-2026-12-06-Getafe_CF-Valencia_CF",
-          "home": "Getafe CF",
-          "away": "Valencia CF",
-          "kickoffISO": "2026-12-06T00:00:00",
+          "fixtureId": "of-2026-12-13-Málaga_CF-FC_Barcelona",
+          "home": "Málaga CF",
+          "away": "FC Barcelona",
+          "kickoffISO": "2026-12-13T00:00:00",
           "probs": {
-            "home": 0.46026467697186213,
-            "draw": 0.30497915347835886,
-            "away": 0.23475616954977957,
-            "over25": 0.39381809706534504,
-            "btts": 0.45576939105465175
+            "home": 0.08385641393845217,
+            "draw": 0.14176520018646588,
+            "away": 0.7743783858750825,
+            "over25": 0.7556887902366202,
+            "btts": 0.5944023050062939
           },
           "expectedGoals": {
-            "homeGoals": 1.3597387639041287,
-            "awayGoals": 0.9021041876730768,
-            "totalGoals": 2.2618429515772056,
+            "homeGoals": 0.9660300638157026,
+            "awayGoals": 2.9925110215349053,
+            "totalGoals": 3.958541085350608,
             "homeShots": 10.183382625387969,
-            "awayShots": 10.656220439028296,
+            "awayShots": 16.25,
             "homeShotsOnTarget": 3.4623500926319095,
-            "awayShotsOnTarget": 3.623114949269621,
+            "awayShotsOnTarget": 5.525,
             "homeCorners": 4.149966532662911,
-            "awayCorners": 4.324777879117459,
+            "awayCorners": 6.5,
             "homeFouls": 11.5,
             "awayFouls": 11.5
           },
           "confidence": 29,
           "teamStats": {
             "home": {
-              "played": 7,
-              "last5": [
-                "D",
-                "N",
-                "N",
-                "D",
-                "V"
-              ],
-              "goalsFor": 0.5714285714285714,
-              "goalsAgainst": 1
-            },
-            "away": {
               "played": 6,
               "last5": [
+                "N",
                 "D",
+                "N",
                 "D",
-                "D",
-                "V",
                 "D"
               ],
-              "goalsFor": 0.6666666666666666,
-              "goalsAgainst": 2.1666666666666665
+              "goalsFor": 0.5,
+              "goalsAgainst": 2
+            },
+            "away": {
+              "played": 7,
+              "last5": [
+                "V",
+                "V",
+                "V",
+                "V",
+                "V"
+              ],
+              "goalsFor": 4.428571428571429,
+              "goalsAgainst": 1
             }
           },
           "inputStats": {
             "home": {
               "goalsFor": 0.93,
-              "goalsAgainst": 1.16,
+              "goalsAgainst": 1.68,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
               "corners": ""
             },
             "away": {
-              "goalsFor": 1.01,
-              "goalsAgainst": 1.76,
+              "goalsFor": 3.01,
+              "goalsAgainst": 1.16,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -1211,45 +856,33 @@
           }
         },
         {
-          "fixtureId": "of-2026-12-06-Athletic_Club-Real_Madrid_CF",
-          "home": "Athletic Club",
-          "away": "Real Madrid CF",
-          "kickoffISO": "2026-12-06T00:00:00",
+          "fixtureId": "of-2026-12-13-Real_Madrid_CF-CA_Osasuna",
+          "home": "Real Madrid CF",
+          "away": "CA Osasuna",
+          "kickoffISO": "2026-12-13T00:00:00",
           "probs": {
-            "home": 0.3027211392280433,
-            "draw": 0.257847758880968,
-            "away": 0.4394311018909888,
-            "over25": 0.603425931122078,
-            "btts": 0.6304832898660983
+            "home": 0.6843545526812412,
+            "draw": 0.1836543038182489,
+            "away": 0.13199114350050978,
+            "over25": 0.7043482232353215,
+            "btts": 0.6180100123493077
           },
           "expectedGoals": {
-            "homeGoals": 1.4018311953128548,
-            "awayGoals": 1.719454006437675,
-            "totalGoals": 3.12128520175053,
-            "homeShots": 12.601514754874552,
-            "awayShots": 15.559092829421834,
-            "homeShotsOnTarget": 4.284515016657348,
-            "awayShotsOnTarget": 5.290091562003424,
-            "homeCorners": 5.036900869619172,
-            "awayCorners": 6.101001739241042,
+            "homeGoals": 2.5581159644391986,
+            "awayGoals": 1.0824470196920624,
+            "totalGoals": 3.640562984131261,
+            "homeShots": 15.559092829421834,
+            "awayShots": 11.60811078776065,
+            "homeShotsOnTarget": 5.290091562003424,
+            "awayShotsOnTarget": 3.946757667838621,
+            "homeCorners": 6.101001739241042,
+            "awayCorners": 4.674596437325029,
             "homeFouls": 11.5,
             "awayFouls": 11.5
           },
           "confidence": 29,
           "teamStats": {
             "home": {
-              "played": 5,
-              "last5": [
-                "D",
-                "D",
-                "V",
-                "V",
-                "N"
-              ],
-              "goalsFor": 1.4,
-              "goalsAgainst": 1.2
-            },
-            "away": {
               "played": 7,
               "last5": [
                 "V",
@@ -1260,20 +893,32 @@
               ],
               "goalsFor": 2.5714285714285716,
               "goalsAgainst": 1.1428571428571428
+            },
+            "away": {
+              "played": 6,
+              "last5": [
+                "V",
+                "D",
+                "D",
+                "D",
+                "N"
+              ],
+              "goalsFor": 1,
+              "goalsAgainst": 2.1666666666666665
             }
           },
           "inputStats": {
             "home": {
-              "goalsFor": 1.37,
-              "goalsAgainst": 1.28,
+              "goalsFor": 2.01,
+              "goalsAgainst": 1.24,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
               "corners": ""
             },
             "away": {
-              "goalsFor": 2.01,
-              "goalsAgainst": 1.24,
+              "goalsFor": 1.18,
+              "goalsAgainst": 1.76,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -1282,27 +927,239 @@
           }
         },
         {
-          "fixtureId": "of-2026-12-06-Villarreal_CF-Real_Sociedad_de_Fútbol",
-          "home": "Villarreal CF",
-          "away": "Real Sociedad de Fútbol",
-          "kickoffISO": "2026-12-06T00:00:00",
+          "fixtureId": "of-2026-12-13-RC_Deportivo_La_Coruña-Athletic_Club",
+          "home": "RC Deportivo La Coruña",
+          "away": "Athletic Club",
+          "kickoffISO": "2026-12-13T00:00:00",
           "probs": {
-            "home": 0.510232262087625,
-            "draw": 0.22599268133442552,
-            "away": 0.26377505657794886,
-            "over25": 0.7085928826213107,
-            "btts": 0.699173110397081
+            "home": 0.41157237286384835,
+            "draw": 0.2841691663756988,
+            "away": 0.30425846076045326,
+            "over25": 0.5013212810607803,
+            "btts": 0.5546560882068887
           },
           "expectedGoals": {
-            "homeGoals": 2.143392826353821,
-            "awayGoals": 1.52161634385049,
-            "totalGoals": 3.6650091702043106,
+            "homeGoals": 1.4560067375425998,
+            "awayGoals": 1.2234163159094005,
+            "totalGoals": 2.679423053452,
+            "homeShots": 12.70236478137824,
+            "awayShots": 12.601514754874552,
+            "homeShotsOnTarget": 4.3188040256686016,
+            "awayShotsOnTarget": 4.284515016657348,
+            "homeCorners": 5.073533358591499,
+            "awayCorners": 5.036900869619172,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 30,
+          "teamStats": {
+            "home": {
+              "played": 7,
+              "last5": [
+                "V",
+                "V",
+                "N",
+                "D",
+                "N"
+              ],
+              "goalsFor": 1.4285714285714286,
+              "goalsAgainst": 1.1428571428571428
+            },
+            "away": {
+              "played": 5,
+              "last5": [
+                "D",
+                "D",
+                "V",
+                "V",
+                "N"
+              ],
+              "goalsFor": 1.4,
+              "goalsAgainst": 1.2
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.39,
+              "goalsAgainst": 1.24,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.37,
+              "goalsAgainst": 1.28,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-13-Levante_UD-Deportivo_Alavés",
+          "home": "Levante UD",
+          "away": "Deportivo Alavés",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "probs": {
+            "home": 0.28004743410967037,
+            "draw": 0.23196768616273528,
+            "away": 0.4879848797275936,
+            "over25": 0.695575756700267,
+            "btts": 0.6938080512970816
+          },
+          "expectedGoals": {
+            "homeGoals": 1.5364539124154648,
+            "awayGoals": 2.0541115767493983,
+            "totalGoals": 3.590565489164863,
+            "homeShots": 13.771481789115416,
+            "awayShots": 13.677126341718301,
+            "homeShotsOnTarget": 4.682303808299242,
+            "awayShotsOnTarget": 4.650222956184223,
+            "homeCorners": 5.4602943890247175,
+            "awayCorners": 5.426273532033235,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 27,
+          "teamStats": {
+            "home": {
+              "played": 4,
+              "last5": [
+                "D",
+                "V",
+                "D",
+                "D"
+              ],
+              "goalsFor": 2,
+              "goalsAgainst": 3
+            },
+            "away": {
+              "played": 6,
+              "last5": [
+                "N",
+                "V",
+                "V",
+                "D",
+                "D"
+              ],
+              "goalsFor": 1.8333333333333333,
+              "goalsAgainst": 1
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.61,
+              "goalsAgainst": 2.01,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.59,
+              "goalsAgainst": 1.18,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-13-Elche_CF-Sevilla_FC",
+          "home": "Elche CF",
+          "away": "Sevilla FC",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "probs": {
+            "home": 0.33036525089886254,
+            "draw": 0.24889296952979967,
+            "away": 0.4207417795713381,
+            "over25": 0.6490915016242793,
+            "btts": 0.6679835405394253
+          },
+          "expectedGoals": {
+            "homeGoals": 1.5633272981043853,
+            "awayGoals": 1.7794539389364192,
+            "totalGoals": 3.3427812370408043,
+            "homeShots": 13.099387048157492,
+            "awayShots": 12.70236478137824,
+            "homeShotsOnTarget": 4.453791596373548,
+            "awayShotsOnTarget": 4.3188040256686016,
+            "homeCorners": 5.21749194749951,
+            "awayCorners": 5.073533358591499,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 29,
+          "teamStats": {
+            "home": {
+              "played": 7,
+              "last5": [
+                "D",
+                "D",
+                "N",
+                "D",
+                "V"
+              ],
+              "goalsFor": 1.5714285714285714,
+              "goalsAgainst": 2.4285714285714284
+            },
+            "away": {
+              "played": 7,
+              "last5": [
+                "D",
+                "N",
+                "V",
+                "V",
+                "D"
+              ],
+              "goalsFor": 1.4285714285714286,
+              "goalsAgainst": 1.2857142857142858
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.47,
+              "goalsAgainst": 1.93,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.39,
+              "goalsAgainst": 1.32,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-13-Villarreal_CF-Rayo_Vallecano_de_Madrid",
+          "home": "Villarreal CF",
+          "away": "Rayo Vallecano de Madrid",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "probs": {
+            "home": 0.5218838815779926,
+            "draw": 0.2197289251506266,
+            "away": 0.258387193271381,
+            "over25": 0.7293634797517886,
+            "btts": 0.7131453275780861
+          },
+          "expectedGoals": {
+            "homeGoals": 2.2328636442596648,
+            "awayGoals": 1.5564308422317077,
+            "totalGoals": 3.7892944864913725,
             "homeShots": 13.818461673701854,
-            "awayShots": 12.902125468689707,
+            "awayShots": 13.099387048157492,
             "homeShotsOnTarget": 4.698276969058631,
-            "awayShotsOnTarget": 4.386722659354501,
+            "awayShotsOnTarget": 4.453791596373548,
             "homeCorners": 5.47722557505166,
-            "awayCorners": 5.146016078626404,
+            "awayCorners": 5.21749194749951,
             "homeFouls": 11.5,
             "awayFouls": 11.5
           },
@@ -1321,16 +1178,16 @@
               "goalsAgainst": 1.7142857142857142
             },
             "away": {
-              "played": 6,
+              "played": 7,
               "last5": [
                 "D",
                 "V",
-                "V",
                 "D",
-                "V"
+                "V",
+                "N"
               ],
-              "goalsFor": 1.5,
-              "goalsAgainst": 2.1666666666666665
+              "goalsFor": 1.5714285714285714,
+              "goalsAgainst": 2.2857142857142856
             }
           },
           "inputStats": {
@@ -1343,8 +1200,8 @@
               "corners": ""
             },
             "away": {
-              "goalsFor": 1.43,
-              "goalsAgainst": 1.76,
+              "goalsFor": 1.47,
+              "goalsAgainst": 1.85,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -1353,27 +1210,27 @@
           }
         },
         {
-          "fixtureId": "of-2026-12-06-Rayo_Vallecano_de_Madrid-Levante_UD",
-          "home": "Rayo Vallecano de Madrid",
-          "away": "Levante UD",
-          "kickoffISO": "2026-12-06T00:00:00",
+          "fixtureId": "of-2026-12-13-Real_Betis_Balompié-Real_Racing_Club_de_Santander",
+          "home": "Real Betis Balompié",
+          "away": "Real Racing Club de Santander",
+          "kickoffISO": "2026-12-13T00:00:00",
           "probs": {
-            "home": 0.4425593248281223,
-            "draw": 0.21638707990518372,
-            "away": 0.3410535952666944,
-            "over25": 0.7824853931170731,
-            "btts": 0.7693731954121937
+            "home": 0.5866190585038636,
+            "draw": 0.21902198969171657,
+            "away": 0.19435895180441964,
+            "over25": 0.6670451942526299,
+            "btts": 0.6388068540436348
           },
           "expectedGoals": {
-            "homeGoals": 2.2069884223468232,
-            "awayGoals": 1.9388118115031086,
-            "totalGoals": 4.145800233849932,
-            "homeShots": 13.099387048157492,
-            "awayShots": 13.771481789115416,
-            "homeShotsOnTarget": 4.453791596373548,
-            "awayShotsOnTarget": 4.682303808299242,
-            "homeCorners": 5.21749194749951,
-            "awayCorners": 5.4602943890247175,
+            "homeGoals": 2.2082745735747267,
+            "awayGoals": 1.2271944623043851,
+            "totalGoals": 3.4354690358791116,
+            "homeShots": 12.34645001518422,
+            "awayShots": 13.099387048157492,
+            "homeShotsOnTarget": 4.197793005162635,
+            "awayShotsOnTarget": 4.453791596373548,
+            "homeCorners": 4.944132324730442,
+            "awayCorners": 5.21749194749951,
             "homeFouls": 11.5,
             "awayFouls": 11.5
           },
@@ -1384,37 +1241,180 @@
               "last5": [
                 "D",
                 "V",
-                "D",
+                "V",
                 "V",
                 "N"
               ],
-              "goalsFor": 1.5714285714285714,
-              "goalsAgainst": 2.2857142857142856
+              "goalsFor": 1.2857142857142858,
+              "goalsAgainst": 1
             },
             "away": {
-              "played": 4,
+              "played": 7,
               "last5": [
+                "V",
                 "D",
                 "V",
                 "D",
                 "D"
               ],
-              "goalsFor": 2,
+              "goalsFor": 1.5714285714285714,
               "goalsAgainst": 3
             }
           },
           "inputStats": {
             "home": {
-              "goalsFor": 1.47,
-              "goalsAgainst": 1.85,
+              "goalsFor": 1.32,
+              "goalsAgainst": 1.16,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
               "corners": ""
             },
             "away": {
-              "goalsFor": 1.61,
-              "goalsAgainst": 2.01,
+              "goalsFor": 1.47,
+              "goalsAgainst": 2.24,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-13-Real_Sociedad_de_Fútbol-Getafe_CF",
+          "home": "Real Sociedad de Fútbol",
+          "away": "Getafe CF",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "probs": {
+            "home": 0.3980108333252662,
+            "draw": 0.292523112729043,
+            "away": 0.3094660539456914,
+            "over25": 0.47183439094868285,
+            "btts": 0.5329040475434188
+          },
+          "expectedGoals": {
+            "homeGoals": 1.3747070984752583,
+            "awayGoals": 1.1866811030436033,
+            "totalGoals": 2.5613882015188616,
+            "homeShots": 12.902125468689707,
+            "awayShots": 10.183382625387969,
+            "homeShotsOnTarget": 4.386722659354501,
+            "awayShotsOnTarget": 3.4623500926319095,
+            "homeCorners": 5.146016078626404,
+            "awayCorners": 4.149966532662911,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 29,
+          "teamStats": {
+            "home": {
+              "played": 6,
+              "last5": [
+                "D",
+                "V",
+                "V",
+                "D",
+                "V"
+              ],
+              "goalsFor": 1.5,
+              "goalsAgainst": 2.1666666666666665
+            },
+            "away": {
+              "played": 7,
+              "last5": [
+                "D",
+                "N",
+                "N",
+                "D",
+                "V"
+              ],
+              "goalsFor": 0.5714285714285714,
+              "goalsAgainst": 1
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.43,
+              "goalsAgainst": 1.76,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 0.93,
+              "goalsAgainst": 1.16,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-13-Club_Atlético_de_Madrid-Valencia_CF",
+          "home": "Club Atlético de Madrid",
+          "away": "Valencia CF",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "probs": {
+            "home": 0.6946194115025977,
+            "draw": 0.19005191898603305,
+            "away": 0.11532866951136984,
+            "over25": 0.6389508531405385,
+            "btts": 0.5486407912492842
+          },
+          "expectedGoals": {
+            "homeGoals": 2.389903020948488,
+            "awayGoals": 0.9021041876730768,
+            "totalGoals": 3.292007208621565,
+            "homeShots": 14.865204595986162,
+            "awayShots": 10.656220439028296,
+            "homeShotsOnTarget": 5.054169562635296,
+            "awayShotsOnTarget": 3.623114949269621,
+            "homeCorners": 5.853140973807077,
+            "awayCorners": 4.324777879117459,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 29,
+          "teamStats": {
+            "home": {
+              "played": 7,
+              "last5": [
+                "V",
+                "D",
+                "V",
+                "V",
+                "V"
+              ],
+              "goalsFor": 2.2857142857142856,
+              "goalsAgainst": 1
+            },
+            "away": {
+              "played": 6,
+              "last5": [
+                "D",
+                "D",
+                "D",
+                "V",
+                "D"
+              ],
+              "goalsFor": 0.6666666666666666,
+              "goalsAgainst": 2.1666666666666665
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.85,
+              "goalsAgainst": 1.16,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.01,
+              "goalsAgainst": 1.76,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -1429,27 +1429,27 @@
       "playedMatches": 50,
       "fixtures": [
         {
-          "fixtureId": "of-2026-12-06-Genoa_CFC-Torino_FC",
-          "home": "Genoa CFC",
-          "away": "Torino FC",
-          "kickoffISO": "2026-12-06T00:00:00",
+          "fixtureId": "of-2026-12-13-SSC_Napoli-AC_Milan",
+          "home": "SSC Napoli",
+          "away": "AC Milan",
+          "kickoffISO": "2026-12-13T00:00:00",
           "probs": {
-            "home": 0.3252649696500185,
-            "draw": 0.28912360340523646,
-            "away": 0.3856114269447454,
-            "over25": 0.4880490159650256,
-            "btts": 0.546884357786628
+            "home": 0.31530068036474945,
+            "draw": 0.28157886693360956,
+            "away": 0.4031204527016405,
+            "over25": 0.5144736645473821,
+            "btts": 0.5660080781996057
           },
           "expectedGoals": {
-            "homeGoals": 1.2482223126587788,
-            "awayGoals": 1.3776629020316393,
-            "totalGoals": 2.625885214690418,
-            "homeShots": 10.656220439028296,
-            "awayShots": 11.662113641828116,
-            "homeShotsOnTarget": 3.623114949269621,
-            "awayShotsOnTarget": 3.9651186382215595,
-            "homeCorners": 4.324777879117459,
-            "awayCorners": 4.694362260950579,
+            "homeGoals": 1.2706675531102647,
+            "awayGoals": 1.4625362209864046,
+            "totalGoals": 2.733203774096669,
+            "homeShots": 12.601514754874552,
+            "awayShots": 13.958624023332325,
+            "homeShotsOnTarget": 4.284515016657348,
+            "awayShotsOnTarget": 4.745932167932991,
+            "homeCorners": 5.036900869619172,
+            "awayCorners": 5.527707983925666,
             "homeFouls": 11.5,
             "awayFouls": 11.5
           },
@@ -1458,14 +1458,440 @@
             "home": {
               "played": 5,
               "last5": [
+                "V",
                 "D",
+                "D",
+                "V",
+                "N"
+              ],
+              "goalsFor": 1.4,
+              "goalsAgainst": 1.2
+            },
+            "away": {
+              "played": 5,
+              "last5": [
+                "V",
+                "V",
+                "N",
+                "N",
+                "V"
+              ],
+              "goalsFor": 2,
+              "goalsAgainst": 0.8
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.37,
+              "goalsAgainst": 1.28,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.65,
+              "goalsAgainst": 1.1,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-13-Como_1907-Bologna_FC_1909",
+          "home": "Como 1907",
+          "away": "Bologna FC 1909",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "probs": {
+            "home": 0.503722856843514,
+            "draw": 0.2771478829723193,
+            "away": 0.21912926018416676,
+            "over25": 0.47401693597840744,
+            "btts": 0.5100546250471915
+          },
+          "expectedGoals": {
+            "homeGoals": 1.592073966804508,
+            "awayGoals": 0.9779425055221801,
+            "totalGoals": 2.5700164723266883,
+            "homeShots": 13.486798666730357,
+            "awayShots": 10.656220439028296,
+            "homeShotsOnTarget": 4.585511546688322,
+            "awayShotsOnTarget": 3.623114949269621,
+            "homeCorners": 5.357583756107197,
+            "awayCorners": 4.324777879117459,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 29,
+          "teamStats": {
+            "home": {
+              "played": 5,
+              "last5": [
+                "N",
+                "V",
+                "V",
+                "V",
+                "D"
+              ],
+              "goalsFor": 1.8,
+              "goalsAgainst": 1.2
+            },
+            "away": {
+              "played": 5,
+              "last5": [
                 "D",
                 "D",
                 "N",
-                "D"
+                "D",
+                "N"
               ],
               "goalsFor": 0.6,
+              "goalsAgainst": 1.2
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.55,
+              "goalsAgainst": 1.28,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.01,
+              "goalsAgainst": 1.28,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-13-Udinese_Calcio-Frosinone_Calcio",
+          "home": "Udinese Calcio",
+          "away": "Frosinone Calcio",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "probs": {
+            "home": 0.27675902569648264,
+            "draw": 0.2542983427537279,
+            "away": 0.4689426315497894,
+            "over25": 0.6044269299832205,
+            "btts": 0.6258433435520102
+          },
+          "expectedGoals": {
+            "homeGoals": 1.3387220506543454,
+            "awayGoals": 1.7872281543192734,
+            "totalGoals": 3.125950204973619,
+            "homeShots": 13.050300471069983,
+            "awayShots": 13.486798666730357,
+            "homeShotsOnTarget": 4.4371021601637946,
+            "awayShotsOnTarget": 4.585511546688322,
+            "homeCorners": 5.19971509191004,
+            "awayCorners": 5.357583756107197,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 29,
+          "teamStats": {
+            "home": {
+              "played": 5,
+              "last5": [
+                "N",
+                "V",
+                "D",
+                "D",
+                "D"
+              ],
+              "goalsFor": 1.6,
+              "goalsAgainst": 2.2
+            },
+            "away": {
+              "played": 5,
+              "last5": [
+                "D",
+                "V",
+                "V",
+                "N",
+                "V"
+              ],
+              "goalsFor": 1.8,
+              "goalsAgainst": 0.8
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.46,
+              "goalsAgainst": 1.74,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.55,
+              "goalsAgainst": 1.1,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-13-US_Lecce-US_Sassuolo_Calcio",
+          "home": "US Lecce",
+          "away": "US Sassuolo Calcio",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "probs": {
+            "home": 0.32736095425681894,
+            "draw": 0.2552539128976657,
+            "away": 0.41738513284551576,
+            "over25": 0.6223339569573083,
+            "btts": 0.647834734694231
+          },
+          "expectedGoals": {
+            "homeGoals": 1.499683365023006,
+            "awayGoals": 1.711064764035608,
+            "totalGoals": 3.210748129058614,
+            "homeShots": 11.662113641828116,
+            "awayShots": 13.486798666730357,
+            "homeShotsOnTarget": 3.9651186382215595,
+            "awayShotsOnTarget": 4.585511546688322,
+            "homeCorners": 4.694362260950579,
+            "awayCorners": 5.357583756107197,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 29,
+          "teamStats": {
+            "home": {
+              "played": 5,
+              "last5": [
+                "V",
+                "D",
+                "D",
+                "V",
+                "D"
+              ],
+              "goalsFor": 1,
               "goalsAgainst": 2
+            },
+            "away": {
+              "played": 5,
+              "last5": [
+                "D",
+                "V",
+                "N",
+                "V",
+                "D"
+              ],
+              "goalsFor": 1.8,
+              "goalsAgainst": 1.8
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.19,
+              "goalsAgainst": 1.65,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.55,
+              "goalsAgainst": 1.55,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-13-Parma_Calcio_1913-ACF_Fiorentina",
+          "home": "Parma Calcio 1913",
+          "away": "ACF Fiorentina",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "probs": {
+            "home": 0.4441903195679281,
+            "draw": 0.27034577516445013,
+            "away": 0.2854639052676213,
+            "over25": 0.5463191281609604,
+            "btts": 0.584995208766205
+          },
+          "expectedGoals": {
+            "homeGoals": 1.6111314254251363,
+            "awayGoals": 1.2556848700004017,
+            "totalGoals": 2.8668162954255383,
+            "homeShots": 11.168437474014343,
+            "awayShots": 12.139251903946183,
+            "homeShotsOnTarget": 3.797268741164877,
+            "awayShotsOnTarget": 4.127345647341703,
+            "homeCorners": 4.513354669242201,
+            "awayCorners": 4.868644955601477,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 29,
+          "teamStats": {
+            "home": {
+              "played": 5,
+              "last5": [
+                "D",
+                "D",
+                "N",
+                "D",
+                "V"
+              ],
+              "goalsFor": 0.8,
+              "goalsAgainst": 1.4
+            },
+            "away": {
+              "played": 5,
+              "last5": [
+                "D",
+                "D",
+                "D",
+                "V",
+                "N"
+              ],
+              "goalsFor": 1.2,
+              "goalsAgainst": 2.4
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.1,
+              "goalsAgainst": 1.37,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.28,
+              "goalsAgainst": 1.83,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-13-Cagliari_Calcio-Venezia_FC",
+          "home": "Cagliari Calcio",
+          "away": "Venezia FC",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "probs": {
+            "home": 0.5966493388663802,
+            "draw": 0.251558551069547,
+            "away": 0.1517921100640718,
+            "over25": 0.4784217165826964,
+            "btts": 0.4703374952769492
+          },
+          "expectedGoals": {
+            "homeGoals": 1.7874528275033352,
+            "awayGoals": 0.8000288371079346,
+            "totalGoals": 2.58748166461127,
+            "homeShots": 11.662113641828116,
+            "awayShots": 11.168437474014343,
+            "homeShotsOnTarget": 3.9651186382215595,
+            "awayShotsOnTarget": 3.797268741164877,
+            "homeCorners": 4.694362260950579,
+            "awayCorners": 4.513354669242201,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 30,
+          "teamStats": {
+            "home": {
+              "played": 5,
+              "last5": [
+                "V",
+                "D",
+                "V",
+                "V",
+                "V"
+              ],
+              "goalsFor": 1,
+              "goalsAgainst": 0.4
+            },
+            "away": {
+              "played": 5,
+              "last5": [
+                "D",
+                "D",
+                "D",
+                "D",
+                "D"
+              ],
+              "goalsFor": 0.8,
+              "goalsAgainst": 2.6
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.19,
+              "goalsAgainst": 0.92,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.1,
+              "goalsAgainst": 1.92,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
+          "fixtureId": "of-2026-12-13-FC_Internazionale_Milano-Torino_FC",
+          "home": "FC Internazionale Milano",
+          "away": "Torino FC",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "probs": {
+            "home": 0.5959682954218871,
+            "draw": 0.2136762702285687,
+            "away": 0.19035543434954447,
+            "over25": 0.6830285265640137,
+            "btts": 0.6483758448762542
+          },
+          "expectedGoals": {
+            "homeGoals": 2.274931041704419,
+            "awayGoals": 1.2461647758016272,
+            "totalGoals": 3.5210958175060463,
+            "homeShots": 15.938485528062692,
+            "awayShots": 11.662113641828116,
+            "homeShotsOnTarget": 5.419085079541316,
+            "awayShotsOnTarget": 3.9651186382215595,
+            "homeCorners": 6.236095644623235,
+            "awayCorners": 4.694362260950579,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 28,
+          "teamStats": {
+            "home": {
+              "played": 5,
+              "last5": [
+                "V",
+                "V",
+                "V",
+                "V",
+                "N"
+              ],
+              "goalsFor": 3,
+              "goalsAgainst": 1.6
             },
             "away": {
               "played": 5,
@@ -1482,8 +1908,8 @@
           },
           "inputStats": {
             "home": {
-              "goalsFor": 1.01,
-              "goalsAgainst": 1.65,
+              "goalsFor": 2.1,
+              "goalsAgainst": 1.46,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -1500,21 +1926,21 @@
           }
         },
         {
-          "fixtureId": "of-2026-12-06-Juventus_FC-Udinese_Calcio",
+          "fixtureId": "of-2026-12-13-Juventus_FC-AC_Monza",
           "home": "Juventus FC",
-          "away": "Udinese Calcio",
-          "kickoffISO": "2026-12-06T00:00:00",
+          "away": "AC Monza",
+          "kickoffISO": "2026-12-13T00:00:00",
           "probs": {
-            "home": 0.5443550076996208,
-            "draw": 0.2413779960668968,
-            "away": 0.21426699623348244,
-            "over25": 0.6027564467639563,
-            "btts": 0.6021427641302135
+            "home": 0.562568588224507,
+            "draw": 0.23379514050512287,
+            "away": 0.20363627127037043,
+            "over25": 0.6201971717258684,
+            "btts": 0.6094467467658723
           },
           "expectedGoals": {
-            "homeGoals": 1.9498392061133971,
+            "homeGoals": 2.0321619183041983,
             "awayGoals": 1.1683392442074285,
-            "totalGoals": 3.1181784503208254,
+            "totalGoals": 3.200501162511627,
             "homeShots": 13.050300471069983,
             "awayShots": 13.050300471069983,
             "homeShotsOnTarget": 4.4371021601637946,
@@ -1541,14 +1967,14 @@
             "away": {
               "played": 5,
               "last5": [
+                "D",
+                "D",
                 "N",
-                "V",
                 "D",
-                "D",
-                "D"
+                "V"
               ],
               "goalsFor": 1.6,
-              "goalsAgainst": 2.2
+              "goalsAgainst": 2.4
             }
           },
           "inputStats": {
@@ -1562,7 +1988,7 @@
             },
             "away": {
               "goalsFor": 1.46,
-              "goalsAgainst": 1.74,
+              "goalsAgainst": 1.83,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -1571,27 +1997,27 @@
           }
         },
         {
-          "fixtureId": "of-2026-12-06-Frosinone_Calcio-FC_Internazionale_Milano",
-          "home": "Frosinone Calcio",
-          "away": "FC Internazionale Milano",
-          "kickoffISO": "2026-12-06T00:00:00",
+          "fixtureId": "of-2026-12-13-Atalanta_BC-Genoa_CFC",
+          "home": "Atalanta BC",
+          "away": "Genoa CFC",
+          "kickoffISO": "2026-12-13T00:00:00",
           "probs": {
-            "home": 0.41723343315475503,
-            "draw": 0.24888385687800682,
-            "away": 0.33388270996723846,
-            "over25": 0.6500241361222291,
-            "btts": 0.6690225158334887
+            "home": 0.4866905114387014,
+            "draw": 0.27807977384653526,
+            "away": 0.2352297147147635,
+            "over25": 0.4847164257870195,
+            "btts": 0.5246575840449981
           },
           "expectedGoals": {
-            "homeGoals": 1.7734559575520115,
-            "awayGoals": 1.5740533381507567,
-            "totalGoals": 3.347509295702768,
-            "homeShots": 13.486798666730357,
-            "awayShots": 15.938485528062692,
-            "homeShotsOnTarget": 4.585511546688322,
-            "awayShotsOnTarget": 5.419085079541316,
-            "homeCorners": 5.357583756107197,
-            "awayCorners": 6.236095644623235,
+            "homeGoals": 1.5785720752445869,
+            "awayGoals": 1.0339797009115572,
+            "totalGoals": 2.612551776156144,
+            "homeShots": 11.662113641828116,
+            "awayShots": 10.656220439028296,
+            "homeShotsOnTarget": 3.9651186382215595,
+            "awayShotsOnTarget": 3.623114949269621,
+            "homeCorners": 4.694362260950579,
+            "awayCorners": 4.324777879117459,
             "homeFouls": 11.5,
             "awayFouls": 11.5
           },
@@ -1600,40 +2026,40 @@
             "home": {
               "played": 5,
               "last5": [
+                "V",
+                "V",
                 "D",
-                "V",
-                "V",
-                "N",
-                "V"
+                "D",
+                "D"
               ],
-              "goalsFor": 1.8,
-              "goalsAgainst": 0.8
+              "goalsFor": 1,
+              "goalsAgainst": 1.4
             },
             "away": {
               "played": 5,
               "last5": [
-                "V",
-                "V",
-                "V",
-                "V",
-                "N"
+                "D",
+                "D",
+                "D",
+                "N",
+                "D"
               ],
-              "goalsFor": 3,
-              "goalsAgainst": 1.6
+              "goalsFor": 0.6,
+              "goalsAgainst": 2
             }
           },
           "inputStats": {
             "home": {
-              "goalsFor": 1.55,
-              "goalsAgainst": 1.1,
+              "goalsFor": 1.19,
+              "goalsAgainst": 1.37,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
               "corners": ""
             },
             "away": {
-              "goalsFor": 2.1,
-              "goalsAgainst": 1.46,
+              "goalsFor": 1.01,
+              "goalsAgainst": 1.65,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -1642,26 +2068,26 @@
           }
         },
         {
-          "fixtureId": "of-2026-12-06-Bologna_FC_1909-AS_Roma",
-          "home": "Bologna FC 1909",
+          "fixtureId": "of-2026-12-13-SS_Lazio-AS_Roma",
+          "home": "SS Lazio",
           "away": "AS Roma",
-          "kickoffISO": "2026-12-06T00:00:00",
+          "kickoffISO": "2026-12-13T00:00:00",
           "probs": {
-            "home": 0.1882324431757299,
-            "draw": 0.26258034616613457,
-            "away": 0.5491872106581355,
-            "over25": 0.492102671014346,
-            "btts": 0.5070301208911567
+            "home": 0.31808125041139335,
+            "draw": 0.2862103278375304,
+            "away": 0.3957084217510764,
+            "over25": 0.49753748448247614,
+            "btts": 0.5534755214763902
           },
           "expectedGoals": {
-            "homeGoals": 0.9227119099497701,
-            "awayGoals": 1.719454006437675,
-            "totalGoals": 2.6421659163874454,
-            "homeShots": 10.656220439028296,
+            "homeGoals": 1.2482223126587788,
+            "awayGoals": 1.415865223658415,
+            "totalGoals": 2.6640875363171936,
+            "homeShots": 13.050300471069983,
             "awayShots": 15.559092829421834,
-            "homeShotsOnTarget": 3.623114949269621,
+            "homeShotsOnTarget": 4.4371021601637946,
             "awayShotsOnTarget": 5.290091562003424,
-            "homeCorners": 4.324777879117459,
+            "homeCorners": 5.19971509191004,
             "awayCorners": 6.101001739241042,
             "homeFouls": 11.5,
             "awayFouls": 11.5
@@ -1671,14 +2097,14 @@
             "home": {
               "played": 5,
               "last5": [
-                "D",
-                "D",
+                "V",
+                "V",
+                "V",
                 "N",
-                "D",
-                "N"
+                "V"
               ],
-              "goalsFor": 0.6,
-              "goalsAgainst": 1.2
+              "goalsFor": 1.6,
+              "goalsAgainst": 0.6
             },
             "away": {
               "played": 5,
@@ -1695,8 +2121,8 @@
           },
           "inputStats": {
             "home": {
-              "goalsFor": 1.01,
-              "goalsAgainst": 1.28,
+              "goalsFor": 1.46,
+              "goalsAgainst": 1.01,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -1705,432 +2131,6 @@
             "away": {
               "goalsFor": 2.01,
               "goalsAgainst": 1.01,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-06-ACF_Fiorentina-Cagliari_Calcio",
-          "home": "ACF Fiorentina",
-          "away": "Cagliari Calcio",
-          "kickoffISO": "2026-12-06T00:00:00",
-          "probs": {
-            "home": 0.2485745679037599,
-            "draw": 0.28619909877187794,
-            "away": 0.46522633332436253,
-            "over25": 0.4658303016411427,
-            "btts": 0.5152299128801862
-          },
-          "expectedGoals": {
-            "homeGoals": 1.0379997928839788,
-            "awayGoals": 1.4997401668034998,
-            "totalGoals": 2.5377399596874786,
-            "homeShots": 12.139251903946183,
-            "awayShots": 11.662113641828116,
-            "homeShotsOnTarget": 4.127345647341703,
-            "awayShotsOnTarget": 3.9651186382215595,
-            "homeCorners": 4.868644955601477,
-            "awayCorners": 4.694362260950579,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 29,
-          "teamStats": {
-            "home": {
-              "played": 5,
-              "last5": [
-                "D",
-                "D",
-                "D",
-                "V",
-                "N"
-              ],
-              "goalsFor": 1.2,
-              "goalsAgainst": 2.4
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "V",
-                "D",
-                "V",
-                "V",
-                "V"
-              ],
-              "goalsFor": 1,
-              "goalsAgainst": 0.4
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.28,
-              "goalsAgainst": 1.83,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.19,
-              "goalsAgainst": 0.92,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-06-SS_Lazio-Atalanta_BC",
-          "home": "SS Lazio",
-          "away": "Atalanta BC",
-          "kickoffISO": "2026-12-06T00:00:00",
-          "probs": {
-            "home": 0.5205144991578741,
-            "draw": 0.2760466843576752,
-            "away": 0.20343881648445047,
-            "over25": 0.4623065518500009,
-            "btts": 0.49376936911540686
-          },
-          "expectedGoals": {
-            "homeGoals": 1.6027259921232562,
-            "awayGoals": 0.921190935886095,
-            "totalGoals": 2.523916928009351,
-            "homeShots": 13.050300471069983,
-            "awayShots": 11.662113641828116,
-            "homeShotsOnTarget": 4.4371021601637946,
-            "awayShotsOnTarget": 3.9651186382215595,
-            "homeCorners": 5.19971509191004,
-            "awayCorners": 4.694362260950579,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 29,
-          "teamStats": {
-            "home": {
-              "played": 5,
-              "last5": [
-                "V",
-                "V",
-                "V",
-                "N",
-                "V"
-              ],
-              "goalsFor": 1.6,
-              "goalsAgainst": 0.6
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "V",
-                "V",
-                "D",
-                "D",
-                "D"
-              ],
-              "goalsFor": 1,
-              "goalsAgainst": 1.4
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.46,
-              "goalsAgainst": 1.01,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.19,
-              "goalsAgainst": 1.37,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-06-AC_Milan-Parma_Calcio_1913",
-          "home": "AC Milan",
-          "away": "Parma Calcio 1913",
-          "kickoffISO": "2026-12-06T00:00:00",
-          "probs": {
-            "home": 0.5608868003370034,
-            "draw": 0.2566658334958381,
-            "away": 0.18244736616715806,
-            "over25": 0.5059154551651085,
-            "btts": 0.5134438458918589
-          },
-          "expectedGoals": {
-            "homeGoals": 1.771849264516164,
-            "awayGoals": 0.926278587815889,
-            "totalGoals": 2.6981278523320533,
-            "homeShots": 13.958624023332325,
-            "awayShots": 11.168437474014343,
-            "homeShotsOnTarget": 4.745932167932991,
-            "awayShotsOnTarget": 3.797268741164877,
-            "homeCorners": 5.527707983925666,
-            "awayCorners": 4.513354669242201,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 30,
-          "teamStats": {
-            "home": {
-              "played": 5,
-              "last5": [
-                "V",
-                "V",
-                "N",
-                "N",
-                "V"
-              ],
-              "goalsFor": 2,
-              "goalsAgainst": 0.8
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "D",
-                "D",
-                "N",
-                "D",
-                "V"
-              ],
-              "goalsFor": 0.8,
-              "goalsAgainst": 1.4
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.65,
-              "goalsAgainst": 1.1,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.1,
-              "goalsAgainst": 1.37,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-06-Venezia_FC-US_Sassuolo_Calcio",
-          "home": "Venezia FC",
-          "away": "US Sassuolo Calcio",
-          "kickoffISO": "2026-12-06T00:00:00",
-          "probs": {
-            "home": 0.26894172685553,
-            "draw": 0.24179356057345772,
-            "away": 0.489264712571012,
-            "over25": 0.6492328564712047,
-            "btts": 0.6567115552653294
-          },
-          "expectedGoals": {
-            "homeGoals": 1.4060250805230186,
-            "awayGoals": 1.937477292598688,
-            "totalGoals": 3.343502373121707,
-            "homeShots": 11.168437474014343,
-            "awayShots": 13.486798666730357,
-            "homeShotsOnTarget": 3.797268741164877,
-            "awayShotsOnTarget": 4.585511546688322,
-            "homeCorners": 4.513354669242201,
-            "awayCorners": 5.357583756107197,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 28,
-          "teamStats": {
-            "home": {
-              "played": 5,
-              "last5": [
-                "D",
-                "D",
-                "D",
-                "D",
-                "D"
-              ],
-              "goalsFor": 0.8,
-              "goalsAgainst": 2.6
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "D",
-                "V",
-                "N",
-                "V",
-                "D"
-              ],
-              "goalsFor": 1.8,
-              "goalsAgainst": 1.8
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.1,
-              "goalsAgainst": 1.92,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.55,
-              "goalsAgainst": 1.55,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-06-AC_Monza-Como_1907",
-          "home": "AC Monza",
-          "away": "Como 1907",
-          "kickoffISO": "2026-12-06T00:00:00",
-          "probs": {
-            "home": 0.30549724671630485,
-            "draw": 0.24505802558507744,
-            "away": 0.44944472769861704,
-            "over25": 0.6561026191047004,
-            "btts": 0.6698132892158543
-          },
-          "expectedGoals": {
-            "homeGoals": 1.5158652254205196,
-            "awayGoals": 1.8626853861289645,
-            "totalGoals": 3.378550611549484,
-            "homeShots": 13.050300471069983,
-            "awayShots": 13.486798666730357,
-            "homeShotsOnTarget": 4.4371021601637946,
-            "awayShotsOnTarget": 4.585511546688322,
-            "homeCorners": 5.19971509191004,
-            "awayCorners": 5.357583756107197,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 28,
-          "teamStats": {
-            "home": {
-              "played": 5,
-              "last5": [
-                "D",
-                "D",
-                "N",
-                "D",
-                "V"
-              ],
-              "goalsFor": 1.6,
-              "goalsAgainst": 2.4
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "N",
-                "V",
-                "V",
-                "V",
-                "D"
-              ],
-              "goalsFor": 1.8,
-              "goalsAgainst": 1.2
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.46,
-              "goalsAgainst": 1.83,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.55,
-              "goalsAgainst": 1.28,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "of-2026-12-06-SSC_Napoli-US_Lecce",
-          "home": "SSC Napoli",
-          "away": "US Lecce",
-          "kickoffISO": "2026-12-06T00:00:00",
-          "probs": {
-            "home": 0.5145465190428153,
-            "draw": 0.25805875268591205,
-            "away": 0.22739472827127197,
-            "over25": 0.5518485257602161,
-            "btts": 0.5709372293476083
-          },
-          "expectedGoals": {
-            "homeGoals": 1.771849264516164,
-            "awayGoals": 1.1187120207039938,
-            "totalGoals": 2.8905612852201577,
-            "homeShots": 12.601514754874552,
-            "awayShots": 11.662113641828116,
-            "homeShotsOnTarget": 4.284515016657348,
-            "awayShotsOnTarget": 3.9651186382215595,
-            "homeCorners": 5.036900869619172,
-            "awayCorners": 4.694362260950579,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 29,
-          "teamStats": {
-            "home": {
-              "played": 5,
-              "last5": [
-                "V",
-                "D",
-                "D",
-                "V",
-                "N"
-              ],
-              "goalsFor": 1.4,
-              "goalsAgainst": 1.2
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "V",
-                "D",
-                "D",
-                "V",
-                "D"
-              ],
-              "goalsFor": 1,
-              "goalsAgainst": 2
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.37,
-              "goalsAgainst": 1.28,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.19,
-              "goalsAgainst": 1.65,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -3406,5 +3406,5 @@
     "fixtures": 48,
     "leagues": 5
   },
-  "durationMs": 360
+  "durationMs": 699
 }
