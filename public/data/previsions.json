@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T10:16:42.213Z",
+  "generatedAt": "2026-12-07T11:28:25.663Z",
   "season": "2026-27",
   "source": "openfootball",
   "leagues": {
@@ -3406,5 +3406,5 @@
     "fixtures": 48,
     "leagues": 5
   },
-  "durationMs": 699
+  "durationMs": 485
 }
