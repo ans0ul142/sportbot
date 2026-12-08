@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T11:29:36.479Z",
+  "generatedAt": "2026-12-08T13:07:54.868Z",
   "season": "2026-27",
   "source": "openfootball+thesportsdb+apisports",
   "leagues": {
@@ -10392,6 +10392,6 @@
       "fallback": true
     }
   ],
-  "combosGeneratedAt": "2026-12-08T11:29:36.479Z",
-  "durationMs": 4394
+  "combosGeneratedAt": "2026-12-08T13:07:54.868Z",
+  "durationMs": 2496
 }
