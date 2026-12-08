@@ -59,25 +59,31 @@ export default function CouponCard({
       <div className="px-4">
         {picks.map((pick, i) => {
           const m = matchById(pick.matchId)
-          const league = m ? leagueById(m.leagueId) : null
+          // Les combinés générés référencent des matchs réels absents de
+          // `src/data/matches.js` : on retombe sur les champs du pick.
+          const home = m?.home || pick.home || '—'
+          const away = m?.away || pick.away || '—'
+          const kickoff = m?.kickoff || pick.kickoff || '—'
+          const leagueName = (m && leagueById(m.leagueId)?.name) || pick.leagueName || '—'
+
           return (
-            <div key={i} className="relative">
+            <div key={`${pick.matchId}-${pick.market}-${i}`} className="relative">
               <div className="flex items-start gap-3 py-2.5">
                 <div className="w-9 pt-0.5 font-mono text-[0.6rem] leading-tight text-gray-500">
-                  {m?.kickoff}
+                  {kickoff}
                 </div>
 
                 <div className="min-w-0 flex-1">
                   <div className="mb-1 truncate font-mono text-[0.54rem] uppercase tracking-[0.1em] text-gray-600">
-                    {league?.name || '—'}
+                    {leagueName}
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <TeamCrest name={m?.home} size={14} />
-                    <span className="truncate text-[0.76rem] font-semibold text-white">{m?.home}</span>
+                    <TeamCrest name={home} size={14} />
+                    <span className="truncate text-[0.76rem] font-semibold text-white">{home}</span>
                   </div>
                   <div className="mt-0.5 flex items-center gap-1.5">
-                    <TeamCrest name={m?.away} size={14} />
-                    <span className="truncate text-[0.76rem] font-semibold text-white">{m?.away}</span>
+                    <TeamCrest name={away} size={14} />
+                    <span className="truncate text-[0.76rem] font-semibold text-white">{away}</span>
                   </div>
                   <div className="mt-1.5 text-[0.72rem] font-medium text-gray-300">
                     {locked ? <span className="blur-[3px] select-none">Victoire équipe</span> : pick.selection}

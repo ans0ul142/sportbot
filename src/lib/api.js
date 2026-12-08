@@ -1,20 +1,20 @@
 /**
  * ============================================================================
- *  COUCHE RÉSEAU — connexion du site aux données réelles
+ *  COUCHE RÉSEAU — connexion du site aux données réelles (5 sports)
  * ============================================================================
- *  Deux fournisseurs publics, sans clé privée, avec bascule automatique :
+ *  Trois fournisseurs, avec bascule automatique :
  *
- *    1. TheSportsDB  → calendriers + écussons + stades (quota serré : 30 req/min)
- *    2. OpenFootball → saisons complètes en JSON statique sur GitHub (illimité,
- *                      mais sans écussons)
+ *    1. API-Sports  → basketball / volleyball / hockey (clé serveur optionnelle
+ *                     APISPORTS_KEY ; jamais exposée au navigateur)
+ *    2. TheSportsDB → football, basketball, hockey, tennis (sans clé)
+ *    3. OpenFootball → saisons football complètes en JSON statique (GitHub)
  *
- *  Si les deux échouent (hors ligne), le composant bascule sur les données de
- *  démonstration : l'application reste utilisable dans tous les cas.
- *
- *  Ajouter un fournisseur payant (API-Football, SportMonks…) = écrire une
- *  fonction `fetchFromX` et l'insérer dans la chaîne de `fetchLeagueFixtures`.
+ *  Chaîne de repli : API-Sports → TheSportsDB → OpenFootball → cache → démo.
+ *  Dans le navigateur, `process` n'existe pas : API-Sports est simplement
+ *  ignoré et la chaîne continue sur les fournisseurs publics.
  * ============================================================================
  */
+import { SPORT_IDS } from '../data/sports.js'
 
 const CACHE_PREFIX = 'sportbot:api:v1:'
 const META_KEY = 'sportbot:api:meta'
@@ -24,33 +24,110 @@ const TIMEOUT_MS = 9000
 const SPORTSDB_BASE = 'https://www.thesportsdb.com/api/v1/json/123'
 const OPENFOOTBALL_BASE = 'https://raw.githubusercontent.com/openfootball/football.json/master'
 
-/** Ligues couvertes par TheSportsDB (identifiants de la ligue chez eux). */
-export const LEAGUE_SOURCES = {
-  epl: { thesportsdb: '4328', openfootball: 'en.1' },
-  liga: { thesportsdb: '4335', openfootball: 'es.1' },
-  seriea: { thesportsdb: '4332', openfootball: 'it.1' },
-  bundesliga: { thesportsdb: '4331', openfootball: 'de.1' },
-  ligue1: { thesportsdb: '4334', openfootball: 'fr.1' },
-  ucl: { thesportsdb: '4480' },
-  mls: { thesportsdb: '4346' },
-  brasileirao: { thesportsdb: '4351' },
-  eredivisie: { thesportsdb: '4337' },
-  ligamx: { thesportsdb: '4350' },
-  primeira: { thesportsdb: '4344' },
+/** API-Sports : une base par sport (la clé est fournie côté serveur). */
+export const APISPORTS_BASES = {
+  basketball: 'https://v1.basketball.api-sports.io',
+  volleyball: 'https://v1.volleyball.api-sports.io',
+  hockey: 'https://v1.hockey.api-sports.io',
 }
 
 /**
- * Sports pour lesquels les fournisseurs publics exposent un calendrier réel.
- * Les autres disciplines restent couvertes par les données de démonstration.
+ * Ligues couvertes, par fournisseur.
+ *   · thesportsdb : identifiant de la ligue chez TheSportsDB
+ *   · apisports   : identifiant de la ligue chez API-Sports (surchargeable par
+ *                   la variable APISPORTS_LEAGUE_<ID>)
+ *   · openfootball: fichier de saison (football uniquement)
  */
-export const LIVE_FIXTURE_SPORTS = ['football']
+export const LEAGUE_SOURCES = {
+  /* ---------------------------------------------------------------- Football */
+  epl: { sport: 'football', thesportsdb: '4328', openfootball: 'en.1' },
+  liga: { sport: 'football', thesportsdb: '4335', openfootball: 'es.1' },
+  seriea: { sport: 'football', thesportsdb: '4332', openfootball: 'it.1' },
+  bundesliga: { sport: 'football', thesportsdb: '4331', openfootball: 'de.1' },
+  ligue1: { sport: 'football', thesportsdb: '4334', openfootball: 'fr.1' },
+  ucl: { sport: 'football', thesportsdb: '4480' },
+  mls: { sport: 'football', thesportsdb: '4346' },
+  brasileirao: { sport: 'football', thesportsdb: '4351' },
+  eredivisie: { sport: 'football', thesportsdb: '4337' },
+  ligamx: { sport: 'football', thesportsdb: '4350' },
+  primeira: { sport: 'football', thesportsdb: '4344' },
+
+  /* -------------------------------------------------------------- Basketball */
+  nba: { sport: 'basketball', thesportsdb: '4387', apisports: 12 },
+  euroligue: { sport: 'basketball', thesportsdb: '4446', apisports: 120 },
+
+  /* ------------------------------------------------------------------ Hockey */
+  nhl: { sport: 'hockey', thesportsdb: '4380', apisports: 57 },
+  khl: { sport: 'hockey', thesportsdb: '4419', apisports: 58 },
+
+  /* ------------------------------------------------------------------ Tennis */
+  atp1000: { sport: 'tennis', thesportsdb: '4464' },
+  wta1000: { sport: 'tennis', thesportsdb: '4517' },
+
+  /* -------------------------------------------------------------- Volleyball
+   * TheSportsDB ne publie pas de calendrier volleyball fiable : ces ligues
+   * dépendent d'API-Sports (clé APISPORTS_KEY), sinon repli sur la démo. */
+  superlega: { sport: 'volleyball', apisports: 4 },
+  'ligue-a': { sport: 'volleyball', apisports: 5 },
+}
+
+/** Tous les sports disposent désormais d'un calendrier réel (ou d'un repli). */
+export const LIVE_FIXTURE_SPORTS = [...SPORT_IDS]
 export const supportsLiveFixtures = (sportId) => LIVE_FIXTURE_SPORTS.includes(sportId)
+
+/* -------------------------------------------------------- API-Sports (clé) */
+
+/**
+ * Lit APISPORTS_KEY depuis l'environnement serveur uniquement.
+ * `process` n'existe pas dans le navigateur : on renvoie null (mode public).
+ */
+export function resolveApiSportsKey(env) {
+  const source = env || (typeof process !== 'undefined' && process.env ? process.env : {})
+  const key = source?.APISPORTS_KEY
+  return typeof key === 'string' && key.trim() ? key.trim() : null
+}
+
+export const APISPORTS_KEY = resolveApiSportsKey()
+
+/** Année de début de saison (basket/hockey/volley : année civile). */
+export function seasonStartYear(date = new Date()) {
+  const year = date.getFullYear()
+  return date.getMonth() + 1 >= 7 ? year : year - 1
+}
+
+/**
+ * Identifiant API-Sports d'une ligue. Une variable
+ * `APISPORTS_LEAGUE_<LIGUE>` (ex. APISPORTS_LEAGUE_NBA=12) permet de corriger
+ * un identifiant sans toucher au code.
+ */
+export function apiSportsLeagueId(leagueId, source, env) {
+  const envSource = env || (typeof process !== 'undefined' && process.env ? process.env : {})
+  const key = `APISPORTS_LEAGUE_${String(leagueId).toUpperCase().replace(/[^A-Z0-9]/g, '_')}`
+  const override = Number(envSource?.[key])
+  if (Number.isFinite(override) && override > 0) return override
+  const fallback = Number(source?.apisports)
+  return Number.isFinite(fallback) && fallback > 0 ? fallback : null
+}
+
+/** URL de l'endpoint `games` (à venir ou résultats récents). */
+export function buildApiSportsGamesUrl({ sport, leagueId, season, next, last } = {}) {
+  const base = APISPORTS_BASES[sport]
+  const id = Number(leagueId)
+  if (!base || !Number.isFinite(id) || id <= 0) return null
+
+  const params = new URLSearchParams({
+    league: String(id),
+    season: String(season ?? seasonStartYear()),
+  })
+  if (next) params.set('next', String(next))
+  if (last) params.set('last', String(last))
+
+  return `${base}/games?${params.toString()}`
+}
 
 /** Saison en cours au format openfootball (« 2026-27 »). */
 export function currentSeason(date = new Date()) {
-  const year = date.getFullYear()
-  const month = date.getMonth() + 1
-  const start = month >= 7 ? year : year - 1
+  const start = seasonStartYear(date)
   return `${start}-${String((start + 1) % 100).padStart(2, '0')}`
 }
 
@@ -99,13 +176,13 @@ export function lastSync() {
 
 /* --------------------------------------------------------------- transport */
 
-async function fetchJson(url) {
+async function fetchJson(url, headers = {}) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
   try {
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { Accept: 'application/json' },
+      headers: { Accept: 'application/json', ...headers },
       cache: 'no-store',
     })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
@@ -205,6 +282,111 @@ export function normalizeOpenFootballMatch(match, leagueId, leagueName) {
   }
 }
 
+/** Statuts API-Sports considérés comme terminés. */
+const APISPORTS_FINISHED = new Set([
+  'FT',
+  'AET',
+  'PEN',
+  'FT_OT',
+  'FT_PEN',
+  'AOT',
+  'AP',
+  'Finished',
+  'Match Finished',
+  'After Over Time',
+  'After Penalties',
+  'After Penalty Shootout',
+])
+
+/** Statuts API-Sports considérés comme en cours. */
+const APISPORTS_LIVE = new Set([
+  '1H',
+  '2H',
+  'HT',
+  'ET',
+  'BT',
+  'P',
+  'LIVE',
+  'Q1',
+  'Q2',
+  'Q3',
+  'Q4',
+  'OT',
+  'INT',
+  'S1',
+  'S2',
+  'S3',
+  'S4',
+  'S5',
+  'P1',
+  'P2',
+  'P3',
+])
+
+/** API-Sports → format interne. Fonction pure (testable sans réseau). */
+export function normalizeApiSportsGame(game, { leagueId, sport } = {}) {
+  const home = game?.teams?.home?.name
+  const away = game?.teams?.away?.name
+  if (!home || !away) return null
+
+  const rawDate = game?.date || game?.timestamp || null
+  const date = rawDate ? new Date(rawDate) : null
+  const valid = Boolean(date) && !Number.isNaN(date.getTime())
+
+  const total = (side) => {
+    const raw = side?.total ?? side?.points ?? side?.sets
+    if (raw === null || raw === undefined || raw === '') return null
+    const value = Number(raw)
+    return Number.isFinite(value) ? value : null
+  }
+
+  const homeScore = total(game?.scores?.home)
+  const awayScore = total(game?.scores?.away)
+  const rawStatus = String(game?.status?.short || game?.status?.long || '')
+
+  let status = 'upcoming'
+  if (APISPORTS_FINISHED.has(rawStatus) || /finished|after (over time|penalties|extra time)/i.test(rawStatus)) {
+    status = 'finished'
+  } else if (
+    APISPORTS_LIVE.has(rawStatus) ||
+    /^(q|p|s)\d/i.test(rawStatus) ||
+    /live|quarter|period|set\s*\d/i.test(rawStatus)
+  ) {
+    status = 'live'
+  }
+
+  // Filet de sécurité : un score connu sur une date passée vaut match terminé.
+  if (status === 'upcoming' && homeScore !== null && awayScore !== null && valid && date.getTime() < Date.now()) {
+    status = 'finished'
+  }
+
+  return {
+    id: game?.id ? `apisports-${game.id}` : `apisports-${home}-${rawDate || 'date'}`.replace(/\s+/g, '_'),
+    source: 'apisports',
+    sport: sport || null,
+    leagueId,
+    leagueName: game?.league?.name || '',
+    leagueBadge: null,
+    home,
+    away,
+    homeBadge: game?.teams?.home?.logo || null,
+    awayBadge: game?.teams?.away?.logo || null,
+    kickoffISO: valid ? date.toISOString() : null,
+    kickoff: valid
+      ? date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+      : '—',
+    dayLabel: valid
+      ? date.toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: 'short' })
+      : '—',
+    venue: game?.venue?.name || null,
+    round: game?.league?.round || null,
+    status,
+    score: homeScore !== null && awayScore !== null ? { home: homeScore, away: awayScore } : null,
+    minute: null,
+    odds: null,
+  }
+}
+
 /** Garde les matchs à venir les plus proches (et ceux qui viennent de commencer). */
 export function selectRelevantFixtures(matches, limit = 12) {
   const now = Date.now()
@@ -277,6 +459,45 @@ async function fetchFromOpenFootball(leagueId, file, limit) {
   return { matches: [], season: currentSeason() }
 }
 
+async function fetchFromApiSports(leagueId, source, { limit = 12, mode = 'fixtures' } = {}) {
+  const key = resolveApiSportsKey()
+  if (!key) return []
+
+  const apisportsId = apiSportsLeagueId(leagueId, source)
+  if (!apisportsId) return []
+
+  const url = buildApiSportsGamesUrl({
+    sport: source.sport,
+    leagueId: apisportsId,
+    season: seasonStartYear(),
+    next: mode === 'fixtures' ? Math.max(limit, 1) : undefined,
+    last: mode === 'results' ? Math.max(limit, 1) : undefined,
+  })
+  if (!url) return []
+
+  const data = await fetchJson(url, { 'x-apisports-key': key })
+  const list = Array.isArray(data?.response) ? data.response : []
+
+  // API-Sports renvoie souvent `errors: {}` ; on ne lève que s'il y a un message.
+  if (!list.length && data?.errors && !Array.isArray(data.errors)) {
+    const message = Object.values(data.errors).filter(Boolean).join(' ')
+    if (message) throw new Error(message)
+  }
+
+  const normalized = list
+    .map((game) => normalizeApiSportsGame(game, { leagueId, sport: source.sport }))
+    .filter(Boolean)
+
+  if (mode === 'results') {
+    return normalized
+      .filter((match) => match.score)
+      .sort((a, b) => new Date(b.kickoffISO || 0) - new Date(a.kickoffISO || 0))
+      .slice(0, limit)
+  }
+
+  return selectRelevantFixtures(normalized, limit)
+}
+
 /* ---------------------------------------------------------------- requêtes */
 
 /**
@@ -309,6 +530,25 @@ export async function fetchLeagueFixtures(leagueId, { force = false, limit = 12 
 
   const attempts = []
 
+  // 1. API-Sports (basket / volley / hockey) — uniquement si la clé serveur existe.
+  if (source.apisports) {
+    if (!resolveApiSportsKey()) {
+      attempts.push('API-Sports : clé APISPORTS_KEY absente')
+    } else {
+      try {
+        const matches = await fetchFromApiSports(leagueId, source, { limit, mode: 'fixtures' })
+        if (matches.length) {
+          writeCache(cacheKey, { matches, source: 'apisports' }, 'apisports')
+          return { matches, source: 'apisports', cached: false, fetchedAt: Date.now(), error: null }
+        }
+        attempts.push('API-Sports : aucun match à venir')
+      } catch (error) {
+        attempts.push(`API-Sports : ${error.message}`)
+      }
+    }
+  }
+
+  // 2. TheSportsDB (football, basket, hockey, tennis)
   if (source.thesportsdb) {
     try {
       const matches = await fetchFromSportsDb(leagueId, source.thesportsdb, limit)
@@ -345,7 +585,7 @@ export async function fetchLeagueFixtures(leagueId, { force = false, limit = 12 
     }
   }
 
-  return { matches: [], source: 'offline', cached: false, error: attempts.join(' · ') }
+  return { matches: [], source: 'offline', cached: false, error: attempts.join(' · ') || 'Aucun fournisseur disponible pour cette ligue.' }
 }
 
 /** Résultats récents (matchs terminés avec score). */
@@ -355,25 +595,74 @@ export async function fetchLeagueResults(leagueId, { force = false, limit = 10 }
 
   const cacheKey = `results:${leagueId}`
   const cached = readCache(cacheKey)
-  if (!force && cached && Date.now() - cached.at < TTL_MS) {
-    return { matches: cached.payload, source: 'thesportsdb', cached: true, fetchedAt: cached.at, error: null }
+  const cachedMatches = Array.isArray(cached?.payload) ? cached.payload : cached?.payload?.matches
+  const cachedSource = (Array.isArray(cached?.payload) ? null : cached?.payload?.source) || 'thesportsdb'
+
+  if (!force && cached && Array.isArray(cachedMatches) && Date.now() - cached.at < TTL_MS) {
+    return {
+      matches: cachedMatches,
+      source: cachedSource,
+      cached: true,
+      fetchedAt: cached.at,
+      error: null,
+    }
   }
 
-  try {
-    const data = await fetchJson(`${SPORTSDB_BASE}/eventspastleague.php?id=${source.thesportsdb}`)
-    const events = Array.isArray(data?.events) ? data.events : []
-    const matches = events
-      .map((e) => normalizeSportsDbEvent(e, leagueId))
-      .filter((m) => m && m.score)
-      .sort((a, b) => new Date(b.kickoffISO || 0) - new Date(a.kickoffISO || 0))
-      .slice(0, limit)
-    writeCache(cacheKey, matches, 'thesportsdb')
-    return { matches, source: 'thesportsdb', cached: false, fetchedAt: Date.now(), error: null }
-  } catch (error) {
-    if (cached) {
-      return { matches: cached.payload, source: 'thesportsdb', cached: true, fetchedAt: cached.at, error: error.message }
+  const attempts = []
+
+  // 1. API-Sports (basket / volley / hockey)
+  if (source.apisports) {
+    if (!resolveApiSportsKey()) {
+      attempts.push('API-Sports : clé APISPORTS_KEY absente')
+    } else {
+      try {
+        const matches = await fetchFromApiSports(leagueId, source, { limit, mode: 'results' })
+        if (matches.length) {
+          writeCache(cacheKey, { matches, source: 'apisports' }, 'apisports')
+          return { matches, source: 'apisports', cached: false, fetchedAt: Date.now(), error: null }
+        }
+        attempts.push('API-Sports : aucun résultat')
+      } catch (error) {
+        attempts.push(`API-Sports : ${error.message}`)
+      }
     }
-    return { matches: [], source: 'offline', error: error.message }
+  }
+
+  // 2. TheSportsDB
+  if (source.thesportsdb) {
+    try {
+      const data = await fetchJson(`${SPORTSDB_BASE}/eventspastleague.php?id=${source.thesportsdb}`)
+      const events = Array.isArray(data?.events) ? data.events : []
+      const matches = events
+        .map((event) => normalizeSportsDbEvent(event, leagueId))
+        .filter((match) => match && match.score)
+        .sort((a, b) => new Date(b.kickoffISO || 0) - new Date(a.kickoffISO || 0))
+        .slice(0, limit)
+
+      if (matches.length) {
+        writeCache(cacheKey, { matches, source: 'thesportsdb' }, 'thesportsdb')
+        return { matches, source: 'thesportsdb', cached: false, fetchedAt: Date.now(), error: null }
+      }
+      attempts.push('TheSportsDB : aucun résultat')
+    } catch (error) {
+      attempts.push(`TheSportsDB : ${error.message}`)
+    }
+  }
+
+  if (Array.isArray(cachedMatches)) {
+    return {
+      matches: cachedMatches,
+      source: cachedSource,
+      cached: true,
+      fetchedAt: cached.at,
+      error: `Réseau indisponible — ${attempts.join(' · ')}`,
+    }
+  }
+
+  return {
+    matches: [],
+    source: 'offline',
+    error: attempts.join(' · ') || 'Aucun fournisseur disponible pour cette ligue.',
   }
 }
 
@@ -392,6 +681,35 @@ export async function testConnection() {
     })
   } catch (error) {
     checks.push({ provider: 'TheSportsDB', ok: false, latency: Date.now() - sportsdbStart, detail: error.message })
+  }
+
+  const apiKey = resolveApiSportsKey()
+  if (apiKey) {
+    const apiStart = Date.now()
+    try {
+      const data = await fetchJson(
+        buildApiSportsGamesUrl({
+          sport: 'basketball',
+          leagueId: 12,
+          season: seasonStartYear(),
+          next: 1,
+        }),
+        { 'x-apisports-key': apiKey },
+      )
+      checks.push({
+        provider: 'API-Sports',
+        ok: true,
+        latency: Date.now() - apiStart,
+        detail: `${data?.results ?? 0} résultat(s)`,
+      })
+    } catch (error) {
+      checks.push({
+        provider: 'API-Sports',
+        ok: false,
+        latency: Date.now() - apiStart,
+        detail: error.message,
+      })
+    }
   }
 
   const ofStart = Date.now()

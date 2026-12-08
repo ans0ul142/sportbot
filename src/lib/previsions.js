@@ -20,7 +20,8 @@ export async function loadPrevisions({ force = false } = {}) {
     const res = await fetch(PREVISIONS_URL, { cache: 'no-cache' })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const data = await res.json()
-    if (!data?.leagues) throw new Error('format inattendu')
+    // Nouveau format (`bySport`) ou ancien (`leagues`).
+    if (!data?.leagues && !data?.bySport) throw new Error('format inattendu')
     memory = data
     memoryAt = Date.now()
     return data
@@ -29,10 +30,97 @@ export async function loadPrevisions({ force = false } = {}) {
   }
 }
 
-/** Prévisions d'une ligue, ou tableau vide. */
-export function leaguePredictions(previsions, leagueId) {
-  const league = previsions?.leagues?.[leagueId]
-  return Array.isArray(league?.fixtures) ? league.fixtures : []
+const SPORT_IDS = ['football', 'basketball', 'volleyball', 'tennis', 'hockey']
+
+/**
+ * Prévisions d'une ligue.
+ * Compatible avec l'ancien format (`leagues`) et le nouveau (`bySport`).
+ *
+ * @param {object} previsions
+ * @param {string} leagueId
+ * @param {string} [sportId] — évite toute ambiguïté si un id de ligue existe
+ *                             dans plusieurs sports.
+ */
+export function leaguePredictions(previsions, leagueId, sportId) {
+  if (!previsions) return []
+
+  if (sportId) {
+    const fixtures = previsions?.bySport?.[sportId]?.leagues?.[leagueId]?.fixtures
+    if (Array.isArray(fixtures)) return fixtures
+  }
+
+  const legacy = previsions?.leagues?.[leagueId]
+  if (Array.isArray(legacy?.fixtures)) return legacy.fixtures
+
+  for (const block of Object.values(previsions?.bySport || {})) {
+    const fixtures = block?.leagues?.[leagueId]?.fixtures
+    if (Array.isArray(fixtures)) return fixtures
+  }
+
+  return []
+}
+
+/** Toutes les prévisions d'un sport, toutes ligues confondues. */
+export function fixturesForSport(previsions, sportId) {
+  if (!previsions) return []
+
+  const block = previsions?.bySport?.[sportId]
+  if (block?.leagues) {
+    return Object.values(block.leagues).flatMap((entry) =>
+      Array.isArray(entry?.fixtures) ? entry.fixtures : [],
+    )
+  }
+
+  // Ancien format : seul le football est présent.
+  if (sportId === 'football' && previsions?.leagues) {
+    return Object.values(previsions.leagues).flatMap((entry) =>
+      Array.isArray(entry?.fixtures) ? entry.fixtures : [],
+    )
+  }
+
+  return []
+}
+
+/** Sports effectivement couverts par le fichier de prévisions. */
+export function sportsInPrevisions(previsions) {
+  return SPORT_IDS.filter((sportId) => fixturesForSport(previsions, sportId).length > 0)
+}
+
+/** Nombre de ligues renseignées pour un sport. */
+export function leagueCountForSport(previsions, sportId) {
+  const block = previsions?.bySport?.[sportId]
+  if (block?.leagues) return Object.keys(block.leagues).length
+  if (sportId === 'football' && previsions?.leagues) return Object.keys(previsions.leagues).length
+  return 0
+}
+
+/* ------------------------------------------------------- combinés du jour */
+
+/**
+ * Les 65 combinés générés la nuit précédente, ou `null` si le fichier ne les
+ * contient pas encore (ancienne version) → l'appelant garde le repli statique.
+ */
+export function combosFromPrevisions(previsions) {
+  return Array.isArray(previsions?.combos) && previsions.combos.length > 0
+    ? previsions.combos
+    : null
+}
+
+/** Un combiné précis du fichier de prévisions. */
+export function comboFromPrevisions(previsions, comboId) {
+  return combosFromPrevisions(previsions)?.find((combo) => combo.id === comboId) || null
+}
+
+/** Les 13 combinés d'un sport dans le fichier du jour. */
+export function dailyCombosForSport(previsions, sportId) {
+  const combos = combosFromPrevisions(previsions)
+  if (!combos) return []
+  return combos.filter((combo) => combo.sport === sportId)
+}
+
+/** Date de génération des combinés (à défaut, celle du fichier). */
+export function combosGeneratedAt(previsions) {
+  return previsions?.combosGeneratedAt || previsions?.generatedAt || null
 }
 
 /** Ancienneté en heures. */

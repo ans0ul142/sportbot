@@ -1,7 +1,9 @@
 name: Mise à jour des prévisions
 
 # Régénère public/data/previsions.json chaque nuit à 02:10 UTC
-# (les combinés Pronobot sont eux-mêmes annoncés à 02:00 UTC).
+# (les combinés Sportbot sont annoncés à 02:00 UTC).
+# 5 sports : football (OpenFootball), basket / volley / hockey (API-Sports si
+# APISPORTS_KEY, sinon TheSportsDB), tennis (TheSportsDB).
 on:
   schedule:
     - cron: '10 2 * * *'
@@ -24,7 +26,26 @@ jobs:
       - run: npm ci
 
       - name: Calculer les prévisions
+        env:
+          # Secret facultatif : active le connecteur API-Sports (basket/volley/hockey).
+          APISPORTS_KEY: ${{ secrets.APISPORTS_KEY }}
+          MAX_PER_LEAGUE: 10
+          RESULT_LIMIT: 20
         run: npm run update:predictions
+
+      - name: Vérifier le fichier généré
+        run: |
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs'
+            const doc = JSON.parse(readFileSync('public/data/previsions.json', 'utf8'))
+            const sports = Object.keys(doc.bySport || {})
+            if (!doc.leagues || sports.length < 5) {
+              console.error('Structure incomplète — sports :', sports.join(', '))
+              process.exit(1)
+            }
+            const summary = sports.map((s) => s + ':' + (doc.totals?.bySport?.[s] ?? 0)).join(' ')
+            console.log('Prévisions par sport →', summary)
+          "
 
       - name: Committer si le fichier a changé
         run: |
@@ -32,7 +53,7 @@ jobs:
             echo "Aucun changement : rien à committer."
             exit 0
           fi
-          git config user.name  "pronobot-bot"
+          git config user.name  "sportbot-bot"
           git config user.email "bot@users.noreply.github.com"
           git add public/data/previsions.json
           git commit -m "chore: prévisions du $(date -u +%Y-%m-%d)"

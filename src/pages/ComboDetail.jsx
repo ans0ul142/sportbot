@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Check, Clock, ShieldCheck, ShoppingBag, X } from 'lucide-react'
 import { comboById, comboStyles } from '../data/combos'
@@ -5,6 +6,7 @@ import { leagueById } from '../data/leagues'
 import { matchById } from '../data/matches'
 import { sportById } from '../data/sports'
 import { useBasket } from '../lib/basket'
+import { combosFromPrevisions, loadPrevisions } from '../lib/previsions'
 import CouponCard from '../components/CouponCard'
 import TeamCrest from '../components/TeamCrest'
 import { Badge, Button, ConfidenceRing, SectionHead } from '../components/ui'
@@ -12,16 +14,48 @@ import { frNumber } from '../lib/format'
 
 export default function ComboDetail() {
   const { id } = useParams()
-  const combo = comboById(id)
   const { add, has } = useBasket()
+  // Repli instantané sur le combiné statique, remplacé par celui du jour.
+  const [combo, setCombo] = useState(() => comboById(id))
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    let alive = true
+    setLoading(true)
+
+    loadPrevisions()
+      .then((previsions) => {
+        const daily = combosFromPrevisions(previsions)
+        const found = daily?.find((item) => item.id === id)
+        if (alive && found) setCombo(found)
+      })
+      .catch(() => {
+        /* fichier absent : le statique reste affiché */
+      })
+      .finally(() => {
+        if (alive) setLoading(false)
+      })
+
+    return () => {
+      alive = false
+    }
+  }, [id])
 
   if (!combo) {
     return (
       <div className="mx-auto max-w-2xl py-20 text-center">
-        <p className="text-sm text-gray-400">Ce combiné n'existe pas.</p>
-        <Button to="/dashboard" className="mt-5">
-          Retour au dashboard
-        </Button>
+        {loading ? (
+          <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-gray-500">
+            Chargement du combiné…
+          </p>
+        ) : (
+          <>
+            <p className="text-sm text-gray-400">Ce combiné n'existe pas.</p>
+            <Button to="/dashboard" className="mt-5">
+              Retour au dashboard
+            </Button>
+          </>
+        )}
       </div>
     )
   }
@@ -87,16 +121,20 @@ export default function ComboDetail() {
         <div className="space-y-3">
           {combo.picks.map((pick, i) => {
             const m = matchById(pick.matchId)
-            const league = leagueById(m?.leagueId)
+            // Combinés générés : champs embarqués dans le pick (matchs réels).
+            const home = m?.home || pick.home || '—'
+            const away = m?.away || pick.away || '—'
+            const kickoff = m?.kickoff || pick.kickoff || '—'
+            const leagueName = (m && leagueById(m.leagueId)?.name) || pick.leagueName || '—'
             const inBasket = has(`${pick.matchId}-${pick.market}`)
             return (
-              <div key={i} className="card p-4">
+              <div key={`${pick.matchId}-${pick.market}-${i}`} className="card p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-gray-500">
-                    <span>{league?.name}</span>
+                    <span>{leagueName}</span>
                     <span className="text-gray-700">·</span>
                     <Clock className="h-3 w-3" />
-                    <span>{m?.kickoff}</span>
+                    <span>{kickoff}</span>
                   </div>
                   <Badge color={pick.status === 'won' ? 'green' : 'muted'}>{pick.status}</Badge>
                 </div>
@@ -104,8 +142,8 @@ export default function ComboDetail() {
                 <div className="mt-3 flex items-center gap-3">
                   <div className="flex-1 space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <TeamCrest name={m?.home} size={20} />
-                      <span className="text-[0.88rem] font-semibold text-white">{m?.home}</span>
+                      <TeamCrest name={home} size={20} />
+                      <span className="text-[0.88rem] font-semibold text-white">{home}</span>
                       {m?.status === 'live' && (
                         <span className="font-mono text-[0.6rem] text-accent-red">
                           {m.score?.home}
@@ -113,8 +151,8 @@ export default function ComboDetail() {
                       )}
                     </div>
                     <div className="flex items-center gap-2">
-                      <TeamCrest name={m?.away} size={20} />
-                      <span className="text-[0.88rem] font-semibold text-white">{m?.away}</span>
+                      <TeamCrest name={away} size={20} />
+                      <span className="text-[0.88rem] font-semibold text-white">{away}</span>
                       {m?.status === 'live' && (
                         <span className="font-mono text-[0.6rem] text-accent-red">
                           {m.score?.away}
@@ -148,9 +186,9 @@ export default function ComboDetail() {
                       market: pick.market,
                       selection: pick.selection,
                       odds: pick.odds,
-                      home: m?.home,
-                      away: m?.away,
-                      kickoff: m?.kickoff,
+                      home,
+                      away,
+                      kickoff,
                     })
                   }
                   disabled={inBasket}

@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Calculator, Flame, Lock, Search, Sparkles, TrendingUp } from 'lucide-react'
-import { combos } from '../data/combos'
+import { combos as staticCombos } from '../data/combos'
 import { matchById } from '../data/matches'
 import { DEFAULT_SPORT, SPORTS, sportById } from '../data/sports'
 import { useAuth } from '../lib/auth'
+import { combosFromPrevisions, loadPrevisions } from '../lib/previsions'
 import CouponCard from '../components/CouponCard'
 import SportSelector from '../components/SportSelector'
 import { Button, LiveDot } from '../components/ui'
@@ -23,13 +24,33 @@ export default function Dashboard() {
   const [sportId, setSportId] = useState(DEFAULT_SPORT)
   const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
+  // Repli instantané sur les combinés statiques, remplacés dès que le fichier
+  // du jour (`previsions.json`) expose les 65 combinés générés.
+  const [catalog, setCatalog] = useState(staticCombos)
+
+  useEffect(() => {
+    let alive = true
+
+    loadPrevisions()
+      .then((previsions) => {
+        const daily = combosFromPrevisions(previsions)
+        if (alive && daily) setCatalog(daily)
+      })
+      .catch(() => {
+        /* fichier absent : le statique reste affiché */
+      })
+
+    return () => {
+      alive = false
+    }
+  }, [])
 
   const hasAccess = Boolean(user?.plan)
   const sport = sportById(sportId)
 
   const sportCombos = useMemo(
-    () => combos.filter((c) => c.sport === sportId),
-    [sportId],
+    () => catalog.filter((c) => c.sport === sportId),
+    [catalog, sportId],
   )
 
   const filtered = useMemo(() => {
@@ -40,14 +61,15 @@ export default function Dashboard() {
 
     if (query.trim()) {
       const q = query.toLowerCase()
-      list = list.filter(
-        (c) =>
-          c.label.toLowerCase().includes(q) ||
-          c.picks.some((p) => {
-            const m = matchById(p.matchId)
-            return m && (m.home.toLowerCase().includes(q) || m.away.toLowerCase().includes(q))
-          }),
-      )
+      list = list.filter((c) => {
+        if (c.label.toLowerCase().includes(q)) return true
+        return c.picks.some((pick) => {
+          const match = matchById(pick.matchId)
+          const home = (match?.home || pick.home || '').toLowerCase()
+          const away = (match?.away || pick.away || '').toLowerCase()
+          return home.includes(q) || away.includes(q)
+        })
+      })
     }
     return list
   }, [sportCombos, tab, query])

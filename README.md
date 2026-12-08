@@ -164,7 +164,7 @@ Toutes les classes `bg-dark-bg`, `text-accent-red`, `font-archivo`… en découl
 |---|---|
 | `src/data/sports.js` | **Catalogue des 5 sports** : identité, marchés statistiques (`kind`), indicateurs mis en avant |
 | `src/data/matches.js` | Matchs par sport, cotes, marchés, scores live, forme |
-| `src/data/combos.js` | Les 13 combinés par sport (65) + styles par famille |
+| `src/data/combos.js` | Les 13 combinés par sport (65) — **repli statique instantané** |
 | `src/data/leagues.js` | Compétitions couvertes, rattachées à un sport |
 | `src/data/articles.js` | Articles du blog (avec leur sport) |
 | `src/config/site.js` | Textes marketing, statistiques, tarifs, FAQ |
@@ -240,7 +240,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**81 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**104 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
@@ -309,20 +309,25 @@ pronobot-clone/
 
 ## 6. Connexion Internet
 
-Le site est **connecté à de vraies API football**, sans clé à créer :
+Le site est **connecté à de vraies API multi-sport** :
 
-| Fournisseur | Ce qu'il apporte | Limite |
+| Fournisseur | Sports couverts | Clé |
 |---|---|---|
-| **TheSportsDB** (`json/123`) | Calendriers, écussons des clubs et des ligues, stades | Quota public ~30 req/min |
-| **OpenFootball** (JSON sur GitHub) | Saisons complètes (5 grands championnats), résultats | Pas d'écussons |
+| **TheSportsDB** (`json/123`) | football, basketball, hockey, tennis | aucune (quota ~30 req/min) |
+| **API-Sports** | basketball, volleyball, hockey | `APISPORTS_KEY` (serveur / CI) |
+| **OpenFootball** (JSON GitHub) | football (saisons complètes) | aucune |
 
-La page `/dashboard/matchs` bascule automatiquement de l'un à l'autre :
-**TheSportsDB → OpenFootball → cache → mode démo**. L'application ne tombe donc
-jamais en erreur, même sans réseau.
+La page `/dashboard/matchs` bascule automatiquement :
+**API-Sports (si clé) → TheSportsDB → OpenFootball (football) → cache 15 min → démo**.
+Le connecteur API-Sports lit `process.env.APISPORTS_KEY` **uniquement côté Node/CI** :
+la clé n'est jamais exposée au navigateur, qui continue sur les fournisseurs publics.
+Les identifiants de ligues API-Sports sont surchargeables par
+`APISPORTS_LEAGUE_<LIGUE>` (ex. `APISPORTS_LEAGUE_NBA=12`).
 
 ```
 src/lib/api.js
-├── LEAGUE_SOURCES        correspondance ligue interne → identifiant fournisseur
+├── LEAGUE_SOURCES        ligue interne → TheSportsDB / API-Sports / OpenFootball
+├── resolveApiSportsKey / buildApiSportsGamesUrl / normalizeApiSportsGame
 ├── normalizeSportsDbEvent / normalizeOpenFootballMatch   (fonctions pures, testées)
 ├── fetchLeagueFixtures()  bascule multi-fournisseurs + cache 15 min
 ├── fetchLeagueResults()   matchs terminés avec score
@@ -353,24 +358,68 @@ src/lib/api.js
 **Profil → Connexion aux données** : bouton « Tester la connexion » (latence de
 chaque fournisseur), dernière synchronisation, purge du cache.
 
-### Prévisions des matchs à venir
+### Prévisions des matchs à venir (5 sports)
 
 Les API publiques ne donnent ni cotes ni statistiques. Le site calcule donc ses
-propres stats **à partir des résultats réels de la saison** :
+propres projections **à partir des résultats réels** :
 
 ```
-résultats joués (OpenFootball)
+résultats joués (OpenFootball football ; API-Sports / TheSportsDB autres sports)
         ↓
-moyennes de buts par équipe, lissées vers la moyenne du championnat
+moyennes par équipe (src/lib/sportStats.js) : buts, points, sets, jeux
         ↓
-moteur de Poisson → 1N2, Over 2.5, BTTS, score projeté, confiance
+predictFixtureForSport() → Poisson football + modèles basket / volley / tennis / hockey
         ↓
 public/data/previsions.json
 ```
 
 Le fichier est ensuite servi en statique : la page Matchs affiche les
-probabilités **sans aucun appel réseau**, et « Analyser » pré-remplit l'analyseur
-avec les moyennes réelles et lance le calcul.
+probabilités **sans aucun appel réseau**, sur les 5 onglets de sport, et
+« Analyser » pré-remplit l'analyseur correspondant.
+
+### 65 combinés générés chaque nuit
+
+Le même script assemble **13 familles × 5 sports = 65 combinés**
+([`src/lib/dailyCombos.js`](src/lib/dailyCombos.js)) à partir des prévisions
+réelles : ULTRA SAFE, SAFE, EQUILIBRE, AGRESSIF, DAILY COMBO, MyCombi 1 à 5,
+COMBINE IA, COUPON FUN et le combiné total du sport (« BUTS MATCH »,
+« POINTS MATCH », « SETS MATCH », « JEUX MATCH »).
+
+- sélections triées par **probabilité** et **cote équitable** (`1 / p`) ;
+- **un seul match par combiné** (pas de corrélation) ;
+- chaque pick embarque équipes, heure et compétition : il fonctionne même si le
+  match n'existe pas dans `src/data/matches.js` ;
+- **repli automatique** sur les combinés statiques quand un sport n'a pas assez
+  de matchs ce jour-là (les 65 combinés sont toujours présents).
+
+Le dashboard et la fiche combiné lisent `previsions.combos` **en priorité**, puis
+retombent instantanément sur `src/data/combos.js` si le fichier est absent ou
+ancien.
+
+```json
+{
+  "generatedAt": "…",
+  "combosGeneratedAt": "…",
+  "combos": [ { "id": "football-ultra-safe", "sport": "football", "picks": [] } ]
+}
+```
+
+Structure du JSON (compatible avec l'ancien format) :
+
+```json
+{
+  "generatedAt": "…",
+  "leagues": { "epl": { "fixtures": [] } },
+  "bySport": {
+    "football":   { "leagues": {}, "totals": {} },
+    "basketball": { "leagues": {}, "totals": {} },
+    "volleyball": { "leagues": {}, "totals": {} },
+    "tennis":     { "leagues": {}, "totals": {} },
+    "hockey":     { "leagues": {}, "totals": {} }
+  },
+  "totals": { "fixtures": 0, "leagues": 0, "bySport": {} }
+}
+```
 
 ```bash
 npm run update:predictions
@@ -379,9 +428,10 @@ npm run update:predictions
 Sortie typique :
 
 ```
-✓ Premier League   45 matchs joués · 10 prévisions
-✓ La Liga          64 matchs joués · 10 prévisions
-→ 49 prévisions sur 5 ligues écrites dans public/data/previsions.json (1,7 s)
+✓ [football] Premier League    45 matchs joués · 10 prévisions
+✓ [basketball] NBA              8 résultats · 6 prévisions (thesportsdb)
+✓ [tennis] ATP Masters 1000     5 résultats · 4 prévisions (thesportsdb)
+→ 31 prévisions sur 11 ligues (football 10 · basketball 6 · tennis 4 · …)
 ```
 
 **Lissage bayésien** : après 4 journées, une équipe qui a marqué 1 but n'est pas
@@ -543,5 +593,3 @@ réglementation locale sur les jeux d'argent.
 ---
 
 18+ · Jouer comporte des risques · Pronostics indicatifs sans garantie.
-#   s p o r t b o t  
- 

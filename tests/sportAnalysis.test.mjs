@@ -200,10 +200,16 @@ test('les prévisions savent produire des marchés par sport', () => {
   }
 })
 
-test('les fournisseurs de calendrier en direct sont limités au football', () => {
-  assert.deepEqual(LIVE_FIXTURE_SPORTS, ['football'])
-  assert.equal(supportsLiveFixtures('football'), true)
-  for (const sport of ['basketball', 'volleyball', 'tennis', 'hockey']) {
-    assert.equal(supportsLiveFixtures(sport), false)
+test('les fournisseurs de calendrier en direct couvrent les 5 sports', () => {
+  assert.deepEqual(LIVE_FIXTURE_SPORTS, [
+    'football',
+    'basketball',
+    'volleyball',
+    'tennis',
+    'hockey',
+  ])
+  for (const sport of LIVE_FIXTURE_SPORTS) {
+    assert.equal(supportsLiveFixtures(sport), true)
   }
+  assert.equal(supportsLiveFixtures('curling'), false)
 })

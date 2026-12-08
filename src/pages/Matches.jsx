@@ -24,10 +24,9 @@ import SportSelector from '../components/SportSelector'
 import { Badge, LiveDot } from '../components/ui'
 import { frNumber } from '../lib/format'
 
-const CONNECTED_LEAGUES = leagues.filter((l) => LEAGUE_SOURCES[l.id])
-
 const SOURCE_LABEL = {
   previsions: 'Prévisions',
+  apisports: 'Direct · API-Sports',
   thesportsdb: 'Direct · TheSportsDB',
   openfootball: 'Direct · OpenFootball',
   offline: 'Hors ligne',
@@ -35,15 +34,19 @@ const SOURCE_LABEL = {
   idle: 'En attente',
 }
 
+/** Ligues réellement branchées sur un fournisseur, pour un sport. */
+const connectedLeaguesFor = (sportId) =>
+  leagues.filter((league) => league.sport === sportId && LEAGUE_SOURCES[league.id])
+
 /** Convertit une prévision précalculée en carte affichable. */
-function fromPrediction(prediction, leagueId) {
+function fromPrediction(prediction, leagueId, sportId) {
   const date = new Date(prediction.kickoffISO)
   const valid = !Number.isNaN(date.getTime())
   const league = leagues.find((l) => l.id === leagueId)
 
   return {
     id: prediction.fixtureId,
-    sport: 'football',
+    sport: prediction.sport || sportId || league?.sport || 'football',
     home: prediction.home,
     away: prediction.away,
     leagueId,
@@ -79,25 +82,47 @@ export default function Matches() {
   const effectiveMode = liveSupported ? mode : 'demo'
 
   const sportLeagues = useMemo(() => leagues.filter((l) => l.sport === sportId), [sportId])
-  const filterLeagues =
-    effectiveMode === 'live' ? CONNECTED_LEAGUES : sportLeagues
+  const liveLeagues = useMemo(() => connectedLeaguesFor(sportId), [sportId])
+  const filterLeagues = effectiveMode === 'live' ? liveLeagues : sportLeagues
 
   const selectSport = (id) => {
     setSportId(id)
-    const first = leagues.find((l) => l.sport === id)
-    setLeagueId(first ? first.id : 'all')
+    setData({ items: [], source: 'idle', error: null, generatedAt: null, cached: false })
+    const candidates = leagues.filter((l) => l.sport === id)
+    const preferred =
+      mode === 'live'
+        ? candidates.find((l) => LEAGUE_SOURCES[l.id]) || candidates[0]
+        : candidates[0]
+    setLeagueId(preferred ? preferred.id : 'all')
+  }
+
+  /** Bascule en direct en s'assurant que la ligue courante est branchée. */
+  const activateLive = () => {
+    setMode('live')
+    if (leagueId === 'all' || !LEAGUE_SOURCES[leagueId]) {
+      const preferred = connectedLeaguesFor(sportId)[0]
+      if (preferred) setLeagueId(preferred.id)
+    }
   }
 
   const load = useCallback(
     async (force = false) => {
+      if (!leagueId || leagueId === 'all') {
+        setData({ items: [], source: 'idle', error: null, generatedAt: null, cached: false })
+        setLoading(false)
+        return
+      }
+
       setLoading(true)
 
       // 1. Prévisions précalculées (fichier statique, aucun appel API)
       const previsions = await loadPrevisions({ force })
-      const predictions = leaguePredictions(previsions, leagueId)
+      const predictions = leaguePredictions(previsions, leagueId, sportId)
       if (predictions.length) {
         setData({
-          items: predictions.filter((p) => !p.kickoffISO || new Date(p.kickoffISO) > Date.now() - 3 * 3600e3).map((p) => fromPrediction(p, leagueId)),
+          items: predictions
+            .filter((p) => !p.kickoffISO || new Date(p.kickoffISO) > Date.now() - 3 * 3600e3)
+            .map((p) => fromPrediction(p, leagueId, sportId)),
           source: 'previsions',
           error: null,
           generatedAt: previsions.generatedAt,
@@ -110,7 +135,10 @@ export default function Matches() {
       // 2. Sinon, API en direct
       const result = await fetchLeagueFixtures(leagueId, { force })
       setData({
-        items: result.matches,
+        items: (result.matches || []).map((match) => ({
+          ...match,
+          sport: match.sport || sportId,
+        })),
         source: result.source,
         error: result.error,
         generatedAt: result.fetchedAt,
@@ -118,7 +146,7 @@ export default function Matches() {
       })
       setLoading(false)
     },
-    [leagueId],
+    [leagueId, sportId],
   )
 
   useEffect(() => {
@@ -126,14 +154,21 @@ export default function Matches() {
     load(false)
   }, [effectiveMode, load])
 
+  const sportDemoMatches = useMemo(
+    () => demoMatches.filter((m) => m.sport === sportId && m.status !== 'finished'),
+    [sportId],
+  )
+
   const demoList = useMemo(
     () =>
-      demoMatches
-        .filter((m) => m.sport === sportId)
-        .filter((m) => leagueId === 'all' || m.leagueId === leagueId)
-        .filter((m) => m.status !== 'finished'),
-    [sportId, leagueId],
+      sportDemoMatches.filter((m) => leagueId === 'all' || m.leagueId === leagueId),
+    [sportDemoMatches, leagueId],
   )
+
+  const liveFailed =
+    effectiveMode === 'live' && !loading && (Boolean(data.error) || data.items.length === 0)
+  const fallbackMatches = liveFailed ? (demoList.length ? demoList : sportDemoMatches) : []
+  const showFallback = fallbackMatches.length > 0
 
   const openAnalysis = (match) => {
     navigate('/dashboard/analyse', {
@@ -148,7 +183,7 @@ export default function Matches() {
   }
 
   const sourceLabel = SOURCE_LABEL[data.source] || 'Direct'
-  const isLive = ['previsions', 'thesportsdb', 'openfootball'].includes(data.source)
+  const isLive = ['previsions', 'apisports', 'thesportsdb', 'openfootball'].includes(data.source)
   const age = ageInHours(data.generatedAt)
 
   return (
@@ -165,8 +200,8 @@ export default function Matches() {
             Tous les matchs
           </h1>
           <p className="mt-1 max-w-xl text-[0.8rem] text-gray-500">
-            Calendriers réels et probabilités calculées à partir des résultats de la saison.
-            Sélectionnez un match pour lancer son analyse complète.
+            Calendriers réels et probabilités calculées à partir des résultats de la saison, sur
+            les 5 sports. Sélectionnez un match pour lancer son analyse complète.
           </p>
         </div>
 
@@ -213,12 +248,16 @@ export default function Matches() {
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <div className="flex rounded-lg border border-white/8 bg-white/[0.02] p-1">
           <button
-            onClick={() => setMode('live')}
-            disabled={!liveSupported}
-            title={liveSupported ? undefined : 'Le direct est disponible en football'}
+            onClick={activateLive}
+            disabled={liveLeagues.length === 0}
+            title={
+              liveLeagues.length === 0
+                ? 'Aucun fournisseur branché pour ce sport'
+                : 'Calendriers réels'
+            }
             className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-[0.58rem] uppercase tracking-[0.1em] transition ${
               effectiveMode === 'live' ? 'bg-accent-red text-white' : 'text-gray-400'
-            } ${liveSupported ? '' : 'cursor-not-allowed opacity-40'}`}
+            } ${liveLeagues.length === 0 ? 'cursor-not-allowed opacity-40' : ''}`}
           >
             <Wifi className="h-3 w-3" /> Données réelles
           </button>
@@ -234,7 +273,10 @@ export default function Matches() {
 
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           <Filter className="h-3.5 w-3.5 flex-shrink-0 text-gray-600" />
-          {[{ id: 'all', name: 'Toutes' }, ...filterLeagues].map((l) => (
+          {[
+            ...(effectiveMode === 'demo' ? [{ id: 'all', name: 'Toutes' }] : []),
+            ...filterLeagues,
+          ].map((l) => (
             <button
               key={l.id}
               onClick={() => setLeagueId(l.id)}
@@ -250,13 +292,13 @@ export default function Matches() {
         </div>
       </div>
 
-      {/* Note quand le direct n'est pas disponible pour ce sport */}
-      {!liveSupported && (
+      {/* Aucun fournisseur branché pour ce sport */}
+      {effectiveMode === 'live' && liveLeagues.length === 0 && (
         <div className="mt-4 flex items-start gap-2 rounded-xl border border-white/8 bg-white/[0.02] p-3 text-[0.72rem] leading-relaxed text-gray-400">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-accent-gold" />
           <span>
-            Le calendrier en direct des fournisseurs publics n'est disponible qu'en football.
-            Les matchs {sport?.name.toLowerCase()} ci-dessous sont des données de démonstration avec cotes.
+            Aucune compétition {sport?.name.toLowerCase()} n'est branchée sur un fournisseur.
+            Utilisez le mode démo ou configurez APISPORTS_KEY.
           </span>
         </div>
       )}
@@ -271,7 +313,7 @@ export default function Matches() {
         </p>
       )}
 
-      {data.error && effectiveMode === 'live' && (
+      {data.error && effectiveMode === 'live' && !showFallback && (
         <div className="mt-4 flex items-start gap-2 rounded-xl border border-accent-gold/25 bg-accent-gold/[0.06] p-3 text-[0.74rem] leading-relaxed text-gray-300">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-accent-gold" />
           <span>
@@ -289,6 +331,27 @@ export default function Matches() {
               <div key={i} className="card h-[110px] animate-pulse bg-white/[0.02]" />
             ))}
           </div>
+        ) : showFallback ? (
+          <>
+            <div className="mt-4 flex items-start gap-2 rounded-xl border border-accent-gold/25 bg-accent-gold/[0.06] p-3 text-[0.72rem] leading-relaxed text-gray-300">
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-accent-gold" />
+              <span>
+                Direct indisponible pour {sport?.name.toLowerCase()}
+                {data.error ? ` (${data.error})` : ''} — affichage des matchs de démonstration.
+              </span>
+            </div>
+            <div className="mt-3 space-y-2.5">
+              {fallbackMatches.map((m) => (
+                <DemoMatchCard
+                  key={m.id}
+                  match={m}
+                  add={add}
+                  has={has}
+                  onAnalyse={() => openAnalysis(m)}
+                />
+              ))}
+            </div>
+          </>
         ) : data.items.length === 0 ? (
           <p className="mt-8 text-center text-sm text-gray-500">
             Aucun match à venir pour cette compétition. Essayez une autre ligue.
@@ -321,6 +384,8 @@ export default function Matches() {
 function FixtureCard({ match, onAnalyse }) {
   const league = leagues.find((l) => l.id === match.leagueId)
   const prediction = match.prediction
+  const isFootballPrediction = (match.sport || prediction?.sport || 'football') === 'football'
+  const expected = prediction?.expected || prediction?.expectedGoals
 
   return (
     <div className="card overflow-hidden">
@@ -361,7 +426,9 @@ function FixtureCard({ match, onAnalyse }) {
             <div className="flex h-9 overflow-hidden rounded-md border border-white/8">
               {[
                 { k: '1', p: prediction.probs.home, color: '#2ECC71' },
-                { k: 'N', p: prediction.probs.draw, color: '#F2B01E' },
+                ...(prediction.probs.draw > 0.01
+                  ? [{ k: 'N', p: prediction.probs.draw, color: '#F2B01E' }]
+                  : []),
                 { k: '2', p: prediction.probs.away, color: '#E53935' },
               ].map((o) => (
                 <div
@@ -382,10 +449,14 @@ function FixtureCard({ match, onAnalyse }) {
 
             <div className="hidden flex-col items-end sm:flex">
               <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
-                +2,5 buts
+                {isFootballPrediction ? '+2,5 buts' : expected?.label || 'Projection'}
               </span>
               <span className="font-mono text-[0.7rem] font-bold text-gray-300">
-                {Math.round(prediction.probs.over25 * 100)} %
+                {isFootballPrediction
+                  ? `${Math.round((prediction.probs.over25 || 0) * 100)} %`
+                  : expected
+                    ? `${frNumber(expected.total, 1)} ${expected.unit}`
+                    : '—'}
               </span>
             </div>
 
