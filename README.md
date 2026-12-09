@@ -138,7 +138,7 @@ autre schéma de fichier temporaire, ajoutez son motif dans `server.watch.ignore
 
 ```js
 brandPrefix: 'SPORT',      // partie blanche du logo
-brandSuffix: 'BOT',        // partie rouge
+brandSuffix: 'BOT',        // partie verte
 email: 'contact@sportbot.ai',
 plans: [...],              // formules d'abonnement
 paymentMethods: [...],     // Wave, Orange Money, MTN, Moov
@@ -167,8 +167,10 @@ sur mobile comme sur desktop.
 
 ```css
 --color-dark-bg: #07070c;      /* fond général */
---color-accent-red: #e53935;   /* couleur principale */
---color-accent-green: #2ecc71; /* cotes / gains */
+--color-accent-red: #16a34a;   /* vert pelouse principal (nom historique) */
+--color-accent-red-deep: #15803d; /* survol / dégradé */
+--color-accent-red-hi: #22c55e;   /* accents lumineux */
+--color-accent-green: #4ade80; /* cotes / gains, plus clairs */
 --color-pitch: #16a34a;        /* vert pelouse (arrière-plan sportif) */
 --font-display: "Bebas Neue";
 --font-archivo: "Archivo";     /* titres */

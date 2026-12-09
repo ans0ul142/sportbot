@@ -39,8 +39,8 @@ export function Badge({ children, color = 'red', className = '' }) {
 export function LiveDot({ className = '' }) {
   return (
     <span className={`relative flex h-1.5 w-1.5 ${className}`}>
-      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-red opacity-70" />
-      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-red" />
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-red-hi opacity-70" />
+      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-red-hi" />
     </span>
   )
 }
@@ -101,7 +101,7 @@ export function SectionHead({ label, title, description, center = false, classNa
 }
 
 /** Jauge de confiance circulaire. */
-export function ConfidenceRing({ value, size = 44, stroke = 4, color = '#E53935' }) {
+export function ConfidenceRing({ value, size = 44, stroke = 4, color = '#22c55e' }) {
   const r = (size - stroke) / 2
   const c = 2 * Math.PI * r
   const offset = c - (value / 100) * c
@@ -124,7 +124,7 @@ export function ConfidenceRing({ value, size = 44, stroke = 4, color = '#E53935'
   )
 }
 
-export function Progress({ value, className = '', color = '#E53935' }) {
+export function Progress({ value, className = '', color = '#16a34a' }) {
   return (
     <div className={`h-1 w-full overflow-hidden rounded-full bg-white/8 ${className}`}>
       <div

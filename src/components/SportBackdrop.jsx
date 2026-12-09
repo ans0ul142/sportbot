@@ -185,7 +185,7 @@ function HockeyMotif() {
     <g>
       {/* Patinoire */}
       <rect x="100" y="170" width="1240" height="560" rx="150" />
-      {/* Ligne centrale (rouge) et lignes bleues */}
+      {/* Ligne centrale et lignes bleues */}
       <line x1="720" y1="170" x2="720" y2="730" strokeWidth="3" />
       <line x1="500" y1="170" x2="500" y2="730" />
       <line x1="940" y1="170" x2="940" y2="730" />

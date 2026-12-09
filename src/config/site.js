@@ -12,7 +12,7 @@
 export const site = {
   // --- Identité -------------------------------------------------------------
   brandPrefix: 'SPORT', // affiché en blanc
-  brandSuffix: 'BOT', // affiché en rouge
+  brandSuffix: 'BOT', // affiché en vert pelouse
   fullName: 'Sportbot',
   tagline: 'Pronostics multi-sport par IA',
   claim: "L'IA qui analyse. Vous pariez avec méthode.",

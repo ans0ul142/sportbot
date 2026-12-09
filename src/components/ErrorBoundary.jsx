@@ -42,7 +42,7 @@ export default class ErrorBoundary extends Component {
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => window.location.reload()}
-            className="rounded-lg bg-gradient-to-r from-accent-red-hi to-accent-red-deep px-4 py-2.5 font-mono text-[0.62rem] font-bold uppercase tracking-[0.1em] text-white"
+            className="rounded-lg bg-gradient-to-r from-accent-red to-accent-red-deep px-4 py-2.5 font-mono text-[0.62rem] font-bold uppercase tracking-[0.1em] text-white"
           >
             Recharger la page
           </button>

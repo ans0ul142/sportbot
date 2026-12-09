@@ -122,7 +122,7 @@ export const sportName = (id) => sportById(id)?.name || 'Multi-sport'
 
 export const sportEmoji = (id) => sportById(id)?.emoji || '🏆'
 
-export const sportAccent = (id) => sportById(id)?.accent || '#E53935'
+export const sportAccent = (id) => sportById(id)?.accent || '#16a34a'
 
 export const isKnownSport = (id) => SPORTS.some((s) => s.id === id)
 

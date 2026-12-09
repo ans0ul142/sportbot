@@ -156,7 +156,7 @@ export default function Funnel() {
   return (
     <div className="relative isolate flex min-h-dvh flex-col bg-dark-bg">
       <SportBackdrop />
-      {/* halo rouge */}
+      {/* halo vert pelouse */}
       <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[520px] -translate-x-1/2 pb-glow opacity-70" />
 
       {/* En-tête : LIVE · progression · aide */}
@@ -310,7 +310,7 @@ function CtaButton({ children, onClick, disabled }) {
     <button
       onClick={onClick}
       disabled={disabled}
-      className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-red-hi to-accent-red-deep px-6 py-4 font-archivo text-[0.95rem] font-bold text-white shadow-[0_12px_40px_-14px_rgba(229,57,53,0.9)] transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-35"
+      className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-red to-accent-red-deep px-6 py-4 font-archivo text-[0.95rem] font-bold text-white shadow-[0_12px_40px_-14px_rgba(22,163,74,0.75)] transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-35"
     >
       {children}
     </button>

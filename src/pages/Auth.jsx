@@ -117,7 +117,7 @@ export default function Auth() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-xl bg-gradient-to-r from-accent-red-hi to-accent-red-deep py-3 font-archivo text-[0.85rem] font-bold text-white transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-xl bg-gradient-to-r from-accent-red to-accent-red-deep py-3 font-archivo text-[0.85rem] font-bold text-white transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {busy
                 ? 'Patientez…'
