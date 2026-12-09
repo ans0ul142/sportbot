@@ -145,7 +145,7 @@ const PAGES = {
       {
         h: 'Commission',
         p: [
-          "La commission est un pourcentage du montant net de chaque abonnement souscrit par un filleul, pendant les 12 premiers mois.",
+          "La commission est de 25 % du montant net de chaque abonnement souscrit par un filleul, pendant les 12 premiers mois : 500 FCFA pour un abonnement hebdomadaire (2 000 FCFA) et 1 625 FCFA pour un abonnement mensuel (6 500 FCFA).",
         ],
       },
       {

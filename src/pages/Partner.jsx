@@ -10,9 +10,15 @@ import {
   Wallet,
 } from 'lucide-react'
 import { useAuth } from '../lib/auth'
+import site from '../config/site'
 import { buildReferralLink, isSupabaseEnabled, sumCommissions, supabase } from '../lib/supabase'
 import { Badge, Button } from '../components/ui'
 import { formatDateFR, formatMoney } from '../lib/format'
+
+/** Commission partenaire : 25 % du prix de la formule. */
+const COMMISSION_RATE = site.affiliateRate ?? 0.25
+const planPrice = (planId) => site.plans.find((plan) => plan.id === planId)?.price ?? 0
+const commissionFor = (planId) => Math.round(planPrice(planId) * COMMISSION_RATE)
 
 /**
  * ============================================================================
@@ -35,9 +41,9 @@ const DEMO_FOLLOWERS = [
 ]
 
 const DEMO_COMMISSIONS = [
-  { id: 'c1', amount: 1200, currency: 'FCFA', status: 'paid', plan_label: 'Mensuel', created_at: '2026-11-05T08:00:00Z' },
-  { id: 'c2', amount: 800, currency: 'FCFA', status: 'paid', plan_label: 'Hebdomadaire', created_at: '2026-11-21T12:30:00Z' },
-  { id: 'c3', amount: 1200, currency: 'FCFA', status: 'pending', plan_label: 'Mensuel', created_at: '2026-11-25T16:10:00Z' },
+  { id: 'c1', amount: commissionFor('monthly'), currency: 'FCFA', status: 'paid', plan_label: 'Mensuel', created_at: '2026-11-05T08:00:00Z' },
+  { id: 'c2', amount: commissionFor('weekly'), currency: 'FCFA', status: 'paid', plan_label: 'Hebdomadaire', created_at: '2026-11-21T12:30:00Z' },
+  { id: 'c3', amount: commissionFor('monthly'), currency: 'FCFA', status: 'pending', plan_label: 'Mensuel', created_at: '2026-11-25T16:10:00Z' },
 ]
 
 const COMMISSION_LABEL = { paid: 'Payée', pending: 'En attente', cancelled: 'Annulée' }
@@ -346,8 +352,10 @@ export default function Partner() {
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-xl text-[0.68rem] leading-relaxed text-gray-500">
-          Commission sur le montant net de chaque abonnement souscrit par un filleul, pendant 12
-          mois. Retraits via Wave, Orange Money, MTN Money ou Moov Money sous 48 h.
+          Commission de {Math.round(COMMISSION_RATE * 100)} % du montant net de chaque abonnement
+          souscrit par un filleul, pendant 12 mois — soit {formatMoney(commissionFor('weekly'), 'FCFA')}{' '}
+          / semaine et {formatMoney(commissionFor('monthly'), 'FCFA')} / mois. Retraits via Wave,
+          Orange Money, MTN Money ou Moov Money sous 48 h.
         </p>
         <Button to="/partenaires/conditions" variant="ghost">
           Conditions du programme

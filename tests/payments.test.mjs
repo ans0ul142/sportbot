@@ -22,8 +22,20 @@ import {
   REMOTE_PAYMENT_MODES,
   resolvePaymentMode,
 } from '../src/lib/payments.js'
+import site from '../src/config/site.js'
 
-const PLAN = { id: 'monthly', name: 'Mensuel', price: 8000, currency: 'FCFA' }
+const PLAN = { id: 'monthly', name: 'Mensuel', price: 6500, currency: 'FCFA' }
+
+test('tarifs et commissions partenaires cohérents', () => {
+  const weekly = site.plans.find((plan) => plan.id === 'weekly')
+  const monthly = site.plans.find((plan) => plan.id === 'monthly')
+
+  assert.equal(weekly.price, 2000)
+  assert.equal(monthly.price, 6500)
+  assert.equal(site.affiliateRate, 0.25)
+  assert.equal(Math.round(weekly.price * site.affiliateRate), 500)
+  assert.equal(Math.round(monthly.price * site.affiliateRate), 1625)
+})
 
 test('les trois modes de paiement sont déclarés', () => {
   assert.deepEqual(PAYMENT_MODES, ['manual', 'aggregator', 'demo'])
@@ -127,7 +139,7 @@ test('payload payment_transactions (mode manual)', () => {
     user_id: 'uuid-user',
     plan_id: 'monthly',
     plan_label: 'Mensuel',
-    amount_fcfa: 8000,
+    amount_fcfa: 6500,
     payment_method: 'wave',
     reference: 'TX 998877',
     provider_tx_id: 'TX 998877',
@@ -160,7 +172,7 @@ test('payload de l’Edge Function create-payment (mode aggregator)', () => {
   assert.equal(payload.user_id, 'uuid-user')
   assert.equal(payload.plan_id, 'monthly')
   assert.equal(payload.plan_label, 'Mensuel')
-  assert.equal(payload.amount_fcfa, 8000)
+  assert.equal(payload.amount_fcfa, 6500)
   assert.equal(payload.currency, 'XOF')
   assert.equal(payload.payment_method, 'orange')
   assert.equal(payload.return_url, 'https://sportbot.ai/payment-success')

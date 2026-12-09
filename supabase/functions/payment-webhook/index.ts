@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh'
 
 const PLAN_DAYS: Record<string, number> = { weekly: 7, monthly: 30 }
+// 25 % du montant net : 500 FCFA pour 2 000 FCFA (hebdo), 1 625 FCFA pour 6 500 FCFA (mensuel).
 const AFFILIATE_RATE = 0.25
 
 Deno.serve(async (req) => {

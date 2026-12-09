@@ -6,6 +6,12 @@ import { comboStyles } from '../data/combos'
 import { SPORTS } from '../data/sports'
 import { leagues } from '../data/leagues'
 
+const commissionFor = (planId) => {
+  const plan = site.plans.find((item) => item.id === planId)
+  const amount = Math.round((plan?.price || 0) * (site.affiliateRate ?? 0.25))
+  return `${new Intl.NumberFormat('fr-FR').format(amount)} FCFA`
+}
+
 const FEATURES = [
   {
     n: '01',
@@ -56,7 +62,7 @@ const FAQ = [
   },
   {
     q: 'Comment fonctionne le programme partenaire ?',
-    a: 'Tu touches une commission sur chaque filleul abonné, pendant 12 mois, avec un tableau de bord dédié et des retraits via Wave, Orange Money, MTN Money ou Moov Money sous 48 h. Les conditions complètes sont détaillées dans la page Partenaires.',
+    a: `Tu touches 25 % du montant net sur chaque filleul abonné, pendant 12 mois — soit ${commissionFor('weekly')} / semaine et ${commissionFor('monthly')} / mois, avec un tableau de bord dédié et des retraits via Wave, Orange Money, MTN Money ou Moov Money sous 48 h. Les conditions complètes sont détaillées dans la page Partenaires.`,
   },
   {
     q: 'Que se passe-t-il si aucun coupon n’est disponible ?',
