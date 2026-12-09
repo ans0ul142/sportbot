@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import site from '../config/site'
+import SportBackdrop from './SportBackdrop'
 import { Logo } from './ui'
 
 const LINKS = [
@@ -14,7 +15,8 @@ export default function PublicLayout() {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="flex min-h-dvh flex-col bg-dark-bg">
+    <div className="relative isolate flex min-h-dvh flex-col bg-dark-bg">
+      <SportBackdrop />
       <a href="#contenu" className="skip-link">
         Aller au contenu
       </a>

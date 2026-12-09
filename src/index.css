@@ -20,6 +20,10 @@
   --color-accent-gold: #f2b01e;
   --color-off-white: #c9c9c9;
 
+  /* Vert pelouse — utilisé par l'arrière-plan sportif (SportBackdrop) */
+  --color-pitch: #16a34a;
+  --color-pitch-soft: #22c55e;
+
   --font-display: "Bebas Neue", ui-sans-serif, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;

@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   Calculator,
   CalendarDays,
@@ -13,6 +13,7 @@ import {
   User,
 } from 'lucide-react'
 import { useAuth } from '../lib/auth'
+import SportBackdrop from './SportBackdrop'
 import { Logo, LiveDot } from './ui'
 import { formatDateFR } from '../lib/format'
 
@@ -33,9 +34,15 @@ const MOBILE_NAV = NAV.filter((item) => item.to !== '/dashboard/pronos')
 export default function AppLayout() {
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
+  const { pathname } = useLocation()
+
+  // Ces pages dessinent leur propre terrain (sport sélectionné) : on évite
+  // d'empiler deux arrière-plans.
+  const pageOwnsBackdrop = pathname === '/dashboard' || pathname === '/dashboard/analyse'
 
   return (
-    <div className="flex min-h-dvh bg-dark-bg">
+    <div className="relative isolate flex min-h-dvh bg-dark-bg">
+      {!pageOwnsBackdrop && <SportBackdrop />}
       <a href="#contenu" className="skip-link">
         Aller au contenu
       </a>

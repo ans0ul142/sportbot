@@ -19,6 +19,7 @@ import { comboById } from '../data/combos'
 import { DEFAULT_SPORT, SPORTS, sportById } from '../data/sports'
 import { paymentConfig } from '../lib/payments'
 import SportSelector from '../components/SportSelector'
+import SportBackdrop from '../components/SportBackdrop'
 import CouponCard from '../components/CouponCard'
 import TeamCrest from '../components/TeamCrest'
 import { Badge, Button, LiveDot, Logo, Progress } from '../components/ui'
@@ -153,7 +154,8 @@ export default function Funnel() {
   }
 
   return (
-    <div className="relative flex min-h-dvh flex-col bg-dark-bg">
+    <div className="relative isolate flex min-h-dvh flex-col bg-dark-bg">
+      <SportBackdrop />
       {/* halo rouge */}
       <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[520px] -translate-x-1/2 pb-glow opacity-70" />
 

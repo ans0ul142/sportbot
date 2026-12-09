@@ -35,6 +35,7 @@ import {
 import { predictSport } from '../lib/sportAnalysis'
 import { Badge, ConfidenceRing } from '../components/ui'
 import SportSelector from '../components/SportSelector'
+import SportBackdrop from '../components/SportBackdrop'
 import { useBasket } from '../lib/basket'
 import { leagues } from '../data/leagues'
 import { sportById, sportName } from '../data/sports'
@@ -552,6 +553,7 @@ export default function Analyse() {
 
   return (
     <div className="mx-auto max-w-6xl">
+      <SportBackdrop sport={sportId} />
       {/* En-tête */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>

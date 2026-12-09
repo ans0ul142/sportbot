@@ -144,6 +144,23 @@ plans: [...],              // formules d'abonnement
 paymentMethods: [...],     // Wave, Orange Money, MTN, Moov
 ```
 
+### Arrière-plan sportif
+
+[`src/components/SportBackdrop.jsx`](src/components/SportBackdrop.jsx) dessine en
+**SVG pur** (aucune image) un fond fixe très discret, opacité **0.03–0.06** et
+dégradé radial vert pelouse (`#16a34a`) :
+
+- accueil, vitrine et pages publiques → composition **multi-sport** (rond central,
+  arcs, filet, lignes de fond) ;
+- Dashboard et Analyseur → **tracé du sport sélectionné** (pelouse, raquette et
+  ligne à 3 points, filet et zone d'attaque, lignes de service, cercle
+  d'engagement et ligne bleue).
+
+Le composant est `pointer-events-none`, `aria-hidden="true"`, et se place derrière
+le contenu grâce aux parents `relative isolate` (`AppLayout`, `PublicLayout`,
+`Funnel`). Un voile sombre haut/bas préserve le contraste des textes et des cartes
+sur mobile comme sur desktop.
+
 ### Changer les couleurs et les polices
 
 ➡️ `src/index.css`, bloc `@theme` en haut du fichier
@@ -152,6 +169,7 @@ paymentMethods: [...],     // Wave, Orange Money, MTN, Moov
 --color-dark-bg: #07070c;      /* fond général */
 --color-accent-red: #e53935;   /* couleur principale */
 --color-accent-green: #2ecc71; /* cotes / gains */
+--color-pitch: #16a34a;        /* vert pelouse (arrière-plan sportif) */
 --font-display: "Bebas Neue";
 --font-archivo: "Archivo";     /* titres */
 ```
@@ -302,6 +320,7 @@ pronobot-clone/
     │   ├── basket.jsx         # panier persistant
     │   └── format.js          # helpers d'affichage
     ├── components/            # UI réutilisable
+    │   └── SportBackdrop.jsx  # 🏟️ fond SVG multi-sport / par discipline
     └── pages/                 # une page par route (Analyse, Partner, Admin…)
 ```
 

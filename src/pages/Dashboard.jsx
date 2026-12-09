@@ -7,6 +7,7 @@ import { DEFAULT_SPORT, SPORTS, sportById } from '../data/sports'
 import { useAuth } from '../lib/auth'
 import { combosFromPrevisions, loadPrevisions } from '../lib/previsions'
 import CouponCard from '../components/CouponCard'
+import SportBackdrop from '../components/SportBackdrop'
 import SportSelector from '../components/SportSelector'
 import { Button, LiveDot } from '../components/ui'
 
@@ -82,6 +83,7 @@ export default function Dashboard() {
 
   return (
     <div className="mx-auto max-w-6xl">
+      <SportBackdrop sport={sportId} />
       {/* En-tête */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
