@@ -60,14 +60,15 @@ create index if not exists commissions_partner_created_idx
   on public.affiliate_commissions (partner_id, created_at desc);
 
 -- ------------------------------------------------------------- utilitaires
--- SECURITY DEFINER : ces fonctions lisent profiles sans déclencher la RLS,
--- ce qui évite les récursions de policies.
+-- SECURITY DEFINER + row_security = off : ces fonctions lisent profiles sans
+-- déclencher la RLS, ce qui évite toute récursion de policies.
 create or replace function public.is_admin()
 returns boolean
 language sql
 stable
 security definer
 set search_path = public
+set row_security = off
 as $$
   select coalesce(
     (select p.is_admin from public.profiles p where p.id = auth.uid()),
@@ -81,6 +82,7 @@ language sql
 stable
 security definer
 set search_path = public
+set row_security = off
 as $$
   select p.referral_code from public.profiles p where p.id = auth.uid();
 $$;
@@ -142,7 +144,9 @@ alter table public.profiles enable row level security;
 alter table public.subscriptions enable row level security;
 alter table public.affiliate_commissions enable row level security;
 
--- profiles : soi-même, ses filleuls, administrateurs
+-- profiles : soi-même, ses filleuls, administrateurs.
+-- La lecture de sa propre ligne est une comparaison directe auth.uid() = id :
+-- aucune sous-requête sur public.profiles → pas de récursion RLS.
 drop policy if exists profiles_select_own on public.profiles;
 create policy profiles_select_own on public.profiles
   for select to authenticated
@@ -164,7 +168,8 @@ create policy profiles_update_own on public.profiles
   using (auth.uid() = id)
   with check (auth.uid() = id and is_admin = public.is_admin());
 
--- subscriptions : lecture seule côté client (écriture = service_role / webhook)
+-- subscriptions : lecture seule côté client (écriture = service_role / webhook).
+-- Même principe : auth.uid() = user_id, sans sous-requête récursive.
 drop policy if exists subscriptions_select_own on public.subscriptions;
 create policy subscriptions_select_own on public.subscriptions
   for select to authenticated

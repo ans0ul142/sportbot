@@ -105,9 +105,11 @@ export default function AppLayout() {
             {user?.planLabel || 'Aucun'}
           </div>
           <div className="mt-0.5 text-[0.6rem] text-gray-500">
-            {user?.subscribedUntil
-              ? `Jusqu'au ${formatDateFR(user.subscribedUntil)}`
-              : 'Souscris pour débloquer'}
+            {user?.isAdmin
+              ? 'Accès complet administrateur'
+              : user?.subscribedUntil
+                ? `Jusqu'au ${formatDateFR(user.subscribedUntil)}`
+                : 'Souscris pour débloquer'}
           </div>
         </div>
 

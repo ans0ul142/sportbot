@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import site from '../config/site'
 import { useAuth } from '../lib/auth'
-import { isSupabaseEnabled, supabase } from '../lib/supabase'
+import { hasFullAccess, isSupabaseEnabled, supabase } from '../lib/supabase'
 import {
   buildAggregatorPayload,
   buildPaymentTransaction,
@@ -36,6 +36,7 @@ import { formatMoney } from '../lib/format'
 export default function Subscription() {
   const { subscribe, user } = useAuth()
   const navigate = useNavigate()
+  const hasAccess = hasFullAccess(user)
 
   const mode = paymentConfig.mode
   const [planId, setPlanId] = useState('monthly')
@@ -277,9 +278,11 @@ export default function Subscription() {
         Débloquer les 65 combinés
       </h1>
       <p className="mt-1 text-[0.8rem] text-gray-500">
-        {user?.plan
-          ? `Tu es déjà abonné (${user.planLabel}). Tu peux changer de formule ci-dessous.`
-          : 'Sans engagement, résiliable à tout moment.'}
+        {user?.isAdmin
+          ? 'Accès administrateur actif : aucun abonnement requis.'
+          : hasAccess
+            ? `Tu es déjà abonné (${user.planLabel}). Tu peux changer de formule ci-dessous.`
+            : 'Sans engagement, résiliable à tout moment.'}
       </p>
 
       <div className="mt-6 space-y-3">

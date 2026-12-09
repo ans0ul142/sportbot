@@ -9,6 +9,7 @@ import assert from 'node:assert/strict'
 import {
   buildReferralLink,
   clearStoredReferral,
+  hasFullAccess,
   isActiveSubscription,
   isSupabaseEnabled,
   mapProfileToUser,
@@ -152,6 +153,7 @@ test('fusion profil + abonnement actif', () => {
   assert.equal(user.plan, 'monthly')
   assert.equal(user.planLabel, 'Mensuel')
   assert.equal(user.subscribedUntil, '2027-01-01T00:00:00.000Z')
+  assert.equal(user.isSubscribed, true)
   assert.equal(user.isAdmin, true)
   assert.equal(user.referralCode, 'A1B2C3D4')
   assert.equal(user.referredBy, 'SPONSOR01')
@@ -170,6 +172,7 @@ test('sans profil ou sans abonnement, l’utilisateur reste exploitable', () => 
   const withoutProfile = mapProfileToUser({ authUser })
   assert.equal(withoutProfile.name, 'Solo')
   assert.equal(withoutProfile.plan, null)
+  assert.equal(withoutProfile.isSubscribed, false)
   assert.equal(withoutProfile.isAdmin, false)
   assert.equal(withoutProfile.profileLoaded, false)
 
@@ -179,9 +182,73 @@ test('sans profil ou sans abonnement, l’utilisateur reste exploitable', () => 
     subscription: { plan_id: 'weekly', expires_at: '2020-01-01T00:00:00.000Z' },
   })
   assert.equal(withExpired.plan, null, 'un abonnement expiré ne donne aucun accès')
+  assert.equal(withExpired.isSubscribed, false)
   assert.equal(withExpired.planLabel, null)
   assert.equal(withExpired.subscribedUntil, null)
   assert.equal(withExpired.profileLoaded, true)
+})
+
+test('accès complet : admin prioritaire, sinon isSubscribed ou plan local', () => {
+  assert.equal(hasFullAccess(null), false)
+  assert.equal(hasFullAccess({}), false)
+  assert.equal(hasFullAccess({ isSubscribed: false }), false)
+  assert.equal(hasFullAccess({ isSubscribed: true }), true)
+  assert.equal(hasFullAccess({ plan: 'monthly' }), true, 'ancienne session locale')
+  assert.equal(hasFullAccess({ isAdmin: true }), true, 'admin sans abonnement')
+  assert.equal(
+    hasFullAccess({ isAdmin: true, isSubscribed: false, plan: null }),
+    true,
+    'admin prioritaire',
+  )
+})
+
+test('un administrateur a l’accès complet sans abonnement payant', () => {
+  const authUser = {
+    id: 'uuid-admin',
+    email: 'admin@example.com',
+    user_metadata: {},
+    created_at: '2026-01-01T00:00:00.000Z',
+  }
+  const now = new Date('2026-12-08T00:00:00.000Z')
+
+  const adminWithoutSubscription = mapProfileToUser({
+    authUser,
+    profile: { id: 'uuid-admin', email: 'admin@example.com', is_admin: true },
+    subscription: null,
+    now,
+  })
+
+  assert.equal(adminWithoutSubscription.isAdmin, true)
+  assert.equal(adminWithoutSubscription.isSubscribed, true, 'admin = accès complet')
+  assert.equal(adminWithoutSubscription.plan, 'admin')
+  assert.equal(adminWithoutSubscription.planLabel, 'Administrateur')
+  assert.equal(adminWithoutSubscription.subscribedUntil, null, 'aucun abonnement payant')
+
+  // Admin avec un abonnement actif : conserve la formule réelle.
+  const adminWithSubscription = mapProfileToUser({
+    authUser,
+    profile: { id: 'uuid-admin', email: 'admin@example.com', is_admin: true },
+    subscription: {
+      plan_id: 'monthly',
+      plan_label: 'Mensuel',
+      expires_at: '2027-01-01T00:00:00.000Z',
+    },
+    now,
+  })
+  assert.equal(adminWithSubscription.isSubscribed, true)
+  assert.equal(adminWithSubscription.plan, 'monthly')
+  assert.equal(adminWithSubscription.planLabel, 'Mensuel')
+
+  // Un membre sans abonnement n'a pas l'accès complet.
+  const memberWithoutSubscription = mapProfileToUser({
+    authUser,
+    profile: { id: 'uuid-admin', email: 'admin@example.com', is_admin: false },
+    subscription: null,
+    now,
+  })
+  assert.equal(memberWithoutSubscription.isAdmin, false)
+  assert.equal(memberWithoutSubscription.isSubscribed, false)
+  assert.equal(memberWithoutSubscription.plan, null)
 })
 
 test('cumul des commissions (payées / en attente)', () => {

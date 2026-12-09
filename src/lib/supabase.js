@@ -127,6 +127,16 @@ export function isActiveSubscription(subscription, now = new Date()) {
   return Number.isFinite(expires) && expires > new Date(now).getTime()
 }
 
+/**
+ * Accès complet aux combinés : administrateur, abonnement actif (`isSubscribed`),
+ * ou session locale historique qui n'a que `plan`.
+ */
+export function hasFullAccess(user) {
+  if (!user) return false
+  if (user.isAdmin === true) return true
+  return Boolean(user.isSubscribed ?? user.plan)
+}
+
 /** Choisit l'abonnement actif le plus récent parmi des lignes. */
 export function pickActiveSubscription(rows, now = new Date()) {
   if (!Array.isArray(rows)) return null
@@ -159,15 +169,28 @@ export function mapProfileToUser({
   const meta = authUser?.user_metadata || {}
   const email = profile?.email || authUser?.email || ''
   const active = isActiveSubscription(subscription, now)
+  const isAdmin = Boolean(profile?.is_admin)
+
+  // Un administrateur a toujours l'accès complet, même sans abonnement payant.
+  // On renseigne aussi `plan` / `planLabel` pour les composants historiques qui
+  // testent encore `user.plan` ; `isSubscribed` reste la source de vérité.
+  const isSubscribed = isAdmin || active
+  const plan = active ? subscription.plan_id || 'monthly' : isAdmin ? 'admin' : null
+  const planLabel = active
+    ? subscription.plan_label || 'Abonné'
+    : isAdmin
+      ? 'Administrateur'
+      : null
 
   return {
     id: authUser?.id || profile?.id || null,
     email,
     name: profile?.full_name || meta.full_name || meta.name || nameFromEmail(email),
-    plan: active ? subscription.plan_id || 'monthly' : null,
-    planLabel: active ? subscription.plan_label || 'Abonné' : null,
+    plan,
+    planLabel,
     subscribedUntil: active ? subscription.expires_at : null,
-    isAdmin: Boolean(profile?.is_admin),
+    isSubscribed,
+    isAdmin,
     referralCode: normalizeReferralCode(profile?.referral_code) || normalizeReferralCode(meta.referral_code),
     referredBy: profile?.referred_by || null,
     createdAt: profile?.created_at || authUser?.created_at || null,

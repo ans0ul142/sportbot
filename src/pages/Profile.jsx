@@ -15,6 +15,7 @@ import {
   Wifi,
 } from 'lucide-react'
 import { useAuth } from '../lib/auth'
+import { hasFullAccess } from '../lib/supabase'
 import { clearApiCache, lastSync, testConnection } from '../lib/api'
 import { Badge, Button } from '../components/ui'
 import { formatDateFR } from '../lib/format'
@@ -22,6 +23,8 @@ import { formatDateFR } from '../lib/format'
 export default function Profile() {
   const { user, onboarding, signOut } = useAuth()
   const navigate = useNavigate()
+  // Repli sur `plan` pour les sessions locales créées avant `isSubscribed`.
+  const hasAccess = hasFullAccess(user)
 
   const reset = async () => {
     try {
@@ -55,8 +58,12 @@ export default function Profile() {
           <div className="font-archivo text-lg font-bold text-white">{user?.name}</div>
           <div className="text-[0.76rem] text-gray-500">{user?.email}</div>
         </div>
-        <Badge color={user?.plan ? 'green' : 'muted'}>
-          {user?.plan ? `Abonné · ${user.planLabel}` : 'Non abonné'}
+        <Badge color={hasAccess ? 'green' : 'muted'}>
+          {user?.isAdmin
+            ? 'Administrateur · accès complet'
+            : hasAccess
+              ? `Abonné · ${user.planLabel}`
+              : 'Non abonné'}
         </Badge>
       </div>
 
@@ -67,12 +74,14 @@ export default function Profile() {
             <CreditCard className="h-3.5 w-3.5" /> Abonnement
           </div>
           <div className="mt-2 font-archivo text-xl font-black text-white">
-            {user?.planLabel || 'Aucun'}
+            {user?.isAdmin ? 'Accès administrateur' : user?.planLabel || 'Aucun'}
           </div>
           <p className="mt-1 text-[0.7rem] text-gray-500">
-            {user?.subscribedUntil
-              ? `Renouvellement le ${formatDateFR(user.subscribedUntil)}`
-              : 'Souscris pour débloquer les 65 combinés.'}
+            {user?.isAdmin
+              ? 'Accès complet, sans abonnement payant.'
+              : user?.subscribedUntil
+                ? `Renouvellement le ${formatDateFR(user.subscribedUntil)}`
+                : 'Souscris pour débloquer les 65 combinés.'}
           </p>
           <Button to="/abonnement" variant="ghost" className="mt-3 !px-3 !py-1.5 !text-[0.7rem]">
             Gérer

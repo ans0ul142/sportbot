@@ -5,6 +5,7 @@ import { combos as staticCombos } from '../data/combos'
 import { matchById } from '../data/matches'
 import { DEFAULT_SPORT, SPORTS, sportById } from '../data/sports'
 import { useAuth } from '../lib/auth'
+import { hasFullAccess } from '../lib/supabase'
 import { combosFromPrevisions, loadPrevisions } from '../lib/previsions'
 import CouponCard from '../components/CouponCard'
 import SportBackdrop from '../components/SportBackdrop'
@@ -46,7 +47,7 @@ export default function Dashboard() {
     }
   }, [])
 
-  const hasAccess = Boolean(user?.plan)
+  const hasAccess = hasFullAccess(user)
   const sport = sportById(sportId)
 
   const sportCombos = useMemo(

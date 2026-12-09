@@ -191,6 +191,7 @@ export function AuthProvider({ children }) {
           plan: 'monthly',
           planLabel: 'Mensuel',
           subscribedUntil: new Date(Date.now() + 30 * 864e5).toISOString(),
+          isSubscribed: true,
           isAdmin: /admin@/i.test(email),
           createdAt: new Date().toISOString(),
           source: 'local',
@@ -226,6 +227,7 @@ export function AuthProvider({ children }) {
           plan: null,
           planLabel: null,
           subscribedUntil: null,
+          isSubscribed: false,
           isAdmin: /admin@/i.test(email),
           createdAt: new Date().toISOString(),
           isNew: true,
@@ -307,6 +309,7 @@ export function AuthProvider({ children }) {
             plan: planId,
             planLabel,
             subscribedUntil: new Date(Date.now() + 30 * 864e5).toISOString(),
+            isSubscribed: true,
             pendingPlan: null,
             pendingPlanLabel: null,
           }
