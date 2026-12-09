@@ -4,6 +4,12 @@
 --  À exécuter une fois dans le SQL Editor du projet Supabase.
 --  Idempotent : peut être relancé sans erreur sur une base déjà migrée.
 --
+--  ⚠️ IMPORTANT — schéma exposé :
+--  Les tables sont créées dans `public`. Dans Supabase, vérifiez que `public`
+--  figure bien dans Settings → API → Exposed schemas (ou Data API → Exposed
+--  schemas). Sinon PostgREST répond PGRST106/PGRST205 et l'application ne peut
+--  lire ni le profil ni l'abonnement (badge « Gratuit » à tort).
+--
 --  Modèle de parrainage retenu :
 --    · profiles.referral_code   : code public unique du parrain (généré à
 --                                 l'inscription, ex. « A1B2C3D4 ») ;

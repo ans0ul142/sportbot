@@ -213,7 +213,10 @@ dans `matches.js` — les 13 combinés sont générés automatiquement pour lui.
 2. Exécuter [`supabase/schema.sql`](supabase/schema.sql) dans le SQL Editor du projet :
    tables `profiles`, `subscriptions`, `affiliate_commissions`, trigger de création
    de profil, politiques RLS et génération du code de parrainage.
-3. Relancer `npm run dev` (ou `npm run build`).
+3. **Exposer le schéma `public`** dans Supabase → Settings → API → *Exposed schemas*
+   (ajouter `public` à côté de `api` / `graphql_public`). Sans cela, PostgREST
+   répond `PGRST106`/`PGRST205` et le profil n'est jamais lu (badge « Gratuit » à tort).
+4. Relancer `npm run dev` (ou `npm run build`).
 
 **Sans ces variables, rien ne change** : l'application reste en mode démo local,
 sans requête réseau, avec l'authentification et le paiement simulés.
@@ -223,7 +226,7 @@ Avec Supabase, ce qui bascule automatiquement :
 | Zone | Comportement |
 |---|---|
 | `src/lib/supabase.js` | Client, détection des variables, capture de `?ref=CODE` |
-| `src/lib/auth.jsx` | `signUp` (métadonnée `referral_code`), `signInWithPassword`, `signOut`, `onAuthStateChange` ; profil `public.profiles` ; abonnement actif `public.subscriptions` (`expires_at > now()`) |
+| `src/lib/auth.jsx` | `signUp` (métadonnée `referral_code`), `signInWithPassword`, `signOut`, `onAuthStateChange` ; profil `public.profiles` ; abonnement actif `public.subscriptions` (statut `active` + date de fin) |
 | `/partenaires` | Lien `/?ref=CODE`, filleuls (`profiles.referred_by`), commissions (`affiliate_commissions`) |
 | `/admin` | Utilisateurs, abonnements actifs et commissions réels (compte `is_admin`) |
 

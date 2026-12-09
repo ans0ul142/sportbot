@@ -16,6 +16,12 @@ const env = import.meta.env || {}
 
 export const SUPABASE_URL = env.VITE_SUPABASE_URL || ''
 export const SUPABASE_ANON_KEY = env.VITE_SUPABASE_ANON_KEY || ''
+/**
+ * Schéma PostgREST interrogé. `schema.sql` crée les tables dans `public` : ce
+ * schéma doit donc être exposé dans Supabase → Settings → API → Exposed schemas
+ * (sinon PostgREST répond PGRST106/PGRST205 et le profil n'est jamais chargé).
+ */
+export const SUPABASE_SCHEMA = env.VITE_SUPABASE_SCHEMA || 'public'
 
 /**
  * Création défensive : une URL invalide ou une clé mal formée ne doit jamais
@@ -25,6 +31,7 @@ function createSupabaseClient(url, key) {
   if (!url || !key) return null
   try {
     return createClient(url, key, {
+      db: { schema: SUPABASE_SCHEMA },
       auth: {
         persistSession: true,
         autoRefreshToken: true,
@@ -48,6 +55,7 @@ export const supabaseConfig = {
   enabled: isSupabaseEnabled,
   url: isSupabaseEnabled ? SUPABASE_URL : null,
   hasAnonKey: Boolean(SUPABASE_ANON_KEY),
+  schema: SUPABASE_SCHEMA,
 }
 
 /* --------------------------------------------------------------- parrainage */
@@ -120,9 +128,28 @@ export function buildReferralLink(code, origin = '') {
 
 /* ------------------------------------------------------- profil & abonnement */
 
-/** `true` si l'abonnement est actif (`expires_at` dans le futur). */
+/**
+ * `true` si l'abonnement est actif.
+ *
+ * Règles :
+ *  · un statut explicite autre que « active » (cancelled, expired, pending…)
+ *    désactive l'abonnement, même si `expires_at` est dans le futur ;
+ *  · une ligne `status = 'active'` sans date de fin est considérée comme
+ *    illimitée (utile pour un accès offert / administrateur) ;
+ *  · sans statut (ancienne ligne), on retombe sur `expires_at > now()`.
+ */
 export function isActiveSubscription(subscription, now = new Date()) {
-  if (!subscription?.expires_at) return false
+  if (!subscription) return false
+
+  const status =
+    typeof subscription.status === 'string' ? subscription.status.trim().toLowerCase() : null
+
+  if (status && status !== 'active') return false
+
+  if (!subscription.expires_at) {
+    return status === 'active'
+  }
+
   const expires = new Date(subscription.expires_at).getTime()
   return Number.isFinite(expires) && expires > new Date(now).getTime()
 }
@@ -137,13 +164,24 @@ export function hasFullAccess(user) {
   return Boolean(user.isSubscribed ?? user.plan)
 }
 
+/** Date de fin utilisée pour classer les abonnements (illimité = +∞). */
+function subscriptionEnd(row) {
+  if (!row?.expires_at) return Infinity
+  const time = new Date(row.expires_at).getTime()
+  return Number.isFinite(time) ? time : -Infinity
+}
+
 /** Choisit l'abonnement actif le plus récent parmi des lignes. */
 export function pickActiveSubscription(rows, now = new Date()) {
   if (!Array.isArray(rows)) return null
   return (
     rows
       .filter((row) => isActiveSubscription(row, now))
-      .sort((a, b) => new Date(b.expires_at) - new Date(a.expires_at))[0] || null
+      .sort(
+        (a, b) =>
+          subscriptionEnd(b) - subscriptionEnd(a) ||
+          new Date(b.created_at || 0) - new Date(a.created_at || 0),
+      )[0] || null
   )
 }
 

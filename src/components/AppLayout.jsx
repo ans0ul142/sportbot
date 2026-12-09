@@ -142,7 +142,12 @@ export default function AppLayout() {
           <Logo size="sm" />
           <div className="flex items-center gap-2">
             <span className="rounded-md border border-white/10 px-2 py-1 font-mono text-[0.55rem] uppercase tracking-wide text-gray-400">
-              {user?.planLabel || 'Gratuit'}
+              {user?.planLabel ||
+                (user?.isSubscribed
+                  ? 'Actif'
+                  : user?.profileLoaded === false
+                    ? '—'
+                    : 'Gratuit')}
             </span>
             <NavLink
               to="/dashboard/profil"

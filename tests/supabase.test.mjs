@@ -31,6 +31,7 @@ test('sans variables d’environnement, le client Supabase est désactivé', () 
   assert.equal(supabase, null)
   assert.equal(supabaseConfig.enabled, false)
   assert.equal(supabaseConfig.url, null)
+  assert.equal(supabaseConfig.schema, 'public')
 })
 
 test('normalisation du code de parrainage', () => {
@@ -89,7 +90,7 @@ test('mémorisation du parrainage : URL puis stockage', (t) => {
   assert.equal(readStoredReferral(), null)
 })
 
-test('un abonnement est actif seulement si expires_at > now()', () => {
+test('statut et date de fin décident de l’activité d’un abonnement', () => {
   const now = new Date('2026-11-27T12:00:00.000Z')
 
   assert.equal(isActiveSubscription({ expires_at: '2026-11-27T12:00:01.000Z' }, now), true)
@@ -99,6 +100,28 @@ test('un abonnement est actif seulement si expires_at > now()', () => {
   assert.equal(isActiveSubscription({}, now), false)
   assert.equal(isActiveSubscription(null, now), false)
   assert.equal(isActiveSubscription({ expires_at: 'pas une date' }, now), false)
+
+  // Statut explicite : seul « active » ouvre l'accès.
+  assert.equal(isActiveSubscription({ status: 'active', expires_at: null }, now), true)
+  assert.equal(isActiveSubscription({ status: 'ACTIVE' }, now), true, 'casse ignorée')
+  assert.equal(
+    isActiveSubscription({ status: 'active', expires_at: '2026-11-27T12:00:01.000Z' }, now),
+    true,
+  )
+  assert.equal(
+    isActiveSubscription({ status: 'active', expires_at: '2026-11-01T00:00:00.000Z' }, now),
+    false,
+  )
+  assert.equal(
+    isActiveSubscription({ status: 'cancelled', expires_at: '2027-01-01T00:00:00.000Z' }, now),
+    false,
+    'annulé même si la date est future',
+  )
+  assert.equal(
+    isActiveSubscription({ status: 'expired', expires_at: '2027-01-01T00:00:00.000Z' }, now),
+    false,
+  )
+  assert.equal(isActiveSubscription({ status: 'pending' }, now), false)
 })
 
 test('choix de l’abonnement actif le plus récent', () => {
@@ -114,6 +137,19 @@ test('choix de l’abonnement actif le plus récent', () => {
   assert.equal(
     pickActiveSubscription([{ expires_at: '2026-11-01T00:00:00.000Z' }], now),
     null,
+  )
+
+  // Un abonnement actif sans date de fin (illimité) est prioritaire.
+  assert.equal(
+    pickActiveSubscription(
+      [
+        { plan_id: 'weekly', status: 'active', expires_at: '2026-12-01T00:00:00.000Z' },
+        { plan_id: 'lifetime', status: 'active', expires_at: null },
+        { plan_id: 'cancelled', status: 'cancelled', expires_at: '2030-01-01T00:00:00.000Z' },
+      ],
+      now,
+    ).plan_id,
+    'lifetime',
   )
 })
 
@@ -249,6 +285,39 @@ test('un administrateur a l’accès complet sans abonnement payant', () => {
   assert.equal(memberWithoutSubscription.isAdmin, false)
   assert.equal(memberWithoutSubscription.isSubscribed, false)
   assert.equal(memberWithoutSubscription.plan, null)
+})
+
+test('un abonnement actif sans date de fin donne aussi l’accès', () => {
+  const authUser = { id: 'uuid-3', email: 'life@example.com', user_metadata: {} }
+  const user = mapProfileToUser({
+    authUser,
+    profile: { id: 'uuid-3', email: 'life@example.com', is_admin: false },
+    subscription: { plan_id: 'lifetime', plan_label: 'À vie', status: 'active', expires_at: null },
+    now: new Date('2026-12-08T00:00:00.000Z'),
+  })
+
+  assert.equal(user.isSubscribed, true)
+  assert.equal(user.plan, 'lifetime')
+  assert.equal(user.planLabel, 'À vie')
+  assert.equal(user.subscribedUntil, null)
+})
+
+test('un abonnement annulé avec date future ne donne pas l’accès', () => {
+  const authUser = { id: 'uuid-4', email: 'cancel@example.com', user_metadata: {} }
+  const user = mapProfileToUser({
+    authUser,
+    profile: { id: 'uuid-4', email: 'cancel@example.com', is_admin: false },
+    subscription: {
+      plan_id: 'monthly',
+      plan_label: 'Mensuel',
+      status: 'cancelled',
+      expires_at: '2030-01-01T00:00:00.000Z',
+    },
+    now: new Date('2026-12-08T00:00:00.000Z'),
+  })
+
+  assert.equal(user.isSubscribed, false)
+  assert.equal(user.plan, null)
 })
 
 test('cumul des commissions (payées / en attente)', () => {

@@ -9,6 +9,7 @@ import {
   rememberReferral,
   resolveReferral,
   supabase,
+  supabaseConfig,
 } from './supabase'
 
 /**
@@ -44,6 +45,14 @@ function read(key, fallback) {
   } catch {
     return fallback
   }
+}
+
+/** Message d'aide quand PostgREST ne trouve pas le schéma / la table. */
+function accountErrorHint(error, fallback) {
+  if (['PGRST106', 'PGRST205'].includes(error?.code)) {
+    return `Schéma « ${supabaseConfig.schema} » non exposé ou table absente. Vérifiez Supabase → Settings → API → Exposed schemas, puis exécutez supabase/schema.sql.`
+  }
+  return fallback
 }
 
 const AuthContext = createContext(null)
@@ -92,9 +101,13 @@ export function AuthProvider({ children }) {
   }, [])
 
   /**
-   * Profil (`public.profiles`) + abonnement actif (`public.subscriptions`,
-   * expires_at > now()). En cas d'erreur de table, on garde les métadonnées
-   * du compte pour ne pas bloquer l'utilisateur.
+   * Profil (`public.profiles`) + abonnements du compte.
+   *
+   * On ne filtre plus côté PostgREST sur `expires_at > now()` : un abonnement
+   * `status = 'active'` sans date de fin (ou avec une date passée à vérifier)
+   * doit être évalué en JS. Chaque erreur est loguée explicitement — une policy
+   * RLS manquante renvoie sinon 0 ligne sans erreur et l'utilisateur retombait
+   * silencieusement sur « Gratuit ».
    */
   const loadAccount = useCallback(async (authUser) => {
     if (!supabase || !authUser) return null
@@ -107,26 +120,70 @@ export function AuthProvider({ children }) {
         .maybeSingle(),
       supabase
         .from('subscriptions')
-        .select('plan_id, plan_label, expires_at, status')
+        .select('plan_id, plan_label, status, expires_at, created_at')
         .eq('user_id', authUser.id)
-        .gt('expires_at', new Date().toISOString())
-        .order('expires_at', { ascending: false })
-        .limit(3),
+        .order('created_at', { ascending: false })
+        .limit(20),
     ])
 
-    const subscription = pickActiveSubscription(subscriptionsResult.data || [])
-    const mapped = mapProfileToUser({
-      authUser,
-      profile: profileResult.data || null,
-      subscription,
-    })
+    const profile = profileResult.data || null
+    const subscriptionRows = Array.isArray(subscriptionsResult.data)
+      ? subscriptionsResult.data
+      : []
+    const subscription = pickActiveSubscription(subscriptionRows)
 
     if (profileResult.error) {
-      console.warn('[Sportbot] profil Supabase indisponible :', profileResult.error.message)
+      console.error('[Sportbot] Lecture du profil impossible :', {
+        message: profileResult.error.message,
+        code: profileResult.error.code,
+        schema: supabaseConfig.schema,
+        hint: accountErrorHint(
+          profileResult.error,
+          'Vérifiez public.profiles + policy profiles_select_own (auth.uid() = id).',
+        ),
+      })
+    } else if (!profile) {
+      console.warn(
+        '[Sportbot] Aucune ligne de profil retournée pour ce compte — profil absent ou policy RLS manquante.',
+        { userId: authUser.id },
+      )
     }
+
     if (subscriptionsResult.error) {
-      console.warn('[Sportbot] abonnements Supabase indisponibles :', subscriptionsResult.error.message)
+      console.error('[Sportbot] Lecture des abonnements impossible :', {
+        message: subscriptionsResult.error.message,
+        code: subscriptionsResult.error.code,
+        schema: supabaseConfig.schema,
+        hint: accountErrorHint(
+          subscriptionsResult.error,
+          'Vérifiez public.subscriptions + policy subscriptions_select_own (auth.uid() = user_id).',
+        ),
+      })
+    } else if (subscriptionRows.length === 0) {
+      console.warn('[Sportbot] Aucun abonnement enregistré pour ce compte.', {
+        userId: authUser.id,
+      })
+    } else if (!subscription) {
+      console.warn(
+        '[Sportbot] Abonnements trouvés mais aucun actif :',
+        subscriptionRows.map((row) => ({
+          plan: row.plan_id,
+          status: row.status,
+          expires_at: row.expires_at,
+        })),
+      )
     }
+
+    const mapped = mapProfileToUser({ authUser, profile, subscription })
+
+    console.info('[Sportbot] Compte chargé :', {
+      userId: authUser.id,
+      profileLoaded: mapped.profileLoaded,
+      isAdmin: mapped.isAdmin,
+      isSubscribed: mapped.isSubscribed,
+      plan: mapped.plan,
+      subscriptions: subscriptionRows.length,
+    })
 
     setUser(mapped)
     return mapped
@@ -151,7 +208,11 @@ export function AuthProvider({ children }) {
       }
       setLoading(true)
       loadAccount(session.user)
-        .catch(() => {
+        .catch((error) => {
+          console.error(
+            '[Sportbot] Échec du chargement du profil/abonnement :',
+            error?.message || error,
+          )
           if (alive) setUser(mapProfileToUser({ authUser: session.user }))
         })
         .finally(() => {
@@ -162,7 +223,10 @@ export function AuthProvider({ children }) {
     supabase.auth
       .getSession()
       .then(({ data }) => applySession(data?.session))
-      .catch(() => alive && setLoading(false))
+      .catch((error) => {
+        console.error('[Sportbot] getSession a échoué :', error?.message || error)
+        if (alive) setLoading(false)
+      })
 
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       // Différé : supabase-js verrouille son client pendant le callback.
@@ -207,7 +271,17 @@ export function AuthProvider({ children }) {
         setAuthError(error.message)
         throw error
       }
-      if (data?.user) await loadAccount(data.user)
+      if (data?.user) {
+        try {
+          await loadAccount(data.user)
+        } catch (error) {
+          // La connexion reste valide ; le prochain onAuthStateChange réessaiera.
+          console.error(
+            '[Sportbot] Compte connecté mais profil/abonnement non chargé :',
+            error?.message || error,
+          )
+        }
+      }
       clearStoredReferral()
       return { ok: true }
     },
@@ -257,7 +331,16 @@ export function AuthProvider({ children }) {
         throw error
       }
 
-      if (data?.session?.user) await loadAccount(data.session.user)
+      if (data?.session?.user) {
+        try {
+          await loadAccount(data.session.user)
+        } catch (error) {
+          console.error(
+            '[Sportbot] Compte créé mais profil/abonnement non chargé :',
+            error?.message || error,
+          )
+        }
+      }
       clearStoredReferral()
 
       return {
