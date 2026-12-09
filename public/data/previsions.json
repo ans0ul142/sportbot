@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T13:07:54.868Z",
+  "generatedAt": "2026-12-09T14:43:44.958Z",
   "season": "2026-27",
   "source": "openfootball+thesportsdb+apisports",
   "leagues": {
@@ -7628,34 +7628,563 @@
       "leagues": {
         "nhl": {
           "name": "NHL",
-          "playedMatches": 0,
-          "fixtures": [],
-          "source": "offline",
-          "error": "API-Sports : Free plans do not have access to this season, try from 2022 to 2024. · TheSportsDB : HTTP 429"
+          "playedMatches": 1,
+          "fixtures": [
+            {
+              "fixtureId": "tsdb-2591981",
+              "sport": "hockey",
+              "home": "New Jersey Devils",
+              "away": "Detroit Red Wings",
+              "leagueId": "nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-10T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2591980",
+              "sport": "hockey",
+              "home": "Dallas Stars",
+              "away": "Toronto Maple Leafs",
+              "leagueId": "nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-10T00:30:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2591982",
+              "sport": "hockey",
+              "home": "Los Angeles Kings",
+              "away": "San Jose Sharks",
+              "leagueId": "nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-10T02:30:00.000Z",
+              "probs": {
+                "home": 0.45642603899707884,
+                "draw": 0,
+                "away": 0.5435739610029211
+              },
+              "expected": {
+                "home": 4.137546963726014,
+                "away": 4.492255262943796,
+                "total": 8.62980222666981,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": -0.3547082992177817,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 47,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2591983",
+              "sport": "hockey",
+              "home": "Columbus Blue Jackets",
+              "away": "Minnesota Wild",
+              "leagueId": "nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-11T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2591984",
+              "sport": "hockey",
+              "home": "Florida Panthers",
+              "away": "Pittsburgh Penguins",
+              "leagueId": "nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-11T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2591985",
+              "sport": "hockey",
+              "home": "Montreal Canadiens",
+              "away": "Anaheim Ducks",
+              "leagueId": "nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-11T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2591986",
+              "sport": "hockey",
+              "home": "New York Islanders",
+              "away": "Calgary Flames",
+              "leagueId": "nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-11T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2591987",
+              "sport": "hockey",
+              "home": "Ottawa Senators",
+              "away": "Vegas Golden Knights",
+              "leagueId": "nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-11T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2591988",
+              "sport": "hockey",
+              "home": "Tampa Bay Lightning",
+              "away": "Boston Bruins",
+              "leagueId": "nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-11T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2591989",
+              "sport": "hockey",
+              "home": "Buffalo Sabres",
+              "away": "Edmonton Oilers",
+              "leagueId": "nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-11T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            }
+          ],
+          "source": "thesportsdb",
+          "error": null
         },
         "khl": {
           "name": "KHL",
-          "playedMatches": 0,
-          "fixtures": [],
-          "source": "offline",
-          "error": "API-Sports : Free plans do not have access to this season, try from 2022 to 2024. · TheSportsDB : HTTP 429"
+          "playedMatches": 1,
+          "fixtures": [
+            {
+              "fixtureId": "tsdb-2476650",
+              "sport": "hockey",
+              "home": "Färjestad BK",
+              "away": "Örebro HK",
+              "leagueId": "khl",
+              "leagueName": "Swedish Hockey League",
+              "kickoffISO": "2026-12-17T18:00:00.000Z",
+              "probs": {
+                "home": 0.86641393803165,
+                "draw": 0,
+                "away": 0.13358606196834935
+              },
+              "expected": {
+                "home": 5.0016862721436075,
+                "away": 2.0616522806441973,
+                "total": 7.063338552787805,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 2.9400339914994102,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 52,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2476651",
+              "sport": "hockey",
+              "home": "HV71",
+              "away": "Brynäs IF",
+              "leagueId": "khl",
+              "leagueName": "Swedish Hockey League",
+              "kickoffISO": "2026-12-17T18:00:00.000Z",
+              "probs": {
+                "home": 0.20466805498981436,
+                "draw": 0,
+                "away": 0.7953319450101854
+              },
+              "expected": {
+                "home": 2.295447900098694,
+                "away": 4.492255262943796,
+                "total": 6.78770316304249,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": -2.1968073628451017,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 53,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2476652",
+              "sport": "hockey",
+              "home": "IF Björklöven",
+              "away": "Rögle BK",
+              "leagueId": "khl",
+              "leagueName": "Swedish Hockey League",
+              "kickoffISO": "2026-12-17T18:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2476653",
+              "sport": "hockey",
+              "home": "Linköpings HC",
+              "away": "Djurgårdens IF",
+              "leagueId": "khl",
+              "leagueName": "Swedish Hockey League",
+              "kickoffISO": "2026-12-17T18:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2476654",
+              "sport": "hockey",
+              "home": "Luleå HF",
+              "away": "Frölunda HC",
+              "leagueId": "khl",
+              "leagueName": "Swedish Hockey League",
+              "kickoffISO": "2026-12-17T18:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2476655",
+              "sport": "hockey",
+              "home": "Skellefteå AIK",
+              "away": "Växjö Lakers",
+              "leagueId": "khl",
+              "leagueName": "Swedish Hockey League",
+              "kickoffISO": "2026-12-17T18:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2476656",
+              "sport": "hockey",
+              "home": "Timrå IK",
+              "away": "Malmö Redhawks",
+              "leagueId": "khl",
+              "leagueName": "Swedish Hockey League",
+              "kickoffISO": "2026-12-17T18:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            }
+          ],
+          "source": "thesportsdb",
+          "error": null
         }
       },
       "totals": {
-        "fixtures": 0,
+        "fixtures": 17,
         "leagues": 2
       }
     }
   },
   "totals": {
-    "fixtures": 56,
+    "fixtures": 73,
     "leagues": 13,
     "bySport": {
       "football": 48,
       "basketball": 8,
       "volleyball": 0,
       "tennis": 0,
-      "hockey": 0
+      "hockey": 17
     },
     "combos": 65
   },
@@ -9930,22 +10459,28 @@
       "label": "ULTRA SAFE",
       "styleKey": "ultra-safe",
       "tagline": "Le pari de la journée, confiance maximale",
-      "confidence": 66,
-      "totalOdds": 1.42,
+      "confidence": 97,
+      "totalOdds": 1.03,
       "status": "pending",
       "stake": 5000,
+      "generated": true,
+      "fallback": false,
       "picks": [
         {
-          "matchId": "h1",
-          "market": "Les deux équipes marquent",
-          "selection": "Oui",
-          "odds": 1.42,
-          "confidence": 66,
-          "status": "pending"
+          "matchId": "tsdb-2591982",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.03,
+          "confidence": 97,
+          "status": "pending",
+          "probability": 0.9732596819090966,
+          "home": "Los Angeles Kings",
+          "away": "San Jose Sharks",
+          "kickoff": "02:30",
+          "leagueId": "nhl",
+          "leagueName": "NHL"
         }
-      ],
-      "generated": false,
-      "fallback": true
+      ]
     },
     {
       "id": "hockey-safe",
@@ -9953,30 +10488,42 @@
       "label": "SAFE",
       "styleKey": "safe",
       "tagline": "Deux paris à haute probabilité",
-      "confidence": 65,
-      "totalOdds": 2.06,
+      "confidence": 95,
+      "totalOdds": 1.11,
       "status": "pending",
       "stake": 3000,
+      "generated": true,
+      "fallback": false,
       "picks": [
         {
-          "matchId": "h1",
-          "market": "Les deux équipes marquent",
-          "selection": "Oui",
-          "odds": 1.42,
-          "confidence": 66,
-          "status": "pending"
+          "matchId": "tsdb-2591982",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.03,
+          "confidence": 97,
+          "status": "pending",
+          "probability": 0.9732596819090966,
+          "home": "Los Angeles Kings",
+          "away": "San Jose Sharks",
+          "kickoff": "02:30",
+          "leagueId": "nhl",
+          "leagueName": "NHL"
         },
         {
-          "matchId": "h5",
-          "market": "Les deux équipes marquent",
-          "selection": "Oui",
-          "odds": 1.45,
-          "confidence": 64,
-          "status": "pending"
+          "matchId": "tsdb-2476651",
+          "market": "Handicap",
+          "selection": "Brynäs IF +1.5 (+1.5)",
+          "odds": 1.08,
+          "confidence": 93,
+          "status": "pending",
+          "probability": 0.9275593077048641,
+          "home": "HV71",
+          "away": "Brynäs IF",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         }
-      ],
-      "generated": false,
-      "fallback": true
+      ]
     },
     {
       "id": "hockey-equilibre",
@@ -9984,38 +10531,56 @@
       "label": "EQUILIBRE",
       "styleKey": "equilibre",
       "tagline": "Le bon compromis cote / sécurité",
-      "confidence": 60,
-      "totalOdds": 3.89,
+      "confidence": 62,
+      "totalOdds": 4.25,
       "status": "pending",
       "stake": 3000,
+      "generated": true,
+      "fallback": false,
       "picks": [
         {
-          "matchId": "h3",
-          "market": "Handicap buts",
-          "selection": "CSKA +1,5",
-          "odds": 1.55,
-          "confidence": 61,
-          "status": "pending"
-        },
-        {
-          "matchId": "h4",
-          "market": "Les deux équipes marquent",
-          "selection": "Oui",
-          "odds": 1.55,
-          "confidence": 61,
-          "status": "pending"
-        },
-        {
-          "matchId": "h2",
-          "market": "Handicap buts",
-          "selection": "Knights +1,5",
+          "matchId": "tsdb-2476652",
+          "market": "Période",
+          "selection": "Plus de 1.5 buts",
           "odds": 1.62,
-          "confidence": 58,
-          "status": "pending"
+          "confidence": 62,
+          "status": "pending",
+          "probability": 0.6157749226785885,
+          "home": "IF Björklöven",
+          "away": "Rögle BK",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
+        },
+        {
+          "matchId": "tsdb-2476653",
+          "market": "Période",
+          "selection": "Plus de 1.5 buts",
+          "odds": 1.62,
+          "confidence": 62,
+          "status": "pending",
+          "probability": 0.6157749226785885,
+          "home": "Linköpings HC",
+          "away": "Djurgårdens IF",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
+        },
+        {
+          "matchId": "tsdb-2476654",
+          "market": "Période",
+          "selection": "Plus de 1.5 buts",
+          "odds": 1.62,
+          "confidence": 62,
+          "status": "pending",
+          "probability": 0.6157749226785885,
+          "home": "Luleå HF",
+          "away": "Frölunda HC",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         }
-      ],
-      "generated": false,
-      "fallback": true
+      ]
     },
     {
       "id": "hockey-agressif",
@@ -10023,38 +10588,56 @@
       "label": "AGRESSIF",
       "styleKey": "agressif",
       "tagline": "Grosse cote, gros frisson",
-      "confidence": 51,
-      "totalOdds": 7.22,
+      "confidence": 56,
+      "totalOdds": 5.83,
       "status": "pending",
       "stake": 2000,
+      "generated": true,
+      "fallback": false,
       "picks": [
         {
-          "matchId": "h4",
-          "market": "1X2 (temps réglementaire)",
-          "selection": "Frölunda HC",
-          "odds": 1.9,
-          "confidence": 52,
-          "status": "pending"
+          "matchId": "tsdb-2476652",
+          "market": "Vainqueur",
+          "selection": "IF Björklöven gagne (prolongation incluse) (1)",
+          "odds": 1.8,
+          "confidence": 56,
+          "status": "pending",
+          "probability": 0.5550746527925747,
+          "home": "IF Björklöven",
+          "away": "Rögle BK",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         },
         {
-          "matchId": "h3",
-          "market": "Total buts",
-          "selection": "Moins de 5,5 buts",
-          "odds": 1.95,
-          "confidence": 51,
-          "status": "pending"
+          "matchId": "tsdb-2476653",
+          "market": "Vainqueur",
+          "selection": "Linköpings HC gagne (prolongation incluse) (1)",
+          "odds": 1.8,
+          "confidence": 56,
+          "status": "pending",
+          "probability": 0.5550746527925747,
+          "home": "Linköpings HC",
+          "away": "Djurgårdens IF",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         },
         {
-          "matchId": "h5",
-          "market": "Total buts",
-          "selection": "Plus de 6,5 buts",
-          "odds": 1.95,
-          "confidence": 51,
-          "status": "pending"
+          "matchId": "tsdb-2476654",
+          "market": "Vainqueur",
+          "selection": "Luleå HF gagne (prolongation incluse) (1)",
+          "odds": 1.8,
+          "confidence": 56,
+          "status": "pending",
+          "probability": 0.5550746527925747,
+          "home": "Luleå HF",
+          "away": "Frölunda HC",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         }
-      ],
-      "generated": false,
-      "fallback": true
+      ]
     },
     {
       "id": "hockey-daily-combo",
@@ -10062,46 +10645,70 @@
       "label": "DAILY COMBO",
       "styleKey": "daily-combo",
       "tagline": "Le coupon de la chance",
-      "confidence": 10,
-      "totalOdds": 9028.8,
+      "confidence": 4,
+      "totalOdds": 565570.05,
       "status": "pending",
       "stake": 1000,
+      "generated": true,
+      "fallback": false,
       "picks": [
         {
-          "matchId": "h5",
-          "market": "Score exact",
-          "selection": "4-3 Rouen",
-          "odds": 12,
-          "confidence": 8,
-          "status": "pending"
+          "matchId": "tsdb-2591982",
+          "market": "Total buts",
+          "selection": "Au moins une équipe ne marque pas (Non)",
+          "odds": 37.4,
+          "confidence": 3,
+          "status": "pending",
+          "probability": 0.02674031809090338,
+          "home": "Los Angeles Kings",
+          "away": "San Jose Sharks",
+          "kickoff": "02:30",
+          "leagueId": "nhl",
+          "leagueName": "NHL"
         },
         {
-          "matchId": "h1",
-          "market": "Score exact",
-          "selection": "3-2 Bruins",
-          "odds": 9.5,
-          "confidence": 10,
-          "status": "pending"
+          "matchId": "tsdb-2476651",
+          "market": "Handicap",
+          "selection": "Score exact 1-5 (EX)",
+          "odds": 25.18,
+          "confidence": 4,
+          "status": "pending",
+          "probability": 0.03972186370616659,
+          "home": "HV71",
+          "away": "Brynäs IF",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         },
         {
-          "matchId": "h3",
-          "market": "Score exact",
-          "selection": "2-1 SKA",
-          "odds": 9,
-          "confidence": 11,
-          "status": "pending"
+          "matchId": "tsdb-2476650",
+          "market": "Handicap",
+          "selection": "Score exact 6-2 (EX)",
+          "odds": 24.93,
+          "confidence": 4,
+          "status": "pending",
+          "probability": 0.040105616556565485,
+          "home": "Färjestad BK",
+          "away": "Örebro HK",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         },
         {
-          "matchId": "h4",
-          "market": "Score exact",
-          "selection": "2-2",
-          "odds": 8.8,
-          "confidence": 11,
-          "status": "pending"
+          "matchId": "tsdb-2476652",
+          "market": "Handicap",
+          "selection": "Score exact 4-2 (EX)",
+          "odds": 24.09,
+          "confidence": 4,
+          "status": "pending",
+          "probability": 0.041509841624169694,
+          "home": "IF Björklöven",
+          "away": "Rögle BK",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         }
-      ],
-      "generated": false,
-      "fallback": true
+      ]
     },
     {
       "id": "hockey-mycombi-1",
@@ -10109,30 +10716,42 @@
       "label": "MyCombi 1",
       "styleKey": "mycombi",
       "tagline": "Profil : match maîtrisé",
-      "confidence": 53,
-      "totalOdds": 3.15,
+      "confidence": 84,
+      "totalOdds": 1.45,
       "status": "pending",
       "stake": 2500,
+      "generated": true,
+      "fallback": false,
       "picks": [
         {
-          "matchId": "h2",
-          "market": "1X2 (temps réglementaire)",
-          "selection": "Colorado Avalanche",
-          "odds": 1.7,
-          "confidence": 53,
-          "status": "pending"
+          "matchId": "tsdb-2476650",
+          "market": "Vainqueur",
+          "selection": "Färjestad BK gagne (prolongation incluse) (1)",
+          "odds": 1.15,
+          "confidence": 87,
+          "status": "pending",
+          "probability": 0.86641393803165,
+          "home": "Färjestad BK",
+          "away": "Örebro HK",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         },
         {
-          "matchId": "h1",
-          "market": "1X2 (temps réglementaire)",
-          "selection": "Boston Bruins",
-          "odds": 1.85,
-          "confidence": 52,
-          "status": "pending"
+          "matchId": "tsdb-2476651",
+          "market": "Vainqueur",
+          "selection": "Brynäs IF gagne (prolongation incluse) (2)",
+          "odds": 1.26,
+          "confidence": 80,
+          "status": "pending",
+          "probability": 0.7953319450101854,
+          "home": "HV71",
+          "away": "Brynäs IF",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         }
-      ],
-      "generated": false,
-      "fallback": true
+      ]
     },
     {
       "id": "hockey-mycombi-2",
@@ -10140,30 +10759,42 @@
       "label": "MyCombi 2",
       "styleKey": "mycombi",
       "tagline": "Profil : favori à domicile",
-      "confidence": 62,
-      "totalOdds": 2.29,
+      "confidence": 84,
+      "totalOdds": 1.46,
       "status": "pending",
       "stake": 2000,
+      "generated": true,
+      "fallback": false,
       "picks": [
         {
-          "matchId": "h5",
-          "market": "Handicap buts",
-          "selection": "Rouen +1,5",
-          "odds": 1.48,
-          "confidence": 63,
-          "status": "pending"
+          "matchId": "tsdb-2476651",
+          "market": "Handicap",
+          "selection": "Brynäs IF +1.5 (+1.5)",
+          "odds": 1.08,
+          "confidence": 93,
+          "status": "pending",
+          "probability": 0.9275593077048641,
+          "home": "HV71",
+          "away": "Brynäs IF",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         },
         {
-          "matchId": "h3",
-          "market": "Handicap buts",
-          "selection": "CSKA +1,5",
-          "odds": 1.55,
-          "confidence": 61,
-          "status": "pending"
+          "matchId": "tsdb-2591982",
+          "market": "Handicap",
+          "selection": "San Jose Sharks +1.5 (+1.5)",
+          "odds": 1.35,
+          "confidence": 74,
+          "status": "pending",
+          "probability": 0.7403703389112581,
+          "home": "Los Angeles Kings",
+          "away": "San Jose Sharks",
+          "kickoff": "02:30",
+          "leagueId": "nhl",
+          "leagueName": "NHL"
         }
-      ],
-      "generated": false,
-      "fallback": true
+      ]
     },
     {
       "id": "hockey-mycombi-3",
@@ -10171,38 +10802,56 @@
       "label": "MyCombi 3",
       "styleKey": "mycombi",
       "tagline": "Profil : rythme et total",
-      "confidence": 52,
-      "totalOdds": 6.74,
+      "confidence": 93,
+      "totalOdds": 1.25,
       "status": "pending",
       "stake": 1500,
+      "generated": true,
+      "fallback": false,
       "picks": [
         {
-          "matchId": "h1",
+          "matchId": "tsdb-2591982",
           "market": "Total buts",
-          "selection": "Plus de 5,5 buts",
-          "odds": 1.8,
-          "confidence": 55,
-          "status": "pending"
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.03,
+          "confidence": 97,
+          "status": "pending",
+          "probability": 0.9732596819090966,
+          "home": "Los Angeles Kings",
+          "away": "San Jose Sharks",
+          "kickoff": "02:30",
+          "leagueId": "nhl",
+          "leagueName": "NHL"
         },
         {
-          "matchId": "h3",
+          "matchId": "tsdb-2476652",
           "market": "Total buts",
-          "selection": "Moins de 5,5 buts",
-          "odds": 1.95,
-          "confidence": 51,
-          "status": "pending"
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "confidence": 91,
+          "status": "pending",
+          "probability": 0.9106760185733282,
+          "home": "IF Björklöven",
+          "away": "Rögle BK",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         },
         {
-          "matchId": "h4",
+          "matchId": "tsdb-2476653",
           "market": "Total buts",
-          "selection": "Plus de 5,5 buts",
-          "odds": 1.92,
-          "confidence": 51,
-          "status": "pending"
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "confidence": 91,
+          "status": "pending",
+          "probability": 0.9106760185733282,
+          "home": "Linköpings HC",
+          "away": "Djurgårdens IF",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         }
-      ],
-      "generated": false,
-      "fallback": true
+      ]
     },
     {
       "id": "hockey-mycombi-4",
@@ -10210,38 +10859,56 @@
       "label": "MyCombi 4",
       "styleKey": "mycombi",
       "tagline": "Profil : outsider solide",
-      "confidence": 60,
-      "totalOdds": 3.89,
+      "confidence": 62,
+      "totalOdds": 4.25,
       "status": "pending",
       "stake": 1500,
+      "generated": true,
+      "fallback": false,
       "picks": [
         {
-          "matchId": "h3",
-          "market": "Handicap buts",
-          "selection": "CSKA +1,5",
-          "odds": 1.55,
-          "confidence": 61,
-          "status": "pending"
-        },
-        {
-          "matchId": "h4",
-          "market": "Les deux équipes marquent",
-          "selection": "Oui",
-          "odds": 1.55,
-          "confidence": 61,
-          "status": "pending"
-        },
-        {
-          "matchId": "h2",
-          "market": "Handicap buts",
-          "selection": "Knights +1,5",
+          "matchId": "tsdb-2476652",
+          "market": "Période",
+          "selection": "Plus de 1.5 buts",
           "odds": 1.62,
-          "confidence": 58,
-          "status": "pending"
+          "confidence": 62,
+          "status": "pending",
+          "probability": 0.6157749226785885,
+          "home": "IF Björklöven",
+          "away": "Rögle BK",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
+        },
+        {
+          "matchId": "tsdb-2476653",
+          "market": "Période",
+          "selection": "Plus de 1.5 buts",
+          "odds": 1.62,
+          "confidence": 62,
+          "status": "pending",
+          "probability": 0.6157749226785885,
+          "home": "Linköpings HC",
+          "away": "Djurgårdens IF",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
+        },
+        {
+          "matchId": "tsdb-2476654",
+          "market": "Période",
+          "selection": "Plus de 1.5 buts",
+          "odds": 1.62,
+          "confidence": 62,
+          "status": "pending",
+          "probability": 0.6157749226785885,
+          "home": "Luleå HF",
+          "away": "Frölunda HC",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         }
-      ],
-      "generated": false,
-      "fallback": true
+      ]
     },
     {
       "id": "hockey-mycombi-5",
@@ -10249,38 +10916,56 @@
       "label": "MyCombi 5",
       "styleKey": "mycombi",
       "tagline": "Profil : value betting pure",
-      "confidence": 10,
-      "totalOdds": 1026,
+      "confidence": 4,
+      "totalOdds": 23477.38,
       "status": "pending",
       "stake": 1000,
+      "generated": true,
+      "fallback": false,
       "picks": [
         {
-          "matchId": "h5",
-          "market": "Score exact",
-          "selection": "4-3 Rouen",
-          "odds": 12,
-          "confidence": 8,
-          "status": "pending"
+          "matchId": "tsdb-2591982",
+          "market": "Total buts",
+          "selection": "Au moins une équipe ne marque pas (Non)",
+          "odds": 37.4,
+          "confidence": 3,
+          "status": "pending",
+          "probability": 0.02674031809090338,
+          "home": "Los Angeles Kings",
+          "away": "San Jose Sharks",
+          "kickoff": "02:30",
+          "leagueId": "nhl",
+          "leagueName": "NHL"
         },
         {
-          "matchId": "h1",
-          "market": "Score exact",
-          "selection": "3-2 Bruins",
-          "odds": 9.5,
-          "confidence": 10,
-          "status": "pending"
+          "matchId": "tsdb-2476651",
+          "market": "Handicap",
+          "selection": "Score exact 1-5 (EX)",
+          "odds": 25.18,
+          "confidence": 4,
+          "status": "pending",
+          "probability": 0.03972186370616659,
+          "home": "HV71",
+          "away": "Brynäs IF",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         },
         {
-          "matchId": "h3",
-          "market": "Score exact",
-          "selection": "2-1 SKA",
-          "odds": 9,
-          "confidence": 11,
-          "status": "pending"
+          "matchId": "tsdb-2476650",
+          "market": "Handicap",
+          "selection": "Score exact 6-2 (EX)",
+          "odds": 24.93,
+          "confidence": 4,
+          "status": "pending",
+          "probability": 0.040105616556565485,
+          "home": "Färjestad BK",
+          "away": "Örebro HK",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         }
-      ],
-      "generated": false,
-      "fallback": true
+      ]
     },
     {
       "id": "hockey-combine-ia",
@@ -10288,38 +10973,56 @@
       "label": "COMBINE IA",
       "styleKey": "ia",
       "tagline": "Sélection algorithmique premium",
-      "confidence": 64,
-      "totalOdds": 3.09,
+      "confidence": 92,
+      "totalOdds": 1.28,
       "status": "pending",
       "stake": 4000,
+      "generated": true,
+      "fallback": false,
       "picks": [
         {
-          "matchId": "h1",
-          "market": "Les deux équipes marquent",
-          "selection": "Oui",
-          "odds": 1.42,
-          "confidence": 66,
-          "status": "pending"
+          "matchId": "tsdb-2591982",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.03,
+          "confidence": 97,
+          "status": "pending",
+          "probability": 0.9732596819090966,
+          "home": "Los Angeles Kings",
+          "away": "San Jose Sharks",
+          "kickoff": "02:30",
+          "leagueId": "nhl",
+          "leagueName": "NHL"
         },
         {
-          "matchId": "h2",
-          "market": "Les deux équipes marquent",
-          "selection": "Oui",
-          "odds": 1.5,
-          "confidence": 62,
-          "status": "pending"
+          "matchId": "tsdb-2476651",
+          "market": "Handicap",
+          "selection": "Brynäs IF +1.5 (+1.5)",
+          "odds": 1.08,
+          "confidence": 93,
+          "status": "pending",
+          "probability": 0.9275593077048641,
+          "home": "HV71",
+          "away": "Brynäs IF",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         },
         {
-          "matchId": "h5",
-          "market": "Les deux équipes marquent",
-          "selection": "Oui",
-          "odds": 1.45,
-          "confidence": 64,
-          "status": "pending"
+          "matchId": "tsdb-2476650",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.15,
+          "confidence": 87,
+          "status": "pending",
+          "probability": 0.8677870585748095,
+          "home": "Färjestad BK",
+          "away": "Örebro HK",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         }
-      ],
-      "generated": false,
-      "fallback": true
+      ]
     },
     {
       "id": "hockey-coupon-fun",
@@ -10327,38 +11030,56 @@
       "label": "COUPON FUN",
       "styleKey": "ia",
       "tagline": "Le fun coupon : petit prix, grosse cote",
-      "confidence": 10,
-      "totalOdds": 1026,
+      "confidence": 4,
+      "totalOdds": 23477.38,
       "status": "pending",
       "stake": 500,
+      "generated": true,
+      "fallback": false,
       "picks": [
         {
-          "matchId": "h5",
-          "market": "Score exact",
-          "selection": "4-3 Rouen",
-          "odds": 12,
-          "confidence": 8,
-          "status": "pending"
+          "matchId": "tsdb-2591982",
+          "market": "Total buts",
+          "selection": "Au moins une équipe ne marque pas (Non)",
+          "odds": 37.4,
+          "confidence": 3,
+          "status": "pending",
+          "probability": 0.02674031809090338,
+          "home": "Los Angeles Kings",
+          "away": "San Jose Sharks",
+          "kickoff": "02:30",
+          "leagueId": "nhl",
+          "leagueName": "NHL"
         },
         {
-          "matchId": "h1",
-          "market": "Score exact",
-          "selection": "3-2 Bruins",
-          "odds": 9.5,
-          "confidence": 10,
-          "status": "pending"
+          "matchId": "tsdb-2476651",
+          "market": "Handicap",
+          "selection": "Score exact 1-5 (EX)",
+          "odds": 25.18,
+          "confidence": 4,
+          "status": "pending",
+          "probability": 0.03972186370616659,
+          "home": "HV71",
+          "away": "Brynäs IF",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         },
         {
-          "matchId": "h3",
-          "market": "Score exact",
-          "selection": "2-1 SKA",
-          "odds": 9,
-          "confidence": 11,
-          "status": "pending"
+          "matchId": "tsdb-2476650",
+          "market": "Handicap",
+          "selection": "Score exact 6-2 (EX)",
+          "odds": 24.93,
+          "confidence": 4,
+          "status": "pending",
+          "probability": 0.040105616556565485,
+          "home": "Färjestad BK",
+          "away": "Örebro HK",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         }
-      ],
-      "generated": false,
-      "fallback": true
+      ]
     },
     {
       "id": "hockey-total-match",
@@ -10366,32 +11087,44 @@
       "label": "BUTS MATCH",
       "styleKey": "ia",
       "tagline": "Le marché du total, sur mesure",
-      "confidence": 53,
-      "totalOdds": 3.51,
+      "confidence": 94,
+      "totalOdds": 1.13,
       "status": "pending",
       "stake": 3000,
+      "generated": true,
+      "fallback": false,
       "picks": [
         {
-          "matchId": "h1",
+          "matchId": "tsdb-2591982",
           "market": "Total buts",
-          "selection": "Plus de 5,5 buts",
-          "odds": 1.8,
-          "confidence": 55,
-          "status": "pending"
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.03,
+          "confidence": 97,
+          "status": "pending",
+          "probability": 0.9732596819090966,
+          "home": "Los Angeles Kings",
+          "away": "San Jose Sharks",
+          "kickoff": "02:30",
+          "leagueId": "nhl",
+          "leagueName": "NHL"
         },
         {
-          "matchId": "h3",
+          "matchId": "tsdb-2476652",
           "market": "Total buts",
-          "selection": "Moins de 5,5 buts",
-          "odds": 1.95,
-          "confidence": 51,
-          "status": "pending"
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "confidence": 91,
+          "status": "pending",
+          "probability": 0.9106760185733282,
+          "home": "IF Björklöven",
+          "away": "Rögle BK",
+          "kickoff": "18:00",
+          "leagueId": "khl",
+          "leagueName": "Swedish Hockey League"
         }
-      ],
-      "generated": false,
-      "fallback": true
+      ]
     }
   ],
-  "combosGeneratedAt": "2026-12-08T13:07:54.868Z",
-  "durationMs": 2496
+  "combosGeneratedAt": "2026-12-09T14:43:44.958Z",
+  "durationMs": 4364
 }
