@@ -43,13 +43,13 @@ export const site = {
   ],
 
   // --- Abonnements ----------------------------------------------------------
-  // Commission partenaires : 25 % du montant net (500 FCFA/semaine, 1 625 FCFA/mois).
+  // Commission partenaires : 25 % du montant net (≈563 FCFA/semaine, 1 875 FCFA/mois).
   affiliateRate: 0.25,
   plans: [
     {
       id: 'weekly',
       name: 'Hebdomadaire',
-      price: 2000,
+      price: 2250,
       currency: 'FCFA',
       period: 'semaine',
       highlight: false,
@@ -63,7 +63,7 @@ export const site = {
     {
       id: 'monthly',
       name: 'Mensuel',
-      price: 6500,
+      price: 7500,
       currency: 'FCFA',
       period: 'mois',
       highlight: true,

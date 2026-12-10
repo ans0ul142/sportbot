@@ -1,0 +1,54 @@
+/**
+ * Proxy serverless Vercel — matchs mondiaux 5 sports.
+ *
+ * Sources 100 % gratuites, sans clé API :
+ *   · ESPN Scoreboard (football agrégé, NBA/NCAA, ATP/WTA, NHL)
+ *   · TheSportsDB (les 5 sports, dont volleyball et ligues nationales)
+ *
+ * Cache CDN : 120 s, stale-while-revalidate 300 s.
+ *
+ * Exemple : /api/world-fixtures?sport=football&status=upcoming
+ */
+import { fetchWorldFixtures } from '../src/lib/api.js'
+
+export default async function handler(req, res) {
+  const sport = typeof req.query?.sport === 'string' ? req.query.sport : null
+  const status = typeof req.query?.status === 'string' ? req.query.status : null
+  const force = Boolean(req.query?.refresh)
+  const limit = Number(req.query?.limit)
+  const allowedSports = ['football', 'basketball', 'volleyball', 'tennis', 'hockey']
+  const allowedStatuses = ['live', 'upcoming', 'finished']
+
+  try {
+    const world = await fetchWorldFixtures({ force })
+    let matches = world.matches
+
+    if (sport && allowedSports.includes(sport)) {
+      matches = matches.filter((match) => match.sport === sport)
+    }
+    if (status && allowedStatuses.includes(status)) {
+      matches = matches.filter((match) => match.status === status)
+    }
+    if (Number.isFinite(limit) && limit > 0) {
+      matches = matches.slice(0, limit)
+    }
+
+    res.setHeader('Content-Type', 'application/json; charset=utf-8')
+    res.setHeader('Cache-Control', 's-maxage=120, stale-while-revalidate=300')
+    res.setHeader('CDN-Cache-Control', 's-maxage=120, stale-while-revalidate=300')
+    res.status(200).json({
+      ...world,
+      matches,
+      filteredBy: { sport, status },
+      generatedAt: new Date().toISOString(),
+    })
+  } catch (error) {
+    res.setHeader('Cache-Control', 'no-store')
+    res.status(502).json({
+      matches: [],
+      bySport: {},
+      error: error?.message || 'Erreur de récupération des matchs mondiaux.',
+      generatedAt: new Date().toISOString(),
+    })
+  }
+}

@@ -4,14 +4,13 @@
  * ============================================================================
  *  Trois fournisseurs, avec bascule automatique :
  *
- *    1. API-Sports  → basketball / volleyball / hockey (clé serveur optionnelle
- *                     APISPORTS_KEY ; jamais exposée au navigateur)
- *    2. TheSportsDB → football, basketball, hockey, tennis (sans clé)
- *    3. OpenFootball → saisons football complètes en JSON statique (GitHub)
+ *    1. ESPN Scoreboard → matchs mondiaux 5 sports (sans clé, via le proxy
+ *                        /api/world-fixtures en production)
+ *    2. TheSportsDB    → complément 5 sports (volleyball, ligues nationales)
+ *    3. OpenFootball   → saisons football complètes en JSON statique (GitHub)
  *
- *  Chaîne de repli : API-Sports → TheSportsDB → OpenFootball → cache → démo.
- *  Dans le navigateur, `process` n'existe pas : API-Sports est simplement
- *  ignoré et la chaîne continue sur les fournisseurs publics.
+ *  API-Sports reste disponible pour d'anciens filtres de ligue, mais n'est
+ *  plus requis par le direct ni par le script nocturne.
  * ============================================================================
  */
 import { SPORT_IDS } from '../data/sports.js'
@@ -408,24 +407,44 @@ export function selectRelevantFixtures(matches, limit = 12) {
 }
 
 /* ============================================================================
- *  MATCHS MONDIAUX DU JOUR — 5 sports, budget de 15 requêtes maximum
+ *  MATCHS MONDIAUX DU JOUR — 5 sports, ESPN + TheSportsDB, sans clé API
  * ============================================================================
- *  · API-Sports : /fixtures?date= (football), /games?date= (basket, volley,
- *    hockey) — uniquement si APISPORTS_KEY est disponible (serveur).
- *  · TheSportsDB : eventsday.php?d=…&s=… pour les 5 sports (tennis en priorité,
- *    puis repli pour un sport API-Sports sans résultat).
+ *  · ESPN Scoreboard : soccer/all, basketball/nba,
+ *    basketball/mens-college-basketball, tennis/atp, tennis/wta, hockey/nhl.
+ *  · TheSportsDB : eventsday.php?d=…&s=… sur les 5 sports pour compléter
+ *    (volleyball, ligues nationales d'Afrique, d'Europe, d'Asie, d'Amérique).
  *
- *  Budget : 2 jours × 4 sports API-Sports + 2 jours tennis TheSportsDB = 10
- *  requêtes, puis au maximum 4 replis TheSportsDB → 14 (< 15). Sans clé
- *  API-Sports, 2 jours × 5 sports TheSportsDB = 10 requêtes.
+ *  6 sources ESPN + 5 sports TheSportsDB par jour = 22 requêtes principales ;
+ *  budget de sécurité fixé à 30. En production, le proxy Vercel
+ *  /api/world-fixtures met la réponse en cache CDN 120 s.
  * ========================================================================== */
 
-export const WORLD_REQUEST_BUDGET = 14
+export const WORLD_REQUEST_BUDGET = 30
 export const WORLD_CACHE_TTL = 6 * 60 * 60 * 1000
-const WORLD_MAX_MATCHES = 500
+const WORLD_MAX_MATCHES = 800
 const WORLD_BUDGET_KEY = 'sportbot:api:world-budget'
 let worldBudgetMemory = null
-const WORLD_API_SPORTS = ['football', 'basketball', 'volleyball', 'hockey']
+const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports'
+const ESPN_LEAGUE_BASE = 'https://sports.core.api.espn.com/v2/sports'
+const espnLeagueMemory = new Map()
+
+/**
+ * Sources ESPN publiques (sans clé). `soccer/all` agrège tous les championnats
+ * de football ; les autres sports utilisent leurs ligues principales.
+ */
+const ESPN_SOURCES = [
+  { sport: 'football', path: 'soccer/all', name: 'Football mondial', country: 'International' },
+  { sport: 'basketball', path: 'basketball/nba', name: 'NBA', country: 'États-Unis' },
+  {
+    sport: 'basketball',
+    path: 'basketball/mens-college-basketball',
+    name: 'NCAA Basketball',
+    country: 'États-Unis',
+  },
+  { sport: 'tennis', path: 'tennis/atp', name: 'ATP', country: 'International' },
+  { sport: 'tennis', path: 'tennis/wta', name: 'WTA', country: 'International' },
+  { sport: 'hockey', path: 'hockey/nhl', name: 'NHL', country: 'Amérique du Nord' },
+]
 
 /** Compteur persisté des requêtes mondiales du jour (localStorage / mémoire). */
 function readWorldBudget(day) {
@@ -669,27 +688,19 @@ function dedupeWorldMatches(matches) {
 }
 
 /**
- * Plan de requêtes (pur, testable) : garantit un total ≤ 15.
- * Les replis TheSportsDB (max 5) ne sont déclenchés que si un sport API-Sports
- * ne renvoie aucun match.
+ * Plan de requêtes (pur, testable) : ESPN (6 sources) + TheSportsDB (5 sports)
+ * pour chaque date, dans la limite du budget mondial.
  */
-export function buildWorldRequestPlan({
-  hasApiKey = Boolean(resolveApiSportsKey()),
-  dates = worldDates(),
-} = {}) {
+export function buildWorldRequestPlan({ dates = worldDates() } = {}) {
   const dayList = (Array.isArray(dates) && dates.length ? dates : worldDates()).slice(0, 2)
   const primary = []
 
   for (const date of dayList) {
-    if (hasApiKey) {
-      for (const sport of WORLD_API_SPORTS) {
-        primary.push({ provider: 'apisports', sport, date })
-      }
-      primary.push({ provider: 'thesportsdb', sport: 'tennis', date })
-    } else {
-      for (const sport of SPORT_IDS) {
-        primary.push({ provider: 'thesportsdb', sport, date })
-      }
+    for (const source of ESPN_SOURCES) {
+      primary.push({ provider: 'espn', sport: source.sport, date, path: source.path })
+    }
+    for (const sport of SPORT_IDS) {
+      primary.push({ provider: 'thesportsdb', sport, date })
     }
   }
 
@@ -698,6 +709,126 @@ export function buildWorldRequestPlan({
     fallbackBudget: Math.max(0, WORLD_REQUEST_BUDGET - primary.length),
     totalBudget: WORLD_REQUEST_BUDGET,
   }
+}
+
+/** ESPN scoreboard → format interne. */
+export function normalizeEspnEvent(event, source, leagueMeta = null) {
+  const competition = event?.competitions?.[0] || {}
+  const competitors = Array.isArray(competition.competitors) ? competition.competitors : []
+  const home = competitors.find((item) => item.homeAway === 'home') || competitors[0]
+  const away = competitors.find((item) => item.homeAway === 'away') || competitors[1]
+  if (!home?.team?.displayName || !away?.team?.displayName) return null
+
+  const rawDate = event.date || competition.date
+  const date = rawDate ? new Date(rawDate) : null
+  const valid = Boolean(date) && !Number.isNaN(date.getTime())
+  const state = event.status?.type?.state || competition.status?.type?.state || 'pre'
+  const status = state === 'in' ? 'live' : state === 'post' ? 'finished' : 'upcoming'
+  const toScore = (value) => {
+    if (value === null || value === undefined || value === '') return null
+    const number = Number(value)
+    return Number.isFinite(number) ? number : null
+  }
+  const homeScore = toScore(home.score)
+  const awayScore = toScore(away.score)
+
+  const league = leagueMeta || {}
+  const leagueName = league.name || source.name
+  const country = normalizeCountry(league.country || source.country)
+  const leagueId = worldLeagueId(
+    'espn',
+    source.sport,
+    { id: league.id || source.path, name: leagueName },
+  )
+
+  return {
+    id: event.id ? `espn-${source.sport}-${event.id}` : `espn-${event.name || 'match'}-${rawDate || 'date'}`,
+    source: 'espn',
+    sport: source.sport,
+    leagueId,
+    leagueName,
+    leagueBadge: league.logos?.[0]?.href || null,
+    country,
+    home: home.team.displayName,
+    away: away.team.displayName,
+    homeBadge: home.team.logo || null,
+    awayBadge: away.team.logo || null,
+    kickoffISO: valid ? date.toISOString() : null,
+    kickoff: valid
+      ? date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+      : '—',
+    dayLabel: valid
+      ? date.toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: 'short' })
+      : '—',
+    venue: competition.venue?.fullName || event.venue?.fullName || null,
+    round: competition.notes?.[0]?.headline || null,
+    status,
+    score:
+      homeScore !== null && awayScore !== null
+        ? { home: homeScore, away: awayScore }
+        : null,
+    minute: event.status?.displayClock || null,
+    odds: null,
+  }
+}
+
+/** Métadonnées d'une ligue ESPN (nom, pays, logo), avec cache mémoire. */
+async function fetchEspnLeague(id) {
+  if (!id) return null
+  if (espnLeagueMemory.has(id)) return espnLeagueMemory.get(id)
+
+  const promise = fetchJson(`${ESPN_LEAGUE_BASE}/soccer/leagues/${id}`)
+    .then((data) => ({
+      id: data.id,
+      name: data.name,
+      slug: data.slug,
+      country:
+        data.country?.name ||
+        (String(data.slug || '').startsWith('uefa')
+          ? 'Europe'
+          : String(data.slug || '').startsWith('caf')
+            ? 'Afrique'
+            : String(data.slug || '').startsWith('conmebol')
+              ? 'Amérique du Sud'
+              : ''),
+      logos: data.logos,
+    }))
+    .catch(() => null)
+
+  espnLeagueMemory.set(id, promise)
+  const league = await promise
+  espnLeagueMemory.set(id, league)
+  return league
+}
+
+async function fetchWorldEspn(date, source) {
+  const compactDate = String(date).replace(/-/g, '')
+  const data = await fetchJson(
+    `${ESPN_BASE}/${source.path}/scoreboard?dates=${encodeURIComponent(compactDate)}`,
+  )
+  const events = Array.isArray(data?.events) ? data.events : []
+
+  let leagueMap = null
+  if (source.path === 'soccer/all') {
+    const ids = [
+      ...new Set(
+        events
+          .map((event) => String(event.uid || '').match(/~l:(\d+)~/)?.[1])
+          .filter(Boolean),
+      ),
+    ]
+    const leagues = await Promise.all(ids.map((id) => fetchEspnLeague(id)))
+    leagueMap = new Map(
+      leagues.filter(Boolean).map((league) => [String(league.id), league]),
+    )
+  }
+
+  return events
+    .map((event) => {
+      const leagueId = String(event.uid || '').match(/~l:(\d+)~/)?.[1]
+      return normalizeEspnEvent(event, source, leagueMap?.get(leagueId) || null)
+    })
+    .filter(Boolean)
 }
 
 async function fetchWorldApiSports(date, sport, key) {
@@ -738,7 +869,7 @@ async function fetchWorldSportsDb(date, sport) {
 
 /**
  * Récupère les matchs mondiaux d'aujourd'hui et demain, tous sports confondus.
- * Résultat mis en cache 6 h (mémoire + localStorage) et limité à 15 requêtes.
+ * Résultat mis en cache 6 h (mémoire + localStorage), budget de 30 requêtes.
  */
 export async function fetchWorldFixtures({ dates = worldDates(), force = false, limit = WORLD_MAX_MATCHES } = {}) {
   const dayList = (Array.isArray(dates) && dates.length ? dates : worldDates()).slice(0, 2)
@@ -757,10 +888,8 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
     }
   }
 
-  const key = resolveApiSportsKey()
   const attempts = []
   const rawMatches = []
-  const coverage = new Map()
   const budgetDay = dateKey(new Date())
   const budgetUsed = readWorldBudget(budgetDay)
   const budgetLimit = Math.max(0, WORLD_REQUEST_BUDGET - budgetUsed)
@@ -772,7 +901,7 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
       matches: stale?.matches || [],
       bySport: stale?.bySport || emptyBySport,
       requests: 0,
-      source: key ? 'apisports+thesportsdb' : 'thesportsdb',
+      source: 'espn+thesportsdb',
       fetchedAt: stale?.fetchedAt || Date.now(),
       cached: Boolean(stale),
       error: `Budget quotidien de ${WORLD_REQUEST_BUDGET} requêtes atteint. Réessayez demain ou utilisez le cache.`,
@@ -790,62 +919,38 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
 
   const addMatches = (list, sport) => {
     for (const match of list || []) {
-      if (!match || match.status === 'finished' || isLowInterestFixture(match)) continue
-      if (match.kickoffISO && new Date(match.kickoffISO).getTime() < Date.now() - 3 * 3600e3) {
+      if (!match || isLowInterestFixture(match)) continue
+      const kickoff = match.kickoffISO ? new Date(match.kickoffISO).getTime() : null
+      // Les matchs terminés restent visibles (onglet « Terminés ») ; on n'écarte
+      // que les rencontres non terminées trop anciennes.
+      if (match.status !== 'finished' && kickoff && kickoff < Date.now() - 3 * 3600e3) {
         continue
       }
       rawMatches.push({ ...match, sport: match.sport || sport, country: normalizeCountry(match.country) })
     }
   }
 
-  if (key) {
-    for (const date of dayList) {
-      for (const sport of WORLD_API_SPORTS) {
-        if (!takeBudget('API-Sports', sport, date)) continue
+  // 1 + 2. ESPN Scoreboard et TheSportsDB, en parallèle pour rester sous le
+  // délai d'exécution Vercel (chaque date = 11 requêtes simultanées).
+  for (const date of dayList) {
+    await Promise.all([
+      ...ESPN_SOURCES.map(async (source) => {
+        if (!takeBudget('ESPN', source.sport, date)) return
         try {
-          const list = await fetchWorldApiSports(date, sport, key)
-          addMatches(list, sport)
-          coverage.set(`${date}|${sport}`, list.length > 0)
-          if (!list.length) attempts.push(`API-Sports ${sport} ${date} : aucun match`)
+          addMatches(await fetchWorldEspn(date, source), source.sport)
         } catch (error) {
-          coverage.set(`${date}|${sport}`, false)
-          attempts.push(`API-Sports ${sport} ${date} : ${error.message}`)
+          attempts.push(`ESPN ${source.path} ${date} : ${error.message}`)
         }
-      }
-
-      if (takeBudget('TheSportsDB', 'tennis', date)) {
-        try {
-          addMatches(await fetchWorldSportsDb(date, 'tennis'), 'tennis')
-        } catch (error) {
-          attempts.push(`TheSportsDB tennis ${date} : ${error.message}`)
-        }
-      }
-    }
-
-    // Repli TheSportsDB pour les sports API-Sports sans résultat, dans la limite
-    // des 4 requêtes restantes du budget quotidien.
-    for (const date of dayList) {
-      for (const sport of WORLD_API_SPORTS) {
-        if (coverage.get(`${date}|${sport}`)) continue
-        if (!takeBudget('TheSportsDB', sport, date)) break
+      }),
+      ...SPORT_IDS.map(async (sport) => {
+        if (!takeBudget('TheSportsDB', sport, date)) return
         try {
           addMatches(await fetchWorldSportsDb(date, sport), sport)
         } catch (error) {
           attempts.push(`TheSportsDB ${sport} ${date} : ${error.message}`)
         }
-      }
-    }
-  } else {
-    for (const date of dayList) {
-      for (const sport of SPORT_IDS) {
-        if (!takeBudget('TheSportsDB', sport, date)) continue
-        try {
-          addMatches(await fetchWorldSportsDb(date, sport), sport)
-        } catch (error) {
-          attempts.push(`TheSportsDB ${sport} ${date} : ${error.message}`)
-        }
-      }
-    }
+      }),
+    ])
   }
 
   const matches = sortWorldFixtures(dedupeWorldMatches(rawMatches)).slice(0, limit)
@@ -857,7 +962,7 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
     matches,
     bySport,
     requests,
-    source: key ? 'apisports+thesportsdb' : 'thesportsdb',
+    source: 'espn+thesportsdb',
     fetchedAt: Date.now(),
     error: attempts.length ? attempts.join(' · ') : null,
   }
@@ -881,6 +986,32 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
 
   writeWorldBudget(budgetDay, budgetUsed + requests)
   return { ...payload, cached: false }
+}
+
+/**
+ * Côté navigateur : essaie le proxy Vercel `/api/world-fixtures`, puis retombe
+ * sur la récupération directe ESPN + TheSportsDB (dev local, prévisualisation
+ * statique, ou fonction indisponible).
+ */
+export async function fetchWorldMatches({ force = false } = {}) {
+  try {
+    const query = force ? `?refresh=${Date.now()}` : ''
+    const response = await fetch(`/api/world-fixtures${query}`, {
+      headers: { Accept: 'application/json' },
+    })
+    const contentType = response.headers.get('content-type') || ''
+    if (response.ok && contentType.includes('json')) {
+      const data = await response.json()
+      if (Array.isArray(data?.matches)) {
+        return { ...data, via: 'server' }
+      }
+    }
+  } catch {
+    /* proxy absent (dev/preview) : repli client */
+  }
+
+  const fallback = await fetchWorldFixtures({ force })
+  return { ...fallback, via: 'client' }
 }
 
 /* ------------------------------------------------------------ fournisseurs */

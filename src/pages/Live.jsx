@@ -1,160 +1,214 @@
-import { Zap } from 'lucide-react'
-import { liveMatches } from '../data/matches'
-import { leagues } from '../data/leagues'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Calculator, RefreshCw, Zap } from 'lucide-react'
+import { fetchWorldMatches } from '../lib/api'
+import { SPORTS, sportById } from '../data/sports'
 import TeamCrest from '../components/TeamCrest'
-import { Badge, EmptyState, LiveDot, Progress } from '../components/ui'
-import { frNumber } from '../lib/format'
+import { Badge, Button, EmptyState, LiveDot } from '../components/ui'
 
-/** Opportunités simulées à partir des stats live du match. */
-function opportunities(m) {
-  const [possHome] = m.stats.possession
-  const shots = m.stats.shots[0] + m.stats.shots[1]
-  const list = []
-
-  if (shots >= 18) {
-    list.push({ label: 'Plus de 0,5 but en 2e mi-temps', odds: 1.62, confidence: 71 })
-  }
-  if (possHome > 58) {
-    list.push({ label: `${m.home} marque encore`, odds: 1.85, confidence: 64 })
-  }
-  if (m.stats.corners[0] + m.stats.corners[1] >= 8) {
-    list.push({ label: 'Plus de 9,5 corners', odds: 1.95, confidence: 58 })
-  }
-  if (list.length === 0) {
-    list.push({ label: 'Double chance favori', odds: 1.35, confidence: 76 })
-  }
-  return list.slice(0, 3)
-}
-
-export default function Live() {
+/** Score live et heure de jeu à partir du scoreboard ESPN/TheSportsDB. */
+function LiveCard({ match, onAnalyse }) {
+  const sport = sportById(match.sport)
   return (
-    <div className="mx-auto max-w-5xl">
-      <div className="flex items-center gap-2">
-        <LiveDot />
-        <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-accent-red">
-          En direct
-        </span>
+    <div className="card overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-2">
+        <div className="flex items-center gap-2">
+          <span className="text-[0.65rem]">{sport?.emoji}</span>
+          <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-gray-500">
+            {match.leagueName || 'Compétition'}
+          </span>
+          {match.country && (
+            <span className="rounded border border-white/8 px-1 py-0.5 font-mono text-[0.48rem] uppercase tracking-wide text-gray-600">
+              {match.country}
+            </span>
+          )}
+        </div>
+        <Badge color="red" className="!py-0">
+          <LiveDot /> {match.minute || 'LIVE'}
+        </Badge>
       </div>
-      <h1 className="mt-2 font-archivo text-2xl font-black tracking-tight text-white sm:text-3xl">
-        Analyse LIVE
-      </h1>
-      <p className="mt-1 max-w-xl text-[0.8rem] text-gray-500">
-        L'IA continue d'analyser pendant les matchs : possession, tirs, pression, scénarios
-        favorables recalculés en continu. Le direct est alimenté par le football ; les autres
-        sports sont couverts dans les pages Combinés et Matchs.
-      </p>
 
-      {liveMatches.length === 0 ? (
-        <div className="mt-8">
-          <EmptyState title="Aucun match en direct" description="Reviens à l'heure des rencontres." />
+      <div className="flex items-center justify-between gap-3 px-4 py-4">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <TeamCrest name={match.home} src={match.homeBadge} size={24} />
+          <span className="truncate text-[0.86rem] font-semibold text-white">{match.home}</span>
         </div>
-      ) : (
-        <div className="mt-6 space-y-4">
-          {liveMatches.map((m) => {
-            const league = leagues.find((l) => l.id === m.leagueId)
-            const [ph, pa] = m.stats.possession
-            return (
-              <div key={m.id} className="card overflow-hidden">
-                <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2">
-                  <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-gray-500">
-                    {league?.name}
-                  </span>
-                  <Badge color="red" className="!py-0">
-                    <LiveDot /> {m.minute}'
-                  </Badge>
-                </div>
-
-                {/* Score */}
-                <div className="flex items-center justify-between px-4 py-4">
-                  <div className="flex flex-1 items-center gap-2">
-                    <TeamCrest name={m.home} size={24} />
-                    <span className="text-[0.86rem] font-semibold text-white">{m.home}</span>
-                  </div>
-                  <div className="flex items-center gap-2 px-4">
-                    <span className="font-archivo text-2xl font-black text-white">
-                      {m.score.home}
-                    </span>
-                    <span className="text-gray-600">–</span>
-                    <span className="font-archivo text-2xl font-black text-white">
-                      {m.score.away}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 items-center justify-end gap-2">
-                    <span className="text-[0.86rem] font-semibold text-white">{m.away}</span>
-                    <TeamCrest name={m.away} size={24} />
-                  </div>
-                </div>
-
-                {/* Stats */}
-                <div className="grid grid-cols-2 gap-x-6 gap-y-3 px-4 pb-4 sm:grid-cols-4">
-                  <Stat label="Possession" home={`${ph}%`} away={`${pa}%`} ratio={ph} />
-                  <Stat
-                    label="Tirs"
-                    home={m.stats.shots[0]}
-                    away={m.stats.shots[1]}
-                    ratio={(m.stats.shots[0] / (m.stats.shots[0] + m.stats.shots[1])) * 100}
-                  />
-                  <Stat
-                    label="Cadrés"
-                    home={m.stats.shotsOnTarget[0]}
-                    away={m.stats.shotsOnTarget[1]}
-                    ratio={
-                      (m.stats.shotsOnTarget[0] /
-                        Math.max(1, m.stats.shotsOnTarget[0] + m.stats.shotsOnTarget[1])) *
-                      100
-                    }
-                  />
-                  <Stat
-                    label="Corners"
-                    home={m.stats.corners[0]}
-                    away={m.stats.corners[1]}
-                    ratio={(m.stats.corners[0] / Math.max(1, m.stats.corners[0] + m.stats.corners[1])) * 100}
-                  />
-                </div>
-
-                {/* Opportunités */}
-                <div className="border-t border-white/[0.06] bg-black/20 px-4 py-3">
-                  <div className="mb-2 flex items-center gap-1.5 font-mono text-[0.52rem] uppercase tracking-[0.14em] text-gray-500">
-                    <Zap className="h-3 w-3 text-accent-red" /> Opportunités détectées
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {opportunities(m).map((o) => (
-                      <div
-                        key={o.label}
-                        className="flex items-center gap-2 rounded-lg border border-white/8 bg-white/[0.03] px-2.5 py-1.5"
-                      >
-                        <span className="text-[0.68rem] text-gray-300">{o.label}</span>
-                        <span className="font-mono text-[0.68rem] font-bold text-accent-green">
-                          {frNumber(o.odds)}
-                        </span>
-                        <span className="font-mono text-[0.52rem] text-gray-500">
-                          {o.confidence}%
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )
-          })}
+        <div className="flex items-center gap-2 px-2">
+          <span className="font-archivo text-2xl font-black text-white">{match.score?.home ?? 0}</span>
+          <span className="text-gray-600">–</span>
+          <span className="font-archivo text-2xl font-black text-white">{match.score?.away ?? 0}</span>
         </div>
-      )}
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
+          <span className="truncate text-[0.86rem] font-semibold text-white">{match.away}</span>
+          <TeamCrest name={match.away} src={match.awayBadge} size={24} />
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between border-t border-white/[0.06] bg-black/20 px-4 py-2.5">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-green">
+          <Zap className="h-3 w-3" /> En direct
+        </span>
+        <button
+          onClick={onAnalyse}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-accent-red/30 bg-accent-red/[0.06] px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-red transition hover:bg-accent-red/10"
+        >
+          <Calculator className="h-3 w-3" /> Analyser
+        </button>
+      </div>
     </div>
   )
 }
 
-function Stat({ label, home, away, ratio }) {
+export default function Live() {
+  const navigate = useNavigate()
+  const [world, setWorld] = useState({ matches: [], loading: true, error: null, via: null })
+  const [sportFilter, setSportFilter] = useState('all')
+
+  const load = useCallback(async () => {
+    setWorld((current) => ({ ...current, loading: true, error: null }))
+    try {
+      const data = await fetchWorldMatches()
+      setWorld({
+        matches: data.matches || [],
+        loading: false,
+        error: data.error || null,
+        via: data.via || null,
+      })
+    } catch (error) {
+      setWorld({ matches: [], loading: false, error: error.message, via: null })
+    }
+  }, [])
+
+  useEffect(() => {
+    load()
+  }, [load])
+
+  const bySport = useMemo(
+    () =>
+      world.matches.filter((match) => sportFilter === 'all' || match.sport === sportFilter),
+    [world.matches, sportFilter],
+  )
+  const liveMatches = useMemo(() => bySport.filter((match) => match.status === 'live'), [bySport])
+  const nextMatches = useMemo(
+    () => bySport.filter((match) => match.status === 'upcoming').slice(0, 6),
+    [bySport],
+  )
+
+  const openAnalysis = (match) => {
+    navigate('/dashboard/analyse', {
+      state: {
+        sport: match.sport || 'football',
+        home: match.home,
+        away: match.away,
+        competition: match.leagueName || 'Compétition internationale',
+        stats: null,
+      },
+    })
+  }
+
   return (
-    <div>
-      <div className="flex items-center justify-between font-mono text-[0.58rem] text-gray-500">
-        <span className="text-white">{home}</span>
-        <span className="uppercase tracking-[0.08em]">{label}</span>
-        <span className="text-white">{away}</span>
+    <div className="mx-auto max-w-5xl">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div className="flex items-center gap-2">
+            <LiveDot />
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-accent-red">
+              En direct · 5 sports
+            </span>
+          </div>
+          <h1 className="mt-2 font-archivo text-2xl font-black tracking-tight text-white sm:text-3xl">
+            Analyse LIVE
+          </h1>
+          <p className="mt-1 max-w-xl text-[0.8rem] text-gray-500">
+            Matchs en cours sur les 5 sports, via ESPN et TheSportsDB. Sélectionnez un match pour
+            ouvrir l'analyseur.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-600">
+            {world.via === 'server' ? 'Proxy /api' : 'Direct'}
+          </span>
+          <button
+            onClick={load}
+            disabled={world.loading}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-300 transition hover:bg-white/5 disabled:opacity-40"
+          >
+            <RefreshCw className={`h-3 w-3 ${world.loading ? 'animate-spin' : ''}`} /> Actualiser
+          </button>
+        </div>
       </div>
-      <div className="mt-1 flex h-1 gap-0.5 overflow-hidden rounded-full bg-white/5">
-        <div className="h-full rounded-l-full bg-accent-red/70" style={{ width: `${ratio}%` }} />
-        <div className="h-full flex-1 rounded-r-full bg-white/20" />
+
+      {/* Filtre sport */}
+      <div className="mt-5 flex flex-wrap items-center gap-1.5">
+        {[{ id: 'all', name: 'Tous', emoji: '🌍' }, ...SPORTS].map((sport) => (
+          <button
+            key={sport.id}
+            onClick={() => setSportFilter(sport.id)}
+            className={`rounded-md border px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-wide transition ${
+              sportFilter === sport.id
+                ? 'border-accent-red/50 bg-accent-red/10 text-white'
+                : 'border-white/8 text-gray-400 hover:text-white'
+            }`}
+          >
+            <span aria-hidden="true">{sport.emoji}</span> {sport.short || sport.name}
+          </button>
+        ))}
       </div>
+
+      {world.loading ? (
+        <div className="mt-5 space-y-2.5">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="card h-[110px] animate-pulse bg-white/[0.02]" />
+          ))}
+        </div>
+      ) : liveMatches.length > 0 ? (
+        <div className="mt-5 space-y-3">
+          {liveMatches.map((match) => (
+            <LiveCard key={match.id} match={match} onAnalyse={() => openAnalysis(match)} />
+          ))}
+        </div>
+      ) : (
+        <div className="mt-6">
+          <EmptyState
+            title="Aucun match en direct"
+            description={
+              world.error
+                ? `Direct indisponible (${world.error}). Réessayez dans quelques minutes.`
+                : 'Reviens à l’heure des rencontres. Les prochains matchs sont ci-dessous.'
+            }
+            action={
+              <Button variant="ghost" onClick={load}>
+                <RefreshCw className="h-3.5 w-3.5" /> Réessayer
+              </Button>
+            }
+          />
+        </div>
+      )}
+
+      {nextMatches.length > 0 && (
+        <section className="mt-8">
+          <h2 className="font-archivo text-[1rem] font-bold text-white">Prochains matchs</h2>
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+            {nextMatches.map((match) => (
+              <button
+                key={match.id}
+                onClick={() => openAnalysis(match)}
+                className="card p-3 text-left transition hover:border-accent-red/30"
+              >
+                <div className="flex items-center justify-between gap-2 font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
+                  <span className="truncate">{match.leagueName}</span>
+                  <span>{match.kickoff}</span>
+                </div>
+                <div className="mt-2 flex items-center justify-between gap-2 text-[0.8rem] font-semibold text-white">
+                  <span className="truncate">{match.home}</span>
+                  <span className="text-gray-600">–</span>
+                  <span className="truncate text-right">{match.away}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   )
 }

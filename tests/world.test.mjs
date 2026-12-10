@@ -13,6 +13,7 @@ import {
   isLowInterestFixture,
   normalizeApiSportsFixture,
   normalizeCountry,
+  normalizeEspnEvent,
   normalizeWorldSportsDbEvent,
   sortWorldFixtures,
   worldDates,
@@ -116,6 +117,45 @@ test('filtre jeunesse, U19, réserves et académies', () => {
   )
 })
 
+test('normalisation ESPN : score, statut et métadonnées de compétition', () => {
+  const event = {
+    id: '401',
+    uid: 's:600~l:700~e:401',
+    date: '2026-12-10T20:00Z',
+    status: { type: { state: 'in' }, displayClock: "67'" },
+    competitions: [
+      {
+        competitors: [
+          {
+            homeAway: 'home',
+            score: '1',
+            team: { displayName: 'Arsenal', logo: 'https://a.espncdn.com/arsenal.png' },
+          },
+          {
+            homeAway: 'away',
+            score: '0',
+            team: { displayName: 'Chelsea', logo: 'https://a.espncdn.com/chelsea.png' },
+          },
+        ],
+        venue: { fullName: 'Emirates Stadium' },
+      },
+    ],
+  }
+  const source = { sport: 'football', path: 'soccer/all', name: 'Football mondial', country: 'International' }
+  const league = { id: 700, name: 'English Premier League', country: 'England', logos: [{ href: 'https://a.espncdn.com/pl.png' }] }
+  const match = normalizeEspnEvent(event, source, league)
+
+  assert.equal(match.sport, 'football')
+  assert.equal(match.source, 'espn')
+  assert.equal(match.leagueName, 'English Premier League')
+  assert.equal(match.country, 'Angleterre')
+  assert.equal(match.leagueBadge, 'https://a.espncdn.com/pl.png')
+  assert.equal(match.status, 'live')
+  assert.deepEqual(match.score, { home: 1, away: 0 })
+  assert.equal(match.home, 'Arsenal')
+  assert.equal(match.venue, 'Emirates Stadium')
+})
+
 test('les grandes compétitions passent avant le reste du monde', () => {
   const matches = [
     { id: 'mex', leagueName: 'Liga MX', country: 'Mexique', kickoffISO: '2026-12-10T20:00:00Z' },
@@ -132,20 +172,16 @@ test('les grandes compétitions passent avant le reste du monde', () => {
   )
 })
 
-test('le plan de requêtes mondiales reste sous 15 par jour', () => {
+test('le plan de requêtes mondiales ESPN + TheSportsDB reste borné', () => {
   const dates = ['2026-12-10', '2026-12-11']
-  const withKey = buildWorldRequestPlan({ hasApiKey: true, dates })
-  const withoutKey = buildWorldRequestPlan({ hasApiKey: false, dates })
+  const plan = buildWorldRequestPlan({ dates })
 
-  assert.equal(WORLD_REQUEST_BUDGET, 14, 'strictement moins de 15 requêtes')
-  assert.equal(withKey.primary.length, 10, '8 API-Sports + 2 TheSportsDB tennis')
-  assert.equal(withKey.primary.filter((item) => item.provider === 'apisports').length, 8)
-  assert.equal(withKey.fallbackBudget, 4)
-  assert.ok(withKey.primary.length + withKey.fallbackBudget < 15)
-
-  assert.equal(withoutKey.primary.length, 10, '5 sports × 2 jours TheSportsDB')
-  assert.equal(withoutKey.primary.filter((item) => item.provider === 'thesportsdb').length, 10)
-  assert.ok(withoutKey.primary.length < 15)
+  assert.equal(WORLD_REQUEST_BUDGET, 30)
+  assert.equal(plan.primary.length, 22, '6 sources ESPN + 5 sports TSDB × 2 jours')
+  assert.equal(plan.primary.filter((item) => item.provider === 'espn').length, 12)
+  assert.equal(plan.primary.filter((item) => item.provider === 'thesportsdb').length, 10)
+  assert.equal(plan.fallbackBudget, 8)
+  assert.ok(plan.primary.length + plan.fallbackBudget <= WORLD_REQUEST_BUDGET)
 })
 
 test('worldLeagueId reste stable et lisible', () => {

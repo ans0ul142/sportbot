@@ -322,12 +322,12 @@ test('un abonnement annulé avec date future ne donne pas l’accès', () => {
 
 test('cumul des commissions (payées / en attente)', () => {
   const totals = sumCommissions([
-    { amount: 1625, status: 'paid' },
-    { amount: '500', status: 'pending' },
-    { amount: 500, status: 'cancelled' },
+    { amount: 1875, status: 'paid' },
+    { amount: '563', status: 'pending' },
+    { amount: 563, status: 'cancelled' },
     { amount: null, status: 'pending' },
   ])
-  assert.deepEqual(totals, { total: 2125, paid: 1625, pending: 500 })
+  assert.deepEqual(totals, { total: 2438, paid: 1875, pending: 563 })
 
   assert.deepEqual(sumCommissions([]), { total: 0, paid: 0, pending: 0 })
   assert.deepEqual(sumCommissions(undefined), { total: 0, paid: 0, pending: 0 })

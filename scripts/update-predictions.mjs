@@ -4,8 +4,8 @@
  *   npm run update:predictions
  *
  * Football : saisons OpenFootball (5 grands championnats) → Poisson.
- * Monde    : API-Sports (football/basket/volley/hockey) et TheSportsDB (tennis
- *            + replis) par date, aujourd'hui + demain, sous 15 requêtes API.
+ * Monde    : ESPN Scoreboard (football agrégé, NBA/NCAA, ATP/WTA, NHL) et
+ *            TheSportsDB (5 sports), sans clé API, aujourd'hui + demain.
  *            Les équipes sans historique utilisent les moyennes de discipline.
  *
  * Écrit `public/data/previsions.json` avec :
@@ -23,7 +23,6 @@ import {
   currentSeason,
   fetchWorldFixtures,
   normalizeOpenFootballMatch,
-  resolveApiSportsKey,
 } from '../src/lib/api.js'
 import {
   normalizeTeamName,
@@ -198,7 +197,9 @@ async function collectWorld(footballLeagues, sportLeagues, fullBySport) {
   )
 
   for (const sport of Object.keys(fullBySport)) {
-    const fixtures = (world.bySport?.[sport] || []).slice(0, WORLD_MAX_PER_SPORT)
+    const fixtures = (world.bySport?.[sport] || [])
+      .filter((fixture) => fixture.status !== 'finished')
+      .slice(0, WORLD_MAX_PER_SPORT)
     const knownKeys = new Set(fullBySport[sport].map(predictionKey))
     const added = []
 
@@ -247,9 +248,7 @@ async function main() {
   }
 
   console.log(`\nPrévisions du ${startedAt.toISOString()} — saison ${SEASON}`)
-  console.log(
-    `API-Sports : ${resolveApiSportsKey() ? 'clé détectée' : 'sans clé (TheSportsDB / démo)'}\n`,
-  )
+  console.log('Sources : ESPN Scoreboard + TheSportsDB (aucune clé API)\n')
 
   await collectFootball(footballLeagues, fullBySport)
 
@@ -264,7 +263,7 @@ async function main() {
   const output = buildPrevisionsDocument({
     generatedAt: startedAt.toISOString(),
     season: SEASON,
-    source: 'openfootball+thesportsdb+apisports+world',
+    source: 'openfootball+espn+thesportsdb',
     footballLeagues,
     sportLeagues,
   })

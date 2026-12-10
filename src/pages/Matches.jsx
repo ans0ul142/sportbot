@@ -20,7 +20,7 @@ import { DEFAULT_SPORT, sportById } from '../data/sports'
 import {
   LEAGUE_SOURCES,
   fetchLeagueFixtures,
-  fetchWorldFixtures,
+  fetchWorldMatches,
   supportsLiveFixtures,
 } from '../lib/api'
 import { ageInHours, leaguePredictions, loadPrevisions } from '../lib/previsions'
@@ -42,6 +42,13 @@ const SOURCE_LABEL = {
 }
 
 const WORLD_LEAGUE = { id: 'world', name: 'Monde' }
+
+const STATUS_TABS = [
+  { id: 'all', label: 'Tous' },
+  { id: 'live', label: 'En direct' },
+  { id: 'upcoming', label: 'À venir' },
+  { id: 'finished', label: 'Terminés' },
+]
 
 /** Pays / compétition d'un match (monde ou ligue interne). */
 const countryOf = (match) =>
@@ -124,13 +131,14 @@ export default function Matches() {
 
   const [mode, setMode] = useState('live')
   const [sportId, setSportId] = useState(DEFAULT_SPORT)
-  const [leagueId, setLeagueId] = useState('epl')
+  const [leagueId, setLeagueId] = useState('world')
   const [data, setData] = useState({ items: [], source: 'idle', error: null, generatedAt: null, cached: false })
   const [loading, setLoading] = useState(false)
   const [query, setQuery] = useState('')
   const [countryFilter, setCountryFilter] = useState('all')
   const [competitionFilter, setCompetitionFilter] = useState('all')
   const [groupBy, setGroupBy] = useState('competition')
+  const [statusTab, setStatusTab] = useState('all')
 
   const sport = sportById(sportId)
   const liveSupported = supportsLiveFixtures(sportId)
@@ -168,6 +176,7 @@ export default function Matches() {
     setLeagueId(id)
     setCountryFilter('all')
     setCompetitionFilter('all')
+    setStatusTab('all')
   }
 
   /** Bascule en direct en s'assurant que la ligue courante est branchée. */
@@ -194,7 +203,7 @@ export default function Matches() {
 
       // 0. Mode monde : toutes les compétitions du jour + demain (5 sports).
       if (leagueId === 'world') {
-        const result = await fetchWorldFixtures({ force })
+        const result = await fetchWorldMatches({ force })
         const items = (result.bySport?.[sportId] || []).map((match) => ({
           ...match,
           sport: match.sport || sportId,
@@ -285,7 +294,7 @@ export default function Matches() {
     [baseMatches],
   )
 
-  const visibleMatches = useMemo(
+  const filteredMatches = useMemo(
     () =>
       filterMatches(baseMatches, {
         query,
@@ -293,6 +302,14 @@ export default function Matches() {
         competition: competitionFilter,
       }),
     [baseMatches, query, countryFilter, competitionFilter],
+  )
+
+  const visibleMatches = useMemo(
+    () =>
+      statusTab === 'all'
+        ? filteredMatches
+        : filteredMatches.filter((match) => match.status === statusTab),
+    [filteredMatches, statusTab],
   )
 
   const groups = useMemo(() => groupMatches(visibleMatches, groupBy), [visibleMatches, groupBy])
@@ -491,6 +508,23 @@ export default function Matches() {
         <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-600">
           {visibleMatches.length} match{visibleMatches.length > 1 ? 's' : ''}
         </span>
+      </div>
+
+      {/* Tous / En direct / À venir / Terminés */}
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        {STATUS_TABS.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setStatusTab(tab.id)}
+            className={`rounded-md border px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-wide transition ${
+              statusTab === tab.id
+                ? 'border-accent-red/50 bg-accent-red/10 text-white'
+                : 'border-white/8 text-gray-400 hover:text-white'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
 
       {/* Aucun fournisseur branché pour ce sport */}

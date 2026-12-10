@@ -334,16 +334,16 @@ grant execute on function public.approve_manual_payment(uuid) to authenticated;
 --  -- rendre un compte administrateur
 --  update public.profiles set is_admin = true where email = 'vous@exemple.com';
 --
---  -- activer 7 jours d'abonnement hebdomadaire (2 000 FCFA)
+--  -- activer 7 jours d'abonnement hebdomadaire (2 250 FCFA)
 --  insert into public.subscriptions (user_id, plan_id, plan_label, expires_at, amount)
---  values ('<uuid-utilisateur>', 'weekly', 'Hebdomadaire', now() + interval '7 days', 2000);
+--  values ('<uuid-utilisateur>', 'weekly', 'Hebdomadaire', now() + interval '7 days', 2250);
 --
---  -- activer 30 jours d'abonnement mensuel (6 500 FCFA)
+--  -- activer 30 jours d'abonnement mensuel (7 500 FCFA)
 --  insert into public.subscriptions (user_id, plan_id, plan_label, expires_at, amount)
---  values ('<uuid-utilisateur>', 'monthly', 'Mensuel', now() + interval '30 days', 6500);
+--  values ('<uuid-utilisateur>', 'monthly', 'Mensuel', now() + interval '30 days', 7500);
 --
 --  -- enregistrer une commission de parrainage (25 % du montant net)
 --  insert into public.affiliate_commissions (partner_id, referred_user_id, amount, plan_label)
---  values ('<uuid-parrain>', '<uuid-filleul>', 1625, 'Mensuel');
---  -- hebdomadaire : 500 FCFA (25 % de 2 000 FCFA)
+--  values ('<uuid-parrain>', '<uuid-filleul>', 1875, 'Mensuel');
+--  -- hebdomadaire : 563 FCFA (25 % de 2 250 FCFA)
 -- ============================================================================

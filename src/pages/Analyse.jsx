@@ -39,6 +39,7 @@ import SportBackdrop from '../components/SportBackdrop'
 import { useBasket } from '../lib/basket'
 import { leagues } from '../data/leagues'
 import { sportById, sportName } from '../data/sports'
+import { fetchWorldMatches } from '../lib/api'
 
 /* ------------------------------------------------------------------ outils */
 
@@ -350,10 +351,30 @@ export default function Analyse() {
   const [copied, setCopied] = useState(false)
   const [seeded, setSeeded] = useState(null)
   const [history, setHistory] = useState(readHistory)
+  const [worldMatches, setWorldMatches] = useState([])
+  const [worldState, setWorldState] = useState({ loading: true, error: null })
+  const [worldSelection, setWorldSelection] = useState('')
   const { add: addToBasket } = useBasket()
   const sportId = form.sport
   const config = SPORT_FORMS[sportId] || SPORT_FORMS.football
   const sport = sportById(sportId)
+
+  // Matchs mondiaux pour la sélection directe dans l'analyseur.
+  useEffect(() => {
+    let alive = true
+    fetchWorldMatches()
+      .then((data) => {
+        if (!alive) return
+        setWorldMatches(Array.isArray(data.matches) ? data.matches : [])
+        setWorldState({ loading: false, error: data.error || null })
+      })
+      .catch((error) => {
+        if (alive) setWorldState({ loading: false, error: error.message })
+      })
+    return () => {
+      alive = false
+    }
+  }, [])
 
   // Pré-remplissage depuis la page Matchs : { home, away, competition, sport, stats }.
   useEffect(() => {
@@ -390,6 +411,36 @@ export default function Analyse() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.state])
+
+  /** Sélection directe d'un match mondial dans l'analyseur. */
+  const worldOptions = useMemo(
+    () => worldMatches.filter((match) => match.sport === sportId).slice(0, 40),
+    [worldMatches, sportId],
+  )
+
+  const pickWorldMatch = (match) => {
+    if (!match) return
+    const targetSport = SPORT_FORMS[match.sport] ? match.sport : sportId
+    const base = defaultForm(targetSport)
+    const next = {
+      ...base,
+      home: match.home,
+      away: match.away,
+      competition: match.leagueName || base.competition,
+    }
+    setForm(next)
+    setSeeded({
+      home: match.home,
+      away: match.away,
+      sport: targetSport,
+      withStats: false,
+    })
+    setWorldSelection(match.id)
+    setResult(null)
+    setNarrative('')
+    setDirty(true)
+    setLlmState({ status: 'idle', message: '' })
+  }
 
   /** Lance le moteur correspondant à la discipline du formulaire. */
   const runPrediction = (inputForm) => {
@@ -486,6 +537,7 @@ export default function Analyse() {
   /** Change de discipline : formulaire, exemple et marchés suivent. */
   const changeSport = (id) => {
     setForm(defaultForm(id))
+    setWorldSelection('')
     setResult(null)
     setNarrative('')
     setDirty(false)
@@ -629,6 +681,40 @@ export default function Analyse() {
           </Card>
 
           <Card className="p-4">
+            <FormSection
+              icon={Trophy}
+              title="Matchs mondiaux"
+              hint={worldState.loading ? 'chargement…' : `${worldOptions.length} matchs`}
+            >
+              <select
+                value={worldSelection}
+                onChange={(event) =>
+                  pickWorldMatch(worldOptions.find((match) => match.id === event.target.value))
+                }
+                disabled={worldState.loading || worldOptions.length === 0}
+                className="field !py-2 !text-[0.78rem]"
+              >
+                <option value="">
+                  {worldState.loading
+                    ? 'Chargement des matchs…'
+                    : worldOptions.length
+                      ? 'Choisir un match mondial…'
+                      : 'Aucun match disponible'}
+                </option>
+                {worldOptions.map((match) => (
+                  <option key={match.id} value={match.id}>
+                    {match.home} – {match.away} · {match.leagueName} · {match.kickoff}
+                  </option>
+                ))}
+              </select>
+              <p className="mt-1.5 text-[0.62rem] leading-relaxed text-gray-500">
+                ESPN + TheSportsDB · sélection directe pour préremplir l'analyse.
+                {worldState.error ? ` (${worldState.error})` : ''}
+              </p>
+            </FormSection>
+          </Card>
+
+          <Card className="p-4">
             <FormSection icon={Flag} title="Le match">
               <label className="block">
                 <span className="mb-1 block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
@@ -646,6 +732,11 @@ export default function Analyse() {
                         {l.name}
                       </option>
                     ))}
+                  {form.competition &&
+                    form.competition !== 'Autre' &&
+                    !leagues.some(
+                      (l) => l.sport === sportId && l.name === form.competition,
+                    ) && <option value={form.competition}>{form.competition}</option>}
                   <option value="Autre">Autre</option>
                 </select>
               </label>

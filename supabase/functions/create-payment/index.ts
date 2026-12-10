@@ -6,8 +6,8 @@ const corsHeaders = {
 }
 
 const PLANS: Record<string, { amount: number; label: string }> = {
-  weekly: { amount: 2000, label: 'Sportbot Pass Hebdomadaire' },
-  monthly: { amount: 6500, label: 'Sportbot Pass Mensuel' },
+  weekly: { amount: 2250, label: 'Sportbot Pass Hebdomadaire' },
+  monthly: { amount: 7500, label: 'Sportbot Pass Mensuel' },
 }
 
 Deno.serve(async (req) => {

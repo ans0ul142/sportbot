@@ -263,7 +263,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**123 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**124 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
@@ -333,27 +333,26 @@ pronobot-clone/
 
 ## 6. Connexion Internet
 
-Le site est **connecté à de vraies API multi-sport** :
+Le site est **connecté à de vraies API multi-sport, sans clé bloquante** :
 
 | Fournisseur | Sports couverts | Clé |
 |---|---|---|
-| **TheSportsDB** (`json/123`) | football, basketball, hockey, tennis | aucune (quota ~30 req/min) |
-| **API-Sports** | basketball, volleyball, hockey | `APISPORTS_KEY` (serveur / CI) |
+| **ESPN Scoreboard** | football, basketball, tennis, hockey | aucune |
+| **TheSportsDB** (`json/123`) | football, basketball, volleyball, tennis, hockey | aucune (quota ~30 req/min) |
 | **OpenFootball** (JSON GitHub) | football (saisons complètes) | aucune |
 
-La page `/dashboard/matchs` bascule automatiquement :
-**API-Sports (si clé) → TheSportsDB → OpenFootball (football) → cache 15 min → démo**.
-Le connecteur API-Sports lit `process.env.APISPORTS_KEY` **uniquement côté Node/CI** :
-la clé n'est jamais exposée au navigateur, qui continue sur les fournisseurs publics.
-Les identifiants de ligues API-Sports sont surchargeables par
-`APISPORTS_LEAGUE_<LIGUE>` (ex. `APISPORTS_LEAGUE_NBA=12`).
+La page `/dashboard/matchs` s’appuie sur le proxy **`/api/world-fixtures`**
+(ESPN + TheSportsDB) pour l’onglet **Monde**, puis sur TheSportsDB /
+OpenFootball pour les filtres par ligue. Le proxy Vercel met en cache
+`Cache-Control: s-maxage=120, stale-while-revalidate=300`.
 
 ```
 src/lib/api.js
-├── LEAGUE_SOURCES        ligue interne → TheSportsDB / API-Sports / OpenFootball
-├── resolveApiSportsKey / buildApiSportsGamesUrl / normalizeApiSportsGame
-├── normalizeSportsDbEvent / normalizeOpenFootballMatch   (fonctions pures, testées)
-├── fetchLeagueFixtures()  bascule multi-fournisseurs + cache 15 min
+├── LEAGUE_SOURCES        ligue interne → TheSportsDB / OpenFootball
+├── normalizeEspnEvent / normalizeSportsDbEvent / normalizeOpenFootballMatch
+├── fetchWorldFixtures()  ESPN + TheSportsDB, 5 sports, aujourd'hui + demain
+├── fetchWorldMatches()   proxy /api/world-fixtures puis repli direct
+├── fetchLeagueFixtures()  ligues suivies + cache 15 min
 ├── fetchLeagueResults()   matchs terminés avec score
 ├── testConnection()       diagnostic affiché dans Profil
 └── clearApiCache()        purge du cache
@@ -382,25 +381,32 @@ src/lib/api.js
 **Profil → Connexion aux données** : bouton « Tester la connexion » (latence de
 chaque fournisseur), dernière synchronisation, purge du cache.
 
-### Matchs mondiaux (5 sports, ≤ 15 requêtes/jour)
+### Matchs mondiaux (5 sports, ESPN + TheSportsDB)
 
 `fetchWorldFixtures()` récupère **aujourd’hui + demain** pour les 5 sports :
 
-- **API-Sports** : `/fixtures?date=` (football), `/games?date=` (basket, volley,
-  hockey) — uniquement si `APISPORTS_KEY` est défini côté serveur ;
-- **TheSportsDB** : `eventsday.php?d=…&s=…` (tennis en priorité, repli pour un
-  sport API-Sports sans résultat).
+- **ESPN Scoreboard** (sans clé) : `soccer/all` (tous les championnats de
+  football, métadonnées de ligue récupérées via l’API ESPN), `basketball/nba`,
+  `basketball/mens-college-basketball`, `tennis/atp`, `tennis/wta`,
+  `hockey/nhl` ;
+- **TheSportsDB** : `eventsday.php?d=…&s=…` sur les 5 sports, notamment
+  volleyball, ligues nationales d’Afrique, d’Europe, d’Asie et d’Amérique.
+
+Le proxy [`api/world-fixtures.js`](api/world-fixtures.js) expose le tout à
+`/api/world-fixtures?sport=…&status=…` avec cache CDN
+`Cache-Control: s-maxage=120, stale-while-revalidate=300`.
 
 Pays, compétition et logos sont normalisés même si la ligue n’est pas dans
 [`src/data/leagues.js`](src/data/leagues.js). Un filtre exclut les équipes
 jeunesse/U19/réserves/académies, et le tri place les grandes compétitions avant
-le reste du monde, pays par pays. Un compteur quotidien persisté garantit
-**14 requêtes API maximum** (10 principales + 4 replis).
+le reste du monde, pays par pays. Le budget interne est de **30 requêtes**
+(22 principales + 8 de sécurité), sans aucune clé API.
 
-La page **Matchs** propose un onglet **Monde**, une recherche instantanée
-(équipe, pays, tournoi), des filtres Pays / Compétition et un regroupement par
-compétition ou par pays. Le script nocturne s’appuie sur ces matchs pour
-`previsions.json` et les 65 combinés ; les équipes sans historique récent
+Les pages **Matchs** (onglet **Monde** par défaut, onglets Tous / En direct /
+À venir / Terminés, recherche, filtres Pays/Compétition, regroupement
+Compétition/Pays), **Live** et **Analyseur** (sélection directe d’un match
+mondial) utilisent ce proxy. Le script nocturne s’appuie sur les mêmes matchs
+pour `previsions.json` et les 65 combinés ; les équipes sans historique récent
 utilisent les moyennes de leur discipline.
 
 ### Prévisions des matchs à venir (5 sports)
@@ -409,7 +415,7 @@ Les API publiques ne donnent ni cotes ni statistiques. Le site calcule donc ses
 propres projections **à partir des résultats réels** :
 
 ```
-résultats joués (OpenFootball football ; API-Sports / TheSportsDB autres sports)
+résultats joués (OpenFootball football ; ESPN / TheSportsDB autres sports)
         ↓
 moyennes par équipe (src/lib/sportStats.js) : buts, points, sets, jeux
         ↓
