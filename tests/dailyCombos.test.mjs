@@ -136,21 +136,31 @@ test('exactement 67 combinés (65 familles + 2 stratégies)', () => {
   assert.equal(new Set(daily.map((combo) => combo.id)).size, 67)
 })
 
-test('les 2 combinés Stratégie ont 5 sélections et des règles 1xBet', () => {
+test('les 2 combinés Stratégie ne contiennent QUE des signaux des 12 règles', () => {
   const daily = generateDailyCombos(predictionsBySport(), staticCombos)
-  for (const id of ['football-strategie-ultra-safe', 'football-strategie-safe']) {
+  const definitions = {
+    'football-strategie-ultra-safe': 80,
+    'football-strategie-safe': 60,
+  }
+
+  for (const [id, threshold] of Object.entries(definitions)) {
     const combo = daily.find((item) => item.id === id)
     assert.ok(combo, `${id} manquant`)
     assert.equal(combo.sport, 'football')
-    assert.equal(combo.picks.length, 5)
-    assert.equal(new Set(combo.picks.map((pick) => pick.matchId)).size, 5)
+    assert.ok(combo.picks.length <= 5)
+    assert.equal(new Set(combo.picks.map((pick) => pick.matchId)).size, combo.picks.length)
     for (const pick of combo.picks) {
-      assert.ok(
-        pick.rule === 'Repli' || (pick.rule >= 1 && pick.rule <= 12),
-        `${id} : règle invalide`,
-      )
+      assert.ok(pick.rule >= 1 && pick.rule <= 12, `${id} : pari hors des 12 règles`)
+      assert.ok(!/1X2|repli/i.test(pick.market), `${id} : repli interdit`)
+      assert.ok(pick.successRate >= threshold, `${id} : seuil non respecté`)
       assert.ok(pick.tip && pick.selection)
       assert.ok(Number(pick.odds) > 1)
+    }
+    if (combo.picks.length) {
+      const average = Math.round(
+        combo.picks.reduce((acc, pick) => acc + pick.successRate, 0) / combo.picks.length,
+      )
+      assert.equal(combo.averageSuccessRate, average)
     }
   }
 })
@@ -164,7 +174,17 @@ test('chaque combiné est jouable : cotes, confiance, matchs distincts', () => {
     assert.ok(comboStyles[combo.styleKey], `${combo.id} : styleKey inconnu`)
     assert.ok(combo.label && typeof combo.label === 'string')
     assert.ok(Number(combo.stake) > 0)
-    assert.ok(Array.isArray(combo.picks) && combo.picks.length > 0, `${combo.id} : aucune sélection`)
+    assert.ok(Array.isArray(combo.picks), `${combo.id} : sélections manquantes`)
+    if (combo.strategy) {
+      // Strict : un ticket stratégie peut être vide si aucun signal n'atteint
+      // le seuil ce jour-là. On ne tolère jamais de repli 1X2/statique.
+      assert.ok(combo.picks.length <= 5, `${combo.id} : trop de sélections`)
+      for (const pick of combo.picks) {
+        assert.ok(pick.rule >= 1 && pick.rule <= 12)
+      }
+      continue
+    }
+    assert.ok(combo.picks.length > 0, `${combo.id} : aucune sélection`)
     assert.ok(combo.picks.length <= 5, `${combo.id} : trop de sélections`)
 
     const matchIds = combo.picks.map((pick) => pick.matchId)
@@ -191,6 +211,7 @@ test('les sélections générées embarquent les équipes (matchs réels hors da
   assert.ok(generated.length >= 50, 'la majorité des combinés doivent être générés')
 
   for (const combo of generated) {
+    if (combo.strategy) continue
     for (const pick of combo.picks) {
       assert.ok(pick.home && pick.away, `${combo.id} : équipes manquantes`)
       assert.ok(pick.kickoff && pick.kickoff !== '—', `${combo.id} : heure manquante`)
@@ -205,6 +226,10 @@ test('repli statique intégral quand un sport n’a aucune prévision', () => {
 
   assert.equal(daily.length, 67)
   for (const combo of daily) {
+    if (combo.strategy) {
+      assert.equal(combo.fallback, false, `${combo.id} : repli interdit`)
+      continue
+    }
     assert.equal(combo.fallback, true, `${combo.id} : repli attendu`)
     assert.ok(combo.picks.length > 0)
   }

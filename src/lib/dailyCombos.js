@@ -16,8 +16,11 @@
  * ============================================================================
  */
 import { SPORT_IDS, totalComboLabel } from '../data/sports.js'
-import { matchById } from '../data/matches.js'
-import { buildBettingStrategy } from './bettingStrategy.js'
+import {
+  analyzeMatchForStrategy,
+  SAFE_THRESHOLD,
+  ULTRA_SAFE_THRESHOLD,
+} from './bettingStrategy.js'
 
 /** 13 familles, dans l'ordre d'affichage du dashboard. */
 export const DAILY_FAMILIES = [
@@ -414,32 +417,31 @@ function makeFallbackCombo(sport, family, fallbackCombos) {
 }
 
 /**
- * Les 2 combinés « Stratégie » (5 sélections) basés sur les 12 règles 1xBet.
- * Repli : meilleures prédictions 1X2, puis sélections statiques si nécessaire.
+ * Les 2 combinés « Stratégie » (jusqu'à 5 sélections) basés uniquement sur les
+ * 12 règles 1xBet. Aucun repli 1X2 ou statique n'est autorisé.
  */
 const STRATEGY_COMBOS = [
   {
     id: 'football-strategie-ultra-safe',
     label: 'STRATÉGIE ULTRA SAFE 5',
     styleKey: 'ultra-safe',
-    tagline: 'Les 5 signaux les plus prudents de la stratégie football',
+    tagline: 'Sélections issues des 12 règles 1xBet · réussite ≥ 80 %',
     stake: 5000,
-    rules: [3, 7, 6, 1, 9],
+    threshold: ULTRA_SAFE_THRESHOLD,
   },
   {
     id: 'football-strategie-safe',
     label: 'STRATÉGIE SAFE 5',
     styleKey: 'safe',
-    tagline: 'Les 5 signaux offensifs de la stratégie football',
+    tagline: 'Sélections issues des 12 règles 1xBet · réussite ≥ 60 %',
     stake: 3000,
-    rules: [5, 4, 2, 8, 11],
+    threshold: SAFE_THRESHOLD,
   },
 ]
 
 const roundOdd = (value) => Math.round(Number(value || 0) * 100) / 100
 
-function strategyPick(prediction, strategy, ruleId) {
-  const signal = strategy.signals.find((item) => item.id === ruleId && item.triggered)
+function strategyPick(prediction, signal) {
   if (!signal || !signal.tip || !Number.isFinite(Number(signal.odds))) return null
   const odds = roundOdd(signal.odds)
   return {
@@ -454,21 +456,25 @@ function strategyPick(prediction, strategy, ruleId) {
     selection: signal.tip,
     tip: signal.tip,
     odds,
-    confidence: Math.round(Math.min(95, Math.max(5, (1 / odds) * 100))),
+    confidence: signal.successRate,
+    successRate: signal.successRate,
+    level: signal.level,
     rule: signal.id,
     ruleLabel: signal.label,
     status: 'pending',
-    probability: Number((1 / odds).toFixed(4)),
   }
 }
 
 function makeStrategyCombo(definition, picks) {
   const mapped = picks.filter(Boolean).slice(0, 5).map((pick) => ({ ...pick, status: 'pending' }))
-  const totalOdds = round2(mapped.reduce((acc, pick) => acc * pick.odds, 1))
-  const confidence = Math.round(
-    mapped.reduce((acc, pick) => acc + pick.confidence, 0) / Math.max(mapped.length, 1),
-  )
-  const fallback = picks.some((pick) => pick?.rule === 'Repli')
+  const totalOdds = mapped.length
+    ? round2(mapped.reduce((acc, pick) => acc * pick.odds, 1))
+    : 0
+  const averageSuccessRate = mapped.length
+    ? Math.round(
+        mapped.reduce((acc, pick) => acc + (pick.successRate || 0), 0) / mapped.length,
+      )
+    : 0
 
   return {
     id: definition.id,
@@ -476,101 +482,36 @@ function makeStrategyCombo(definition, picks) {
     label: definition.label,
     styleKey: definition.styleKey,
     tagline: definition.tagline,
-    confidence,
+    confidence: averageSuccessRate,
+    averageSuccessRate,
     totalOdds,
     status: 'pending',
     stake: definition.stake,
-    generated: !fallback,
-    fallback,
+    generated: true,
+    fallback: false,
     strategy: true,
+    qualified: mapped.length,
     picks: mapped,
   }
 }
 
-function buildStrategyCombos(predictions, fallbackCombos) {
-  const entries = (Array.isArray(predictions) ? predictions : [])
-    .filter((prediction) => prediction?.fixtureId || prediction?.id)
-    .map((prediction) => ({
-      prediction,
-      strategy: buildBettingStrategy(prediction),
-      key: prediction.fixtureId || prediction.id,
-    }))
-
+/** Analyse chaque match et ne garde QUE les signaux des 12 règles au seuil requis. */
+function buildStrategyCombos(predictions) {
   return STRATEGY_COMBOS.map((definition) => {
-    const used = new Set()
-    const picks = []
+    const candidates = (Array.isArray(predictions) ? predictions : [])
+      .map((prediction) => {
+        const analysis = analyzeMatchForStrategy(prediction)
+        const signal = analysis.signals
+          .filter(
+            (item) => item.triggered && item.successRate >= definition.threshold,
+          )
+          .sort((a, b) => b.successRate - a.successRate)[0]
+        return signal ? strategyPick(prediction, signal) : null
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.successRate - a.successRate)
 
-    for (const ruleId of definition.rules) {
-      if (picks.length >= 5) break
-      for (const entry of entries) {
-        if (used.has(entry.key)) continue
-        const pick = strategyPick(entry.prediction, entry.strategy, ruleId)
-        if (!pick) continue
-        used.add(entry.key)
-        picks.push(pick)
-        break
-      }
-    }
-
-    // Repli 1 : meilleures issues 1X2 des matchs restants.
-    if (picks.length < 5) {
-      for (const entry of entries) {
-        if (picks.length >= 5) break
-        if (used.has(entry.key)) continue
-        const probs = entry.prediction.probs || {}
-        const homeP = Number(probs.home) || 0
-        const awayP = Number(probs.away) || 0
-        const side = homeP >= awayP
-        const probability = side ? homeP : awayP
-        if (probability <= 0.02) continue
-        const odds = roundOdd(1 / probability)
-        used.add(entry.key)
-        picks.push({
-          matchId: entry.key,
-          home: entry.prediction.home,
-          away: entry.prediction.away,
-          kickoffISO: entry.prediction.kickoffISO,
-          kickoff: kickoffLabel(entry.prediction.kickoffISO),
-          leagueId: entry.prediction.leagueId || null,
-          leagueName: entry.prediction.leagueName || '',
-          market: '1X2 (repli)',
-          selection: side ? entry.prediction.home : entry.prediction.away,
-          tip: 'Issue 1X2',
-          odds,
-          confidence: Math.round(probability * 100),
-          rule: 'Repli',
-          ruleLabel: 'Repli 1X2',
-          status: 'pending',
-        })
-      }
-    }
-
-    // Repli 2 : sélections statiques football si le jour est trop pauvre.
-    if (picks.length < 5) {
-      for (const combo of fallbackCombos.filter((item) => item.sport === 'football')) {
-        if (picks.length >= 5) break
-        for (const pick of combo.picks || []) {
-          if (picks.length >= 5) break
-          if (used.has(pick.matchId)) continue
-          const match = matchById(pick.matchId)
-          if (!match) continue
-          used.add(pick.matchId)
-          picks.push({
-            ...pick,
-            home: match.home,
-            away: match.away,
-            kickoff: match.kickoff,
-            leagueName: match.leagueName || '',
-            tip: pick.selection,
-            rule: 'Repli',
-            ruleLabel: 'Repli statique',
-            status: 'pending',
-          })
-        }
-      }
-    }
-
-    return makeStrategyCombo(definition, picks)
+    return makeStrategyCombo(definition, candidates)
   })
 }
 
@@ -603,7 +544,7 @@ export function generateDailyCombos(predictionsBySport = {}, fallbackCombos = []
   }
 
   combos.push(
-    ...buildStrategyCombos(predictionsBySport?.football || [], fallbackCombos),
+    ...buildStrategyCombos(predictionsBySport?.football || []),
   )
 
   return combos

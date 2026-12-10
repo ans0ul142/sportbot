@@ -202,6 +202,7 @@ export default function ComboDetail() {
                     {pick.rule && pick.rule !== 'Repli' && (
                       <div className="mt-0.5 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-accent-gold/80">
                         R{pick.rule} · {pick.ruleLabel}
+                        {pick.successRate ? ` · ${pick.successRate}%` : ''}
                       </div>
                     )}
                     <div className="mt-1 flex items-center justify-end gap-2">
@@ -260,6 +261,9 @@ export default function ComboDetail() {
               <Row label="Gain potentiel" value={`${frNumber(combo.stake * combo.totalOdds, 0)} FCFA`} green />
               <Row label="Sélections" value={String(combo.picks.length)} />
               <Row label="Confiance IA" value={`${combo.confidence}%`} />
+              {combo.averageSuccessRate > 0 && (
+                <Row label="Taux de réussite moyen" value={`${combo.averageSuccessRate}%`} green />
+              )}
             </div>
           </div>
 

@@ -11,9 +11,12 @@ const MANUAL_ODDS = [
   { key: 'tr:0-0', label: '0-0 TR' },
   { key: 'tr:3-2', label: '3-2 favori' },
   { key: 'tr:2-2', label: '2-2 TR' },
+  { key: 'tr:1-1', label: '1-1 TR' },
   { key: 'tr:1-0', label: '1-0 TR' },
   { key: 'tr:0-1', label: '0-1 TR' },
   { key: 'ht1:0-0', label: '0-0 1re MT' },
+  { key: 'ht1:1-1', label: '1-1 1re MT' },
+  { key: 'ht1:2-2', label: '2-2 1re MT' },
   { key: 'ht2:2-2', label: '2-2 2e MT' },
   { key: 'dc12', label: 'Double chance 12' },
   { key: 'ht1Under25', label: 'Total -2,5 1re MT' },
@@ -149,7 +152,7 @@ export default function BettingStrategyPanel({ prediction }) {
               }`}
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <span className="font-mono text-[0.5rem] text-gray-600">R{signal.id}</span>
                   <span
                     className={`font-mono text-[0.5rem] uppercase tracking-wide ${
@@ -157,6 +160,14 @@ export default function BettingStrategyPanel({ prediction }) {
                     }`}
                   >
                     {signal.triggered ? 'Validé' : 'Non validé'}
+                  </span>
+                  <span className="font-mono text-[0.5rem] text-gray-500">
+                    {signal.successRate}% ·{' '}
+                    {signal.level === 'ultra-safe'
+                      ? 'ultra safe'
+                      : signal.level === 'safe'
+                        ? 'safe'
+                        : 'faible'}
                   </span>
                 </div>
                 {signal.odds && (

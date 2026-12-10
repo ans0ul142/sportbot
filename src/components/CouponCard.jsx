@@ -102,6 +102,7 @@ export default function CouponCard({
                   {pick.rule && pick.rule !== 'Repli' && (
                     <div className="mt-1 font-mono text-[0.48rem] uppercase tracking-[0.08em] text-accent-gold/80">
                       R{pick.rule} · {pick.ruleLabel}
+                      {pick.successRate ? ` · ${pick.successRate}%` : ''}
                     </div>
                   )}
                 </div>
@@ -157,6 +158,11 @@ export default function CouponCard({
           </div>
         </div>
         <div className="flex items-center gap-4">
+          {showConfidence && combo.averageSuccessRate > 0 && (
+            <span className="font-mono text-[0.62rem] text-accent-gold">
+              {combo.averageSuccessRate}% réussite
+            </span>
+          )}
           {showConfidence && (
             <span className="font-mono text-[0.62rem] text-gray-500">{combo.confidence}% conf.</span>
           )}

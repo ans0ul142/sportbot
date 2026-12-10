@@ -7,6 +7,7 @@ import assert from 'node:assert/strict'
 
 import {
   BOOKMAKER_MARGIN,
+  analyzeMatchForStrategy,
   buildBettingStrategy,
   calibrateOdd,
   exactScoreOdds,
@@ -52,7 +53,7 @@ test('matrice des scores exacts TR / 1re MT / 2e MT', () => {
   assert.equal(strategy.tableZeroZero.length, 5)
 })
 
-test('les règles se déclenchent avec les seuils attendus', () => {
+test('les règles 1 à 12 utilisent le bon couple condition → pari', () => {
   const strategy = buildBettingStrategy(PREDICTION, {
     overrides: {
       'tr:0-0': 20,
@@ -68,26 +69,34 @@ test('les règles se déclenchent avec les seuils attendus', () => {
   })
 
   const byId = Object.fromEntries(strategy.signals.map((signal) => [signal.id, signal]))
-  assert.equal(byId[1].tip, '+2,5 buts')
-  assert.equal(byId[2].triggered, true)
-  assert.equal(byId[3].triggered, true)
-  assert.equal(byId[4].triggered, true)
-  assert.equal(byId[5].triggered, true)
-  assert.equal(byId[6].triggered, true)
-  assert.equal(byId[8].triggered, true)
-  assert.equal(byId[10].tip, '1re MT < 2e MT')
+  assert.equal(byId[1].label, '+1,5 but en 2e mi-temps')
+  assert.equal(byId[1].triggered, true) // 3-2 favori = 18
+  assert.equal(byId[2].label, '+0,5 but en 1re mi-temps')
+  assert.equal(byId[2].triggered, true) // 0-0 TR = 20
+  assert.equal(byId[3].triggered, true) // 2-2 = 9
+  assert.equal(byId[4].triggered, true) // 2-2 = 9
+  assert.equal(byId[5].triggered, true) // 1-0/0-0/0-1 >= 10
+  assert.equal(byId[7].triggered, true) // 0-0 MT1 = 5
+  assert.equal(byId[8].triggered, false, 'nuls non identiques')
+  assert.equal(byId[9].triggered, true)
+  assert.equal(byId[10].triggered, true)
+  assert.equal(byId[10].tip, '1re MT < 2e MT') // 2-2 MT2 = 20
   assert.equal(byId[11].triggered, true)
-  assert.equal(byId[12].triggered, true)
+  assert.equal(byId[12].tip, '+2,5 buts') // 0-0 TR = 20
+  for (const signal of strategy.signals) {
+    assert.ok(signal.successRate >= 0 && signal.successRate <= 100)
+    assert.ok(['ultra-safe', 'safe', 'low'].includes(signal.level))
+  }
 })
 
-test('règle 7 : plus petite cote des scores ≤ 5', () => {
+test('règle 6 : plus petite cote des scores ≤ 5', () => {
   const strategy = buildBettingStrategy(PREDICTION, {
     overrides: { 'tr:1-0': 4, 'tr:0-0': 12, 'tr:0-1': 12, 'tr:2-2': 12, 'tr:3-2': 12 },
   })
-  assert.equal(strategy.signals.find((signal) => signal.id === 7).triggered, true)
+  assert.equal(strategy.signals.find((signal) => signal.id === 6).triggered, true)
 })
 
-test('règle 9 : nul identique en 1re MT et TR', () => {
+test('règle 8 : nul identique en 1re MT et TR', () => {
   const overrides = {
     'tr:0-0': 9,
     'tr:1-1': 12,
@@ -97,7 +106,22 @@ test('règle 9 : nul identique en 1re MT et TR', () => {
     'ht1:2-2': 15,
   }
   const strategy = buildBettingStrategy(PREDICTION, { overrides })
-  assert.equal(strategy.signals.find((signal) => signal.id === 9).triggered, true)
+  assert.equal(strategy.signals.find((signal) => signal.id === 8).triggered, true)
+})
+
+test('analyzeMatchForStrategy classe les signaux par taux et niveau', () => {
+  const analysis = analyzeMatchForStrategy(PREDICTION)
+  assert.equal(analysis.signals.length, 12)
+  assert.ok(Array.isArray(analysis.ultraSafeSignals))
+  assert.ok(Array.isArray(analysis.safeSignals))
+  for (const signal of analysis.ultraSafeSignals) {
+    assert.ok(signal.successRate >= 80)
+    assert.equal(signal.level, 'ultra-safe')
+  }
+  for (const signal of analysis.safeSignals) {
+    assert.ok(signal.successRate >= 60 && signal.successRate < 80)
+    assert.equal(signal.level, 'safe')
+  }
 })
 
 test('tableau 0-0 : les 5 paliers', () => {
@@ -110,7 +134,7 @@ test('tableau 0-0 : les 5 paliers', () => {
     [30, '+2,5 buts et plus'],
   ]) {
     tips[tip] = buildBettingStrategy(PREDICTION, { overrides: { 'tr:0-0': odd } })
-      .signals.find((signal) => signal.id === 1).tip
+      .signals.find((signal) => signal.id === 12).tip
   }
   assert.deepEqual(Object.keys(tips), [
     '-2,5 buts',
@@ -122,15 +146,14 @@ test('tableau 0-0 : les 5 paliers', () => {
   assert.ok(Object.values(tips).every((tip) => tip))
 })
 
-test('strategyPicksFor prépare des sélections de combiné', () => {
-  const picks = strategyPicksFor(PREDICTION, [3, 7, 6], {
-    overrides: { 'tr:0-0': 20, 'tr:1-0': 12, 'tr:0-1': 12 },
-  })
+test('strategyPicksFor prépare des sélections issues des 12 règles', () => {
+  const picks = strategyPicksFor(PREDICTION, { threshold: 0 })
   assert.ok(picks.length >= 1)
   for (const pick of picks) {
     assert.ok(pick.rule >= 1 && pick.rule <= 12)
     assert.ok(pick.tip && pick.selection)
     assert.ok(pick.odds > 1)
+    assert.ok(pick.successRate >= 0 && pick.successRate <= 100)
   }
 })
 
