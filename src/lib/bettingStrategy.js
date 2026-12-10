@@ -27,6 +27,8 @@ export const BOOKMAKER_MARGIN = 0.055
 export const STRATEGY_RULES = 12
 export const ULTRA_SAFE_THRESHOLD = 80
 export const SAFE_THRESHOLD = 60
+/** Règle 12 : seules les tranches 0-0 à partir de 18 entrent dans les combinés. */
+export const TABLE_ZERO_ZERO_MIN_ODD = 18
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 const round2 = (value) => Math.round(value * 100) / 100
@@ -329,6 +331,10 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
     ...signal,
     successRate: clamp(Math.round(signal.successRate), 0, 100),
     level: levelFor(signal.successRate),
+    // Le tableau complet reste affiché, mais la règle 12 n'entre dans les
+    // combinés Stratégie qu'à partir de la tranche +2,5 buts (cote 0-0 ≥ 18).
+    comboEligible:
+      signal.id === 12 ? Number(signal.odds) >= TABLE_ZERO_ZERO_MIN_ODD : true,
   }))
 
   return {
@@ -340,7 +346,8 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
     signals,
     validatedSignals: signals.filter((signal) => signal.triggered),
     qualifiedSignals: signals.filter(
-      (signal) => signal.triggered && signal.successRate >= SAFE_THRESHOLD,
+      (signal) =>
+        signal.triggered && signal.successRate >= SAFE_THRESHOLD && signal.comboEligible,
     ),
     tableZeroZero: [
       { range: '2 – 5', tip: '-2,5 buts' },
@@ -367,11 +374,15 @@ export function analyzeMatchForStrategy(fixture, options = {}) {
       kickoffISO: fixture?.kickoffISO,
     },
     ultraSafeSignals: strategy.signals.filter(
-      (signal) => signal.triggered && signal.successRate >= ULTRA_SAFE_THRESHOLD,
+      (signal) =>
+        signal.triggered &&
+        signal.comboEligible &&
+        signal.successRate >= ULTRA_SAFE_THRESHOLD,
     ),
     safeSignals: strategy.signals.filter(
       (signal) =>
         signal.triggered &&
+        signal.comboEligible &&
         signal.successRate >= SAFE_THRESHOLD &&
         signal.successRate < ULTRA_SAFE_THRESHOLD,
     ),
@@ -382,7 +393,12 @@ export function analyzeMatchForStrategy(fixture, options = {}) {
 export function strategyPicksFor(fixture, { threshold = SAFE_THRESHOLD } = {}) {
   const analysis = analyzeMatchForStrategy(fixture)
   return analysis.signals
-    .filter((signal) => signal.triggered && signal.successRate >= threshold)
+    .filter(
+      (signal) =>
+        signal.triggered &&
+        signal.comboEligible &&
+        signal.successRate >= threshold,
+    )
     .sort((a, b) => b.successRate - a.successRate)
     .map((signal) => ({
       matchId: fixture.fixtureId || fixture.id,

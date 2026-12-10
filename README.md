@@ -263,7 +263,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**134 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**135 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
@@ -462,7 +462,9 @@ réussite estimé** et un niveau (`ultra-safe` ≥ 80 %, `safe` ≥ 60 %). Les d
 combinés `football-strategie-ultra-safe` (≥ 80 %) et `football-strategie-safe`
 (≥ 60 %) ne retiennent **que** les signaux validés des 12 règles, sans aucun
 repli 1X2/statique ; si moins de 5 matchs qualifient, seuls les qualifiés sont
-affichés avec leur taux et le taux moyen du ticket.
+affichés avec leur taux et le taux moyen du ticket. Le tableau 0-0 complet reste
+informatif dans l’analyseur, mais la règle 12 n’entre dans les combinés que pour
+une cote 0-0 **≥ 18** (tranches +2,5 buts et +2,5+).
 
 ```json
 {

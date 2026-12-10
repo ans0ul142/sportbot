@@ -503,7 +503,10 @@ function buildStrategyCombos(predictions) {
         const analysis = analyzeMatchForStrategy(prediction)
         const signal = analysis.signals
           .filter(
-            (item) => item.triggered && item.successRate >= definition.threshold,
+            (item) =>
+              item.triggered &&
+              item.comboEligible &&
+              item.successRate >= definition.threshold,
           )
           .sort((a, b) => b.successRate - a.successRate)[0]
         return signal ? strategyPick(prediction, signal) : null

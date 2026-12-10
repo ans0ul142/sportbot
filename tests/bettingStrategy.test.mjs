@@ -7,6 +7,7 @@ import assert from 'node:assert/strict'
 
 import {
   BOOKMAKER_MARGIN,
+  TABLE_ZERO_ZERO_MIN_ODD,
   analyzeMatchForStrategy,
   buildBettingStrategy,
   calibrateOdd,
@@ -144,6 +145,28 @@ test('tableau 0-0 : les 5 paliers', () => {
     '+2,5 buts et plus',
   ])
   assert.ok(Object.values(tips).every((tip) => tip))
+})
+
+test('règle 12 : seules les tranches 0-0 ≥ 18 sont éligibles aux combinés', () => {
+  assert.equal(TABLE_ZERO_ZERO_MIN_ODD, 18)
+
+  const low = analyzeMatchForStrategy(PREDICTION, { overrides: { 'tr:0-0': 12 } })
+  const lowRule = low.signals.find((signal) => signal.id === 12)
+  assert.equal(lowRule.tip, '+1,5 buts')
+  assert.equal(lowRule.comboEligible, false)
+  assert.ok(!low.qualifiedSignals.some((signal) => signal.id === 12))
+
+  const boundary = analyzeMatchForStrategy(PREDICTION, { overrides: { 'tr:0-0': 18 } })
+  const boundaryRule = boundary.signals.find((signal) => signal.id === 12)
+  assert.equal(boundaryRule.tip, '+2,5 buts')
+  assert.equal(boundaryRule.comboEligible, true)
+
+  for (const odd of [2, 6, 10, 17]) {
+    const analysis = analyzeMatchForStrategy(PREDICTION, { overrides: { 'tr:0-0': odd } })
+    const rule = analysis.signals.find((signal) => signal.id === 12)
+    assert.equal(rule.comboEligible, false, `cote 0-0 ${odd} ne doit pas être éligible`)
+    assert.ok(['-2,5 buts', '-3,5 buts', '+1,5 buts'].includes(rule.tip))
+  }
 })
 
 test('strategyPicksFor prépare des sélections issues des 12 règles', () => {

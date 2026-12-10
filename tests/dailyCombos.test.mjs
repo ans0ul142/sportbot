@@ -153,6 +153,13 @@ test('les 2 combinés Stratégie ne contiennent QUE des signaux des 12 règles',
       assert.ok(pick.rule >= 1 && pick.rule <= 12, `${id} : pari hors des 12 règles`)
       assert.ok(!/1X2|repli/i.test(pick.market), `${id} : repli interdit`)
       assert.ok(pick.successRate >= threshold, `${id} : seuil non respecté`)
+      if (pick.rule === 12) {
+        assert.ok(pick.odds >= 18, `${id} : Règle 12 sous la cote 18 interdite`)
+        assert.ok(
+          !['-2,5 buts', '-3,5 buts', '+1,5 buts'].includes(pick.tip),
+          `${id} : tranche 0-0 inférieure à 18 interdite`,
+        )
+      }
       assert.ok(pick.tip && pick.selection)
       assert.ok(Number(pick.odds) > 1)
     }

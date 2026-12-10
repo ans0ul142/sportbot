@@ -180,6 +180,11 @@ export default function BettingStrategyPanel({ prediction }) {
               <div className="mt-0.5 text-[0.64rem] text-gray-400">
                 {signal.tip || 'Aucun tip'}
               </div>
+              {signal.id === 12 && !signal.comboEligible && (
+                <div className="mt-0.5 font-mono text-[0.5rem] uppercase tracking-wide text-gray-600">
+                  Indicatif — non éligible aux combinés (0-0 &lt; 18)
+                </div>
+              )}
               <div className="mt-1 text-[0.55rem] leading-relaxed text-gray-600">{signal.rule}</div>
             </div>
           ))}
