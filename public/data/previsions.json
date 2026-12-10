@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T15:36:06.071Z",
+  "generatedAt": "2026-12-10T16:19:37.014Z",
   "season": "2026-27",
   "source": "openfootball+espn+thesportsdb",
   "leagues": {
@@ -7241,7 +7241,7 @@
         }
       ],
       "source": "espn+thesportsdb",
-      "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
+      "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400"
     }
   },
   "bySport": {
@@ -14485,7 +14485,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
@@ -15710,7 +15710,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
@@ -15912,7 +15912,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
@@ -16493,7 +16493,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
@@ -19659,7 +19659,7 @@
       "sport": "football",
       "label": "STRATÉGIE SAFE 5",
       "styleKey": "safe",
-      "tagline": "11 règles actives · réussite ≥ 72 % · cote ≥ 1,25",
+      "tagline": "13 règles actives · réussite ≥ 72 % · cote ≥ 1,25",
       "confidence": 76,
       "averageSuccessRate": 76,
       "totalOdds": 3.13,
@@ -19754,14 +19754,14 @@
           "kickoff": "00:00",
           "leagueId": "liga",
           "leagueName": "La Liga",
-          "market": "Stratégie 1xBet · R11",
+          "market": "Stratégie 1xBet · R13",
           "selection": "Au moins une équipe +1,5 but (TR)",
           "tip": "Au moins une équipe +1,5 but (TR)",
           "odds": 1.26,
           "confidence": 75,
           "successRate": 75,
           "level": "safe",
-          "rule": 11,
+          "rule": 13,
           "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
           "status": "pending"
         }
@@ -19772,7 +19772,7 @@
       "sport": "football",
       "label": "STRATÉGIE FUN 5",
       "styleKey": "daily-combo",
-      "tagline": "11 règles actives · réussite ≥ 60 % · cote > 1,35",
+      "tagline": "13 règles actives · réussite ≥ 60 % · cote > 1,35",
       "confidence": 69,
       "averageSuccessRate": 69,
       "totalOdds": 4.69,
@@ -19867,7 +19867,7 @@
           "kickoff": "00:00",
           "leagueId": "liga",
           "leagueName": "La Liga",
-          "market": "Stratégie 1xBet · R9",
+          "market": "Stratégie 1xBet · R9A",
           "selection": "Victoire Club Atlético de Madrid",
           "tip": "Victoire Club Atlético de Madrid",
           "odds": 1.36,
@@ -19875,12 +19875,12 @@
           "successRate": 69,
           "level": "safe",
           "rule": 9,
-          "ruleLabel": "3 Options de Victoires",
+          "ruleLabel": "Touches — Victoire du favori offensif",
           "status": "pending"
         }
       ]
     }
   ],
-  "combosGeneratedAt": "2026-12-10T15:36:06.071Z",
-  "durationMs": 1666
+  "combosGeneratedAt": "2026-12-10T16:19:37.014Z",
+  "durationMs": 1114
 }
