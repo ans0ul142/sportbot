@@ -8,6 +8,7 @@ import {
   MapPin,
   RefreshCw,
   Radio,
+  Search,
   ShoppingBag,
   Sparkles,
   Wifi,
@@ -16,7 +17,12 @@ import {
 import { leagues } from '../data/leagues'
 import { matches as demoMatches } from '../data/matches'
 import { DEFAULT_SPORT, sportById } from '../data/sports'
-import { LEAGUE_SOURCES, fetchLeagueFixtures, supportsLiveFixtures } from '../lib/api'
+import {
+  LEAGUE_SOURCES,
+  fetchLeagueFixtures,
+  fetchWorldFixtures,
+  supportsLiveFixtures,
+} from '../lib/api'
 import { ageInHours, leaguePredictions, loadPrevisions } from '../lib/previsions'
 import { useBasket } from '../lib/basket'
 import TeamCrest from '../components/TeamCrest'
@@ -29,9 +35,53 @@ const SOURCE_LABEL = {
   apisports: 'Direct · API-Sports',
   thesportsdb: 'Direct · TheSportsDB',
   openfootball: 'Direct · OpenFootball',
+  world: 'Direct · Monde',
   offline: 'Hors ligne',
   unavailable: 'Non couverte',
   idle: 'En attente',
+}
+
+const WORLD_LEAGUE = { id: 'world', name: 'Monde' }
+
+/** Pays / compétition d'un match (monde ou ligue interne). */
+const countryOf = (match) =>
+  match?.country || leagues.find((league) => league.id === match?.leagueId)?.country || 'International'
+
+const competitionOf = (match) =>
+  match?.leagueName || leagues.find((league) => league.id === match?.leagueId)?.name || 'Autre'
+
+/** Filtre instantané équipe / pays / compétition. */
+function filterMatches(matches, { query, country, competition }) {
+  const q = query.trim().toLowerCase()
+  return (matches || []).filter((match) => {
+    if (country !== 'all' && countryOf(match) !== country) return false
+    if (competition !== 'all' && competitionOf(match) !== competition) return false
+    if (!q) return true
+    return [match.home, match.away, countryOf(match), competitionOf(match)]
+      .join(' ')
+      .toLowerCase()
+      .includes(q)
+  })
+}
+
+/** Regroupe par compétition ou par pays, en gardant l'ordre de pertinence. */
+function groupMatches(matches, groupBy) {
+  const groups = []
+  const index = new Map()
+
+  for (const match of matches || []) {
+    const key = groupBy === 'country' ? countryOf(match) : competitionOf(match)
+    if (!index.has(key)) {
+      index.set(key, { key, label: key, matches: [] })
+      groups.push(index.get(key))
+    }
+    index.get(key).matches.push(match)
+  }
+
+  if (groupBy === 'country') {
+    groups.sort((a, b) => a.label.localeCompare(b.label, 'fr'))
+  }
+  return groups
 }
 
 /** Ligues réellement branchées sur un fournisseur, pour un sport. */
@@ -52,6 +102,7 @@ function fromPrediction(prediction, leagueId, sportId) {
     leagueId,
     leagueName: league?.name || prediction.leagueName || '',
     leagueBadge: null,
+    country: league?.country || prediction.country || 'International',
     homeBadge: null,
     awayBadge: null,
     kickoffISO: prediction.kickoffISO,
@@ -76,6 +127,10 @@ export default function Matches() {
   const [leagueId, setLeagueId] = useState('epl')
   const [data, setData] = useState({ items: [], source: 'idle', error: null, generatedAt: null, cached: false })
   const [loading, setLoading] = useState(false)
+  const [query, setQuery] = useState('')
+  const [countryFilter, setCountryFilter] = useState('all')
+  const [competitionFilter, setCompetitionFilter] = useState('all')
+  const [groupBy, setGroupBy] = useState('competition')
 
   const sport = sportById(sportId)
   const liveSupported = supportsLiveFixtures(sportId)
@@ -83,11 +138,24 @@ export default function Matches() {
 
   const sportLeagues = useMemo(() => leagues.filter((l) => l.sport === sportId), [sportId])
   const liveLeagues = useMemo(() => connectedLeaguesFor(sportId), [sportId])
-  const filterLeagues = effectiveMode === 'live' ? liveLeagues : sportLeagues
+
+  const leagueOptions = useMemo(
+    () =>
+      effectiveMode === 'live'
+        ? [WORLD_LEAGUE, ...liveLeagues]
+        : [{ id: 'all', name: 'Toutes' }, ...sportLeagues],
+    [effectiveMode, liveLeagues, sportLeagues],
+  )
 
   const selectSport = (id) => {
     setSportId(id)
     setData({ items: [], source: 'idle', error: null, generatedAt: null, cached: false })
+    setCountryFilter('all')
+    setCompetitionFilter('all')
+    if (mode === 'live' && leagueId === 'world') {
+      setLeagueId('world')
+      return
+    }
     const candidates = leagues.filter((l) => l.sport === id)
     const preferred =
       mode === 'live'
@@ -96,9 +164,18 @@ export default function Matches() {
     setLeagueId(preferred ? preferred.id : 'all')
   }
 
+  const selectLeague = (id) => {
+    setLeagueId(id)
+    setCountryFilter('all')
+    setCompetitionFilter('all')
+  }
+
   /** Bascule en direct en s'assurant que la ligue courante est branchée. */
   const activateLive = () => {
     setMode('live')
+    setCountryFilter('all')
+    setCompetitionFilter('all')
+    if (leagueId === 'world') return
     if (leagueId === 'all' || !LEAGUE_SOURCES[leagueId]) {
       const preferred = connectedLeaguesFor(sportId)[0]
       if (preferred) setLeagueId(preferred.id)
@@ -114,6 +191,27 @@ export default function Matches() {
       }
 
       setLoading(true)
+
+      // 0. Mode monde : toutes les compétitions du jour + demain (5 sports).
+      if (leagueId === 'world') {
+        const result = await fetchWorldFixtures({ force })
+        const items = (result.bySport?.[sportId] || []).map((match) => ({
+          ...match,
+          sport: match.sport || sportId,
+        }))
+        setData({
+          items,
+          source: 'world',
+          error:
+            items.length > 0
+              ? null
+              : result.error || `Aucun match mondial ${sport?.name?.toLowerCase() || ''} sur ces deux jours.`,
+          generatedAt: result.fetchedAt,
+          cached: result.cached,
+        })
+        setLoading(false)
+        return
+      }
 
       // 1. Prévisions précalculées (fichier statique, aucun appel API)
       const previsions = await loadPrevisions({ force })
@@ -161,7 +259,9 @@ export default function Matches() {
 
   const demoList = useMemo(
     () =>
-      sportDemoMatches.filter((m) => leagueId === 'all' || m.leagueId === leagueId),
+      sportDemoMatches.filter(
+        (m) => leagueId === 'all' || leagueId === 'world' || m.leagueId === leagueId,
+      ),
     [sportDemoMatches, leagueId],
   )
 
@@ -170,20 +270,49 @@ export default function Matches() {
   const fallbackMatches = liveFailed ? (demoList.length ? demoList : sportDemoMatches) : []
   const showFallback = fallbackMatches.length > 0
 
+  // Base affichée (données réelles, repli démo ou mode démo).
+  const baseMatches = useMemo(() => {
+    if (effectiveMode === 'demo') return demoList
+    return showFallback ? fallbackMatches : data.items
+  }, [effectiveMode, demoList, showFallback, fallbackMatches, data.items])
+
+  const availableCountries = useMemo(
+    () => [...new Set(baseMatches.map(countryOf))].sort((a, b) => a.localeCompare(b, 'fr')),
+    [baseMatches],
+  )
+  const availableCompetitions = useMemo(
+    () => [...new Set(baseMatches.map(competitionOf))].sort((a, b) => a.localeCompare(b, 'fr')),
+    [baseMatches],
+  )
+
+  const visibleMatches = useMemo(
+    () =>
+      filterMatches(baseMatches, {
+        query,
+        country: countryFilter,
+        competition: competitionFilter,
+      }),
+    [baseMatches, query, countryFilter, competitionFilter],
+  )
+
+  const groups = useMemo(() => groupMatches(visibleMatches, groupBy), [visibleMatches, groupBy])
+
   const openAnalysis = (match) => {
     navigate('/dashboard/analyse', {
       state: {
         sport: match.sport || 'football',
         home: match.home,
         away: match.away,
-        competition: leagues.find((l) => l.id === match.leagueId)?.name || 'Autre',
+        competition: match.leagueName || leagues.find((l) => l.id === match.leagueId)?.name || 'Autre',
         stats: match.prediction?.inputStats || null,
       },
     })
   }
 
   const sourceLabel = SOURCE_LABEL[data.source] || 'Direct'
-  const isLive = ['previsions', 'apisports', 'thesportsdb', 'openfootball'].includes(data.source)
+  const isLive = ['previsions', 'apisports', 'thesportsdb', 'openfootball', 'world'].includes(
+    data.source,
+  )
   const age = ageInHours(data.generatedAt)
 
   return (
@@ -262,7 +391,12 @@ export default function Matches() {
             <Wifi className="h-3 w-3" /> Données réelles
           </button>
           <button
-            onClick={() => setMode('demo')}
+            onClick={() => {
+              setMode('demo')
+              setCountryFilter('all')
+              setCompetitionFilter('all')
+              if (leagueId === 'world') setLeagueId('all')
+            }}
             className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-[0.58rem] uppercase tracking-[0.1em] transition ${
               effectiveMode === 'demo' ? 'bg-accent-red text-white' : 'text-gray-400'
             }`}
@@ -273,13 +407,10 @@ export default function Matches() {
 
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           <Filter className="h-3.5 w-3.5 flex-shrink-0 text-gray-600" />
-          {[
-            ...(effectiveMode === 'demo' ? [{ id: 'all', name: 'Toutes' }] : []),
-            ...filterLeagues,
-          ].map((l) => (
+          {leagueOptions.map((l) => (
             <button
               key={l.id}
-              onClick={() => setLeagueId(l.id)}
+              onClick={() => selectLeague(l.id)}
               className={`flex-shrink-0 rounded-md border px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-wide transition ${
                 leagueId === l.id
                   ? 'border-accent-red/50 bg-accent-red/10 text-white'
@@ -290,6 +421,76 @@ export default function Matches() {
             </button>
           ))}
         </div>
+      </div>
+
+      {/* Recherche + filtres pays / compétition + regroupement */}
+      <div className="mt-4 grid gap-2 sm:grid-cols-[1fr_auto_auto]">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-600" />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Rechercher une équipe, un pays, un tournoi…"
+            className="field !py-2 !pl-9 !text-[0.76rem]"
+            aria-label="Rechercher un match"
+          />
+        </div>
+
+        <select
+          value={countryFilter}
+          onChange={(event) => setCountryFilter(event.target.value)}
+          className="field !py-2 !text-[0.72rem]"
+          aria-label="Filtrer par pays"
+        >
+          <option value="all">Tous les pays</option>
+          {availableCountries.map((country) => (
+            <option key={country} value={country}>
+              {country}
+            </option>
+          ))}
+        </select>
+
+        <select
+          value={competitionFilter}
+          onChange={(event) => setCompetitionFilter(event.target.value)}
+          className="field !py-2 !text-[0.72rem]"
+          aria-label="Filtrer par compétition"
+        >
+          <option value="all">Toutes les compétitions</option>
+          {availableCompetitions.map((competition) => (
+            <option key={competition} value={competition}>
+              {competition}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-600">
+            Grouper
+          </span>
+          {[
+            { id: 'competition', label: 'Compétition' },
+            { id: 'country', label: 'Pays' },
+          ].map((option) => (
+            <button
+              key={option.id}
+              onClick={() => setGroupBy(option.id)}
+              className={`rounded-md border px-2 py-1 font-mono text-[0.52rem] uppercase tracking-wide transition ${
+                groupBy === option.id
+                  ? 'border-accent-red/40 bg-accent-red/10 text-white'
+                  : 'border-white/8 text-gray-500 hover:text-white'
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-600">
+          {visibleMatches.length} match{visibleMatches.length > 1 ? 's' : ''}
+        </span>
       </div>
 
       {/* Aucun fournisseur branché pour ce sport */}
@@ -304,12 +505,15 @@ export default function Matches() {
       )}
 
       {/* Messages */}
-      {effectiveMode === 'live' && !data.error && data.items.length > 0 && (
+      {effectiveMode === 'live' && !data.error && !loading && (
         <p className="mt-3 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-600">
-          {data.items.length} matchs ·{' '}
+          {visibleMatches.length} match{visibleMatches.length > 1 ? 's' : ''} affiché
+          {visibleMatches.length > 1 ? 's' : ''} ·{' '}
           {data.source === 'previsions'
             ? 'probabilités calculées depuis les résultats de la saison'
-            : 'calendrier réel · cotes non fournies par ces API'}
+            : leagueId === 'world'
+              ? 'matchs mondiaux · cotes non fournies par ces API'
+              : 'calendrier réel · cotes non fournies par ces API'}
         </p>
       )}
 
@@ -340,42 +544,78 @@ export default function Matches() {
                 {data.error ? ` (${data.error})` : ''} — affichage des matchs de démonstration.
               </span>
             </div>
-            <div className="mt-3 space-y-2.5">
-              {fallbackMatches.map((m) => (
+            <MatchGroups
+              groups={groups}
+              renderCard={(match) => (
                 <DemoMatchCard
-                  key={m.id}
-                  match={m}
+                  key={match.id}
+                  match={match}
                   add={add}
                   has={has}
-                  onAnalyse={() => openAnalysis(m)}
+                  onAnalyse={() => openAnalysis(match)}
                 />
-              ))}
-            </div>
+              )}
+            />
+            {visibleMatches.length === 0 && <NoMatches filtered={baseMatches.length > 0} />}
           </>
-        ) : data.items.length === 0 ? (
-          <p className="mt-8 text-center text-sm text-gray-500">
-            Aucun match à venir pour cette compétition. Essayez une autre ligue.
-          </p>
+        ) : visibleMatches.length === 0 ? (
+          <NoMatches filtered={data.items.length > 0} />
         ) : (
-          <div className="mt-5 space-y-2.5">
-            {data.items.map((m) => (
-              <FixtureCard key={m.id} match={m} onAnalyse={() => openAnalysis(m)} />
-            ))}
-          </div>
+          <MatchGroups
+            groups={groups}
+            renderCard={(match) => (
+              <FixtureCard key={match.id} match={match} onAnalyse={() => openAnalysis(match)} />
+            )}
+          />
         )
       ) : (
-        <div className="mt-5 space-y-2.5">
-          {demoList.map((m) => (
-            <DemoMatchCard key={m.id} match={m} add={add} has={has} onAnalyse={() => openAnalysis(m)} />
-          ))}
-          {demoList.length === 0 && (
-            <p className="mt-8 text-center text-sm text-gray-500">
-              Aucun match de démonstration pour cette compétition.
-            </p>
-          )}
-        </div>
+        <>
+          <MatchGroups
+            groups={groups}
+            renderCard={(match) => (
+              <DemoMatchCard
+                key={match.id}
+                match={match}
+                add={add}
+                has={has}
+                onAnalyse={() => openAnalysis(match)}
+              />
+            )}
+          />
+          {visibleMatches.length === 0 && <NoMatches filtered={baseMatches.length > 0} />}
+        </>
       )}
     </div>
+  )
+}
+
+/** Sections par pays ou compétition + cartes. */
+function MatchGroups({ groups, renderCard }) {
+  if (!groups.length) return null
+  return (
+    <div className="mt-5 space-y-5">
+      {groups.map((group) => (
+        <section key={group.key}>
+          <div className="flex items-center justify-between border-b border-white/[0.06] pb-1.5">
+            <span className="font-archivo text-[0.82rem] font-bold text-white">{group.label}</span>
+            <span className="font-mono text-[0.52rem] text-gray-600">
+              {group.matches.length} match{group.matches.length > 1 ? 's' : ''}
+            </span>
+          </div>
+          <div className="mt-2.5 space-y-2.5">{group.matches.map(renderCard)}</div>
+        </section>
+      ))}
+    </div>
+  )
+}
+
+function NoMatches({ filtered }) {
+  return (
+    <p className="mt-8 text-center text-sm text-gray-500">
+      {filtered
+        ? 'Aucun match ne correspond à ces filtres.'
+        : 'Aucun match à venir pour cette compétition. Essayez une autre ligue ou le mode Monde.'}
+    </p>
   )
 }
 
@@ -390,15 +630,22 @@ function FixtureCard({ match, onAnalyse }) {
   return (
     <div className="card overflow-hidden">
       <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {match.leagueBadge ? (
             <img src={match.leagueBadge} alt="" className="h-3.5 w-3.5 object-contain" />
           ) : (
-            <span className="text-[0.6rem]">{league?.emoji}</span>
+            <span className="text-[0.6rem]">
+              {league?.emoji || sportById(match.sport)?.emoji}
+            </span>
           )}
           <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-gray-500">
             {match.leagueName || league?.name}
           </span>
+          {match.country && (
+            <span className="rounded border border-white/8 px-1 py-0.5 font-mono text-[0.48rem] uppercase tracking-[0.08em] text-gray-600">
+              {match.country}
+            </span>
+          )}
           {match.round && <span className="font-mono text-[0.52rem] text-gray-600">J{match.round}</span>}
         </div>
         <div className="flex items-center gap-2">

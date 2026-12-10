@@ -263,7 +263,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**104 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**123 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
@@ -381,6 +381,27 @@ src/lib/api.js
 
 **Profil → Connexion aux données** : bouton « Tester la connexion » (latence de
 chaque fournisseur), dernière synchronisation, purge du cache.
+
+### Matchs mondiaux (5 sports, ≤ 15 requêtes/jour)
+
+`fetchWorldFixtures()` récupère **aujourd’hui + demain** pour les 5 sports :
+
+- **API-Sports** : `/fixtures?date=` (football), `/games?date=` (basket, volley,
+  hockey) — uniquement si `APISPORTS_KEY` est défini côté serveur ;
+- **TheSportsDB** : `eventsday.php?d=…&s=…` (tennis en priorité, repli pour un
+  sport API-Sports sans résultat).
+
+Pays, compétition et logos sont normalisés même si la ligue n’est pas dans
+[`src/data/leagues.js`](src/data/leagues.js). Un filtre exclut les équipes
+jeunesse/U19/réserves/académies, et le tri place les grandes compétitions avant
+le reste du monde, pays par pays. Un compteur quotidien persisté garantit
+**14 requêtes API maximum** (10 principales + 4 replis).
+
+La page **Matchs** propose un onglet **Monde**, une recherche instantanée
+(équipe, pays, tournoi), des filtres Pays / Compétition et un regroupement par
+compétition ou par pays. Le script nocturne s’appuie sur ces matchs pour
+`previsions.json` et les 65 combinés ; les équipes sans historique récent
+utilisent les moyennes de leur discipline.
 
 ### Prévisions des matchs à venir (5 sports)
 

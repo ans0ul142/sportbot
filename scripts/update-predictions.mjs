@@ -3,13 +3,15 @@
  *
  *   npm run update:predictions
  *
- * Football : saisons complètes OpenFootball (5 grands championnats) → Poisson.
- * Autres  : résultats récents (API-Sports si APISPORTS_KEY, sinon TheSportsDB)
- *           → moyennes d'équipe (src/lib/sportStats.js) → predictFixtureForSport.
+ * Football : saisons OpenFootball (5 grands championnats) → Poisson.
+ * Monde    : API-Sports (football/basket/volley/hockey) et TheSportsDB (tennis
+ *            + replis) par date, aujourd'hui + demain, sous 15 requêtes API.
+ *            Les équipes sans historique utilisent les moyennes de discipline.
  *
  * Écrit `public/data/previsions.json` avec :
  *   · bySport.football / basketball / volleyball / tennis / hockey ;
- *   · `leagues` (football) pour la compatibilité avec l'ancien format.
+ *   · `leagues` (football) pour la compatibilité avec l'ancien format ;
+ *   · les 65 combinés du jour.
  *
  * Prévu pour tourner sans navigateur (Node 18+), donc en cron / GitHub Action.
  */
@@ -18,19 +20,20 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import {
-  LEAGUE_SOURCES,
   currentSeason,
-  fetchLeagueFixtures,
-  fetchLeagueResults,
+  fetchWorldFixtures,
   normalizeOpenFootballMatch,
   resolveApiSportsKey,
 } from '../src/lib/api.js'
-import { findTeam, predictFixtureForSport, predictUpcoming } from '../src/lib/predictions.js'
-import { buildSportTeamStats } from '../src/lib/sportStats.js'
+import {
+  normalizeTeamName,
+  predictFixture,
+  predictFixtureForSport,
+  predictUpcoming,
+} from '../src/lib/predictions.js'
 import { buildPrevisionsDocument, compactPrediction } from '../src/lib/previsionsBuild.js'
 import { generateDailyCombos } from '../src/lib/dailyCombos.js'
 import { combos as staticCombos } from '../src/data/combos.js'
-import { leagueById } from '../src/data/leagues.js'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OUTPUT = resolve(ROOT, 'public/data/previsions.json')
@@ -48,7 +51,8 @@ const OTHER_SPORTS = ['basketball', 'volleyball', 'tennis', 'hockey']
 
 const SEASON = process.env.SEASON || currentSeason()
 const MAX_PER_LEAGUE = Number(process.env.MAX_PER_LEAGUE || 10)
-const RESULT_LIMIT = Number(process.env.RESULT_LIMIT || 20)
+// Nombre de matchs mondiaux retenus par sport pour le fichier de prévisions.
+const WORLD_MAX_PER_SPORT = Number(process.env.WORLD_MAX_PER_SPORT || 120)
 
 async function fetchJson(url, attempt = 1) {
   const controller = new AbortController()
@@ -108,7 +112,7 @@ async function collectFootball(footballLeagues, fullBySport) {
         .slice(0, MAX_PER_LEAGUE)
 
       const fullPredictions = predictUpcoming(nextFixtures, played)
-      fullBySport.football.push(...fullPredictions)
+      fullBySport.football.push(...fullPredictions.map((prediction) => ({ ...prediction, sport: 'football' })))
 
       const predictions = fullPredictions
         .map((prediction) => compactPrediction({ ...prediction, sport: 'football' }))
@@ -136,58 +140,95 @@ async function collectFootball(footballLeagues, fullBySport) {
   }
 }
 
-/* --------------------------------------------------------------- autres sports */
+/* --------------------------------------------------------- matchs mondiaux */
 
-async function collectSport(sport, target, fullBySport) {
-  const entries = Object.entries(LEAGUE_SOURCES).filter(([, source]) => source.sport === sport)
+/** Statistiques de repli quand une équipe mondiale n'a pas d'historique. */
+const WORLD_FALLBACK_STATS = {
+  played: 6,
+  last5: [],
+  goalsForPerMatch: 1.35,
+  goalsAgainstPerMatch: 1.35,
+}
 
-  for (const [leagueId, source] of entries) {
-    const meta = leagueById(leagueId)
-    const name = meta?.name || leagueId
+function predictionKey(prediction) {
+  const kickoffDate = prediction.kickoffISO ? new Date(prediction.kickoffISO) : null
+  const day =
+    kickoffDate && !Number.isNaN(kickoffDate.getTime())
+      ? kickoffDate.toISOString().slice(0, 10)
+      : ''
+  return `${prediction.sport}|${normalizeTeamName(prediction.home)}|${normalizeTeamName(prediction.away)}|${day}`
+}
 
-    try {
-      const [fixturesResult, resultsResult] = await Promise.all([
-        fetchLeagueFixtures(leagueId, { force: true, limit: MAX_PER_LEAGUE }),
-        fetchLeagueResults(leagueId, { force: true, limit: RESULT_LIMIT }),
-      ])
+/** Prédiction d'un match mondial, avec moyennes de discipline en repli. */
+function buildWorldPrediction(fixture, sport) {
+  if (!fixture?.home || !fixture?.away) return null
 
-      const results = Array.isArray(resultsResult.matches) ? resultsResult.matches : []
-      const statsMap = buildSportTeamStats(sport, results)
-      const fixtures = (fixturesResult.matches || []).slice(0, MAX_PER_LEAGUE)
+  if (sport === 'football') {
+    const statsMap = new Map([
+      [fixture.home, { ...WORLD_FALLBACK_STATS }],
+      [fixture.away, { ...WORLD_FALLBACK_STATS }],
+    ])
+    const prediction = predictFixture(fixture, statsMap, { minMatches: 3 })
+    return prediction ? { ...prediction, sport } : null
+  }
 
-      const fullPredictions = fixtures
-        .map((fixture) => {
-          const homeStats = findTeam(statsMap, fixture.home)
-          const awayStats = findTeam(statsMap, fixture.away)
-          return predictFixtureForSport(
-            {
-              ...fixture,
-              leagueName: fixture.leagueName || name,
-              stats: { home: homeStats || {}, away: awayStats || {} },
-            },
-            { sport },
-          )
-        })
-        .filter(Boolean)
+  return predictFixtureForSport(
+    { ...fixture, stats: { home: {}, away: {} } },
+    { sport },
+  )
+}
 
-      fullBySport[sport].push(...fullPredictions)
-      const predictions = fullPredictions.map((prediction) => compactPrediction(prediction)).filter(Boolean)
+/**
+ * Ajoute les matchs du monde (aujourd'hui + demain) aux prévisions et aux
+ * combinés. Les doublons avec les ligues suivies sont écartés.
+ */
+async function collectWorld(footballLeagues, sportLeagues, fullBySport) {
+  console.log('\nMatchs mondiaux (aujourd’hui + demain)…')
 
-      target[leagueId] = {
-        name,
-        playedMatches: results.length,
-        fixtures: predictions,
-        source: fixturesResult.source,
-        error: fixturesResult.error || resultsResult.error || null,
-      }
+  let world
+  try {
+    world = await fetchWorldFixtures({ force: true })
+  } catch (error) {
+    console.warn(`  ⚠ récupération mondiale impossible : ${error.message}`)
+    world = { matches: [], bySport: {}, requests: 0, error: error.message }
+  }
 
-      console.log(
-        `  ✓ [${sport}] ${name.padEnd(12)} ${String(results.length).padStart(3)} résultats · ${predictions.length} prévisions (${fixturesResult.source})`,
-      )
-    } catch (error) {
-      console.warn(`  ⚠ [${sport}] ${name} : ${error.message}`)
-      target[leagueId] = { name, error: error.message, fixtures: [] }
+  console.log(
+    `  ${world.matches?.length || 0} matchs mondiaux · ${world.requests || 0} requêtes API · source ${world.source || '—'}`,
+  )
+
+  for (const sport of Object.keys(fullBySport)) {
+    const fixtures = (world.bySport?.[sport] || []).slice(0, WORLD_MAX_PER_SPORT)
+    const knownKeys = new Set(fullBySport[sport].map(predictionKey))
+    const added = []
+
+    for (const fixture of fixtures) {
+      const prediction = buildWorldPrediction(fixture, sport)
+      if (!prediction) continue
+      const key = predictionKey(prediction)
+      if (knownKeys.has(key)) continue
+      knownKeys.add(key)
+      added.push(prediction)
     }
+
+    fullBySport[sport].push(...added)
+
+    if (added.length) {
+      const target = sport === 'football' ? footballLeagues : sportLeagues[sport]
+      target.world = {
+        name: 'Monde',
+        playedMatches: 0,
+        fixtures: added
+          .map((prediction) => compactPrediction({ ...prediction, sport }))
+          .filter(Boolean),
+        source: world.source || 'monde',
+        error: world.error || null,
+      }
+    }
+
+    console.log(
+      `  ✓ [${sport}] ${String(fixtures.length).padStart(3)} matchs mondiaux · ${added.length} nouvelles prévisions`,
+    )
   }
 }
 
@@ -212,9 +253,10 @@ async function main() {
 
   await collectFootball(footballLeagues, fullBySport)
 
-  for (const sport of OTHER_SPORTS) {
-    await collectSport(sport, sportLeagues[sport], fullBySport)
-  }
+  // Budget : la récupération mondiale remplace les appels par ligue pour rester
+  // sous 15 requêtes API (TheSportsDB / API-Sports). Les équipes sans historique
+  // récent utilisent les moyennes de leur discipline.
+  await collectWorld(footballLeagues, sportLeagues, fullBySport)
 
   // 65 combinés (13 familles × 5 sports) à partir des prévisions réelles.
   const dailyCombos = generateDailyCombos(fullBySport, staticCombos)
@@ -222,7 +264,7 @@ async function main() {
   const output = buildPrevisionsDocument({
     generatedAt: startedAt.toISOString(),
     season: SEASON,
-    source: 'openfootball+thesportsdb+apisports',
+    source: 'openfootball+thesportsdb+apisports+world',
     footballLeagues,
     sportLeagues,
   })
