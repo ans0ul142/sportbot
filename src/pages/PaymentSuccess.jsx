@@ -25,13 +25,13 @@ export default function PaymentSuccess() {
             <>
               Ta demande d'abonnement{' '}
               <strong className="text-white">{user?.pendingPlanLabel || ''}</strong> est enregistrée.
-              L'accès aux 65 combinés sera activé dès confirmation du paiement par l'opérateur.
+              L'accès aux 67 combinés sera activé dès confirmation du paiement par l'opérateur.
             </>
           ) : (
             <>
               Ton abonnement {user?.planLabel || site.fullName} est actif
               {user?.subscribedUntil ? ` jusqu'au ${formatDateFR(user.subscribedUntil)}` : ''}. Les
-              65 combinés du jour sont débloqués.
+              67 combinés du jour sont débloqués.
             </>
           )}
         </p>
@@ -42,7 +42,7 @@ export default function PaymentSuccess() {
           </div>
           <ul className="mt-2.5 space-y-1.5 text-[0.76rem] text-gray-300">
             {[
-              'Tous les combinés des 5 sports (65)',
+              'Tous les combinés des 5 sports (67)',
               'Analyse LIVE en temps réel',
               'Historique et statistiques',
               'Programme partenaire',

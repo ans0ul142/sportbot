@@ -43,12 +43,53 @@ const SOURCE_LABEL = {
 
 const WORLD_LEAGUE = { id: 'world', name: 'Monde' }
 
+const PRINCIPAL_COUNTRIES = [
+  "Côte d'Ivoire",
+  'France',
+  'Angleterre',
+  'Espagne',
+  'Italie',
+  'Allemagne',
+  'Cameroun',
+  'Algérie',
+  'Maroc',
+  'Tunisie',
+  'Égypte',
+  'RD Congo',
+  'Sénégal',
+  'Nigeria',
+  'Afrique du Sud',
+  'Brésil',
+  'Argentine',
+  'Arabie Saoudite',
+  'États-Unis',
+  'Mexique',
+  'Portugal',
+  'Pays-Bas',
+  'Belgique',
+  'Turquie',
+  'Écosse',
+  'Japon',
+  'Corée du Sud',
+  'Europe',
+  'International',
+]
+
 const STATUS_TABS = [
   { id: 'all', label: 'Tous' },
   { id: 'live', label: 'En direct' },
   { id: 'upcoming', label: 'À venir' },
   { id: 'finished', label: 'Terminés' },
 ]
+
+/** Recherche sans accent ni ponctuation : « cote d ivoire » = Côte d’Ivoire. */
+const normalizeSearchText = (value) =>
+  String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
 
 /** Pays / compétition d'un match (monde ou ligue interne). */
 const countryOf = (match) =>
@@ -59,14 +100,14 @@ const competitionOf = (match) =>
 
 /** Filtre instantané équipe / pays / compétition. */
 function filterMatches(matches, { query, country, competition }) {
-  const q = query.trim().toLowerCase()
+  const q = normalizeSearchText(query)
   return (matches || []).filter((match) => {
     if (country !== 'all' && countryOf(match) !== country) return false
     if (competition !== 'all' && competitionOf(match) !== competition) return false
     if (!q) return true
     return [match.home, match.away, countryOf(match), competitionOf(match)]
+      .map(normalizeSearchText)
       .join(' ')
-      .toLowerCase()
       .includes(q)
   })
 }
@@ -285,10 +326,23 @@ export default function Matches() {
     return showFallback ? fallbackMatches : data.items
   }, [effectiveMode, demoList, showFallback, fallbackMatches, data.items])
 
-  const availableCountries = useMemo(
-    () => [...new Set(baseMatches.map(countryOf))].sort((a, b) => a.localeCompare(b, 'fr')),
-    [baseMatches],
+  const countryCounts = useMemo(() => {
+    const counts = new Map()
+    for (const match of baseMatches) {
+      const country = countryOf(match)
+      counts.set(country, (counts.get(country) || 0) + 1)
+    }
+    return counts
+  }, [baseMatches])
+
+  const countryOptions = useMemo(
+    () =>
+      [...new Set([...countryCounts.keys(), ...PRINCIPAL_COUNTRIES])].sort((a, b) =>
+        a.localeCompare(b, 'fr'),
+      ),
+    [countryCounts],
   )
+
   const availableCompetitions = useMemo(
     () => [...new Set(baseMatches.map(competitionOf))].sort((a, b) => a.localeCompare(b, 'fr')),
     [baseMatches],
@@ -461,9 +515,9 @@ export default function Matches() {
           aria-label="Filtrer par pays"
         >
           <option value="all">Tous les pays</option>
-          {availableCountries.map((country) => (
+          {countryOptions.map((country) => (
             <option key={country} value={country}>
-              {country}
+              {country} ({countryCounts.get(country) || 0})
             </option>
           ))}
         </select>

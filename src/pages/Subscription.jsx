@@ -226,7 +226,7 @@ export default function Subscription() {
 
           {receipt.mode === 'manual' && (
             <p className="mt-4 rounded-lg border border-accent-gold/20 bg-accent-gold/[0.05] p-2.5 text-left text-[0.66rem] leading-relaxed text-gray-400">
-              Votre référence sera contrôlée par un administrateur. L'accès aux 65 combinés sera
+              Votre référence sera contrôlée par un administrateur. L'accès aux 67 combinés sera
               débloqué automatiquement à la validation.
             </p>
           )}
@@ -275,7 +275,7 @@ export default function Subscription() {
       </div>
 
       <h1 className="mt-2 font-archivo text-2xl font-black tracking-tight text-white sm:text-3xl">
-        Débloquer les 65 combinés
+        Débloquer les 67 combinés
       </h1>
       <p className="mt-1 text-[0.8rem] text-gray-500">
         {user?.isAdmin

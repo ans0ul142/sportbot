@@ -97,7 +97,7 @@ export function leagueCountForSport(previsions, sportId) {
 /* ------------------------------------------------------- combinés du jour */
 
 /**
- * Les 65 combinés générés la nuit précédente, ou `null` si le fichier ne les
+ * Les 67 combinés générés la nuit précédente, ou `null` si le fichier ne les
  * contient pas encore (ancienne version) → l'appelant garde le repli statique.
  */
 export function combosFromPrevisions(previsions) {
@@ -111,7 +111,7 @@ export function comboFromPrevisions(previsions, comboId) {
   return combosFromPrevisions(previsions)?.find((combo) => combo.id === comboId) || null
 }
 
-/** Les 13 combinés d'un sport dans le fichier du jour. */
+/** Les combinés d'un sport dans le fichier du jour (13, ou 15 pour le football). */
 export function dailyCombosForSport(previsions, sportId) {
   const combos = combosFromPrevisions(previsions)
   if (!combos) return []

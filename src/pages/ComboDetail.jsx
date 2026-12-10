@@ -1,12 +1,20 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Check, Clock, ShieldCheck, ShoppingBag, X } from 'lucide-react'
+import { ArrowLeft, Check, Clock, MessageCircle, Send, ShieldCheck, ShoppingBag, X } from 'lucide-react'
 import { comboById, comboStyles } from '../data/combos'
 import { leagueById } from '../data/leagues'
 import { matchById } from '../data/matches'
 import { sportById } from '../data/sports'
 import { useBasket } from '../lib/basket'
+import { useAuth } from '../lib/auth'
 import { combosFromPrevisions, loadPrevisions } from '../lib/previsions'
+import {
+  buildComboShareText,
+  comboShareUrl,
+  openShare,
+  telegramShareUrl,
+  whatsappShareUrl,
+} from '../lib/share'
 import CouponCard from '../components/CouponCard'
 import TeamCrest from '../components/TeamCrest'
 import { Badge, Button, ConfidenceRing, SectionHead } from '../components/ui'
@@ -15,6 +23,7 @@ import { frNumber } from '../lib/format'
 export default function ComboDetail() {
   const { id } = useParams()
   const { add, has } = useBasket()
+  const { user } = useAuth()
   // Repli instantané sur le combiné statique, remplacé par celui du jour.
   const [combo, setCombo] = useState(() => comboById(id))
   const [loading, setLoading] = useState(true)
@@ -116,6 +125,28 @@ export default function ComboDetail() {
         </div>
       </div>
 
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button
+          onClick={() => {
+            const text = buildComboShareText(combo, { ref: user?.referralCode || null })
+            openShare(whatsappShareUrl(text))
+          }}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-accent-green/25 bg-accent-green/[0.06] px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-green transition hover:bg-accent-green/10"
+        >
+          <MessageCircle className="h-3.5 w-3.5" /> Partager WhatsApp
+        </button>
+        <button
+          onClick={() => {
+            const text = buildComboShareText(combo, { ref: user?.referralCode || null })
+            const url = comboShareUrl(combo, { ref: user?.referralCode || null })
+            openShare(telegramShareUrl(text, url))
+          }}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-300 transition hover:bg-white/5"
+        >
+          <Send className="h-3.5 w-3.5" /> Partager Telegram
+        </button>
+      </div>
+
       <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_320px]">
         {/* Sélections */}
         <div className="space-y-3">
@@ -168,6 +199,11 @@ export default function ComboDetail() {
                     <div className="mt-0.5 text-[0.8rem] font-semibold text-white">
                       {pick.selection}
                     </div>
+                    {pick.rule && pick.rule !== 'Repli' && (
+                      <div className="mt-0.5 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-accent-gold/80">
+                        R{pick.rule} · {pick.ruleLabel}
+                      </div>
+                    )}
                     <div className="mt-1 flex items-center justify-end gap-2">
                       <span className="font-mono text-[0.82rem] font-bold text-accent-green">
                         {frNumber(pick.odds)}

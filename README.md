@@ -16,7 +16,7 @@ paiement sont simulés.
 |---|---|---|
 | Tunnel d'inscription | `/` | Les 10 étapes du funnel réel (sport, équipe, passion, profil, compétitions, match cible, analyse, révélation, compte, abonnement) |
 | Connexion | `/login` | Connexion / inscription locale |
-| Dashboard | `/dashboard` | Les 13 combinés du jour **par sport** (65 au total), filtre par sport, filtres, recherche, paywall |
+| Dashboard | `/dashboard` | Les 13 combinés du jour par sport + 2 stratégies football (**67 au total**), filtre par sport, filtres, recherche, paywall |
 | **Analyse de match** | `/dashboard/analyse` | **Moteur de probabilités multi-sport : formulaire et marchés adaptés à la discipline (football, basketball, volleyball, tennis, hockey)** |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
 | Matchs | `/dashboard/matchs` | **Calendriers réels + probabilités calculées** (1N2, +2,5, confiance) ; mode démo avec cotes |
@@ -263,7 +263,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**124 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**133 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
@@ -344,7 +344,7 @@ Le site est **connecté à de vraies API multi-sport, sans clé bloquante** :
 La page `/dashboard/matchs` s’appuie sur le proxy **`/api/world-fixtures`**
 (ESPN + TheSportsDB) pour l’onglet **Monde**, puis sur TheSportsDB /
 OpenFootball pour les filtres par ligue. Le proxy Vercel met en cache
-`Cache-Control: s-maxage=120, stale-while-revalidate=300`.
+`Cache-Control: s-maxage=180, stale-while-revalidate=300`.
 
 ```
 src/lib/api.js
@@ -385,8 +385,13 @@ chaque fournisseur), dernière synchronisation, purge du cache.
 
 `fetchWorldFixtures()` récupère **aujourd’hui + demain** pour les 5 sports :
 
-- **ESPN Scoreboard** (sans clé) : `soccer/all` (tous les championnats de
-  football, métadonnées de ligue récupérées via l’API ESPN), `basketball/nba`,
+- **ESPN Scoreboard** (sans clé), en parallèle : 34 compétitions football
+  (Europe : UEFA Champions/Europa/Conference, Premier League, Championship,
+  Liga, Serie A, Bundesliga, Ligue 1/2, Eredivisie, Primeira, Süper Lig, Pro
+  League, Scottish Premiership ; Afrique : CAF Champions/Confederation,
+  Côte d’Ivoire, Cameroun, Algérie, Égypte, Maroc, Tunisie, Afrique du Sud,
+  Nigeria ; Amériques : Brasileirão, Argentine, Liga MX, MLS, Libertadores ;
+  Asie : Saudi Pro League, AFC Champions, J1, K League), `basketball/nba`,
   `basketball/mens-college-basketball`, `tennis/atp`, `tennis/wta`,
   `hockey/nhl` ;
 - **TheSportsDB** : `eventsday.php?d=…&s=…` sur les 5 sports, notamment
@@ -394,19 +399,19 @@ chaque fournisseur), dernière synchronisation, purge du cache.
 
 Le proxy [`api/world-fixtures.js`](api/world-fixtures.js) expose le tout à
 `/api/world-fixtures?sport=…&status=…` avec cache CDN
-`Cache-Control: s-maxage=120, stale-while-revalidate=300`.
+`Cache-Control: s-maxage=180, stale-while-revalidate=300`.
 
 Pays, compétition et logos sont normalisés même si la ligue n’est pas dans
 [`src/data/leagues.js`](src/data/leagues.js). Un filtre exclut les équipes
 jeunesse/U19/réserves/académies, et le tri place les grandes compétitions avant
-le reste du monde, pays par pays. Le budget interne est de **30 requêtes**
-(22 principales + 8 de sécurité), sans aucune clé API.
+le reste du monde, pays par pays. Le budget interne est de **120 requêtes**
+(88 principales + 32 de sécurité), sans aucune clé API.
 
 Les pages **Matchs** (onglet **Monde** par défaut, onglets Tous / En direct /
 À venir / Terminés, recherche, filtres Pays/Compétition, regroupement
 Compétition/Pays), **Live** et **Analyseur** (sélection directe d’un match
 mondial) utilisent ce proxy. Le script nocturne s’appuie sur les mêmes matchs
-pour `previsions.json` et les 65 combinés ; les équipes sans historique récent
+pour `previsions.json` et les 67 combinés ; les équipes sans historique récent
 utilisent les moyennes de leur discipline.
 
 ### Prévisions des matchs à venir (5 sports)
@@ -428,11 +433,12 @@ Le fichier est ensuite servi en statique : la page Matchs affiche les
 probabilités **sans aucun appel réseau**, sur les 5 onglets de sport, et
 « Analyser » pré-remplit l'analyseur correspondant.
 
-### 65 combinés générés chaque nuit
+### 67 combinés générés chaque nuit
 
 Le même script assemble **13 familles × 5 sports = 65 combinés**
-([`src/lib/dailyCombos.js`](src/lib/dailyCombos.js)) à partir des prévisions
-réelles : ULTRA SAFE, SAFE, EQUILIBRE, AGRESSIF, DAILY COMBO, MyCombi 1 à 5,
+([`src/lib/dailyCombos.js`](src/lib/dailyCombos.js)) **+ 2 combinés Stratégie
+Football de 5 sélections** (STRATÉGIE ULTRA SAFE 5 et STRATÉGIE SAFE 5), soit
+**67 combinés** : ULTRA SAFE, SAFE, EQUILIBRE, AGRESSIF, DAILY COMBO, MyCombi 1 à 5,
 COMBINE IA, COUPON FUN et le combiné total du sport (« BUTS MATCH »,
 « POINTS MATCH », « SETS MATCH », « JEUX MATCH »).
 
@@ -441,7 +447,7 @@ COMBINE IA, COUPON FUN et le combiné total du sport (« BUTS MATCH »,
 - chaque pick embarque équipes, heure et compétition : il fonctionne même si le
   match n'existe pas dans `src/data/matches.js` ;
 - **repli automatique** sur les combinés statiques quand un sport n'a pas assez
-  de matchs ce jour-là (les 65 combinés sont toujours présents).
+  de matchs ce jour-là (les 67 combinés sont toujours présents).
 
 Le dashboard et la fiche combiné lisent `previsions.combos` **en priorité**, puis
 retombent instantanément sur `src/data/combos.js` si le fichier est absent ou

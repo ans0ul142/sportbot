@@ -27,7 +27,7 @@ export default function Dashboard() {
   const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
   // Repli instantané sur les combinés statiques, remplacés dès que le fichier
-  // du jour (`previsions.json`) expose les 65 combinés générés.
+  // du jour (`previsions.json`) expose les 67 combinés générés.
   const [catalog, setCatalog] = useState(staticCombos)
 
   useEffect(() => {
@@ -129,7 +129,7 @@ export default function Dashboard() {
             Sport · {SPORTS.length} disciplines
           </span>
           <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-600">
-            13 combinés / sport
+            13 combinés / sport + 2 stratégies football
           </span>
         </div>
         <SportSelector value={sportId} onChange={setSportId} />

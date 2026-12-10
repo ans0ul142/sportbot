@@ -29,7 +29,7 @@ const FEATURES = [
     n: '03',
     icon: '⚡',
     title: 'Publication automatique',
-    text: 'Les 13 combinés de chaque sport (65 au total) sont publiés à 02:00 UTC dans ton tableau de bord, prêts à être joués.',
+    text: 'Les 13 combinés de chaque sport + 2 stratégies football (67 au total) sont publiés à 02:00 UTC dans ton tableau de bord, prêts à être joués.',
   },
   {
     n: '04',
@@ -50,7 +50,7 @@ const FAQ = [
   },
   {
     q: 'Combien de combinés par jour ?',
-    a: '13 combinés par sport : 10 classiques (ULTRA SAFE, SAFE, EQUILIBRE, AGRESSIF, DAILY COMBO, MyCombi 1-5) + 3 premium IA (COMBINE IA, COUPON FUN, TOTAL MATCH). Soit 65 coupons au total, mis à jour à 02:00 UTC.',
+    a: '13 combinés par sport : 10 classiques (ULTRA SAFE, SAFE, EQUILIBRE, AGRESSIF, DAILY COMBO, MyCombi 1-5) + 3 premium IA (COMBINE IA, COUPON FUN, TOTAL MATCH), plus 2 stratégies football. Soit 67 coupons au total, mis à jour à 02:00 UTC.',
   },
   {
     q: 'Quelles compétitions sont couvertes ?',
@@ -204,7 +204,7 @@ export default function Presentation() {
         <div className="mx-auto max-w-6xl">
           <SectionHead
             label="Les coupons"
-            title="13 combinés par sport, du plus sûr au plus fou"
+            title="13 combinés par sport + 2 stratégies football"
             description="Chaque profil de parieur trouve sa formule, du pari unique sécurisé au coupon de la chance — et ce sur les cinq disciplines."
           />
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -224,7 +224,7 @@ export default function Presentation() {
             ))}
           </div>
           <p className="mt-6 text-center font-mono text-[0.58rem] uppercase tracking-[0.14em] text-gray-600">
-            13 formules × 5 sports = 65 coupons publiés chaque jour
+            13 formules × 5 sports + 2 stratégies = 67 coupons publiés chaque jour
           </p>
         </div>
       </section>

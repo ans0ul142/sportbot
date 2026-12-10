@@ -371,7 +371,7 @@ function StepHook({ coupon, sportId, onChangeSport }) {
 
       <div className="mt-4 flex items-center gap-2 text-[0.7rem] text-gray-500">
         <Sparkles className="h-3.5 w-3.5 text-accent-red" />
-        13 combinés par sport, {SPORTS.length} disciplines couvertes chaque jour.
+        13 combinés par sport + 2 stratégies football, {SPORTS.length} disciplines couvertes chaque jour.
       </div>
     </div>
   )

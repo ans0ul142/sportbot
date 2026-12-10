@@ -419,7 +419,7 @@ export function selectRelevantFixtures(matches, limit = 12) {
  *  /api/world-fixtures met la réponse en cache CDN 120 s.
  * ========================================================================== */
 
-export const WORLD_REQUEST_BUDGET = 30
+export const WORLD_REQUEST_BUDGET = 120
 export const WORLD_CACHE_TTL = 6 * 60 * 60 * 1000
 const WORLD_MAX_MATCHES = 800
 const WORLD_BUDGET_KEY = 'sportbot:api:world-budget'
@@ -428,12 +428,65 @@ const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports'
 const ESPN_LEAGUE_BASE = 'https://sports.core.api.espn.com/v2/sports'
 const espnLeagueMemory = new Map()
 
+const footballSource = (path, name, country) => ({
+  sport: 'football',
+  path: `soccer/${path}`,
+  name,
+  country,
+})
+
 /**
- * Sources ESPN publiques (sans clé). `soccer/all` agrège tous les championnats
- * de football ; les autres sports utilisent leurs ligues principales.
+ * Compétitions ESPN football demandées : Europe, Afrique, Amériques, Asie.
+ * Chaque entrée = un scoreboard quotidien. Les réponses vides/400 sont
+ * simplement ignorées ; TheSportsDB complète les 5 sports.
+ */
+const ESPN_FOOTBALL_COMPETITIONS = [
+  // Europe
+  footballSource('uefa.champions', 'Ligue des Champions UEFA', 'Europe'),
+  footballSource('uefa.europa', 'Ligue Europa', 'Europe'),
+  footballSource('uefa.europa.conf', 'Ligue Europa Conference', 'Europe'),
+  footballSource('eng.1', 'Premier League', 'Angleterre'),
+  footballSource('eng.2', 'Championship', 'Angleterre'),
+  footballSource('esp.1', 'La Liga', 'Espagne'),
+  footballSource('ita.1', 'Serie A', 'Italie'),
+  footballSource('ger.1', 'Bundesliga', 'Allemagne'),
+  footballSource('fra.1', 'Ligue 1', 'France'),
+  footballSource('fra.2', 'Ligue 2', 'France'),
+  footballSource('ned.1', 'Eredivisie', 'Pays-Bas'),
+  footballSource('por.1', 'Primeira Liga', 'Portugal'),
+  footballSource('tur.1', 'Süper Lig', 'Turquie'),
+  footballSource('bel.1', 'Pro League', 'Belgique'),
+  footballSource('sco.1', 'Scottish Premiership', 'Écosse'),
+  // Afrique
+  footballSource('caf.champions', 'CAF Champions League', 'Afrique'),
+  footballSource('caf.confed', 'CAF Confederation Cup', 'Afrique'),
+  footballSource('civ.1', "Ligue 1 Côte d'Ivoire", "Côte d'Ivoire"),
+  footballSource('cmr.1', 'Ligue 1 Cameroun', 'Cameroun'),
+  footballSource('alg.1', 'Ligue 1 Algérie', 'Algérie'),
+  footballSource('egy.1', 'Egyptian Premier League', 'Égypte'),
+  footballSource('mar.1', 'Botola Pro', 'Maroc'),
+  footballSource('tun.1', 'Ligue 1 Tunisie', 'Tunisie'),
+  footballSource('rsa.1', 'South African Premier Division', 'Afrique du Sud'),
+  footballSource('nga.1', 'Nigeria Premier Football League', 'Nigeria'),
+  // Amériques
+  footballSource('bra.1', 'Brasileirão', 'Brésil'),
+  footballSource('arg.1', 'Liga Profesional', 'Argentine'),
+  footballSource('mex.1', 'Liga MX', 'Mexique'),
+  footballSource('usa.1', 'MLS', 'États-Unis'),
+  footballSource('conmebol.libertadores', 'Copa Libertadores', 'Amérique du Sud'),
+  // Asie
+  footballSource('ksa.1', 'Saudi Pro League', 'Arabie Saoudite'),
+  footballSource('afc.champions', 'AFC Champions League', 'Asie'),
+  footballSource('jpn.1', 'J1 League', 'Japon'),
+  footballSource('kor.1', 'K League 1', 'Corée du Sud'),
+]
+
+/**
+ * Sources ESPN publiques (sans clé) : les 34 championnats football + les
+ * ligues majeures basket / tennis / hockey.
  */
 const ESPN_SOURCES = [
-  { sport: 'football', path: 'soccer/all', name: 'Football mondial', country: 'International' },
+  ...ESPN_FOOTBALL_COMPETITIONS,
   { sport: 'basketball', path: 'basketball/nba', name: 'NBA', country: 'États-Unis' },
   {
     sport: 'basketball',
@@ -502,6 +555,29 @@ const COUNTRY_ALIASES = {
   germany: 'Allemagne',
   france: 'France',
   brazil: 'Brésil',
+  argentina: 'Argentine',
+  mexico: 'Mexique',
+  portugal: 'Portugal',
+  netherlands: 'Pays-Bas',
+  belgium: 'Belgique',
+  turkey: 'Turquie',
+  scotland: 'Écosse',
+  japan: 'Japon',
+  'south korea': 'Corée du Sud',
+  'korea republic': 'Corée du Sud',
+  'saudi arabia': 'Arabie Saoudite',
+  'ivory coast': "Côte d'Ivoire",
+  "cote d'ivoire": "Côte d'Ivoire",
+  cameroon: 'Cameroun',
+  algeria: 'Algérie',
+  morocco: 'Maroc',
+  tunisia: 'Tunisie',
+  egypt: 'Égypte',
+  nigeria: 'Nigeria',
+  senegal: 'Sénégal',
+  'south africa': 'Afrique du Sud',
+  'dr congo': 'RD Congo',
+  'congo dr': 'RD Congo',
   russia: 'Russie',
   sweden: 'Suède',
   poland: 'Pologne',

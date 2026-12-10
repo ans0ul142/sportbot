@@ -5,7 +5,7 @@
  *   · ESPN Scoreboard (football agrégé, NBA/NCAA, ATP/WTA, NHL)
  *   · TheSportsDB (les 5 sports, dont volleyball et ligues nationales)
  *
- * Cache CDN : 120 s, stale-while-revalidate 300 s.
+ * Cache CDN : 180 s, stale-while-revalidate 300 s.
  *
  * Exemple : /api/world-fixtures?sport=football&status=upcoming
  */
@@ -34,8 +34,8 @@ export default async function handler(req, res) {
     }
 
     res.setHeader('Content-Type', 'application/json; charset=utf-8')
-    res.setHeader('Cache-Control', 's-maxage=120, stale-while-revalidate=300')
-    res.setHeader('CDN-Cache-Control', 's-maxage=120, stale-while-revalidate=300')
+    res.setHeader('Cache-Control', 's-maxage=180, stale-while-revalidate=300')
+    res.setHeader('CDN-Cache-Control', 's-maxage=180, stale-while-revalidate=300')
     res.status(200).json({
       ...world,
       matches,

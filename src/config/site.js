@@ -16,6 +16,7 @@ export const site = {
   fullName: 'Sportbot',
   tagline: 'Pronostics multi-sport par IA',
   claim: "L'IA qui analyse. Vous pariez avec méthode.",
+  shareUrl: 'https://sportbot-nine.vercel.app',
   description:
     "Sportbot génère chaque jour des combinés sur 5 sports — football, basketball, volleyball, tennis et hockey sur glace — à partir de l'intelligence artificielle, des cotes réelles du marché et de l'analyse statistique de centaines de matchs.",
   sportsLine: 'Football · Basketball · Volleyball · Tennis · Hockey sur glace',
@@ -33,12 +34,12 @@ export const site = {
   stats: [
     { value: '5', label: 'Sports couverts' },
     { value: '67 %', label: '% Taux de réussite' },
-    { value: '65', label: 'Combinés analysés / jour' },
+    { value: '67', label: 'Combinés analysés / jour' },
   ],
 
   heroBadges: [
     '5 sports analysés',
-    '65 coupons / jour',
+    '67 coupons / jour',
     'Mis à jour chaque jour',
   ],
 
@@ -55,7 +56,7 @@ export const site = {
       highlight: false,
       features: [
         'Tous les combinés des 5 sports',
-        '65 coupons (13 par sport)',
+        '67 coupons (13 par sport + 2 stratégies)',
         'Analyse LIVE en temps réel',
         'Sans engagement',
       ],
@@ -70,7 +71,7 @@ export const site = {
       badge: 'Le plus choisi',
       features: [
         'Tous les combinés des 5 sports',
-        '65 coupons (13 par sport)',
+        '67 coupons (13 par sport + 2 stratégies)',
         'Analyse LIVE en temps réel',
         'Historique & statistiques',
         'Programme partenaire',

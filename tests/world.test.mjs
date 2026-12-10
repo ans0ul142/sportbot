@@ -176,11 +176,11 @@ test('le plan de requêtes mondiales ESPN + TheSportsDB reste borné', () => {
   const dates = ['2026-12-10', '2026-12-11']
   const plan = buildWorldRequestPlan({ dates })
 
-  assert.equal(WORLD_REQUEST_BUDGET, 30)
-  assert.equal(plan.primary.length, 22, '6 sources ESPN + 5 sports TSDB × 2 jours')
-  assert.equal(plan.primary.filter((item) => item.provider === 'espn').length, 12)
+  assert.equal(WORLD_REQUEST_BUDGET, 120)
+  assert.equal(plan.primary.length, 88, '39 sources ESPN + 5 sports TSDB × 2 jours')
+  assert.equal(plan.primary.filter((item) => item.provider === 'espn').length, 78)
   assert.equal(plan.primary.filter((item) => item.provider === 'thesportsdb').length, 10)
-  assert.equal(plan.fallbackBudget, 8)
+  assert.equal(plan.fallbackBudget, 32)
   assert.ok(plan.primary.length + plan.fallbackBudget <= WORLD_REQUEST_BUDGET)
 })
 

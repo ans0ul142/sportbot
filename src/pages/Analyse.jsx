@@ -40,6 +40,7 @@ import { useBasket } from '../lib/basket'
 import { leagues } from '../data/leagues'
 import { sportById, sportName } from '../data/sports'
 import { fetchWorldMatches } from '../lib/api'
+import BettingStrategyPanel from '../components/BettingStrategyPanel'
 
 /* ------------------------------------------------------------------ outils */
 
@@ -1027,6 +1028,7 @@ export default function Analyse() {
                   <MarketCorners result={result} />
                   <MarketCards result={result} />
                   <TopScores result={result} />
+                  <BettingStrategyPanel prediction={result} />
                 </>
               ) : (
                 result.sections.map((section) => (

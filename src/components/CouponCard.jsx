@@ -1,8 +1,15 @@
-import { Check, Lock } from 'lucide-react'
+import { Check, Lock, MessageCircle, Send } from 'lucide-react'
 import { comboStyles } from '../data/combos'
 import { matchById } from '../data/matches'
 import { leagueById } from '../data/leagues'
 import { sportById } from '../data/sports'
+import { useAuth } from '../lib/auth'
+import {
+  buildComboShareText,
+  openShare,
+  telegramShareUrl,
+  whatsappShareUrl,
+} from '../lib/share'
 import TeamCrest from './TeamCrest'
 import { formatOdds } from '../lib/format'
 
@@ -20,6 +27,10 @@ export default function CouponCard({
   const style = comboStyles[combo.styleKey] || comboStyles.equilibre
   const picks = combo.picks || []
   const sport = sportById(combo.sport)
+  const { user } = useAuth()
+
+  const shareText = () =>
+    buildComboShareText(combo, { ref: user?.referralCode || null, locked })
 
   return (
     <div
@@ -88,6 +99,11 @@ export default function CouponCard({
                   <div className="mt-1.5 text-[0.72rem] font-medium text-gray-300">
                     {locked ? <span className="blur-[3px] select-none">Victoire équipe</span> : pick.selection}
                   </div>
+                  {pick.rule && pick.rule !== 'Repli' && (
+                    <div className="mt-1 font-mono text-[0.48rem] uppercase tracking-[0.08em] text-accent-gold/80">
+                      R{pick.rule} · {pick.ruleLabel}
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex flex-col items-end pt-0.5">
@@ -110,6 +126,35 @@ export default function CouponCard({
           <span className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-gray-500">
             Cote
           </span>
+          <div className="ml-1 flex items-center gap-1">
+            <button
+              type="button"
+              onClick={(event) => {
+                event.preventDefault()
+                event.stopPropagation()
+                openShare(whatsappShareUrl(shareText()))
+              }}
+              title="Partager sur WhatsApp"
+              aria-label="Partager sur WhatsApp"
+              className="flex h-6 w-6 items-center justify-center rounded-md border border-white/8 text-gray-500 transition hover:border-accent-green/40 hover:text-accent-green"
+            >
+              <MessageCircle className="h-3 w-3" />
+            </button>
+            <button
+              type="button"
+              onClick={(event) => {
+                event.preventDefault()
+                event.stopPropagation()
+                const text = shareText()
+                openShare(telegramShareUrl(text, ''))
+              }}
+              title="Partager sur Telegram"
+              aria-label="Partager sur Telegram"
+              className="flex h-6 w-6 items-center justify-center rounded-md border border-white/8 text-gray-500 transition hover:border-accent-green/40 hover:text-accent-green"
+            >
+              <Send className="h-3 w-3" />
+            </button>
+          </div>
         </div>
         <div className="flex items-center gap-4">
           {showConfidence && (

@@ -11,7 +11,7 @@
  * Écrit `public/data/previsions.json` avec :
  *   · bySport.football / basketball / volleyball / tennis / hockey ;
  *   · `leagues` (football) pour la compatibilité avec l'ancien format ;
- *   · les 65 combinés du jour.
+ *   · les 67 combinés du jour.
  *
  * Prévu pour tourner sans navigateur (Node 18+), donc en cron / GitHub Action.
  */
@@ -257,7 +257,7 @@ async function main() {
   // récent utilisent les moyennes de leur discipline.
   await collectWorld(footballLeagues, sportLeagues, fullBySport)
 
-  // 65 combinés (13 familles × 5 sports) à partir des prévisions réelles.
+  // 67 combinés (13 familles × 5 sports + 2 stratégies) à partir des prévisions réelles.
   const dailyCombos = generateDailyCombos(fullBySport, staticCombos)
 
   const output = buildPrevisionsDocument({

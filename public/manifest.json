@@ -1,7 +1,7 @@
 {
   "name": "SPORTBOT — Pronostics multi-sport IA",
   "short_name": "SPORTBOT",
-  "description": "Pronostics par IA sur 5 sports — football, basketball, volleyball, tennis et hockey sur glace. 65 combinés analysés chaque jour.",
+  "description": "Pronostics par IA sur 5 sports — football, basketball, volleyball, tennis et hockey sur glace. 67 combinés analysés chaque jour.",
   "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#07070C",
