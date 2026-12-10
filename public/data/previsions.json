@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T14:48:08.112Z",
+  "generatedAt": "2026-12-10T15:03:16.491Z",
   "season": "2026-27",
   "source": "openfootball+espn+thesportsdb",
   "leagues": {
@@ -3848,12 +3848,12 @@
           }
         },
         {
-          "fixtureId": "tsdb-2482281",
+          "fixtureId": "espn-football-401874775",
           "sport": "football",
           "home": "Udinese",
           "away": "Frosinone",
-          "leagueId": "thesportsdb-football-4332",
-          "leagueName": "Italian Serie A",
+          "leagueId": "espn-football-soccer-ita-1",
+          "leagueName": "Serie A",
           "kickoffISO": "2026-12-11T19:45:00.000Z",
           "probs": {
             "home": 0.4035499228191237,
@@ -6664,70 +6664,6 @@
           }
         },
         {
-          "fixtureId": "tsdb-2488832",
-          "sport": "football",
-          "home": "Nantes",
-          "away": "Annecy",
-          "leagueId": "thesportsdb-football-4401",
-          "leagueName": "French Ligue 2",
-          "kickoffISO": "2026-12-11T19:00:00.000Z",
-          "probs": {
-            "home": 0.4035499228191237,
-            "draw": 0.27875259922126033,
-            "away": 0.317697477959616,
-            "over25": 0.5260046370676019,
-            "btts": 0.5749704777970878
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.4850000000000003,
-            "awayGoals": 1.296,
-            "totalGoals": 2.7810000000000006,
-            "homeShots": 12.5,
-            "awayShots": 12.5,
-            "homeShotsOnTarget": 4.25,
-            "awayShotsOnTarget": 4.25,
-            "homeCorners": 5,
-            "awayCorners": 5,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 30,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 6,
-              "last5": [],
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35
-            },
-            "away": {
-              "played": 6,
-              "last5": [],
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
           "fixtureId": "tsdb-2488833",
           "sport": "football",
           "home": "Guingamp",
@@ -6984,6 +6920,70 @@
           }
         },
         {
+          "fixtureId": "espn-football-401876668",
+          "sport": "football",
+          "home": "Nantes",
+          "away": "Annecy",
+          "leagueId": "espn-football-soccer-fra-2",
+          "leagueName": "Ligue 2",
+          "kickoffISO": "2026-12-11T19:00:00.000Z",
+          "probs": {
+            "home": 0.4035499228191237,
+            "draw": 0.27875259922126033,
+            "away": 0.317697477959616,
+            "over25": 0.5260046370676019,
+            "btts": 0.5749704777970878
+          },
+          "expected": null,
+          "expectedGoals": {
+            "homeGoals": 1.4850000000000003,
+            "awayGoals": 1.296,
+            "totalGoals": 2.7810000000000006,
+            "homeShots": 12.5,
+            "awayShots": 12.5,
+            "homeShotsOnTarget": 4.25,
+            "awayShotsOnTarget": 4.25,
+            "homeCorners": 5,
+            "awayCorners": 5,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 30,
+          "marketsCount": null,
+          "teamStats": {
+            "home": {
+              "played": 6,
+              "last5": [],
+              "goalsFor": 1.35,
+              "goalsAgainst": 1.35
+            },
+            "away": {
+              "played": 6,
+              "last5": [],
+              "goalsFor": 1.35,
+              "goalsAgainst": 1.35
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.35,
+              "goalsAgainst": 1.35,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.35,
+              "goalsAgainst": 1.35,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
           "fixtureId": "espn-football-401876671",
           "sport": "football",
           "home": "Stade Laval",
@@ -7176,70 +7176,6 @@
           }
         },
         {
-          "fixtureId": "tsdb-2491318",
-          "sport": "football",
-          "home": "Radnički 1923",
-          "away": "Partizan Belgrade",
-          "leagueId": "thesportsdb-football-4671",
-          "leagueName": "Serbian Super Liga",
-          "kickoffISO": "2026-12-10T12:00:00.000Z",
-          "probs": {
-            "home": 0.4035499228191237,
-            "draw": 0.27875259922126033,
-            "away": 0.317697477959616,
-            "over25": 0.5260046370676019,
-            "btts": 0.5749704777970878
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.4850000000000003,
-            "awayGoals": 1.296,
-            "totalGoals": 2.7810000000000006,
-            "homeShots": 12.5,
-            "awayShots": 12.5,
-            "homeShotsOnTarget": 4.25,
-            "awayShotsOnTarget": 4.25,
-            "homeCorners": 5,
-            "awayCorners": 5,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 30,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 6,
-              "last5": [],
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35
-            },
-            "away": {
-              "played": 6,
-              "last5": [],
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
           "fixtureId": "espn-football-401888364",
           "sport": "football",
           "home": "Çorum FK",
@@ -7369,7 +7305,7 @@
         }
       ],
       "source": "espn+thesportsdb",
-      "error": "ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
+      "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
     }
   },
   "bySport": {
@@ -11220,12 +11156,12 @@
               }
             },
             {
-              "fixtureId": "tsdb-2482281",
+              "fixtureId": "espn-football-401874775",
               "sport": "football",
               "home": "Udinese",
               "away": "Frosinone",
-              "leagueId": "thesportsdb-football-4332",
-              "leagueName": "Italian Serie A",
+              "leagueId": "espn-football-soccer-ita-1",
+              "leagueName": "Serie A",
               "kickoffISO": "2026-12-11T19:45:00.000Z",
               "probs": {
                 "home": 0.4035499228191237,
@@ -14036,70 +13972,6 @@
               }
             },
             {
-              "fixtureId": "tsdb-2488832",
-              "sport": "football",
-              "home": "Nantes",
-              "away": "Annecy",
-              "leagueId": "thesportsdb-football-4401",
-              "leagueName": "French Ligue 2",
-              "kickoffISO": "2026-12-11T19:00:00.000Z",
-              "probs": {
-                "home": 0.4035499228191237,
-                "draw": 0.27875259922126033,
-                "away": 0.317697477959616,
-                "over25": 0.5260046370676019,
-                "btts": 0.5749704777970878
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.4850000000000003,
-                "awayGoals": 1.296,
-                "totalGoals": 2.7810000000000006,
-                "homeShots": 12.5,
-                "awayShots": 12.5,
-                "homeShotsOnTarget": 4.25,
-                "awayShotsOnTarget": 4.25,
-                "homeCorners": 5,
-                "awayCorners": 5,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 30,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 6,
-                  "last5": [],
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35
-                },
-                "away": {
-                  "played": 6,
-                  "last5": [],
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
               "fixtureId": "tsdb-2488833",
               "sport": "football",
               "home": "Guingamp",
@@ -14356,6 +14228,70 @@
               }
             },
             {
+              "fixtureId": "espn-football-401876668",
+              "sport": "football",
+              "home": "Nantes",
+              "away": "Annecy",
+              "leagueId": "espn-football-soccer-fra-2",
+              "leagueName": "Ligue 2",
+              "kickoffISO": "2026-12-11T19:00:00.000Z",
+              "probs": {
+                "home": 0.4035499228191237,
+                "draw": 0.27875259922126033,
+                "away": 0.317697477959616,
+                "over25": 0.5260046370676019,
+                "btts": 0.5749704777970878
+              },
+              "expected": null,
+              "expectedGoals": {
+                "homeGoals": 1.4850000000000003,
+                "awayGoals": 1.296,
+                "totalGoals": 2.7810000000000006,
+                "homeShots": 12.5,
+                "awayShots": 12.5,
+                "homeShotsOnTarget": 4.25,
+                "awayShotsOnTarget": 4.25,
+                "homeCorners": 5,
+                "awayCorners": 5,
+                "homeFouls": 11.5,
+                "awayFouls": 11.5
+              },
+              "confidence": 30,
+              "marketsCount": null,
+              "teamStats": {
+                "home": {
+                  "played": 6,
+                  "last5": [],
+                  "goalsFor": 1.35,
+                  "goalsAgainst": 1.35
+                },
+                "away": {
+                  "played": 6,
+                  "last5": [],
+                  "goalsFor": 1.35,
+                  "goalsAgainst": 1.35
+                }
+              },
+              "inputStats": {
+                "home": {
+                  "goalsFor": 1.35,
+                  "goalsAgainst": 1.35,
+                  "foulsCommitted": "",
+                  "foulsWon": "",
+                  "shots": "",
+                  "corners": ""
+                },
+                "away": {
+                  "goalsFor": 1.35,
+                  "goalsAgainst": 1.35,
+                  "foulsCommitted": "",
+                  "foulsWon": "",
+                  "shots": "",
+                  "corners": ""
+                }
+              }
+            },
+            {
               "fixtureId": "espn-football-401876671",
               "sport": "football",
               "home": "Stade Laval",
@@ -14548,70 +14484,6 @@
               }
             },
             {
-              "fixtureId": "tsdb-2491318",
-              "sport": "football",
-              "home": "Radnički 1923",
-              "away": "Partizan Belgrade",
-              "leagueId": "thesportsdb-football-4671",
-              "leagueName": "Serbian Super Liga",
-              "kickoffISO": "2026-12-10T12:00:00.000Z",
-              "probs": {
-                "home": 0.4035499228191237,
-                "draw": 0.27875259922126033,
-                "away": 0.317697477959616,
-                "over25": 0.5260046370676019,
-                "btts": 0.5749704777970878
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.4850000000000003,
-                "awayGoals": 1.296,
-                "totalGoals": 2.7810000000000006,
-                "homeShots": 12.5,
-                "awayShots": 12.5,
-                "homeShotsOnTarget": 4.25,
-                "awayShotsOnTarget": 4.25,
-                "homeCorners": 5,
-                "awayCorners": 5,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 30,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 6,
-                  "last5": [],
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35
-                },
-                "away": {
-                  "played": 6,
-                  "last5": [],
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
               "fixtureId": "espn-football-401888364",
               "sport": "football",
               "home": "Çorum FK",
@@ -14741,11 +14613,11 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
-        "fixtures": 106,
+        "fixtures": 105,
         "leagues": 6
       }
     },
@@ -15966,7 +15838,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
@@ -16168,7 +16040,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
@@ -16749,7 +16621,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
@@ -16759,10 +16631,10 @@
     }
   },
   "totals": {
-    "fixtures": 169,
+    "fixtures": 168,
     "leagues": 9,
     "bySport": {
-      "football": 106,
+      "football": 105,
       "basketball": 39,
       "volleyball": 6,
       "tennis": 0,
@@ -20137,6 +20009,6 @@
       ]
     }
   ],
-  "combosGeneratedAt": "2026-12-10T14:48:08.112Z",
-  "durationMs": 1338
+  "combosGeneratedAt": "2026-12-10T15:03:16.491Z",
+  "durationMs": 606
 }
