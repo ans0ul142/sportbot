@@ -1,12 +1,12 @@
 /**
  * ============================================================================
- *  STRATÉGIE PARI FOOTBALL — cotes calibrées 1xBet + 12 règles
+ *  STRATÉGIE PARI FOOTBALL — cotes calibrées 1xBet + 13 règles actives
  * ============================================================================
  *  Module pur : probabilités Poisson/Dixon-Coles → cotes avec marge bookmaker
  *  (~5,5 %) → scores exacts TR / 1re MT / 2e MT → signaux de la stratégie,
  *  avec taux de réussite estimé et niveau (ultra-safe / safe).
  *
- *  Correspondance officielle des 12 règles :
+ *  Correspondance officielle des 13 règles actives :
  *    1. +1,5 but 2e MT          ← 3-2 favori ≤ 18
  *    2. +0,5 but 1re MT         ← 0-0 TR ≥ 3
  *    3. +2,5 buts TR            ← 2-2 ≤ 10
@@ -15,16 +15,19 @@
  *    6. -3,5 buts TR            ← plus petite cote exacte ≤ 5
  *    7. But dans chaque MT      ← 0-0 1re MT ≥ 4
  *    8. Nul au moins une MT     ← cote nulle identique 1re MT / TR
- *    9. 3 options de victoires  ← favori offensif / favori / outsider
- *    10. Score chaque MT        ← DC12 ≥ 1,5 puis 2-2 2e MT ≥ 19
- *    11. Une équipe +1,5 but    ← Total -2,5 1re MT ≥ 1,15
- *    12. Tableau 0-0            ← intervalle de cote 0-0 TR
+ *    9A. Touches                ← victoire du favori offensif (attaque/possession)
+ *    9B. Tirs au but            ← victoire du favori (tirs cadrés projetés)
+ *    9C. Dégagements de but     ← victoire de l’outsider (pression subie)
+ *    12. Score chaque MT        ← DC12 ≥ 1,5 puis 2-2 2e MT ≥ 19
+ *    13. Une équipe +1,5 but    ← Total -2,5 1re MT ≥ 1,15
+ *    14. Tableau 0-0            ← informatif uniquement, jamais en combiné
  * ============================================================================
  */
 import { marketsFromMatrix, scoreMatrix } from './prediction.js'
 
 export const BOOKMAKER_MARGIN = 0.055
-export const STRATEGY_RULES = 12
+export const ACTIVE_STRATEGY_RULES = 13
+export const STRATEGY_RULES = 14 // 13 règles actives + le Tableau 0-0 informatif
 export const ULTRA_SAFE_THRESHOLD = 80
 export const SAFE_THRESHOLD = 60
 
@@ -127,12 +130,32 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
   )
 
   const favoriteHome = lambdaHome >= lambdaAway
-  const favoriteName = favoriteHome
-    ? prediction?.meta?.home || prediction?.home || 'favori'
-    : prediction?.meta?.away || prediction?.away || 'favori'
   const outsiderName = favoriteHome
     ? prediction?.meta?.away || prediction?.away || 'outsider'
     : prediction?.meta?.home || prediction?.home || 'outsider'
+
+  // Favori offensif (attaque/possession projetée) et favori des tirs cadrés.
+  const offenseFavoriteHome = lambdaHome >= lambdaAway
+  const offenseFavoriteName = offenseFavoriteHome
+    ? prediction?.meta?.home || prediction?.home || 'favori offensif'
+    : prediction?.meta?.away || prediction?.away || 'favori offensif'
+  const homeShotsOnTarget = Number(
+    expected.homeShotsOnTarget ?? prediction?.expected?.homeShotsOnTarget,
+  )
+  const awayShotsOnTarget = Number(
+    expected.awayShotsOnTarget ?? prediction?.expected?.awayShotsOnTarget,
+  )
+  const shotsAvailable =
+    Number.isFinite(homeShotsOnTarget) &&
+    Number.isFinite(awayShotsOnTarget) &&
+    homeShotsOnTarget + awayShotsOnTarget > 0
+  const shotsFavoriteHome = shotsAvailable
+    ? homeShotsOnTarget >= awayShotsOnTarget
+    : favoriteHome
+  const shotsFavoriteName = shotsFavoriteHome
+    ? prediction?.meta?.home || prediction?.home || 'favori'
+    : prediction?.meta?.away || prediction?.away || 'favori'
+
   const favoriteScore = favoriteHome ? '3-2' : '2-3'
   const overridesMap = overrides || {}
 
@@ -206,9 +229,15 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
 
   const firstLower = ht2TwoTwo >= 19
   const directionProbability = halvesDirectionProbability(ht1Markets, ht2Markets, firstLower)
-  const favoriteWinProbability = favoriteHome
+  const offenseFavoriteWinProbability = offenseFavoriteHome
     ? trMarkets.result.home
     : trMarkets.result.away
+  const shotsFavoriteWinProbability = shotsFavoriteHome
+    ? trMarkets.result.home
+    : trMarkets.result.away
+  const outsiderWinProbability = favoriteHome
+    ? trMarkets.result.away
+    : trMarkets.result.home
 
   const signals = [
     {
@@ -286,20 +315,39 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
     },
     {
       id: 9,
-      label: '3 Options de Victoires',
-      rule: 'Touches (V favori offensif) · Tirs au but (V favori) · Dégagement de but (V outsider)',
+      code: '9A',
+      label: 'Touches — Victoire du favori offensif',
+      rule: 'Attaque/possession projetée : V1 si domicile offensif, V2 si extérieur offensif',
       triggered: true,
-      tip: `Victoire ${favoriteName}`,
-      odds: odd('tr:favoriteWin', calibrateOdd(favoriteWinProbability, margin)),
-      successRate: percentage(favoriteWinProbability),
-      options: [
-        { label: 'Touches', selection: `Victoire ${favoriteName} (favori offensif)` },
-        { label: 'Tirs au but', selection: `Victoire ${favoriteName} (favori)` },
-        { label: 'Dégagement de but', selection: `Victoire ${outsiderName} (outsider)` },
-      ],
+      tip: `Victoire ${offenseFavoriteName}`,
+      odds: odd('tr:touches', calibrateOdd(offenseFavoriteWinProbability, margin)),
+      successRate: percentage(offenseFavoriteWinProbability),
+      stat: 'attaque / possession projetée',
     },
     {
       id: 10,
+      code: '9B',
+      label: 'Tirs au but (tirs cadrés) — Victoire du favori',
+      rule: 'Tirs cadrés projetés : V1 ou V2 selon le favori du match',
+      triggered: true,
+      tip: `Victoire ${shotsFavoriteName}`,
+      odds: odd('tr:shots', calibrateOdd(shotsFavoriteWinProbability, margin)),
+      successRate: percentage(shotsFavoriteWinProbability),
+      stat: 'tirs cadrés projetés',
+    },
+    {
+      id: 11,
+      code: '9C',
+      label: 'Dégagements de but (6 mètres) — Victoire de l’outsider',
+      rule: 'Pression offensive subie : V2 si domicile favori, V1 si extérieur favori',
+      triggered: true,
+      tip: `Victoire ${outsiderName}`,
+      odds: odd('tr:outsider', calibrateOdd(outsiderWinProbability, margin)),
+      successRate: percentage(outsiderWinProbability),
+      stat: 'pression offensive subie',
+    },
+    {
+      id: 12,
       label: 'Score dans chaque mi-temps',
       rule: 'Double chance 12 ≥ 1,5 puis 2-2 en 2e MT ≥ 19 → 1re < 2e, sinon 1re > 2e',
       triggered: dc12Odd >= 1.5 || ht2TwoTwo >= 19,
@@ -308,7 +356,7 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       successRate: percentage(directionProbability),
     },
     {
-      id: 11,
+      id: 13,
       label: 'Au moins une équipe marque +1,5 but (TR)',
       rule: 'Cote Total -2,5 buts (1re MT) ≥ 1,15',
       triggered: ht1Under25 >= 1.15,
@@ -317,7 +365,8 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       successRate: percentage(teamOver15Probability),
     },
     {
-      id: 12,
+      id: 14,
+      code: '0-0',
       label: 'Tableau Score 0-0 (TR)',
       rule: 'Cote 0-0 : 2–5 → -2,5 | 6–9 → -3,5 | 10–17 → +1,5 | 18–25 → +2,5 | 26+ → +2,5+',
       triggered: Boolean(tableTip),
@@ -329,9 +378,9 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
     ...signal,
     successRate: clamp(Math.round(signal.successRate), 0, 100),
     level: levelFor(signal.successRate),
-    // Le tableau complet reste affiché à titre informatif, mais la règle 12
-    // est totalement exclue des combinés Stratégie, quelle que soit la cote.
-    comboEligible: signal.id !== 12,
+    // Le tableau complet (id 14) reste affiché à titre informatif, mais est
+    // totalement exclu des combinés Stratégie, quelle que soit la cote.
+    comboEligible: signal.id !== 14,
   }))
 
   return {
@@ -357,9 +406,9 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
 }
 
 /**
- * Analyse préalable obligatoire d'un match : 12 règles, taux de réussite et
- * niveau (`ultra-safe` >= 80 %, `safe` >= 60 %). La règle 12 reste informative
- * mais n'est jamais éligible à un combiné.
+ * Analyse préalable obligatoire d'un match : 13 règles actives + tableau 0-0,
+ * taux de réussite et niveau (`ultra-safe` >= 80 %, `safe` >= 60 %). Le tableau
+ * 0-0 reste informatif mais n'est jamais éligible à un combiné.
  */
 export function analyzeMatchForStrategy(fixture, options = {}) {
   const strategy = buildBettingStrategy(fixture, options)
@@ -387,7 +436,7 @@ export function analyzeMatchForStrategy(fixture, options = {}) {
   }
 }
 
-/** Sélections issues uniquement des 11 règles actives, pour un seuil donné. */
+/** Sélections issues uniquement des 13 règles actives, pour un seuil donné. */
 export function strategyPicksFor(fixture, { threshold = SAFE_THRESHOLD } = {}) {
   const analysis = analyzeMatchForStrategy(fixture)
   return analysis.signals

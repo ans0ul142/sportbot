@@ -417,7 +417,7 @@ function makeFallbackCombo(sport, family, fallbackCombos) {
 
 /**
  * Les 2 combinés « Stratégie » (jusqu'à 5 sélections) basés uniquement sur les
- * 11 règles 1xBet actives (la Règle 12 / Tableau 0-0 est exclue). Aucun repli
+ * 13 règles 1xBet actives (le Tableau 0-0 informatif est exclu). Aucun repli
  * 1X2 ou statique n'est autorisé.
  */
 /**
@@ -431,7 +431,7 @@ const STRATEGY_COMBOS = [
     id: 'football-strategie-safe',
     label: 'STRATÉGIE SAFE 5',
     styleKey: 'safe',
-    tagline: '11 règles actives · réussite ≥ 72 % · cote ≥ 1,25',
+    tagline: '13 règles actives · réussite ≥ 72 % · cote ≥ 1,25',
     stake: 5000,
     threshold: STRATEGY_SAFE_THRESHOLD,
     minOdds: 1.25,
@@ -441,7 +441,7 @@ const STRATEGY_COMBOS = [
     id: 'football-strategie-fun',
     label: 'STRATÉGIE FUN 5',
     styleKey: 'daily-combo',
-    tagline: '11 règles actives · réussite ≥ 60 % · cote > 1,35',
+    tagline: '13 règles actives · réussite ≥ 60 % · cote > 1,35',
     stake: 3000,
     threshold: SAFE_THRESHOLD,
     minOdds: 1.35,
@@ -462,7 +462,7 @@ function strategyPick(prediction, signal) {
     kickoff: kickoffLabel(prediction.kickoffISO),
     leagueId: prediction.leagueId || null,
     leagueName: prediction.leagueName || '',
-    market: `Stratégie 1xBet · R${signal.id}`,
+    market: `Stratégie 1xBet · R${signal.code || signal.id}`,
     selection: signal.tip,
     tip: signal.tip,
     odds,
@@ -505,14 +505,14 @@ function makeStrategyCombo(definition, picks) {
   }
 }
 
-/** Analyse chaque match et ne garde QUE les signaux des 11 règles actives. */
+/** Analyse chaque match et ne garde QUE les signaux des 13 règles actives. */
 function buildStrategyCombos(predictions) {
   return STRATEGY_COMBOS.map((definition) => {
     const candidates = []
     for (const prediction of Array.isArray(predictions) ? predictions : []) {
       const analysis = analyzeMatchForStrategy(prediction)
       for (const signal of analysis.signals) {
-        if (!signal.triggered || !signal.comboEligible || signal.id === 12) continue
+        if (!signal.triggered || !signal.comboEligible) continue
         if (signal.successRate < definition.threshold) continue
         const odds = roundOdd(signal.odds)
         if (!Number.isFinite(odds) || odds <= 1) continue

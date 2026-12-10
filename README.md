@@ -263,7 +263,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**135 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**136 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
@@ -453,17 +453,20 @@ Le dashboard et la fiche combiné lisent `previsions.combos` **en priorité**, p
 retombent instantanément sur `src/data/combos.js` si le fichier est absent ou
 ancien.
 
-### Stratégie 1xBet (11 règles actives)
+### Stratégie 1xBet (13 règles actives + tableau 0-0)
 
 [`src/lib/bettingStrategy.js`](src/lib/bettingStrategy.js) calcule les cotes
 calibrées (marge 5,5 %), les scores exacts TR / 1re MT / 2e MT et
-`analyzeMatchForStrategy(fixture)` qui renvoie les 12 règles avec un **taux de
-réussite estimé** et un niveau (`ultra-safe` ≥ 80 %, `safe` ≥ 60 %). La Règle
-12 (Tableau 0-0) reste informative dans l’analyseur mais est **totalement
-exclue des combinés**.
+`analyzeMatchForStrategy(fixture)` qui renvoie **14 signaux** : 13 règles
+actives avec un **taux de réussite estimé** et un niveau (`ultra-safe` ≥ 80 %,
+`safe` ≥ 60 %), plus le Tableau 0-0 informatif. La Règle 9 est découpée en
+**9A Touches** (favori offensif), **9B Tirs au but** (favori aux tirs cadrés) et
+**9C Dégagements de but** (outsider sous pression), chacune avec sa propre cote
+et son propre taux. Le Tableau 0-0 reste affiché dans l’analyseur mais est
+**totalement exclu des combinés**.
 Les deux combinés `football-strategie-safe` (réussite ≥ 72 %, cote ≥ 1,25) et
 `football-strategie-fun` (réussite ≥ 60 %, cote > 1,35) ne retiennent **que**
-les signaux des 11 règles actives, avec au maximum 2 sélections d’une même
+les signaux des 13 règles actives, avec au maximum 2 sélections d’une même
 règle et sans aucun repli 1X2/statique ; si moins de 5 matchs qualifient, seuls
 les qualifiés sont affichés avec leur taux et le taux moyen du ticket.
 

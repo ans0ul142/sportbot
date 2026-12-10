@@ -49,7 +49,7 @@ test('matrice des scores exacts TR / 1re MT / 2e MT', () => {
   const strategy = buildBettingStrategy(PREDICTION)
   assert.ok(strategy.exactScores.ht1['0-0'] > 1)
   assert.ok(strategy.exactScores.ht2['2-2'] > 1)
-  assert.equal(strategy.signals.length, 12)
+  assert.equal(strategy.signals.length, 14)
   assert.equal(strategy.tableZeroZero.length, 5)
 })
 
@@ -78,11 +78,15 @@ test('les règles 1 à 12 utilisent le bon couple condition → pari', () => {
   assert.equal(byId[5].triggered, true) // 1-0/0-0/0-1 >= 10
   assert.equal(byId[7].triggered, true) // 0-0 MT1 = 5
   assert.equal(byId[8].triggered, false, 'nuls non identiques')
+  assert.equal(byId[9].code, '9A')
   assert.equal(byId[9].triggered, true)
+  assert.equal(byId[10].code, '9B')
   assert.equal(byId[10].triggered, true)
-  assert.equal(byId[10].tip, '1re MT < 2e MT') // 2-2 MT2 = 20
+  assert.equal(byId[11].code, '9C')
   assert.equal(byId[11].triggered, true)
-  assert.equal(byId[12].tip, '+2,5 buts') // 0-0 TR = 20
+  assert.equal(byId[12].tip, '1re MT < 2e MT') // 2-2 MT2 = 20
+  assert.equal(byId[13].triggered, true)
+  assert.equal(byId[14].tip, '+2,5 buts') // 0-0 TR = 20
   for (const signal of strategy.signals) {
     assert.ok(signal.successRate >= 0 && signal.successRate <= 100)
     assert.ok(['ultra-safe', 'safe', 'low'].includes(signal.level))
@@ -109,9 +113,34 @@ test('règle 8 : nul identique en 1re MT et TR', () => {
   assert.equal(strategy.signals.find((signal) => signal.id === 8).triggered, true)
 })
 
+test('9A / 9B / 9C : trois marchés indépendants avec cote et taux propres', () => {
+  const strategy = buildBettingStrategy(PREDICTION)
+  const touches = strategy.signals.find((signal) => signal.id === 9)
+  const tirs = strategy.signals.find((signal) => signal.id === 10)
+  const degagements = strategy.signals.find((signal) => signal.id === 11)
+
+  assert.equal(touches.code, '9A')
+  assert.equal(tirs.code, '9B')
+  assert.equal(degagements.code, '9C')
+  assert.match(touches.label, /Touches/)
+  assert.match(tirs.label, /Tirs/)
+  assert.match(degagements.label, /Dégagements/)
+  assert.match(touches.tip, /Victoire/)
+  assert.match(tirs.tip, /Victoire/)
+  assert.match(degagements.tip, /Victoire/)
+  assert.equal(touches.triggered, true)
+  assert.equal(tirs.triggered, true)
+  assert.equal(degagements.triggered, true)
+  for (const signal of [touches, tirs, degagements]) {
+    assert.ok(signal.odds > 1)
+    assert.ok(signal.successRate >= 0 && signal.successRate <= 100)
+    assert.ok(signal.comboEligible)
+  }
+})
+
 test('analyzeMatchForStrategy classe les signaux par taux et niveau', () => {
   const analysis = analyzeMatchForStrategy(PREDICTION)
-  assert.equal(analysis.signals.length, 12)
+  assert.equal(analysis.signals.length, 14)
   assert.ok(Array.isArray(analysis.ultraSafeSignals))
   assert.ok(Array.isArray(analysis.safeSignals))
   for (const signal of analysis.ultraSafeSignals) {
@@ -134,7 +163,7 @@ test('tableau 0-0 : les 5 paliers', () => {
     [30, '+2,5 buts et plus'],
   ]) {
     tips[tip] = buildBettingStrategy(PREDICTION, { overrides: { 'tr:0-0': odd } })
-      .signals.find((signal) => signal.id === 12).tip
+      .signals.find((signal) => signal.id === 14).tip
   }
   assert.deepEqual(Object.keys(tips), [
     '-2,5 buts',
@@ -146,26 +175,29 @@ test('tableau 0-0 : les 5 paliers', () => {
   assert.ok(Object.values(tips).every((tip) => tip))
 })
 
-test('règle 12 : totalement exclue des combinés, tableau informatif seulement', () => {
+test('tableau 0-0 : totalement exclu des combinés, informatif seulement', () => {
   for (const odd of [2, 6, 10, 12, 17, 18, 20, 25, 30]) {
     const analysis = analyzeMatchForStrategy(PREDICTION, { overrides: { 'tr:0-0': odd } })
-    const rule = analysis.signals.find((signal) => signal.id === 12)
+    const rule = analysis.signals.find((signal) => signal.id === 14)
     assert.equal(rule.comboEligible, false, `cote 0-0 ${odd} doit rester exclue`)
     assert.ok(
-      !analysis.qualifiedSignals.some((signal) => signal.id === 12),
-      'la règle 12 ne doit jamais être qualifiée pour un combiné',
+      !analysis.qualifiedSignals.some((signal) => signal.id === 14),
+      'le tableau 0-0 ne doit jamais être qualifié pour un combiné',
     )
-    assert.ok(!analysis.ultraSafeSignals.some((signal) => signal.id === 12))
-    assert.ok(!analysis.safeSignals.some((signal) => signal.id === 12))
+    assert.ok(!analysis.ultraSafeSignals.some((signal) => signal.id === 14))
+    assert.ok(!analysis.safeSignals.some((signal) => signal.id === 14))
   }
 })
 
-test('strategyPicksFor ne retourne jamais la règle 12', () => {
+test('strategyPicksFor ne retourne jamais le tableau 0-0', () => {
   const picks = strategyPicksFor(PREDICTION, { threshold: 0 })
   assert.ok(picks.length >= 1)
-  assert.ok(!picks.some((pick) => pick.rule === 12))
+  assert.ok(!picks.some((pick) => pick.rule === 14))
+  assert.ok(picks.some((pick) => pick.rule === 9))
+  assert.ok(picks.some((pick) => pick.rule === 10))
+  assert.ok(picks.some((pick) => pick.rule === 11))
   for (const pick of picks) {
-    assert.ok(pick.rule >= 1 && pick.rule <= 11)
+    assert.ok(pick.rule >= 1 && pick.rule <= 13)
     assert.ok(pick.tip && pick.selection)
     assert.ok(pick.odds > 1)
     assert.ok(pick.successRate >= 0 && pick.successRate <= 100)

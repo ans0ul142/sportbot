@@ -136,7 +136,7 @@ test('exactement 67 combinés (65 familles + 2 stratégies)', () => {
   assert.equal(new Set(daily.map((combo) => combo.id)).size, 67)
 })
 
-test('les 2 combinés Stratégie respectent seuils, cotes et 11 règles actives', () => {
+test('les 2 combinés Stratégie respectent seuils, cotes et 13 règles actives', () => {
   const daily = generateDailyCombos(predictionsBySport(), staticCombos)
   const definitions = {
     'football-strategie-safe': { threshold: 72, minOdds: 1.25, strictOdds: false },
@@ -152,7 +152,7 @@ test('les 2 combinés Stratégie respectent seuils, cotes et 11 règles actives'
 
     const ruleCounts = new Map()
     for (const pick of combo.picks) {
-      assert.ok(pick.rule >= 1 && pick.rule <= 11, `${id} : Règle 12 ou pari hors règles`)
+      assert.ok(pick.rule >= 1 && pick.rule <= 13, `${id} : tableau 0-0 ou pari hors règles`)
       assert.ok(!/1X2|repli/i.test(pick.market), `${id} : repli interdit`)
       assert.ok(pick.successRate >= ruleSet.threshold, `${id} : seuil non respecté`)
       assert.ok(

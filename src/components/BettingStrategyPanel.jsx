@@ -125,7 +125,8 @@ export default function BettingStrategyPanel({ prediction }) {
             ))}
           </div>
           <p className="mt-2 text-[0.62rem] leading-relaxed text-gray-500">
-            Laissez vide pour utiliser les cotes calibrées. Les 12 règles se recalculent
+            Laissez vide pour utiliser les cotes calibrées. Les 13 règles actives
+            et le tableau 0-0 informatif se recalculent
             instantanément.
           </p>
         </div>
@@ -135,7 +136,7 @@ export default function BettingStrategyPanel({ prediction }) {
       <div className="mt-5">
         <div className="flex items-center justify-between">
           <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-gray-500">
-            Signaux validés ({validated.length}/12)
+            Signaux validés ({validated.length}/{strategy.signals.length} · 13 actives + 0-0)
           </span>
           <span className="font-mono text-[0.5rem] uppercase tracking-wide text-gray-600">
             {prediction.meta?.home} – {prediction.meta?.away}
@@ -153,7 +154,7 @@ export default function BettingStrategyPanel({ prediction }) {
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-mono text-[0.5rem] text-gray-600">R{signal.id}</span>
+                  <span className="font-mono text-[0.5rem] text-gray-600">R{signal.code || signal.id}</span>
                   <span
                     className={`font-mono text-[0.5rem] uppercase tracking-wide ${
                       signal.triggered ? 'text-accent-green' : 'text-gray-600'
@@ -180,9 +181,9 @@ export default function BettingStrategyPanel({ prediction }) {
               <div className="mt-0.5 text-[0.64rem] text-gray-400">
                 {signal.tip || 'Aucun tip'}
               </div>
-              {signal.id === 12 && !signal.comboEligible && (
+              {signal.id === 14 && !signal.comboEligible && (
                 <div className="mt-0.5 font-mono text-[0.5rem] uppercase tracking-wide text-gray-600">
-                  Indicatif — Règle 12 exclue des combinés
+                  Indicatif — Tableau 0-0 exclu des combinés
                 </div>
               )}
               <div className="mt-1 text-[0.55rem] leading-relaxed text-gray-600">{signal.rule}</div>
