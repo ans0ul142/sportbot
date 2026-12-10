@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T15:03:16.491Z",
+  "generatedAt": "2026-12-10T15:36:06.071Z",
   "season": "2026-27",
   "source": "openfootball+espn+thesportsdb",
   "leagues": {
@@ -3848,12 +3848,12 @@
           }
         },
         {
-          "fixtureId": "espn-football-401874775",
+          "fixtureId": "tsdb-2482281",
           "sport": "football",
           "home": "Udinese",
           "away": "Frosinone",
-          "leagueId": "espn-football-soccer-ita-1",
-          "leagueName": "Serie A",
+          "leagueId": "thesportsdb-football-4332",
+          "leagueName": "Italian Serie A",
           "kickoffISO": "2026-12-11T19:45:00.000Z",
           "probs": {
             "home": 0.4035499228191237,
@@ -6664,6 +6664,70 @@
           }
         },
         {
+          "fixtureId": "tsdb-2488832",
+          "sport": "football",
+          "home": "Nantes",
+          "away": "Annecy",
+          "leagueId": "thesportsdb-football-4401",
+          "leagueName": "French Ligue 2",
+          "kickoffISO": "2026-12-11T19:00:00.000Z",
+          "probs": {
+            "home": 0.4035499228191237,
+            "draw": 0.27875259922126033,
+            "away": 0.317697477959616,
+            "over25": 0.5260046370676019,
+            "btts": 0.5749704777970878
+          },
+          "expected": null,
+          "expectedGoals": {
+            "homeGoals": 1.4850000000000003,
+            "awayGoals": 1.296,
+            "totalGoals": 2.7810000000000006,
+            "homeShots": 12.5,
+            "awayShots": 12.5,
+            "homeShotsOnTarget": 4.25,
+            "awayShotsOnTarget": 4.25,
+            "homeCorners": 5,
+            "awayCorners": 5,
+            "homeFouls": 11.5,
+            "awayFouls": 11.5
+          },
+          "confidence": 30,
+          "marketsCount": null,
+          "teamStats": {
+            "home": {
+              "played": 6,
+              "last5": [],
+              "goalsFor": 1.35,
+              "goalsAgainst": 1.35
+            },
+            "away": {
+              "played": 6,
+              "last5": [],
+              "goalsFor": 1.35,
+              "goalsAgainst": 1.35
+            }
+          },
+          "inputStats": {
+            "home": {
+              "goalsFor": 1.35,
+              "goalsAgainst": 1.35,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            },
+            "away": {
+              "goalsFor": 1.35,
+              "goalsAgainst": 1.35,
+              "foulsCommitted": "",
+              "foulsWon": "",
+              "shots": "",
+              "corners": ""
+            }
+          }
+        },
+        {
           "fixtureId": "tsdb-2488833",
           "sport": "football",
           "home": "Guingamp",
@@ -6860,70 +6924,6 @@
           "sport": "football",
           "home": "Guingamp",
           "away": "Dijon FCO",
-          "leagueId": "espn-football-soccer-fra-2",
-          "leagueName": "Ligue 2",
-          "kickoffISO": "2026-12-11T19:00:00.000Z",
-          "probs": {
-            "home": 0.4035499228191237,
-            "draw": 0.27875259922126033,
-            "away": 0.317697477959616,
-            "over25": 0.5260046370676019,
-            "btts": 0.5749704777970878
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.4850000000000003,
-            "awayGoals": 1.296,
-            "totalGoals": 2.7810000000000006,
-            "homeShots": 12.5,
-            "awayShots": 12.5,
-            "homeShotsOnTarget": 4.25,
-            "awayShotsOnTarget": 4.25,
-            "homeCorners": 5,
-            "awayCorners": 5,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 30,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 6,
-              "last5": [],
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35
-            },
-            "away": {
-              "played": 6,
-              "last5": [],
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "espn-football-401876668",
-          "sport": "football",
-          "home": "Nantes",
-          "away": "Annecy",
           "leagueId": "espn-football-soccer-fra-2",
           "leagueName": "Ligue 2",
           "kickoffISO": "2026-12-11T19:00:00.000Z",
@@ -7238,74 +7238,10 @@
               "corners": ""
             }
           }
-        },
-        {
-          "fixtureId": "tsdb-2483945",
-          "sport": "football",
-          "home": "Công An Hà Nội",
-          "away": "Svay Rieng",
-          "leagueId": "thesportsdb-football-5674",
-          "leagueName": "ASEAN Club Championship",
-          "kickoffISO": "2026-12-10T12:30:00.000Z",
-          "probs": {
-            "home": 0.4035499228191237,
-            "draw": 0.27875259922126033,
-            "away": 0.317697477959616,
-            "over25": 0.5260046370676019,
-            "btts": 0.5749704777970878
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.4850000000000003,
-            "awayGoals": 1.296,
-            "totalGoals": 2.7810000000000006,
-            "homeShots": 12.5,
-            "awayShots": 12.5,
-            "homeShotsOnTarget": 4.25,
-            "awayShotsOnTarget": 4.25,
-            "homeCorners": 5,
-            "awayCorners": 5,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 30,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 6,
-              "last5": [],
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35
-            },
-            "away": {
-              "played": 6,
-              "last5": [],
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
         }
       ],
       "source": "espn+thesportsdb",
-      "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
+      "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
     }
   },
   "bySport": {
@@ -11156,12 +11092,12 @@
               }
             },
             {
-              "fixtureId": "espn-football-401874775",
+              "fixtureId": "tsdb-2482281",
               "sport": "football",
               "home": "Udinese",
               "away": "Frosinone",
-              "leagueId": "espn-football-soccer-ita-1",
-              "leagueName": "Serie A",
+              "leagueId": "thesportsdb-football-4332",
+              "leagueName": "Italian Serie A",
               "kickoffISO": "2026-12-11T19:45:00.000Z",
               "probs": {
                 "home": 0.4035499228191237,
@@ -13972,6 +13908,70 @@
               }
             },
             {
+              "fixtureId": "tsdb-2488832",
+              "sport": "football",
+              "home": "Nantes",
+              "away": "Annecy",
+              "leagueId": "thesportsdb-football-4401",
+              "leagueName": "French Ligue 2",
+              "kickoffISO": "2026-12-11T19:00:00.000Z",
+              "probs": {
+                "home": 0.4035499228191237,
+                "draw": 0.27875259922126033,
+                "away": 0.317697477959616,
+                "over25": 0.5260046370676019,
+                "btts": 0.5749704777970878
+              },
+              "expected": null,
+              "expectedGoals": {
+                "homeGoals": 1.4850000000000003,
+                "awayGoals": 1.296,
+                "totalGoals": 2.7810000000000006,
+                "homeShots": 12.5,
+                "awayShots": 12.5,
+                "homeShotsOnTarget": 4.25,
+                "awayShotsOnTarget": 4.25,
+                "homeCorners": 5,
+                "awayCorners": 5,
+                "homeFouls": 11.5,
+                "awayFouls": 11.5
+              },
+              "confidence": 30,
+              "marketsCount": null,
+              "teamStats": {
+                "home": {
+                  "played": 6,
+                  "last5": [],
+                  "goalsFor": 1.35,
+                  "goalsAgainst": 1.35
+                },
+                "away": {
+                  "played": 6,
+                  "last5": [],
+                  "goalsFor": 1.35,
+                  "goalsAgainst": 1.35
+                }
+              },
+              "inputStats": {
+                "home": {
+                  "goalsFor": 1.35,
+                  "goalsAgainst": 1.35,
+                  "foulsCommitted": "",
+                  "foulsWon": "",
+                  "shots": "",
+                  "corners": ""
+                },
+                "away": {
+                  "goalsFor": 1.35,
+                  "goalsAgainst": 1.35,
+                  "foulsCommitted": "",
+                  "foulsWon": "",
+                  "shots": "",
+                  "corners": ""
+                }
+              }
+            },
+            {
               "fixtureId": "tsdb-2488833",
               "sport": "football",
               "home": "Guingamp",
@@ -14168,70 +14168,6 @@
               "sport": "football",
               "home": "Guingamp",
               "away": "Dijon FCO",
-              "leagueId": "espn-football-soccer-fra-2",
-              "leagueName": "Ligue 2",
-              "kickoffISO": "2026-12-11T19:00:00.000Z",
-              "probs": {
-                "home": 0.4035499228191237,
-                "draw": 0.27875259922126033,
-                "away": 0.317697477959616,
-                "over25": 0.5260046370676019,
-                "btts": 0.5749704777970878
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.4850000000000003,
-                "awayGoals": 1.296,
-                "totalGoals": 2.7810000000000006,
-                "homeShots": 12.5,
-                "awayShots": 12.5,
-                "homeShotsOnTarget": 4.25,
-                "awayShotsOnTarget": 4.25,
-                "homeCorners": 5,
-                "awayCorners": 5,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 30,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 6,
-                  "last5": [],
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35
-                },
-                "away": {
-                  "played": 6,
-                  "last5": [],
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
-              "fixtureId": "espn-football-401876668",
-              "sport": "football",
-              "home": "Nantes",
-              "away": "Annecy",
               "leagueId": "espn-football-soccer-fra-2",
               "leagueName": "Ligue 2",
               "kickoffISO": "2026-12-11T19:00:00.000Z",
@@ -14546,78 +14482,14 @@
                   "corners": ""
                 }
               }
-            },
-            {
-              "fixtureId": "tsdb-2483945",
-              "sport": "football",
-              "home": "Công An Hà Nội",
-              "away": "Svay Rieng",
-              "leagueId": "thesportsdb-football-5674",
-              "leagueName": "ASEAN Club Championship",
-              "kickoffISO": "2026-12-10T12:30:00.000Z",
-              "probs": {
-                "home": 0.4035499228191237,
-                "draw": 0.27875259922126033,
-                "away": 0.317697477959616,
-                "over25": 0.5260046370676019,
-                "btts": 0.5749704777970878
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.4850000000000003,
-                "awayGoals": 1.296,
-                "totalGoals": 2.7810000000000006,
-                "homeShots": 12.5,
-                "awayShots": 12.5,
-                "homeShotsOnTarget": 4.25,
-                "awayShotsOnTarget": 4.25,
-                "homeCorners": 5,
-                "awayCorners": 5,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 30,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 6,
-                  "last5": [],
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35
-                },
-                "away": {
-                  "played": 6,
-                  "last5": [],
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
-        "fixtures": 105,
+        "fixtures": 104,
         "leagues": 6
       }
     },
@@ -15838,7 +15710,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
@@ -16040,7 +15912,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
@@ -16621,7 +16493,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
@@ -16631,10 +16503,10 @@
     }
   },
   "totals": {
-    "fixtures": 168,
+    "fixtures": 167,
     "leagues": 9,
     "bySport": {
-      "football": 105,
+      "football": 104,
       "basketball": 39,
       "volleyball": 6,
       "tennis": 0,
@@ -19783,14 +19655,14 @@
       ]
     },
     {
-      "id": "football-strategie-ultra-safe",
+      "id": "football-strategie-safe",
       "sport": "football",
-      "label": "STRATÉGIE ULTRA SAFE 5",
-      "styleKey": "ultra-safe",
-      "tagline": "Sélections issues des 12 règles 1xBet · réussite ≥ 80 %",
-      "confidence": 92,
-      "averageSuccessRate": 92,
-      "totalOdds": 1.16,
+      "label": "STRATÉGIE SAFE 5",
+      "styleKey": "safe",
+      "tagline": "11 règles actives · réussite ≥ 72 % · cote ≥ 1,25",
+      "confidence": 76,
+      "averageSuccessRate": 76,
+      "totalOdds": 3.13,
       "status": "pending",
       "stake": 5000,
       "generated": true,
@@ -19799,111 +19671,111 @@
       "qualified": 5,
       "picks": [
         {
-          "matchId": "of-2026-12-12-Borussia_Mönchengladbach-Eintracht_Frankfurt",
-          "home": "Borussia Mönchengladbach",
-          "away": "Eintracht Frankfurt",
+          "matchId": "of-2026-12-13-SS_Lazio-AS_Roma",
+          "home": "SS Lazio",
+          "away": "AS Roma",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "kickoff": "00:00",
+          "leagueId": "seriea",
+          "leagueName": "Serie A",
+          "market": "Stratégie 1xBet · R5",
+          "selection": "+1,5 buts TR",
+          "tip": "+1,5 buts TR",
+          "odds": 1.25,
+          "confidence": 76,
+          "successRate": 76,
+          "level": "safe",
+          "rule": 5,
+          "ruleLabel": "+1,5 buts temps réglementaire",
+          "status": "pending"
+        },
+        {
+          "matchId": "of-2026-12-12-Stade_Brestois_29-ES_Troyes_AC",
+          "home": "Stade Brestois 29",
+          "away": "ES Troyes AC",
           "kickoffISO": "2026-12-12T00:00:00",
           "kickoff": "00:00",
-          "leagueId": "bundesliga",
-          "leagueName": "Bundesliga",
-          "market": "Stratégie 1xBet · R5",
-          "selection": "+1,5 buts TR",
-          "tip": "+1,5 buts TR",
-          "odds": 1.01,
-          "confidence": 94,
-          "successRate": 94,
-          "level": "ultra-safe",
-          "rule": 5,
-          "ruleLabel": "+1,5 buts temps réglementaire",
+          "leagueId": "ligue1",
+          "leagueName": "Ligue 1",
+          "market": "Stratégie 1xBet · R2",
+          "selection": "+0,5 but 1re mi-temps",
+          "tip": "+0,5 but 1re mi-temps",
+          "odds": 1.25,
+          "confidence": 76,
+          "successRate": 76,
+          "level": "safe",
+          "rule": 2,
+          "ruleLabel": "+0,5 but en 1re mi-temps",
           "status": "pending"
         },
         {
-          "matchId": "of-2026-12-12-VfB_Stuttgart-1._FC_Union_Berlin",
-          "home": "VfB Stuttgart",
-          "away": "1. FC Union Berlin",
+          "matchId": "of-2026-12-12-FC_Lorient-Lille_OSC",
+          "home": "FC Lorient",
+          "away": "Lille OSC",
           "kickoffISO": "2026-12-12T00:00:00",
           "kickoff": "00:00",
-          "leagueId": "bundesliga",
-          "leagueName": "Bundesliga",
+          "leagueId": "ligue1",
+          "leagueName": "Ligue 1",
           "market": "Stratégie 1xBet · R5",
           "selection": "+1,5 buts TR",
           "tip": "+1,5 buts TR",
-          "odds": 1.03,
-          "confidence": 92,
-          "successRate": 92,
-          "level": "ultra-safe",
+          "odds": 1.25,
+          "confidence": 76,
+          "successRate": 76,
+          "level": "safe",
           "rule": 5,
           "ruleLabel": "+1,5 buts temps réglementaire",
           "status": "pending"
         },
         {
-          "matchId": "of-2026-12-12-TSG_1899_Hoffenheim-FC_Bayern_München",
-          "home": "TSG 1899 Hoffenheim",
-          "away": "FC Bayern München",
-          "kickoffISO": "2026-12-12T00:00:00",
+          "matchId": "of-2027-01-02-Le_Mans_FC-Olympique_Lyonnais",
+          "home": "Le Mans FC",
+          "away": "Olympique Lyonnais",
+          "kickoffISO": "2027-01-02T00:00:00",
           "kickoff": "00:00",
-          "leagueId": "bundesliga",
-          "leagueName": "Bundesliga",
-          "market": "Stratégie 1xBet · R5",
-          "selection": "+1,5 buts TR",
-          "tip": "+1,5 buts TR",
-          "odds": 1.03,
-          "confidence": 92,
-          "successRate": 92,
-          "level": "ultra-safe",
-          "rule": 5,
-          "ruleLabel": "+1,5 buts temps réglementaire",
+          "leagueId": "ligue1",
+          "leagueName": "Ligue 1",
+          "market": "Stratégie 1xBet · R2",
+          "selection": "+0,5 but 1re mi-temps",
+          "tip": "+0,5 but 1re mi-temps",
+          "odds": 1.27,
+          "confidence": 75,
+          "successRate": 75,
+          "level": "safe",
+          "rule": 2,
+          "ruleLabel": "+0,5 but en 1re mi-temps",
           "status": "pending"
         },
         {
-          "matchId": "of-2026-12-12-Manchester_City_FC-Chelsea_FC",
-          "home": "Manchester City FC",
-          "away": "Chelsea FC",
-          "kickoffISO": "2026-12-12T15:00:00",
-          "kickoff": "15:00",
-          "leagueId": "epl",
-          "leagueName": "Premier League",
-          "market": "Stratégie 1xBet · R5",
-          "selection": "+1,5 buts TR",
-          "tip": "+1,5 buts TR",
-          "odds": 1.04,
-          "confidence": 91,
-          "successRate": 91,
-          "level": "ultra-safe",
-          "rule": 5,
-          "ruleLabel": "+1,5 buts temps réglementaire",
-          "status": "pending"
-        },
-        {
-          "matchId": "of-2026-12-13-Málaga_CF-FC_Barcelona",
-          "home": "Málaga CF",
-          "away": "FC Barcelona",
+          "matchId": "of-2026-12-13-Elche_CF-Sevilla_FC",
+          "home": "Elche CF",
+          "away": "Sevilla FC",
           "kickoffISO": "2026-12-13T00:00:00",
           "kickoff": "00:00",
           "leagueId": "liga",
           "leagueName": "La Liga",
-          "market": "Stratégie 1xBet · R5",
-          "selection": "+1,5 buts TR",
-          "tip": "+1,5 buts TR",
-          "odds": 1.04,
-          "confidence": 91,
-          "successRate": 91,
-          "level": "ultra-safe",
-          "rule": 5,
-          "ruleLabel": "+1,5 buts temps réglementaire",
+          "market": "Stratégie 1xBet · R11",
+          "selection": "Au moins une équipe +1,5 but (TR)",
+          "tip": "Au moins une équipe +1,5 but (TR)",
+          "odds": 1.26,
+          "confidence": 75,
+          "successRate": 75,
+          "level": "safe",
+          "rule": 11,
+          "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
           "status": "pending"
         }
       ]
     },
     {
-      "id": "football-strategie-safe",
+      "id": "football-strategie-fun",
       "sport": "football",
-      "label": "STRATÉGIE SAFE 5",
-      "styleKey": "safe",
-      "tagline": "Sélections issues des 12 règles 1xBet · réussite ≥ 60 %",
-      "confidence": 92,
-      "averageSuccessRate": 92,
-      "totalOdds": 1.16,
+      "label": "STRATÉGIE FUN 5",
+      "styleKey": "daily-combo",
+      "tagline": "11 règles actives · réussite ≥ 60 % · cote > 1,35",
+      "confidence": 69,
+      "averageSuccessRate": 69,
+      "totalOdds": 4.69,
       "status": "pending",
       "stake": 3000,
       "generated": true,
@@ -19912,103 +19784,103 @@
       "qualified": 5,
       "picks": [
         {
-          "matchId": "of-2026-12-12-Borussia_Mönchengladbach-Eintracht_Frankfurt",
-          "home": "Borussia Mönchengladbach",
-          "away": "Eintracht Frankfurt",
-          "kickoffISO": "2026-12-12T00:00:00",
-          "kickoff": "00:00",
-          "leagueId": "bundesliga",
-          "leagueName": "Bundesliga",
-          "market": "Stratégie 1xBet · R5",
-          "selection": "+1,5 buts TR",
-          "tip": "+1,5 buts TR",
-          "odds": 1.01,
-          "confidence": 94,
-          "successRate": 94,
-          "level": "ultra-safe",
-          "rule": 5,
-          "ruleLabel": "+1,5 buts temps réglementaire",
-          "status": "pending"
-        },
-        {
-          "matchId": "of-2026-12-12-VfB_Stuttgart-1._FC_Union_Berlin",
-          "home": "VfB Stuttgart",
-          "away": "1. FC Union Berlin",
-          "kickoffISO": "2026-12-12T00:00:00",
-          "kickoff": "00:00",
-          "leagueId": "bundesliga",
-          "leagueName": "Bundesliga",
-          "market": "Stratégie 1xBet · R5",
-          "selection": "+1,5 buts TR",
-          "tip": "+1,5 buts TR",
-          "odds": 1.03,
-          "confidence": 92,
-          "successRate": 92,
-          "level": "ultra-safe",
-          "rule": 5,
-          "ruleLabel": "+1,5 buts temps réglementaire",
-          "status": "pending"
-        },
-        {
-          "matchId": "of-2026-12-12-TSG_1899_Hoffenheim-FC_Bayern_München",
-          "home": "TSG 1899 Hoffenheim",
-          "away": "FC Bayern München",
-          "kickoffISO": "2026-12-12T00:00:00",
-          "kickoff": "00:00",
-          "leagueId": "bundesliga",
-          "leagueName": "Bundesliga",
-          "market": "Stratégie 1xBet · R5",
-          "selection": "+1,5 buts TR",
-          "tip": "+1,5 buts TR",
-          "odds": 1.03,
-          "confidence": 92,
-          "successRate": 92,
-          "level": "ultra-safe",
-          "rule": 5,
-          "ruleLabel": "+1,5 buts temps réglementaire",
-          "status": "pending"
-        },
-        {
-          "matchId": "of-2026-12-12-Manchester_City_FC-Chelsea_FC",
-          "home": "Manchester City FC",
-          "away": "Chelsea FC",
+          "matchId": "of-2026-12-12-Arsenal_FC-AFC_Bournemouth",
+          "home": "Arsenal FC",
+          "away": "AFC Bournemouth",
           "kickoffISO": "2026-12-12T15:00:00",
           "kickoff": "15:00",
           "leagueId": "epl",
           "leagueName": "Premier League",
-          "market": "Stratégie 1xBet · R5",
-          "selection": "+1,5 buts TR",
-          "tip": "+1,5 buts TR",
-          "odds": 1.04,
-          "confidence": 91,
-          "successRate": 91,
-          "level": "ultra-safe",
-          "rule": 5,
-          "ruleLabel": "+1,5 buts temps réglementaire",
+          "market": "Stratégie 1xBet · R2",
+          "selection": "+0,5 but 1re mi-temps",
+          "tip": "+0,5 but 1re mi-temps",
+          "odds": 1.36,
+          "confidence": 70,
+          "successRate": 70,
+          "level": "safe",
+          "rule": 2,
+          "ruleLabel": "+0,5 but en 1re mi-temps",
           "status": "pending"
         },
         {
-          "matchId": "of-2026-12-13-Málaga_CF-FC_Barcelona",
-          "home": "Málaga CF",
-          "away": "FC Barcelona",
+          "matchId": "of-2026-12-13-SSC_Napoli-AC_Milan",
+          "home": "SSC Napoli",
+          "away": "AC Milan",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "kickoff": "00:00",
+          "leagueId": "seriea",
+          "leagueName": "Serie A",
+          "market": "Stratégie 1xBet · R2",
+          "selection": "+0,5 but 1re mi-temps",
+          "tip": "+0,5 but 1re mi-temps",
+          "odds": 1.36,
+          "confidence": 70,
+          "successRate": 70,
+          "level": "safe",
+          "rule": 2,
+          "ruleLabel": "+0,5 but en 1re mi-temps",
+          "status": "pending"
+        },
+        {
+          "matchId": "of-2026-12-12-1._FSV_Mainz_05-SC_Freiburg",
+          "home": "1. FSV Mainz 05",
+          "away": "SC Freiburg",
+          "kickoffISO": "2026-12-12T00:00:00",
+          "kickoff": "00:00",
+          "leagueId": "bundesliga",
+          "leagueName": "Bundesliga",
+          "market": "Stratégie 1xBet · R7",
+          "selection": "But dans chaque mi-temps",
+          "tip": "But dans chaque mi-temps",
+          "odds": 1.37,
+          "confidence": 69,
+          "successRate": 69,
+          "level": "safe",
+          "rule": 7,
+          "ruleLabel": "But dans chaque mi-temps",
+          "status": "pending"
+        },
+        {
+          "matchId": "of-2026-12-13-Villarreal_CF-Rayo_Vallecano_de_Madrid",
+          "home": "Villarreal CF",
+          "away": "Rayo Vallecano de Madrid",
           "kickoffISO": "2026-12-13T00:00:00",
           "kickoff": "00:00",
           "leagueId": "liga",
           "leagueName": "La Liga",
-          "market": "Stratégie 1xBet · R5",
-          "selection": "+1,5 buts TR",
-          "tip": "+1,5 buts TR",
-          "odds": 1.04,
-          "confidence": 91,
-          "successRate": 91,
-          "level": "ultra-safe",
-          "rule": 5,
-          "ruleLabel": "+1,5 buts temps réglementaire",
+          "market": "Stratégie 1xBet · R7",
+          "selection": "But dans chaque mi-temps",
+          "tip": "But dans chaque mi-temps",
+          "odds": 1.36,
+          "confidence": 69,
+          "successRate": 69,
+          "level": "safe",
+          "rule": 7,
+          "ruleLabel": "But dans chaque mi-temps",
+          "status": "pending"
+        },
+        {
+          "matchId": "of-2026-12-13-Club_Atlético_de_Madrid-Valencia_CF",
+          "home": "Club Atlético de Madrid",
+          "away": "Valencia CF",
+          "kickoffISO": "2026-12-13T00:00:00",
+          "kickoff": "00:00",
+          "leagueId": "liga",
+          "leagueName": "La Liga",
+          "market": "Stratégie 1xBet · R9",
+          "selection": "Victoire Club Atlético de Madrid",
+          "tip": "Victoire Club Atlético de Madrid",
+          "odds": 1.36,
+          "confidence": 69,
+          "successRate": 69,
+          "level": "safe",
+          "rule": 9,
+          "ruleLabel": "3 Options de Victoires",
           "status": "pending"
         }
       ]
     }
   ],
-  "combosGeneratedAt": "2026-12-10T15:03:16.491Z",
-  "durationMs": 606
+  "combosGeneratedAt": "2026-12-10T15:36:06.071Z",
+  "durationMs": 1666
 }
