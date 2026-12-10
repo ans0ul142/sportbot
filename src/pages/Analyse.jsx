@@ -41,6 +41,7 @@ import { leagues } from '../data/leagues'
 import { sportById, sportName } from '../data/sports'
 import { fetchWorldMatches } from '../lib/api'
 import BettingStrategyPanel from '../components/BettingStrategyPanel'
+import { calibrateOdd } from '../lib/bettingStrategy'
 
 /* ------------------------------------------------------------------ outils */
 
@@ -1010,7 +1011,7 @@ export default function Analyse() {
                     matchId: `analyse-${result.meta.home}-${result.meta.away}`,
                     market: pick.market,
                     selection: pick.selection,
-                    odds: Number((1 / pick.p).toFixed(2)),
+                    odds: calibrateOdd(pick.p),
                     home: result.meta.home,
                     away: result.meta.away,
                     kickoff: '—',
@@ -1321,7 +1322,7 @@ function TopPicks({ result, onAdd }) {
           </span>
         </div>
         <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
-          cote équitable
+          cote 1xBet (marge 5,5 %)
         </span>
       </div>
       <div className="divide-y divide-white/[0.05]">
@@ -1343,7 +1344,7 @@ function TopPicks({ result, onAdd }) {
               </div>
               <span className="font-mono text-[0.72rem] font-bold text-white">{pct(pick.p)}</span>
               <span className="w-11 text-right font-mono text-[0.7rem] text-accent-green">
-                {(1 / pick.p).toFixed(2)}
+                {calibrateOdd(pick.p).toFixed(2)}
               </span>
               <button
                 onClick={() => onAdd(pick)}
