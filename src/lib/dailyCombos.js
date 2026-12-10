@@ -19,7 +19,6 @@ import { SPORT_IDS, totalComboLabel } from '../data/sports.js'
 import {
   analyzeMatchForStrategy,
   SAFE_THRESHOLD,
-  ULTRA_SAFE_THRESHOLD,
 } from './bettingStrategy.js'
 
 /** 13 familles, dans l'ordre d'affichage du dashboard. */
@@ -421,14 +420,20 @@ function makeFallbackCombo(sport, family, fallbackCombos) {
  * 11 règles 1xBet actives (la Règle 12 / Tableau 0-0 est exclue). Aucun repli
  * 1X2 ou statique n'est autorisé.
  */
+/**
+ * Seuil SAFE : 72 % (et non 80 %) pour rester compatible avec une cote
+ * calibrée ≥ 1,25 malgré la marge bookmaker de 5,5 %.
+ */
+const STRATEGY_SAFE_THRESHOLD = 72
+
 const STRATEGY_COMBOS = [
   {
     id: 'football-strategie-safe',
     label: 'STRATÉGIE SAFE 5',
     styleKey: 'safe',
-    tagline: '11 règles actives · réussite ≥ 80 % · cote ≥ 1,25',
+    tagline: '11 règles actives · réussite ≥ 72 % · cote ≥ 1,25',
     stake: 5000,
-    threshold: ULTRA_SAFE_THRESHOLD,
+    threshold: STRATEGY_SAFE_THRESHOLD,
     minOdds: 1.25,
     strictOdds: false,
   },

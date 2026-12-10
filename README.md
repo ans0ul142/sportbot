@@ -461,7 +461,7 @@ calibrées (marge 5,5 %), les scores exacts TR / 1re MT / 2e MT et
 réussite estimé** et un niveau (`ultra-safe` ≥ 80 %, `safe` ≥ 60 %). La Règle
 12 (Tableau 0-0) reste informative dans l’analyseur mais est **totalement
 exclue des combinés**.
-Les deux combinés `football-strategie-safe` (réussite ≥ 80 %, cote ≥ 1,25) et
+Les deux combinés `football-strategie-safe` (réussite ≥ 72 %, cote ≥ 1,25) et
 `football-strategie-fun` (réussite ≥ 60 %, cote > 1,35) ne retiennent **que**
 les signaux des 11 règles actives, avec au maximum 2 sélections d’une même
 règle et sans aucun repli 1X2/statique ; si moins de 5 matchs qualifient, seuls

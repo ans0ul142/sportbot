@@ -139,7 +139,7 @@ test('exactement 67 combinés (65 familles + 2 stratégies)', () => {
 test('les 2 combinés Stratégie respectent seuils, cotes et 11 règles actives', () => {
   const daily = generateDailyCombos(predictionsBySport(), staticCombos)
   const definitions = {
-    'football-strategie-safe': { threshold: 80, minOdds: 1.25, strictOdds: false },
+    'football-strategie-safe': { threshold: 72, minOdds: 1.25, strictOdds: false },
     'football-strategie-fun': { threshold: 60, minOdds: 1.35, strictOdds: true },
   }
 
