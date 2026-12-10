@@ -7,7 +7,6 @@ import assert from 'node:assert/strict'
 
 import {
   BOOKMAKER_MARGIN,
-  TABLE_ZERO_ZERO_MIN_ODD,
   analyzeMatchForStrategy,
   buildBettingStrategy,
   calibrateOdd,
@@ -147,33 +146,26 @@ test('tableau 0-0 : les 5 paliers', () => {
   assert.ok(Object.values(tips).every((tip) => tip))
 })
 
-test('règle 12 : seules les tranches 0-0 ≥ 18 sont éligibles aux combinés', () => {
-  assert.equal(TABLE_ZERO_ZERO_MIN_ODD, 18)
-
-  const low = analyzeMatchForStrategy(PREDICTION, { overrides: { 'tr:0-0': 12 } })
-  const lowRule = low.signals.find((signal) => signal.id === 12)
-  assert.equal(lowRule.tip, '+1,5 buts')
-  assert.equal(lowRule.comboEligible, false)
-  assert.ok(!low.qualifiedSignals.some((signal) => signal.id === 12))
-
-  const boundary = analyzeMatchForStrategy(PREDICTION, { overrides: { 'tr:0-0': 18 } })
-  const boundaryRule = boundary.signals.find((signal) => signal.id === 12)
-  assert.equal(boundaryRule.tip, '+2,5 buts')
-  assert.equal(boundaryRule.comboEligible, true)
-
-  for (const odd of [2, 6, 10, 17]) {
+test('règle 12 : totalement exclue des combinés, tableau informatif seulement', () => {
+  for (const odd of [2, 6, 10, 12, 17, 18, 20, 25, 30]) {
     const analysis = analyzeMatchForStrategy(PREDICTION, { overrides: { 'tr:0-0': odd } })
     const rule = analysis.signals.find((signal) => signal.id === 12)
-    assert.equal(rule.comboEligible, false, `cote 0-0 ${odd} ne doit pas être éligible`)
-    assert.ok(['-2,5 buts', '-3,5 buts', '+1,5 buts'].includes(rule.tip))
+    assert.equal(rule.comboEligible, false, `cote 0-0 ${odd} doit rester exclue`)
+    assert.ok(
+      !analysis.qualifiedSignals.some((signal) => signal.id === 12),
+      'la règle 12 ne doit jamais être qualifiée pour un combiné',
+    )
+    assert.ok(!analysis.ultraSafeSignals.some((signal) => signal.id === 12))
+    assert.ok(!analysis.safeSignals.some((signal) => signal.id === 12))
   }
 })
 
-test('strategyPicksFor prépare des sélections issues des 12 règles', () => {
+test('strategyPicksFor ne retourne jamais la règle 12', () => {
   const picks = strategyPicksFor(PREDICTION, { threshold: 0 })
   assert.ok(picks.length >= 1)
+  assert.ok(!picks.some((pick) => pick.rule === 12))
   for (const pick of picks) {
-    assert.ok(pick.rule >= 1 && pick.rule <= 12)
+    assert.ok(pick.rule >= 1 && pick.rule <= 11)
     assert.ok(pick.tip && pick.selection)
     assert.ok(pick.odds > 1)
     assert.ok(pick.successRate >= 0 && pick.successRate <= 100)

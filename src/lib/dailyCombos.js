@@ -418,24 +418,29 @@ function makeFallbackCombo(sport, family, fallbackCombos) {
 
 /**
  * Les 2 combinés « Stratégie » (jusqu'à 5 sélections) basés uniquement sur les
- * 12 règles 1xBet. Aucun repli 1X2 ou statique n'est autorisé.
+ * 11 règles 1xBet actives (la Règle 12 / Tableau 0-0 est exclue). Aucun repli
+ * 1X2 ou statique n'est autorisé.
  */
 const STRATEGY_COMBOS = [
-  {
-    id: 'football-strategie-ultra-safe',
-    label: 'STRATÉGIE ULTRA SAFE 5',
-    styleKey: 'ultra-safe',
-    tagline: 'Sélections issues des 12 règles 1xBet · réussite ≥ 80 %',
-    stake: 5000,
-    threshold: ULTRA_SAFE_THRESHOLD,
-  },
   {
     id: 'football-strategie-safe',
     label: 'STRATÉGIE SAFE 5',
     styleKey: 'safe',
-    tagline: 'Sélections issues des 12 règles 1xBet · réussite ≥ 60 %',
+    tagline: '11 règles actives · réussite ≥ 80 % · cote ≥ 1,25',
+    stake: 5000,
+    threshold: ULTRA_SAFE_THRESHOLD,
+    minOdds: 1.25,
+    strictOdds: false,
+  },
+  {
+    id: 'football-strategie-fun',
+    label: 'STRATÉGIE FUN 5',
+    styleKey: 'daily-combo',
+    tagline: '11 règles actives · réussite ≥ 60 % · cote > 1,35',
     stake: 3000,
     threshold: SAFE_THRESHOLD,
+    minOdds: 1.35,
+    strictOdds: true,
   },
 ]
 
@@ -495,26 +500,47 @@ function makeStrategyCombo(definition, picks) {
   }
 }
 
-/** Analyse chaque match et ne garde QUE les signaux des 12 règles au seuil requis. */
+/** Analyse chaque match et ne garde QUE les signaux des 11 règles actives. */
 function buildStrategyCombos(predictions) {
   return STRATEGY_COMBOS.map((definition) => {
-    const candidates = (Array.isArray(predictions) ? predictions : [])
-      .map((prediction) => {
-        const analysis = analyzeMatchForStrategy(prediction)
-        const signal = analysis.signals
-          .filter(
-            (item) =>
-              item.triggered &&
-              item.comboEligible &&
-              item.successRate >= definition.threshold,
-          )
-          .sort((a, b) => b.successRate - a.successRate)[0]
-        return signal ? strategyPick(prediction, signal) : null
-      })
-      .filter(Boolean)
-      .sort((a, b) => b.successRate - a.successRate)
+    const candidates = []
+    for (const prediction of Array.isArray(predictions) ? predictions : []) {
+      const analysis = analyzeMatchForStrategy(prediction)
+      for (const signal of analysis.signals) {
+        if (!signal.triggered || !signal.comboEligible || signal.id === 12) continue
+        if (signal.successRate < definition.threshold) continue
+        const odds = roundOdd(signal.odds)
+        if (!Number.isFinite(odds) || odds <= 1) continue
+        if (definition.strictOdds ? odds <= definition.minOdds : odds < definition.minOdds) {
+          continue
+        }
+        candidates.push({ prediction, signal, odds, successRate: signal.successRate })
+      }
+    }
 
-    return makeStrategyCombo(definition, candidates)
+    candidates.sort(
+      (a, b) => b.successRate - a.successRate || b.odds - a.odds,
+    )
+
+    const picks = []
+    const usedMatches = new Set()
+    const ruleCounts = new Map()
+
+    for (const candidate of candidates) {
+      if (picks.length >= 5) break
+      const matchId = candidate.prediction.fixtureId || candidate.prediction.id
+      if (usedMatches.has(matchId)) continue
+      const ruleCount = ruleCounts.get(candidate.signal.id) || 0
+      // Diversification : jamais plus de 2 sélections de la même règle.
+      if (ruleCount >= 2) continue
+      const pick = strategyPick(candidate.prediction, candidate.signal)
+      if (!pick) continue
+      usedMatches.add(matchId)
+      ruleCounts.set(candidate.signal.id, ruleCount + 1)
+      picks.push(pick)
+    }
+
+    return makeStrategyCombo(definition, picks)
   })
 }
 

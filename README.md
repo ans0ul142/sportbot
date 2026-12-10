@@ -437,7 +437,7 @@ probabilités **sans aucun appel réseau**, sur les 5 onglets de sport, et
 
 Le même script assemble **13 familles × 5 sports = 65 combinés**
 ([`src/lib/dailyCombos.js`](src/lib/dailyCombos.js)) **+ 2 combinés Stratégie
-Football de 5 sélections** (STRATÉGIE ULTRA SAFE 5 et STRATÉGIE SAFE 5), soit
+Football de 5 sélections** (STRATÉGIE SAFE 5 et STRATÉGIE FUN 5), soit
 **67 combinés** : ULTRA SAFE, SAFE, EQUILIBRE, AGRESSIF, DAILY COMBO, MyCombi 1 à 5,
 COMBINE IA, COUPON FUN et le combiné total du sport (« BUTS MATCH »,
 « POINTS MATCH », « SETS MATCH », « JEUX MATCH »).
@@ -453,18 +453,19 @@ Le dashboard et la fiche combiné lisent `previsions.combos` **en priorité**, p
 retombent instantanément sur `src/data/combos.js` si le fichier est absent ou
 ancien.
 
-### Stratégie 1xBet (12 règles)
+### Stratégie 1xBet (11 règles actives)
 
 [`src/lib/bettingStrategy.js`](src/lib/bettingStrategy.js) calcule les cotes
 calibrées (marge 5,5 %), les scores exacts TR / 1re MT / 2e MT et
 `analyzeMatchForStrategy(fixture)` qui renvoie les 12 règles avec un **taux de
-réussite estimé** et un niveau (`ultra-safe` ≥ 80 %, `safe` ≥ 60 %). Les deux
-combinés `football-strategie-ultra-safe` (≥ 80 %) et `football-strategie-safe`
-(≥ 60 %) ne retiennent **que** les signaux validés des 12 règles, sans aucun
-repli 1X2/statique ; si moins de 5 matchs qualifient, seuls les qualifiés sont
-affichés avec leur taux et le taux moyen du ticket. Le tableau 0-0 complet reste
-informatif dans l’analyseur, mais la règle 12 n’entre dans les combinés que pour
-une cote 0-0 **≥ 18** (tranches +2,5 buts et +2,5+).
+réussite estimé** et un niveau (`ultra-safe` ≥ 80 %, `safe` ≥ 60 %). La Règle
+12 (Tableau 0-0) reste informative dans l’analyseur mais est **totalement
+exclue des combinés**.
+Les deux combinés `football-strategie-safe` (réussite ≥ 80 %, cote ≥ 1,25) et
+`football-strategie-fun` (réussite ≥ 60 %, cote > 1,35) ne retiennent **que**
+les signaux des 11 règles actives, avec au maximum 2 sélections d’une même
+règle et sans aucun repli 1X2/statique ; si moins de 5 matchs qualifient, seuls
+les qualifiés sont affichés avec leur taux et le taux moyen du ticket.
 
 ```json
 {

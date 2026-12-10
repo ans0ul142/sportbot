@@ -122,8 +122,8 @@ test('exactement 67 combinés (65 familles + 2 stratégies)', () => {
       sport === 'football'
         ? [
             ...FAMILY_IDS.map((familyId) => `${sport}-${familyId}`),
-            'football-strategie-ultra-safe',
             'football-strategie-safe',
+            'football-strategie-fun',
           ]
         : FAMILY_IDS.map((familyId) => `${sport}-${familyId}`)
     assert.deepEqual(
@@ -136,33 +136,38 @@ test('exactement 67 combinés (65 familles + 2 stratégies)', () => {
   assert.equal(new Set(daily.map((combo) => combo.id)).size, 67)
 })
 
-test('les 2 combinés Stratégie ne contiennent QUE des signaux des 12 règles', () => {
+test('les 2 combinés Stratégie respectent seuils, cotes et 11 règles actives', () => {
   const daily = generateDailyCombos(predictionsBySport(), staticCombos)
   const definitions = {
-    'football-strategie-ultra-safe': 80,
-    'football-strategie-safe': 60,
+    'football-strategie-safe': { threshold: 80, minOdds: 1.25, strictOdds: false },
+    'football-strategie-fun': { threshold: 60, minOdds: 1.35, strictOdds: true },
   }
 
-  for (const [id, threshold] of Object.entries(definitions)) {
+  for (const [id, ruleSet] of Object.entries(definitions)) {
     const combo = daily.find((item) => item.id === id)
     assert.ok(combo, `${id} manquant`)
     assert.equal(combo.sport, 'football')
     assert.ok(combo.picks.length <= 5)
     assert.equal(new Set(combo.picks.map((pick) => pick.matchId)).size, combo.picks.length)
+
+    const ruleCounts = new Map()
     for (const pick of combo.picks) {
-      assert.ok(pick.rule >= 1 && pick.rule <= 12, `${id} : pari hors des 12 règles`)
+      assert.ok(pick.rule >= 1 && pick.rule <= 11, `${id} : Règle 12 ou pari hors règles`)
       assert.ok(!/1X2|repli/i.test(pick.market), `${id} : repli interdit`)
-      assert.ok(pick.successRate >= threshold, `${id} : seuil non respecté`)
-      if (pick.rule === 12) {
-        assert.ok(pick.odds >= 18, `${id} : Règle 12 sous la cote 18 interdite`)
-        assert.ok(
-          !['-2,5 buts', '-3,5 buts', '+1,5 buts'].includes(pick.tip),
-          `${id} : tranche 0-0 inférieure à 18 interdite`,
-        )
-      }
+      assert.ok(pick.successRate >= ruleSet.threshold, `${id} : seuil non respecté`)
+      assert.ok(
+        ruleSet.strictOdds ? pick.odds > ruleSet.minOdds : pick.odds >= ruleSet.minOdds,
+        `${id} : cote minimale non respectée`,
+      )
       assert.ok(pick.tip && pick.selection)
       assert.ok(Number(pick.odds) > 1)
+      ruleCounts.set(pick.rule, (ruleCounts.get(pick.rule) || 0) + 1)
     }
+
+    for (const [rule, count] of ruleCounts) {
+      assert.ok(count <= 2, `${id} : règle ${rule} répétée ${count} fois`)
+    }
+
     if (combo.picks.length) {
       const average = Math.round(
         combo.picks.reduce((acc, pick) => acc + pick.successRate, 0) / combo.picks.length,
