@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T16:19:37.014Z",
+  "generatedAt": "2026-12-10T16:47:27.448Z",
   "season": "2026-27",
   "source": "openfootball+espn+thesportsdb",
   "leagues": {
@@ -3976,70 +3976,6 @@
           }
         },
         {
-          "fixtureId": "espn-football-401900439",
-          "sport": "football",
-          "home": "Al Faisaly",
-          "away": "Al Khaleej",
-          "leagueId": "espn-football-soccer-ksa-1",
-          "leagueName": "Saudi Pro League",
-          "kickoffISO": "2026-12-10T14:45:00.000Z",
-          "probs": {
-            "home": 0.4035499228191237,
-            "draw": 0.27875259922126033,
-            "away": 0.317697477959616,
-            "over25": 0.5260046370676019,
-            "btts": 0.5749704777970878
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.4850000000000003,
-            "awayGoals": 1.296,
-            "totalGoals": 2.7810000000000006,
-            "homeShots": 12.5,
-            "awayShots": 12.5,
-            "homeShotsOnTarget": 4.25,
-            "awayShotsOnTarget": 4.25,
-            "homeCorners": 5,
-            "awayCorners": 5,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 30,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 6,
-              "last5": [],
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35
-            },
-            "away": {
-              "played": 6,
-              "last5": [],
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.35,
-              "goalsAgainst": 1.35,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
           "fixtureId": "espn-football-401900856",
           "sport": "football",
           "home": "Al Diriyah",
@@ -7241,7 +7177,7 @@
         }
       ],
       "source": "espn+thesportsdb",
-      "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400"
+      "error": "ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
     }
   },
   "bySport": {
@@ -11220,70 +11156,6 @@
               }
             },
             {
-              "fixtureId": "espn-football-401900439",
-              "sport": "football",
-              "home": "Al Faisaly",
-              "away": "Al Khaleej",
-              "leagueId": "espn-football-soccer-ksa-1",
-              "leagueName": "Saudi Pro League",
-              "kickoffISO": "2026-12-10T14:45:00.000Z",
-              "probs": {
-                "home": 0.4035499228191237,
-                "draw": 0.27875259922126033,
-                "away": 0.317697477959616,
-                "over25": 0.5260046370676019,
-                "btts": 0.5749704777970878
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.4850000000000003,
-                "awayGoals": 1.296,
-                "totalGoals": 2.7810000000000006,
-                "homeShots": 12.5,
-                "awayShots": 12.5,
-                "homeShotsOnTarget": 4.25,
-                "awayShotsOnTarget": 4.25,
-                "homeCorners": 5,
-                "awayCorners": 5,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 30,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 6,
-                  "last5": [],
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35
-                },
-                "away": {
-                  "played": 6,
-                  "last5": [],
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.35,
-                  "goalsAgainst": 1.35,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
               "fixtureId": "espn-football-401900856",
               "sport": "football",
               "home": "Al Diriyah",
@@ -14485,11 +14357,11 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
-        "fixtures": 104,
+        "fixtures": 103,
         "leagues": 6
       }
     },
@@ -15710,7 +15582,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
@@ -15912,7 +15784,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
@@ -16493,7 +16365,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400"
+          "error": "ESPN soccer/alg.1 2026-12-10 : HTTP 400 · ESPN soccer/tun.1 2026-12-10 : HTTP 400 · ESPN soccer/mar.1 2026-12-10 : HTTP 400 · ESPN soccer/cmr.1 2026-12-10 : HTTP 400 · ESPN soccer/egy.1 2026-12-10 : HTTP 400 · ESPN soccer/civ.1 2026-12-10 : HTTP 400 · ESPN soccer/kor.1 2026-12-10 : HTTP 400 · ESPN soccer/alg.1 2026-12-11 : HTTP 400 · ESPN soccer/tun.1 2026-12-11 : HTTP 400 · ESPN soccer/egy.1 2026-12-11 : HTTP 400 · ESPN soccer/civ.1 2026-12-11 : HTTP 400 · ESPN soccer/mar.1 2026-12-11 : HTTP 400 · ESPN soccer/cmr.1 2026-12-11 : HTTP 400 · ESPN soccer/kor.1 2026-12-11 : HTTP 400"
         }
       },
       "totals": {
@@ -16503,10 +16375,10 @@
     }
   },
   "totals": {
-    "fixtures": 167,
+    "fixtures": 166,
     "leagues": 9,
     "bySport": {
-      "football": 104,
+      "football": 103,
       "basketball": 39,
       "volleyball": 6,
       "tennis": 0,
@@ -19881,6 +19753,6 @@
       ]
     }
   ],
-  "combosGeneratedAt": "2026-12-10T16:19:37.014Z",
-  "durationMs": 1114
+  "combosGeneratedAt": "2026-12-10T16:47:27.448Z",
+  "durationMs": 1220
 }
