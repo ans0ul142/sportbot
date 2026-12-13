@@ -185,6 +185,12 @@ export default function Dashboard() {
             <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
             Actualiser les pronostics
           </button>
+          <Link
+            to="/dashboard/historique"
+            className="rounded-xl border border-white/10 px-3 py-2.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-400 hover:text-white"
+          >
+            Historique & Résultats
+          </Link>
           <div className="rounded-xl border border-white/8 bg-white/[0.02] px-4 py-2.5">
             <div className="font-mono text-[0.52rem] uppercase tracking-[0.14em] text-gray-500">
               Combinés

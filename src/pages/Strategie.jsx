@@ -96,12 +96,20 @@ export default function Strategie({ embedded = false }) {
   return (
     <div className="mx-auto max-w-6xl">
       {!embedded && (
-        <Link
-          to="/dashboard/analyse"
-          className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-gray-500 transition hover:text-white"
-        >
-          <ArrowLeft className="h-3 w-3" /> Retour à l'analyseur
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Link
+            to="/dashboard/analyse"
+            className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-gray-500 transition hover:text-white"
+          >
+            <ArrowLeft className="h-3 w-3" /> Retour à l'analyseur
+          </Link>
+          <Link
+            to="/dashboard/historique"
+            className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-accent-gold underline decoration-accent-gold/30"
+          >
+            Historique & Résultats
+          </Link>
+        </div>
       )}
 
       <div className="mt-4">

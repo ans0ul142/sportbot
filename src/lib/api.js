@@ -844,6 +844,9 @@ export function normalizeEspnEvent(event, source, leagueMeta = null) {
   }
   const homeScore = toScore(home.score)
   const awayScore = toScore(away.score)
+  const firstPeriod = (competitor) => toScore(competitor?.linescores?.[0]?.value)
+  const halfHome = firstPeriod(home)
+  const halfAway = firstPeriod(away)
 
   const league = leagueMeta || {}
   const leagueName = league.name || source.name
@@ -879,6 +882,10 @@ export function normalizeEspnEvent(event, source, leagueMeta = null) {
     score:
       homeScore !== null && awayScore !== null
         ? { home: homeScore, away: awayScore }
+        : null,
+    halfScore:
+      halfHome !== null && halfAway !== null
+        ? { home: halfHome, away: halfAway }
         : null,
     minute: event.status?.displayClock || null,
     odds: extractEspnOdds(competition),
@@ -1106,8 +1113,48 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
  * sur la récupération directe ESPN + TheSportsDB (dev local, prévisualisation
  * statique, ou fonction indisponible).
  */
-export async function fetchWorldMatches({ force = false } = {}) {
-  try {
+/**
+ * Résultats terminés pour l'historique : flux légers ESPN + TheSportsDB par date.
+ * Utilisé par le script nocturne pour vérifier les combinés archivés.
+ */
+export async function fetchWorldResultsForDates(dates = []) {
+  const unique = [...new Set((dates || []).filter(Boolean))].slice(0, 12)
+  const matches = []
+
+  for (const date of unique) {
+    await Promise.all([
+      (async () => {
+        if (!takeBudget('ESPN', 'football', date)) return
+        try {
+          const source = {
+            sport: 'football',
+            path: 'soccer/all',
+            name: 'Football mondial',
+            country: 'International',
+          }
+          matches.push(...(await fetchWorldEspn(date, source)))
+        } catch {
+          /* source ignorée */
+        }
+      })(),
+      ...SPORT_IDS.map(async (sport) => {
+        if (!takeBudget('TheSportsDB', sport, date)) return
+        try {
+          matches.push(...(await fetchWorldSportsDb(date, sport)))
+        } catch {
+          /* source ignorée */
+        }
+      }),
+    ])
+  }
+
+  return {
+    requests: unique.length * 6,
+    matches: matches.filter((match) => match.status === 'finished'),
+  }
+}
+
+export async function fetchWorldMatches({ force = false } = {}) {  try {
     const query = force ? `?refresh=${Date.now()}` : ''
     const response = await fetch(`/api/world-fixtures${query}`, {
       headers: { Accept: 'application/json' },

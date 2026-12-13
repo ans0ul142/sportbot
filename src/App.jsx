@@ -21,6 +21,7 @@ import Blog from './pages/Blog'
 import BlogArticle from './pages/BlogArticle'
 import Legal from './pages/Legal'
 import Presentation from './pages/Presentation'
+import History from './pages/History'
 import Install from './pages/Install'
 import Admin from './pages/Admin'
 import Partner from './pages/Partner'
@@ -66,6 +67,7 @@ export default function App() {
             <Route path="/partenaires/conditions" element={<Legal />} />
             <Route path="/abonnement" element={<Subscription />} />
             <Route path="/install" element={<Install />} />
+            <Route path="/historique" element={<History />} />
           </Route>
 
           {/* Application connectée */}
@@ -83,6 +85,7 @@ export default function App() {
             <Route path="/dashboard/live" element={<Navigate to="/dashboard/analyse?tab=live" replace />} />
             <Route path="/dashboard/pronos" element={<Pronos />} />
             <Route path="/dashboard/profil" element={<Profile />} />
+            <Route path="/dashboard/historique" element={<History embedded />} />
             <Route path="/combines/:id" element={<ComboDetail />} />
             <Route path="/basket" element={<Basket />} />
             <Route path="/partenaires" element={<Partner />} />

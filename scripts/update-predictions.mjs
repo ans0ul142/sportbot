@@ -15,13 +15,14 @@
  *
  * Prévu pour tourner sans navigateur (Node 18+), donc en cron / GitHub Action.
  */
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import {
   currentSeason,
   fetchWorldFixtures,
+  fetchWorldResultsForDates,
   normalizeOpenFootballMatch,
 } from '../src/lib/api.js'
 import {
@@ -39,10 +40,12 @@ import {
 } from '../src/lib/teamStats.js'
 import { buildPrevisionsDocument, compactPrediction } from '../src/lib/previsionsBuild.js'
 import { generateDailyCombos } from '../src/lib/dailyCombos.js'
+import { appendHistory, updateHistory } from '../src/lib/comboHistory.js'
 import { combos as staticCombos } from '../src/data/combos.js'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OUTPUT = resolve(ROOT, 'public/data/previsions.json')
+const HISTORY = resolve(ROOT, 'public/data/history.json')
 const BASE = 'https://raw.githubusercontent.com/openfootball/football.json/master'
 
 const FOOTBALL_LEAGUES = [
@@ -278,6 +281,32 @@ async function collectWorld(footballLeagues, sportLeagues, fullBySport, globalSt
 
 /* ---------------------------------------------------------------------- main */
 
+async function loadHistory() {
+  try {
+    const raw = await readFile(HISTORY, 'utf8')
+    const parsed = JSON.parse(raw)
+    return { generatedAt: parsed.generatedAt || null, combos: Array.isArray(parsed.combos) ? parsed.combos : [] }
+  } catch {
+    return { generatedAt: null, combos: [] }
+  }
+}
+
+function buildResultsMap(matches) {
+  const map = {}
+  for (const match of matches || []) {
+    if (!match?.score || match.status !== 'finished') continue
+    const record = {
+      score: match.score,
+      halfScore: match.halfScore || null,
+      status: 'finished',
+    }
+    const key = `${normalizeTeamName(match.home)}|${normalizeTeamName(match.away)}`
+    map[key] = record
+    if (match.id) map[match.id] = record
+  }
+  return map
+}
+
 /** Profils d'équipes agrégés pour `previsions.teamStats`. */
 function collectTeamStatProfiles(fullBySport) {
   const profiles = new Map()
@@ -348,6 +377,27 @@ async function main() {
 
   await mkdir(dirname(OUTPUT), { recursive: true })
   await writeFile(OUTPUT, JSON.stringify(output, null, 2), 'utf8')
+
+  // ---------------------------------------------------------- historique
+  let history = await loadHistory()
+  history = appendHistory(history, dailyCombos, { date: startedAt.toISOString().slice(0, 10) })
+  const pendingDates = [...new Set(history.combos.map((combo) => combo.date))]
+    .filter(Boolean)
+    .sort()
+    .reverse()
+    .slice(0, 10)
+
+  try {
+    const results = await fetchWorldResultsForDates(pendingDates)
+    history = updateHistory(history, buildResultsMap(results.matches), { now: new Date() })
+    console.log(
+      `  ✓ historique : ${history.combos.length} combinés, ${results.matches.length} résultats finaux vérifiés`,
+    )
+  } catch (error) {
+    console.warn(`  ⚠ historique : résultats indisponibles (${error.message})`)
+    history = updateHistory(history, {}, { now: new Date() })
+  }
+  await writeFile(HISTORY, JSON.stringify(history, null, 2), 'utf8')
 
   const summary = Object.entries(output.totals.bySport)
     .map(([sport, count]) => `${sport} ${count}`)

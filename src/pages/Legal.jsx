@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom'
 import site from '../config/site'
 import { SectionHead } from '../components/ui'
+import LegalDisclaimer from '../components/LegalDisclaimer'
 
 const UPDATED = '25 novembre 2026'
 
@@ -41,15 +42,7 @@ const PAGES = {
         ],
       },
       {
-        h: '6. Limitation de responsabilité & Protection des mineurs (18+)',
-        p: [
-          "Sportbot n'est pas un opérateur de jeux d'argent. Il n'est affilié officiellement à aucun bookmaker cité à titre comparatif, notamment 1xBet ou Betclic. Les cotes affichées sont indicatives, évoluent en temps réel et peuvent différer de celles proposées par les opérateurs.",
-          "L'accès au service et à ses analyses est strictement réservé aux personnes majeures (18 ans et plus). Toute utilisation par un mineur est interdite. Si vous ou un proche présentez un comportement de jeu problématique, éloignez-vous des paris et demandez de l'aide.",
-          "Les analyses, probabilités et combinés ne garantissent aucun gain. Les performances passées ne préjugent pas des résultats futurs.",
-        ],
-      },
-      {
-        h: '7. Droit applicable',
+        h: '6. Droit applicable',
         p: [
           `Les présentes conditions sont soumises au droit ivoirien. Tout litige relève des tribunaux compétents d'Abidjan, après tentative de résolution amiable.`,
         ],
@@ -113,10 +106,6 @@ const PAGES = {
         p: [
           "La marque, les textes, les éléments graphiques et les bases de données sont protégés. Toute reproduction non autorisée est interdite.",
         ],
-      },
-      {
-        h: 'Jeu responsable',
-        p: [site.legal.warning + '. Interdit aux mineurs.'],
       },
     ],
   },
@@ -215,6 +204,8 @@ export default function Legal() {
           </section>
         ))}
       </div>
+
+      <LegalDisclaimer variant="full" className="mt-8" />
     </div>
   )
 }

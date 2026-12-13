@@ -48,6 +48,12 @@ export default function Profile() {
       <h1 className="mt-2 font-archivo text-2xl font-black tracking-tight text-white sm:text-3xl">
         Profil
       </h1>
+      <Link
+        to="/dashboard/historique"
+        className="mt-2 inline-flex font-mono text-[0.58rem] uppercase tracking-[0.12em] text-accent-gold underline decoration-accent-gold/30"
+      >
+        Historique & Résultats vérifiés
+      </Link>
 
       {/* Identité */}
       <div className="card mt-5 flex flex-wrap items-center gap-4 p-5">

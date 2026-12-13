@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
   Check,
@@ -180,6 +180,14 @@ export default function Funnel() {
           <span className="flex-shrink-0 whitespace-nowrap font-mono text-[0.6rem] tracking-widest text-gray-500">
             {step} / {TOTAL_STEPS}
           </span>
+        </div>
+        <div className="mx-auto mt-2 max-w-md text-center">
+          <Link
+            to="/historique"
+            className="font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500 underline decoration-white/20 hover:text-white"
+          >
+            Historique & Résultats
+          </Link>
         </div>
       </header>
 

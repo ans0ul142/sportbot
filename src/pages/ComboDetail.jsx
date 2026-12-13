@@ -311,11 +311,6 @@ export default function ComboDetail() {
               )}
             </div>
           </div>
-
-          <div className="flex items-start gap-2 rounded-xl border border-white/8 bg-white/[0.02] p-3 text-[0.66rem] leading-relaxed text-gray-500">
-            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-gray-600" />
-            Pronostic indicatif. Aucun gain n'est garanti — jouez avec modération (18+).
-          </div>
         </div>
       </div>
 

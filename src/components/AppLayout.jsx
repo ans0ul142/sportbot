@@ -157,7 +157,13 @@ export default function AppLayout() {
         <main id="contenu" tabIndex={-1} className="flex-1 px-4 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-7">
           <Outlet />
         </main>
-        <footer className="px-4 pb-28 sm:px-6 lg:px-8 lg:pb-6">
+        <footer className="space-y-3 px-4 pb-28 sm:px-6 lg:px-8 lg:pb-6">
+          <NavLink
+            to="/dashboard/historique"
+            className="inline-flex font-mono text-[0.58rem] uppercase tracking-[0.12em] text-accent-gold underline decoration-accent-gold/30"
+          >
+            Historique & Résultats vérifiés
+          </NavLink>
           <LegalDisclaimer variant="full" />
         </footer>
       </div>

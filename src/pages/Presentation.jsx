@@ -91,8 +91,8 @@ export default function Presentation() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button to="/">Accéder à {site.fullName}</Button>
-            <Button href="#comment" variant="ghost">
-              Comment ça marche
+            <Button to="/historique" variant="ghost">
+              Historique & Résultats
             </Button>
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
@@ -353,6 +353,9 @@ export default function Presentation() {
           </h2>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Button to="/">Commencer</Button>
+            <Button to="/historique" variant="ghost">
+              Historique & Résultats
+            </Button>
             <Button to="/install" variant="ghost">
               <Smartphone className="h-4 w-4" /> Installer l'app
             </Button>

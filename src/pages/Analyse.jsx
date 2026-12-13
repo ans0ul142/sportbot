@@ -1288,12 +1288,6 @@ export default function Analyse() {
                 ))
               )}
               <Factors result={result} />
-              <p className="rounded-xl border border-white/8 bg-white/[0.02] p-3.5 text-[0.68rem] leading-relaxed text-gray-500">
-                <AlertTriangle className="mr-1.5 inline h-3.5 w-3.5 text-accent-gold" />
-                Outil statistique d'analyse personnelle — <strong className="text-gray-300">pas une
-                garantie de résultat</strong>. Jouer comporte des risques (18+). Les probabilités
-                reflètent un modèle, pas la réalité.
-              </p>
             </div>
           )}
         </div>
