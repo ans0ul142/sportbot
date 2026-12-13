@@ -46,3 +46,53 @@ export const leagues = [
 export const leagueById = (id) => leagues.find((l) => l.id === id)
 
 export const leaguesBySport = (sportId) => leagues.filter((l) => l.sport === sportId)
+
+/**
+ * Catalogue mondial des compétitions : Afrique, Europe, Amériques, Asie.
+ * Les compétitions réellement chargées depuis ESPN/TheSportsDB sont fusionnées
+ * à la volée par `competitionsForSport`.
+ */
+const COMPETITION_CATALOG = {
+  football: [
+    'Ligue des Champions', 'Ligue Europa', 'Ligue Europa Conference',
+    'Premier League', 'Championship', 'La Liga', 'Serie A', 'Bundesliga',
+    'Ligue 1', 'Ligue 2', 'Eredivisie', 'Primeira Liga', 'Süper Lig',
+    'Pro League', 'Scottish Premiership', 'CAF Champions League',
+    'CAF Confederation Cup', 'Ligue 1 Côte d’Ivoire', 'Ligue 1 Cameroun',
+    'Ligue 1 Algérie', 'Egyptian Premier League', 'Botola Pro',
+    'Ligue 1 Tunisie', 'South African Premier Division',
+    'Nigeria Premier Football League', 'Brasileirão', 'Liga Profesional',
+    'Liga MX', 'MLS', 'Copa Libertadores', 'Saudi Pro League',
+    'AFC Champions League', 'J1 League', 'K League 1', 'CAN',
+  ],
+  basketball: [
+    'NBA', 'EuroLigue', 'Liga ACB', 'Betclic Élite', 'Lega Basket Serie A',
+    'Basketball Bundesliga', 'Liga Nacional', 'VTB United League',
+    'Basketbol Süper Ligi', 'NBB', 'BSL', 'Liga Sudamericana',
+  ],
+  volleyball: [
+    'SuperLega', 'Ligue A', 'PlusLiga', 'Ligue des Champions CEV',
+    'Serie A1', 'Volleyball Bundesliga', 'Efeler Ligi', 'Liga Nacional',
+    'Superliga', 'Champions League',
+  ],
+  tennis: [
+    'ATP Masters 1000', 'ATP 500', 'ATP 250', 'WTA 1000', 'WTA 500',
+    'Grand Chelem', 'Australian Open', 'Roland-Garros', 'Wimbledon',
+    'US Open', 'ATP Finals', 'WTA Finals', 'Coupe Davis', 'United Cup',
+  ],
+  hockey: [
+    'NHL', 'KHL', 'SHL', 'Liiga', 'DEL', 'Ligue Magnus', 'AHL',
+    'Extraliga', 'Champions Hockey League', 'IIHF Worlds',
+  ],
+}
+
+/** Liste fusionnée : catalogue + ligues locales + compétitions du jour. */
+export function competitionsForSport(sportId, extras = []) {
+  const names = new Set([
+    ...leaguesBySport(sportId).map((league) => league.name),
+    ...(COMPETITION_CATALOG[sportId] || []),
+    ...extras.filter(Boolean),
+  ])
+  return [...names].sort((a, b) => a.localeCompare(b, 'fr'))
+}
+

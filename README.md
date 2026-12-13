@@ -12,12 +12,14 @@ paiement sont simulés.
 
 ## 1. Ce que contient le prototype
 
+La barre mobile ne garde que **4 onglets** : Combinés, Matchs, Analyse, Profil.
+
 | Zone | Route | Contenu |
 |---|---|---|
 | Tunnel d'inscription | `/` | Les 10 étapes du funnel réel (sport, équipe, passion, profil, compétitions, match cible, analyse, révélation, compte, abonnement) |
 | Connexion | `/login` | Connexion / inscription locale |
 | Dashboard | `/dashboard` | Les 13 combinés du jour par sport + 2 stratégies football (**67 au total**), filtre par sport, filtres, recherche, paywall |
-| **Analyse de match** | `/dashboard/analyse` | **Moteur de probabilités multi-sport : formulaire et marchés adaptés à la discipline (football, basketball, volleyball, tennis, hockey)** |
+| **Analyse de match** | `/dashboard/analyse` | **Hub 4 sous-onglets : Analyse Match, Analyse Pro (Max 15), Direct (Live), Stratégie 1xBet** |
 | **Stratégie Pro 1xBet** | `/dashboard/strategie` | **Tableau 0-0, signaux des 13 règles actives sur les matchs du jour, combinés de 5 avec partage** |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
 | Matchs | `/dashboard/matchs` | **Calendriers réels + probabilités calculées** (1N2, +2,5, confiance) ; mode démo avec cotes |
@@ -264,7 +266,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**147 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**153 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par

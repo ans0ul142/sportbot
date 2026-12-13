@@ -12,7 +12,6 @@ import Analyse from './pages/Analyse'
 import Strategie from './pages/Strategie'
 import ComboDetail from './pages/ComboDetail'
 import Matches from './pages/Matches'
-import Live from './pages/Live'
 import Pronos from './pages/Pronos'
 import Profile from './pages/Profile'
 import Basket from './pages/Basket'
@@ -81,7 +80,7 @@ export default function App() {
             <Route path="/dashboard/analyse" element={<Analyse />} />
             <Route path="/dashboard/strategie" element={<Strategie />} />
             <Route path="/dashboard/matchs" element={<Matches />} />
-            <Route path="/dashboard/live" element={<Live />} />
+            <Route path="/dashboard/live" element={<Navigate to="/dashboard/analyse?tab=live" replace />} />
             <Route path="/dashboard/pronos" element={<Pronos />} />
             <Route path="/dashboard/profil" element={<Profile />} />
             <Route path="/combines/:id" element={<ComboDetail />} />

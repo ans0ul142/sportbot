@@ -59,7 +59,7 @@ function LiveCard({ match, onAnalyse }) {
   )
 }
 
-export default function Live() {
+export default function Live({ embedded = false }) {
   const navigate = useNavigate()
   const [world, setWorld] = useState({ matches: [], loading: true, error: null, via: null })
   const [sportFilter, setSportFilter] = useState('all')
@@ -96,6 +96,7 @@ export default function Live() {
 
   const openAnalysis = (match) => {
     const params = new URLSearchParams({
+      tab: 'match',
       sport: match.sport || 'football',
       home: match.home,
       away: match.away,

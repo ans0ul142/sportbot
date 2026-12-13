@@ -370,6 +370,7 @@ export default function Matches() {
 
   const openAnalysis = (match) => {
     const params = new URLSearchParams({
+      tab: 'match',
       sport: match.sport || 'football',
       home: match.home,
       away: match.away,

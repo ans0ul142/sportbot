@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import {
   Activity,
   AlertTriangle,
@@ -37,7 +37,7 @@ import { Badge, ConfidenceRing } from '../components/ui'
 import SportSelector from '../components/SportSelector'
 import SportBackdrop from '../components/SportBackdrop'
 import { useBasket } from '../lib/basket'
-import { leagues } from '../data/leagues'
+import { competitionsForSport } from '../data/leagues'
 import { sportById, sportName } from '../data/sports'
 import { fetchTeamStats, fetchWorldMatches } from '../lib/api'
 import { calibrateOdd } from '../lib/bettingStrategy'
@@ -48,6 +48,9 @@ import {
   findTeamProfile,
   profileToFormStats,
 } from '../lib/teamStats'
+import Live from './Live'
+import MultiAnalyse from './MultiAnalyse'
+import Strategie from './Strategie'
 
 /* ------------------------------------------------------------------ outils */
 
@@ -232,6 +235,7 @@ const defaultForm = (sportId) => {
   return {
     sport: SPORT_FORMS[sportId] ? sportId : 'football',
     competition: config.competition,
+    competitionCustom: '',
     home: '',
     away: '',
     referee: 'moyenne',
@@ -401,9 +405,45 @@ function buildTopPicks(result) {
 
 /* =================================================================== page */
 
+const HUB_TABS = [
+  { id: 'match', label: 'Analyse Match', short: 'Match' },
+  { id: 'pro', label: 'Analyse Pro (Max 15)', short: 'Pro 15' },
+  { id: 'live', label: 'Direct (Live)', short: 'Direct' },
+  { id: 'strategie', label: 'Stratégie 1xBet', short: 'Stratégie' },
+]
+
+function HubTabs({ active, onSelect }) {
+  return (
+    <div className="-mx-1 overflow-x-auto pb-1">
+      <div className="flex min-w-max gap-1.5 px-1">
+        {HUB_TABS.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => onSelect(tab.id)}
+            className={`rounded-full border px-3.5 py-2 font-mono text-[0.56rem] uppercase tracking-[0.08em] transition ${
+              active === tab.id
+                ? 'border-accent-red/40 bg-accent-red/10 text-white'
+                : 'border-white/10 bg-white/[0.02] text-gray-400 hover:text-white'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function Analyse() {
   const location = useLocation()
+  const navigate = useNavigate()
   const initialSport = SPORT_FORMS[location.state?.sport] ? location.state.sport : 'football'
+  const [activeTab, setActiveTab] = useState(() => {
+    const fromQuery = new URLSearchParams(location.search).get('tab')
+    if (HUB_TABS.some((tab) => tab.id === fromQuery)) return fromQuery
+    if (HUB_TABS.some((tab) => tab.id === location.state?.tab)) return location.state.tab
+    return 'match'
+  })
   const [form, setForm] = useState(() => defaultForm(initialSport))
   const [result, setResult] = useState(null)
   const [dirty, setDirty] = useState(false)
@@ -424,6 +464,28 @@ export default function Analyse() {
   const sportId = form.sport
   const config = SPORT_FORMS[sportId] || SPORT_FORMS.football
   const sport = sportById(sportId)
+
+  useEffect(() => {
+    const fromQuery = new URLSearchParams(location.search).get('tab')
+    const next = HUB_TABS.some((tab) => tab.id === fromQuery)
+      ? fromQuery
+      : HUB_TABS.some((tab) => tab.id === location.state?.tab)
+        ? location.state.tab
+        : 'match'
+    setActiveTab(next)
+  }, [location.search, location.state])
+
+  const switchTab = (tab) => {
+    setActiveTab(tab)
+    const params = new URLSearchParams(location.search)
+    if (tab === 'match') params.delete('tab')
+    else params.set('tab', tab)
+    const query = params.toString()
+    navigate(`/dashboard/analyse${query ? `?${query}` : ''}`, {
+      replace: true,
+      state: location.state,
+    })
+  }
 
   // Matchs mondiaux pour la sélection directe dans l'analyseur.
   useEffect(() => {
@@ -506,9 +568,7 @@ export default function Analyse() {
 
     const targetSport = SPORT_FORMS[seed.sport] ? seed.sport : form.sport
     const base = defaultForm(targetSport)
-    const competition = leagues.some((l) => l.name === seed.competition && l.sport === targetSport)
-      ? seed.competition
-      : base.competition
+    const competition = seed.competition || base.competition
     const stats = seed.stats
       ? {
           home: { ...base.stats.home, ...seed.stats.home },
@@ -547,6 +607,19 @@ export default function Analyse() {
       })
       .slice(0, 60)
   }, [worldMatches, sportId, worldSelection])
+
+  /** Catalogue mondial + compétitions réellement présentes dans les matchs. */
+  const competitionOptions = useMemo(
+    () =>
+      competitionsForSport(
+        sportId,
+        worldMatches
+          .filter((match) => match.sport === sportId)
+          .map((match) => match.leagueName)
+          .concat(form.competition && form.competition !== 'Autre' ? [form.competition] : []),
+      ),
+    [worldMatches, sportId, form.competition],
+  )
 
   const pickWorldMatch = (match) => {
     if (!match?.home || !match?.away) return
@@ -605,10 +678,14 @@ export default function Analyse() {
 
   /** Lance le moteur correspondant à la discipline du formulaire. */
   const runPrediction = (inputForm) => {
+    const competition =
+      inputForm.competition === 'Autre'
+        ? inputForm.competitionCustom || 'Autre'
+        : inputForm.competition
     if (inputForm.sport === 'football') {
       return {
         ...predictMatch({
-          teams: { home: inputForm.home, away: inputForm.away, competition: inputForm.competition },
+          teams: { home: inputForm.home, away: inputForm.away, competition },
           stats: inputForm.stats,
           referee: inputForm.referee,
           intensity: inputForm.intensity,
@@ -620,7 +697,7 @@ export default function Analyse() {
 
     return predictSport({
       sport: inputForm.sport,
-      teams: { home: inputForm.home, away: inputForm.away, competition: inputForm.competition },
+      teams: { home: inputForm.home, away: inputForm.away, competition },
       stats: inputForm.stats,
       intensity: inputForm.intensity,
       referee: inputForm.referee,
@@ -764,8 +841,22 @@ export default function Analyse() {
     }
   }
 
+  if (activeTab !== 'match') {
+    return (
+      <div className="mx-auto max-w-6xl">
+        <HubTabs active={activeTab} onSelect={switchTab} />
+        <div className="mt-4">
+          {activeTab === 'pro' && <MultiAnalyse />}
+          {activeTab === 'live' && <Live embedded />}
+          {activeTab === 'strategie' && <Strategie embedded />}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="mx-auto max-w-6xl">
+      <HubTabs active={activeTab} onSelect={switchTab} />
       <SportBackdrop sport={sportId} />
       {/* En-tête */}
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -785,12 +876,6 @@ export default function Analyse() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link
-            to="/dashboard/strategie"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/30 bg-accent-gold/[0.06] px-3 py-2 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-accent-gold transition hover:bg-accent-gold/10"
-          >
-            <Sparkles className="h-3.5 w-3.5" /> Stratégie Pro 1xBet
-          </Link>
           {result && (
             <button
               onClick={copySummary}
@@ -889,23 +974,30 @@ export default function Analyse() {
                 </span>
                 <select
                   value={form.competition}
-                  onChange={(e) => setField({ competition: e.target.value })}
+                  onChange={(e) => {
+                    const value = e.target.value
+                    setField({
+                      competition: value,
+                      ...(value === 'Autre' ? {} : { competitionCustom: '' }),
+                    })
+                  }}
                   className="field !py-2 !text-[0.8rem]"
                 >
-                  {leagues
-                    .filter((l) => l.sport === sportId)
-                    .map((l) => (
-                      <option key={l.id} value={l.name}>
-                        {l.name}
-                      </option>
-                    ))}
-                  {form.competition &&
-                    form.competition !== 'Autre' &&
-                    !leagues.some(
-                      (l) => l.sport === sportId && l.name === form.competition,
-                    ) && <option value={form.competition}>{form.competition}</option>}
-                  <option value="Autre">Autre</option>
+                  {competitionOptions.map((name) => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))}
+                  <option value="Autre">Autre (saisie libre)</option>
                 </select>
+                {form.competition === 'Autre' && (
+                  <input
+                    value={form.competitionCustom || ''}
+                    onChange={(e) => setField({ competitionCustom: e.target.value })}
+                    placeholder="Nom de la compétition"
+                    className="field mt-2 !py-2 !text-[0.8rem]"
+                  />
+                )}
               </label>
 
               <div className="grid grid-cols-2 gap-2">

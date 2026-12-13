@@ -35,7 +35,7 @@ const TABLE = [
   { range: '26+', tip: '+2,5 buts et plus' },
 ]
 
-export default function Strategie() {
+export default function Strategie({ embedded = false }) {
   const [world, setWorld] = useState({ matches: [], loading: true, error: null })
   const [manual, setManual] = useState({})
   const [ruleFilter, setRuleFilter] = useState('all')
@@ -89,12 +89,14 @@ export default function Strategie() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <Link
-        to="/dashboard/analyse"
-        className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-gray-500 transition hover:text-white"
-      >
-        <ArrowLeft className="h-3 w-3" /> Retour à l'analyseur
-      </Link>
+      {!embedded && (
+        <Link
+          to="/dashboard/analyse"
+          className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-gray-500 transition hover:text-white"
+        >
+          <ArrowLeft className="h-3 w-3" /> Retour à l'analyseur
+        </Link>
+      )}
 
       <div className="mt-4">
         <div className="flex items-center gap-2">

@@ -29,8 +29,13 @@ const NAV = [
   { to: '/dashboard/profil', label: 'Profil', icon: User },
 ]
 
-/** Barre mobile : on retire « Pronos » (accessible depuis le dashboard). */
-const MOBILE_NAV = NAV.filter((item) => item.to !== '/dashboard/pronos')
+/** Barre mobile : 4 onglets principaux, aérés et lisibles. */
+const MOBILE_NAV = [
+  { to: '/dashboard', label: 'Combinés', icon: LayoutGrid, end: true },
+  { to: '/dashboard/matchs', label: 'Matchs', icon: CalendarDays },
+  { to: '/dashboard/analyse', label: 'Analyse', icon: Calculator },
+  { to: '/dashboard/profil', label: 'Profil', icon: User },
+]
 
 export default function AppLayout() {
   const { user, signOut } = useAuth()
