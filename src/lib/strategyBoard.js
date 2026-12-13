@@ -6,6 +6,7 @@ import { analyzeMatchForStrategy } from './bettingStrategy.js'
 import { buildStrategyCombos } from './dailyCombos.js'
 import { predictMatch } from './prediction.js'
 import { estimateMatchStats } from './teamStats.js'
+import { buildOddsComparison } from './odds.js'
 
 const round2 = (value) => Math.round(Number(value) * 100) / 100
 
@@ -111,6 +112,14 @@ function toPick(signal) {
     level: signal.level,
     rule: signal.rule,
     ruleLabel: signal.label,
+    oddsComparison: buildOddsComparison({
+      probability: signal.successRate / 100,
+      marketOdd: signal.odds,
+      market: `R${signal.code}`,
+      selection: signal.tip,
+      source: 'Calibration 1xBet',
+      observedAt: new Date(),
+    }),
     status: 'pending',
   }
 }

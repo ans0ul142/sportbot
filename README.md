@@ -18,7 +18,7 @@ La barre mobile et la sidebar desktop ont **5 onglets** dans l’ordre : Combin�
 |---|---|---|
 | Tunnel d'inscription | `/` | Les 10 étapes du funnel réel (sport, équipe, passion, profil, compétitions, match cible, analyse, révélation, compte, abonnement) |
 | Connexion | `/login` | Connexion / inscription locale |
-| Dashboard | `/dashboard` | Les 13 combinés du jour par sport + 2 stratégies football (**67 au total**), filtre par sport, filtres, recherche, paywall |
+| Dashboard | `/dashboard` | Les 13 combinés du jour par sport + 2 stratégies football (**67 au total**), rafraîchissement dynamique + diversité des sélections, cotes 1xBet/Betclic, filtre par sport, recherche, paywall |
 | **Analyse de match** | `/dashboard/analyse` | **Hub 3 sous-onglets : Analyse Match, Analyse Pro (Max 15), Direct (Live)** |
 | **Stratégie Pro 1xBet** | `/dashboard/strategie` | **Tableau 0-0, signaux des 13 règles actives sur les matchs du jour, combinés de 5 avec partage** |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
@@ -233,6 +233,18 @@ Avec Supabase, ce qui bascule automatiquement :
 | `/partenaires` | Lien `/?ref=CODE`, filleuls (`profiles.referred_by`), commissions (`affiliate_commissions`) |
 | `/admin` | Utilisateurs, abonnements actifs et commissions réels (compte `is_admin`) |
 
+### Rafraîchissement, cotes & jeu responsable
+
+Le Dashboard recharge `previsions.json` et les matchs mondiaux, régénère les
+combinés si le fichier a plus de 6 h ou si de nouveaux matchs arrivent, et
+propose le bouton **Actualiser les pronostics**. Les sélections sont diversifiées
+par rotation des marchés. Les cotes sont comparées entre **1xBet (~5,5 % de
+marge)**, **Betclic (~7,5 %)** et le consensus, avec source et heure de relevé ;
+les boutons **Copier 1xBet / Copier Betclic** formatent les tickets selon la
+terminologie de chaque bookmaker. Un composant [`LegalDisclaimer`](src/components/LegalDisclaimer.jsx)
+affiche la mention **18+ / jeu responsable** sur toutes les vues de pronostics,
+et les tickets partagés incluent également cet avertissement.
+
 ### Paiement hybride (Mobile Money)
 
 `VITE_PAYMENT_MODE` pilote trois flux, centralisés dans
@@ -266,7 +278,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**156 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**163 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par

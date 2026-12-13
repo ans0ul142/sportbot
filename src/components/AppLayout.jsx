@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import SportBackdrop from './SportBackdrop'
+import LegalDisclaimer from './LegalDisclaimer'
 import { Logo } from './ui'
 import { formatDateFR } from '../lib/format'
 import { MAIN_NAV_LINKS } from '../config/navigation'
@@ -156,6 +157,9 @@ export default function AppLayout() {
         <main id="contenu" tabIndex={-1} className="flex-1 px-4 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-7">
           <Outlet />
         </main>
+        <footer className="px-4 pb-28 sm:px-6 lg:px-8 lg:pb-6">
+          <LegalDisclaimer variant="full" />
+        </footer>
       </div>
 
       {/* Barre de navigation mobile */}

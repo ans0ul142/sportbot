@@ -4,6 +4,7 @@
  * meilleur pari de chaque match est retenu. Plafond strict : 15 matchs.
  */
 import { analyzeMatchForStrategy, calibrateOdd } from './bettingStrategy.js'
+import { buildOddsComparison } from './odds.js'
 
 export const MAX_MULTI_MATCHES = 15
 export const MIN_MULTI_ODDS = 1.5
@@ -178,6 +179,14 @@ export function buildMultiCoupon(entries, { selectedIds = null } = {}) {
       selection: best.selection,
       odds: best.odds,
       probability: best.probability,
+      oddsComparison: buildOddsComparison({
+        probability: best.probability,
+        marketOdd: best.odds,
+        market: best.market,
+        selection: best.selection,
+        source: 'Calibration marché',
+        observedAt: new Date(),
+      }),
       status: 'pending',
     })
   }

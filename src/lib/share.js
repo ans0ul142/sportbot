@@ -1,11 +1,20 @@
 /**
- * Partage d'un combiné sur WhatsApp / Telegram.
+ * Partage et copie de tickets combinés.
+ * Formats dédiés 1xBet / Betwinner et Betclic + WhatsApp / Telegram.
  * Texte et URL purs, testables sans navigateur.
  */
 import { matchById } from '../data/matches.js'
 import { leagueById } from '../data/leagues.js'
 
 export const SHARE_BASE_URL = 'https://sportbot-nine.vercel.app'
+export const BET_WARNING =
+  '⚠️ 18+ | Analyses statistiques sans garantie de gain · Jeu responsable.'
+
+const env = import.meta.env || {}
+export const BOOKMAKER_LINKS = {
+  oneXBet: env.VITE_1XBET_URL || 'https://1xbet.ci',
+  betclic: env.VITE_BETCLIC_URL || 'https://betclic.ci',
+}
 
 export function comboShareUrl(combo, { ref = null, origin = SHARE_BASE_URL } = {}) {
   if (!combo?.id) return origin
@@ -15,20 +24,126 @@ export function comboShareUrl(combo, { ref = null, origin = SHARE_BASE_URL } = {
   return code ? `${url}?ref=${encodeURIComponent(code)}` : url
 }
 
+function pickNames(pick) {
+  const match = matchById(pick.matchId)
+  return {
+    home: match?.home || pick.home || 'Équipe 1',
+    away: match?.away || pick.away || 'Équipe 2',
+    league: (match && leagueById(match.leagueId)?.name) || pick.leagueName || '',
+  }
+}
+
+function sideOf(pick, selection) {
+  const text = String(selection || '').toLowerCase()
+  if (/nul/.test(text) && !/au moins/.test(text)) return 'draw'
+  if (pick.home && text.includes(String(pick.home).toLowerCase())) return 'home'
+  if (pick.away && text.includes(String(pick.away).toLowerCase())) return 'away'
+  return null
+}
+
+function ticketUrl(combo) {
+  return comboShareUrl(combo)
+}
+
+function header(combo) {
+  return `🔥 ${combo?.label || 'Combiné'} — Sportbot`
+}
+
+function footer(combo) {
+  return ['', `👉 ${ticketUrl(combo)}`, '', BET_WARNING].join('\n')
+}
+
+/** Terminologie exacte 1xBet / Betwinner. */
+export function formatTicketFor1xBet(combo) {
+  if (!combo) return ''
+  const lines = [header(combo), '']
+  for (const pick of combo.picks || []) {
+    const { home, away } = pickNames(pick)
+    const marketText = `${pick.market || ''} ${pick.ruleLabel || ''}`.toLowerCase()
+    const market = marketText
+    const selection = String(pick.selection || '')
+    const side = sideOf(pick, selection)
+    let term = selection
+
+    if (/1x2|résultat|resultat|vainqueur/.test(market)) {
+      term = side === 'home' ? 'V1' : side === 'away' ? 'V2' : 'X'
+    } else if (/double chance/.test(market)) {
+      if (/1x|domicile ou nul/i.test(selection)) term = '1X'
+      else if (/12|pas de nul/i.test(selection)) term = '12'
+      else if (/x2|extérieur ou nul/i.test(selection)) term = 'X2'
+    } else if (/total|over\/under|buts|points/i.test(market)) {
+      term = /moins/i.test(selection) ? selection.replace(/Buts?/i, 'buts') : selection
+    } else if (/deux équipes|btts/i.test(market)) {
+      term = /non|ne marque/i.test(selection) ? 'Non' : 'Oui'
+    } else if (/touches/.test(market)) {
+      term = `Touches : ${side === 'home' ? 'V1' : side === 'away' ? 'V2' : selection}`
+    } else if (/tirs/.test(market)) {
+      term = `Tirs cadrés : ${side === 'home' ? 'V1' : side === 'away' ? 'V2' : selection}`
+    } else if (/dégagement|degage/.test(market)) {
+      term = `Dégagements de but : ${side === 'home' ? 'V1' : side === 'away' ? 'V2' : selection}`
+    }
+    lines.push(`• ${home} – ${away} | ${term} | cote ${pick.odds ?? '—'}`)
+  }
+  lines.push('', `Cote totale : ${combo.totalOdds ?? '—'}`)
+  return [lines.join('\n'), footer(combo)].join('\n')
+}
+
+/** Terminologie exacte Betclic. */
+export function formatTicketForBetclic(combo) {
+  if (!combo) return ''
+  const lines = [header(combo), '']
+  let special = false
+
+  for (const pick of combo.picks || []) {
+    const { home, away } = pickNames(pick)
+    const marketText = `${pick.market || ''} ${pick.ruleLabel || ''}`.toLowerCase()
+    const market = marketText
+    const selection = String(pick.selection || '')
+    const side = sideOf(pick, selection)
+    let term = selection
+
+    if (/1x2|résultat|resultat|vainqueur/.test(market)) {
+      term = side === 'home' ? 'Équipe 1' : side === 'away' ? 'Équipe 2' : 'Nul'
+      term = `Résultat du match : ${term}`
+    } else if (/double chance/.test(market)) {
+      if (/1x|domicile ou nul/i.test(selection)) term = '1 ou N'
+      else if (/12|pas de nul/i.test(selection)) term = '1 ou 2'
+      else if (/x2|extérieur ou nul/i.test(selection)) term = 'N ou 2'
+    } else if (/total|over\/under|buts|points/i.test(market)) {
+      const line = selection.match(/(\d+[.,]\d+)/)?.[1]?.replace('.', ',')
+      term = /moins/i.test(selection) ? `-${line || '2,5'}` : `+${line || '2,5'}`
+      term = `Nombre total de buts : ${term}`
+    } else if (/deux équipes|btts/i.test(market)) {
+      term = `But pour les 2 équipes : ${/non|ne marque/i.test(selection) ? 'Non' : 'Oui'}`
+    } else if (/1re|première|mi-temps/i.test(market)) {
+      term = /0,5|0.5/.test(selection) ? '1re mi-temps : +0,5 but' : selection
+    } else if (/touches|tirs|dégagement|degage/i.test(market)) {
+      special = true
+      term = `${selection} (marché spécial 1xBet)`
+    }
+    lines.push(`• ${home} – ${away} | ${term} | cote ${pick.odds ?? '—'}`)
+  }
+
+  lines.push('', `Cote totale : ${combo.totalOdds ?? '—'}`)
+  if (special) {
+    lines.push(
+      '',
+      'ℹ️ Les marchés Touches / Tirs cadrés / Dégagements de but sont exclusifs à 1xBet — non disponibles sur Betclic.',
+    )
+  }
+  return [lines.join('\n'), footer(combo)].join('\n')
+}
+
 export function buildComboShareText(combo, { ref = null, origin = SHARE_BASE_URL, locked = false } = {}) {
   if (!combo) return ''
   const url = comboShareUrl(combo, { ref, origin })
-  const lines = [`🔥 ${combo.label || 'Combiné'} — Sportbot`]
+  const lines = [header(combo)]
 
   if (locked) {
     lines.push(`${combo.picks?.length || 0} sélections · cote ${combo.totalOdds || '—'}`)
   } else {
     for (const pick of combo.picks || []) {
-      const match = matchById(pick.matchId)
-      const home = match?.home || pick.home || 'Équipe'
-      const away = match?.away || pick.away || 'Équipe'
-      const league =
-        (match && leagueById(match.leagueId)?.name) || pick.leagueName || ''
+      const { home, away, league } = pickNames(pick)
       lines.push(
         `• ${home} – ${away}${league ? ` (${league})` : ''} : ${pick.selection || '—'} @ ${pick.odds || '—'}`,
       )
@@ -36,8 +151,37 @@ export function buildComboShareText(combo, { ref = null, origin = SHARE_BASE_URL
     lines.push('', `Cote totale : ${combo.totalOdds || '—'}`)
   }
 
-  lines.push('', `👉 ${url}`)
+  lines.push('', `👉 ${url}`, '', BET_WARNING)
   return lines.join('\n')
+}
+
+/** Copie robuste (clipboard moderne puis textarea). */
+export async function copyText(text) {
+  const value = String(text || '')
+  if (!value) return false
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(value)
+      return true
+    }
+  } catch {
+    /* repli ci-dessous */
+  }
+  if (typeof document === 'undefined') return false
+  try {
+    const area = document.createElement('textarea')
+    area.value = value
+    area.setAttribute('readonly', '')
+    area.style.position = 'fixed'
+    area.style.opacity = '0'
+    document.body.appendChild(area)
+    area.select()
+    const ok = document.execCommand('copy')
+    document.body.removeChild(area)
+    return ok
+  } catch {
+    return false
+  }
 }
 
 export function whatsappShareUrl(text) {

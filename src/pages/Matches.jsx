@@ -27,6 +27,7 @@ import { ageInHours, leaguePredictions, loadPrevisions } from '../lib/previsions
 import { useBasket } from '../lib/basket'
 import TeamCrest from '../components/TeamCrest'
 import SportSelector from '../components/SportSelector'
+import LegalDisclaimer from '../components/LegalDisclaimer'
 import { Badge, LiveDot } from '../components/ui'
 import { frNumber } from '../lib/format'
 
@@ -683,6 +684,7 @@ export default function Matches() {
           {visibleMatches.length === 0 && <NoMatches filtered={baseMatches.length > 0} />}
         </>
       )}
+      <LegalDisclaimer className="mt-5" />
     </div>
   )
 }

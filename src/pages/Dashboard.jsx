@@ -1,13 +1,18 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Calculator, Flame, Lock, Search, Sparkles, TrendingUp } from 'lucide-react'
+import { ArrowUpRight, Calculator, Flame, Lock, RefreshCw, Search, Sparkles, TrendingUp } from 'lucide-react'
 import { combos as staticCombos } from '../data/combos'
 import { matchById } from '../data/matches'
 import { DEFAULT_SPORT, SPORTS, sportById } from '../data/sports'
 import { useAuth } from '../lib/auth'
 import { hasFullAccess } from '../lib/supabase'
-import { combosFromPrevisions, loadPrevisions } from '../lib/previsions'
+import { ageInHours, combosFromPrevisions, loadPrevisions } from '../lib/previsions'
+import { fetchWorldMatches } from '../lib/api'
+import { generateDailyCombos } from '../lib/dailyCombos'
+import { analyzeWorldMatch } from '../lib/strategyBoard'
+import { normalizeTeamName } from '../lib/predictions'
 import CouponCard from '../components/CouponCard'
+import LegalDisclaimer from '../components/LegalDisclaimer'
 import SportBackdrop from '../components/SportBackdrop'
 import SportSelector from '../components/SportSelector'
 import { Button, LiveDot } from '../components/ui'
@@ -21,6 +26,46 @@ const TABS = [
 
 const CLASSIC = ['ultra-safe', 'safe', 'equilibre', 'agressif', 'daily-combo']
 
+/** Aplatit les prévisions du fichier et déduplique les matchs. */
+function predictionsFromPrevisions(previsions) {
+  const bySport = Object.fromEntries(SPORTS.map((sport) => [sport.id, []]))
+  for (const sport of SPORTS) {
+    const block = previsions?.bySport?.[sport.id]
+    if (!block?.leagues) continue
+    for (const league of Object.values(block.leagues)) {
+      for (const fixture of league?.fixtures || []) {
+        if (fixture?.home && fixture?.away) bySport[sport.id].push(fixture)
+      }
+    }
+  }
+  return bySport
+}
+
+function mergeWorldFootball(bySport, worldMatches) {
+  const football = bySport.football || []
+  const seen = new Set(
+    football.map(
+      (prediction) =>
+        `${normalizeTeamName(prediction.home)}|${normalizeTeamName(prediction.away)}|${String(
+          prediction.kickoffISO || '',
+        ).slice(0, 10)}`,
+    ),
+  )
+  const added = []
+  for (const match of worldMatches || []) {
+    if (match.sport !== 'football' || match.status === 'finished') continue
+    if (added.length >= 60) break
+    const key = `${normalizeTeamName(match.home)}|${normalizeTeamName(match.away)}|${String(
+      match.kickoffISO || '',
+    ).slice(0, 10)}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    const analysis = analyzeWorldMatch(match)
+    if (analysis?.prediction) added.push(analysis.prediction)
+  }
+  return { ...bySport, football: [...football, ...added] }
+}
+
 export default function Dashboard() {
   const { user } = useAuth()
   const [sportId, setSportId] = useState(DEFAULT_SPORT)
@@ -29,22 +74,45 @@ export default function Dashboard() {
   // Repli instantané sur les combinés statiques, remplacés dès que le fichier
   // du jour (`previsions.json`) expose les 67 combinés générés.
   const [catalog, setCatalog] = useState(staticCombos)
+  const [refreshing, setRefreshing] = useState(false)
+  const [lastRefresh, setLastRefresh] = useState(null)
+
+  const refreshCatalog = async ({ force = false } = {}) => {
+    setRefreshing(true)
+    try {
+      const [previsionsResult, worldResult] = await Promise.allSettled([
+        loadPrevisions({ force }),
+        fetchWorldMatches({ force }),
+      ])
+      const previsions = previsionsResult.status === 'fulfilled' ? previsionsResult.value : null
+      const worldMatches =
+        worldResult.status === 'fulfilled' ? worldResult.value?.matches || [] : []
+
+      const bySport = previsions ? predictionsFromPrevisions(previsions) : predictionsFromPrevisions(null)
+      const merged = mergeWorldFootball(bySport, worldMatches)
+      const stale =
+        !previsions ||
+        !previsions.combosGeneratedAt ||
+        ageInHours(previsions.combosGeneratedAt) > 6
+
+      if (previsions && (worldMatches.length || stale)) {
+        const generated = generateDailyCombos(merged, staticCombos)
+        if (generated.length) setCatalog(generated)
+      } else {
+        const daily = combosFromPrevisions(previsions)
+        if (daily?.length) setCatalog(daily)
+      }
+      setLastRefresh(new Date())
+    } catch {
+      /* conserve le catalogue courant */
+    } finally {
+      setRefreshing(false)
+    }
+  }
 
   useEffect(() => {
-    let alive = true
-
-    loadPrevisions()
-      .then((previsions) => {
-        const daily = combosFromPrevisions(previsions)
-        if (alive && daily) setCatalog(daily)
-      })
-      .catch(() => {
-        /* fichier absent : le statique reste affiché */
-      })
-
-    return () => {
-      alive = false
-    }
+    refreshCatalog()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const hasAccess = hasFullAccess(user)
@@ -99,10 +167,24 @@ export default function Dashboard() {
           </h1>
           <p className="mt-1 text-[0.8rem] capitalize text-gray-500">
             {today} · {sport ? sport.name : 'multi-sport'} · mise à jour 02:00 UTC
+            {lastRefresh
+              ? ` · actualisé à ${lastRefresh.toLocaleTimeString('fr-FR', {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}`
+              : ''}
           </p>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => refreshCatalog({ force: true })}
+            disabled={refreshing}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-accent-gold/30 bg-accent-gold/[0.06] px-3 py-2.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-gold transition hover:bg-accent-gold/10 disabled:opacity-50"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+            Actualiser les pronostics
+          </button>
           <div className="rounded-xl border border-white/8 bg-white/[0.02] px-4 py-2.5">
             <div className="font-mono text-[0.52rem] uppercase tracking-[0.14em] text-gray-500">
               Combinés
@@ -257,6 +339,8 @@ export default function Dashboard() {
           <Flame className="h-3.5 w-3.5 text-accent-red" /> Générer
         </Button>
       </div>
+
+      <LegalDisclaimer className="mt-6" />
     </div>
   )
 }

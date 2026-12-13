@@ -8,7 +8,8 @@ import {
   bestMultiMarket,
   buildMultiCoupon,
 } from '../lib/multiCoupon'
-import { openShare, telegramShareUrl, whatsappShareUrl } from '../lib/share'
+import { openShare, telegramShareUrl, whatsappShareUrl, copyText, formatTicketFor1xBet, formatTicketForBetclic, BOOKMAKER_LINKS } from '../lib/share'
+import { buildOddsComparison, formatOddsComparison } from '../lib/odds'
 import { frNumber } from '../lib/format'
 import { Badge } from '../components/ui'
 
@@ -104,6 +105,13 @@ export default function MultiAnalyse() {
     } catch {
       /* clipboard indisponible */
     }
+  }
+
+  const copyBookmaker = async (provider) => {
+    const ticket =
+      provider === 'oneXBet' ? formatTicketFor1xBet(coupon) : formatTicketForBetclic(coupon)
+    await copyText(ticket)
+    openShare(BOOKMAKER_LINKS[provider])
   }
 
   return (
@@ -207,6 +215,21 @@ export default function MultiAnalyse() {
                       <span className="block truncate text-[0.58rem] text-gray-500">
                         {pick.selection} · {pick.market}
                       </span>
+                      {(() => {
+                        const comparison =
+                          pick.oddsComparison ||
+                          buildOddsComparison({
+                            probability: pick.probability,
+                            marketOdd: pick.odds,
+                            market: pick.market,
+                            selection: pick.selection,
+                          })
+                        return (
+                          <span className="block text-[0.48rem] text-gray-600">
+                            {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
+                          </span>
+                        )
+                      })()}
                     </span>
                     <span className="font-mono text-accent-green">{frNumber(pick.odds)}</span>
                   </div>
@@ -253,6 +276,20 @@ export default function MultiAnalyse() {
                 className="inline-flex items-center justify-center gap-1 rounded-lg border border-white/10 px-2 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-gray-300 disabled:opacity-40"
               >
                 <Send className="h-3 w-3" /> Telegram
+              </button>
+              <button
+                onClick={() => copyBookmaker('oneXBet')}
+                disabled={!coupon.picks.length}
+                className="inline-flex items-center justify-center gap-1 rounded-lg border border-accent-gold/25 px-2 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-accent-gold disabled:opacity-40"
+              >
+                Copier 1xBet
+              </button>
+              <button
+                onClick={() => copyBookmaker('betclic')}
+                disabled={!coupon.picks.length}
+                className="inline-flex items-center justify-center gap-1 rounded-lg border border-white/10 px-2 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-gray-300 disabled:opacity-40"
+              >
+                Copier Betclic
               </button>
             </div>
             <p className="mt-2 text-center font-mono text-[0.5rem] text-gray-600">

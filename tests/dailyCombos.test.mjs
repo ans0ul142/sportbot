@@ -290,11 +290,26 @@ test('les sélections suivent la probabilité et la cote équitable', () => {
   assert.deepEqual(pickOdds, [...pickOdds].sort((a, b) => b - a), 'DAILY COMBO trié par cote')
 })
 
-test('génération déterministe', () => {
+test('diversité : les combinés ne répètent pas les mêmes sélections', () => {
+  const daily = generateDailyCombos(predictionsBySport(), staticCombos)
+  const footballPicks = daily
+    .filter((combo) => combo.sport === 'football')
+    .flatMap((combo) => combo.picks.map((pick) => `${pick.matchId}|${pick.market}|${pick.selection}`))
+  assert.ok(footballPicks.length > 0)
+  assert.equal(new Set(footballPicks).size, footballPicks.length)
+})
+
+test('génération déterministe (hors horodatage de relevé)', () => {
   const input = predictionsBySport()
+  const stable = (combos) =>
+    JSON.parse(
+      JSON.stringify(combos, (key, value) =>
+        key === 'observedAt' || key === 'observedTime' ? undefined : value,
+      ),
+    )
   assert.deepEqual(
-    generateDailyCombos(input, staticCombos),
-    generateDailyCombos(input, staticCombos),
+    stable(generateDailyCombos(input, staticCombos)),
+    stable(generateDailyCombos(input, staticCombos)),
   )
 })
 

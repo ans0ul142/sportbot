@@ -4,6 +4,7 @@ import { Calculator, RefreshCw, Zap } from 'lucide-react'
 import { fetchWorldMatches } from '../lib/api'
 import { SPORTS, sportById } from '../data/sports'
 import TeamCrest from '../components/TeamCrest'
+import LegalDisclaimer from '../components/LegalDisclaimer'
 import { Badge, Button, EmptyState, LiveDot } from '../components/ui'
 
 /** Score live et heure de jeu à partir du scoreboard ESPN/TheSportsDB. */
@@ -217,6 +218,8 @@ export default function Live({ embedded = false }) {
           </div>
         </section>
       )}
+
+      <LegalDisclaimer className="mt-5" />
     </div>
   )
 }

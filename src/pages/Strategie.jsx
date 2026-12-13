@@ -5,13 +5,19 @@ import { fetchWorldMatches } from '../lib/api'
 import { buildBettingStrategy } from '../lib/bettingStrategy'
 import { buildStrategyBoard } from '../lib/strategyBoard'
 import {
+  BOOKMAKER_LINKS,
   buildComboShareText,
+  copyText,
+  formatTicketFor1xBet,
+  formatTicketForBetclic,
   openShare,
   telegramShareUrl,
   whatsappShareUrl,
 } from '../lib/share'
+import { buildOddsComparison, formatOddsComparison } from '../lib/odds'
 import { frNumber } from '../lib/format'
 import { Badge } from '../components/ui'
+import LegalDisclaimer from '../components/LegalDisclaimer'
 
 const MANUAL_ODDS = [
   { key: 'tr:0-0', label: '0-0 TR' },
@@ -265,6 +271,19 @@ export default function Strategie({ embedded = false }) {
                       <span className="text-gray-400">{signal.tip}</span>
                       <span className="font-mono text-accent-green">{frNumber(signal.odds)}</span>
                       <span className="font-mono text-gray-500">{signal.successRate}%</span>
+                      {(() => {
+                        const comparison = buildOddsComparison({
+                          probability: signal.successRate / 100,
+                          marketOdd: signal.odds,
+                          market: `R${signal.code}`,
+                          selection: signal.tip,
+                        })
+                        return (
+                          <span className="w-full text-[0.5rem] text-gray-600">
+                            {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
+                          </span>
+                        )
+                      })()}
                     </div>
                   ))}
                 </div>
@@ -301,6 +320,8 @@ export default function Strategie({ embedded = false }) {
           </div>
         )}
       </section>
+
+      <LegalDisclaimer className="mt-5" />
     </div>
   )
 }
@@ -316,6 +337,12 @@ function Mini({ label, value }) {
 
 function StrategyComboCard({ combo }) {
   const share = () => buildComboShareText(combo, { origin: window.location.origin })
+  const copyBookmaker = async (provider) => {
+    const ticket =
+      provider === 'oneXBet' ? formatTicketFor1xBet(combo) : formatTicketForBetclic(combo)
+    await copyText(ticket)
+    openShare(BOOKMAKER_LINKS[provider])
+  }
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -335,13 +362,30 @@ function StrategyComboCard({ combo }) {
 
       <div className="mt-2 space-y-1.5">
         {combo.picks.map((pick, index) => (
-          <div key={`${pick.matchId}-${index}`} className="flex items-center gap-2 text-[0.68rem]">
-            <span className="min-w-0 flex-1 truncate text-gray-300">
-              {pick.home} – {pick.away}
-            </span>
-            <span className="text-gray-400">{pick.selection}</span>
-            <span className="font-mono text-accent-green">{frNumber(pick.odds)}</span>
-            <span className="font-mono text-gray-500">{pick.successRate}%</span>
+          <div key={`${pick.matchId}-${index}`} className="text-[0.68rem]">
+            <div className="flex items-center gap-2">
+              <span className="min-w-0 flex-1 truncate text-gray-300">
+                {pick.home} – {pick.away}
+              </span>
+              <span className="text-gray-400">{pick.selection}</span>
+              <span className="font-mono text-accent-green">{frNumber(pick.odds)}</span>
+              <span className="font-mono text-gray-500">{pick.successRate}%</span>
+            </div>
+            {(() => {
+              const comparison =
+                pick.oddsComparison ||
+                buildOddsComparison({
+                  probability: pick.successRate / 100,
+                  marketOdd: pick.odds,
+                  market: pick.market,
+                  selection: pick.selection,
+                })
+              return (
+                <div className="font-mono text-[0.48rem] text-gray-600">
+                  {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
+                </div>
+              )
+            })()}
           </div>
         ))}
       </div>
@@ -362,6 +406,18 @@ function StrategyComboCard({ combo }) {
             className="inline-flex items-center gap-1 rounded-md border border-white/10 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-gray-300"
           >
             <Send className="h-3 w-3" /> Telegram
+          </button>
+          <button
+            onClick={() => copyBookmaker('oneXBet')}
+            className="rounded-md border border-accent-gold/25 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-gold"
+          >
+            Copier 1xBet
+          </button>
+          <button
+            onClick={() => copyBookmaker('betclic')}
+            className="rounded-md border border-white/10 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-gray-300"
+          >
+            Copier Betclic
           </button>
         </div>
       </div>

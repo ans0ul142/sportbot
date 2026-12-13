@@ -34,6 +34,7 @@ import {
 } from '../lib/prediction'
 import { predictSport } from '../lib/sportAnalysis'
 import { Badge, ConfidenceRing } from '../components/ui'
+import LegalDisclaimer from '../components/LegalDisclaimer'
 import SportSelector from '../components/SportSelector'
 import SportBackdrop from '../components/SportBackdrop'
 import { useBasket } from '../lib/basket'
@@ -41,6 +42,7 @@ import { competitionsForSport } from '../data/leagues'
 import { sportById, sportName } from '../data/sports'
 import { fetchTeamStats, fetchWorldMatches } from '../lib/api'
 import { calibrateOdd } from '../lib/bettingStrategy'
+import { buildOddsComparison, formatOddsComparison } from '../lib/odds'
 import { loadPrevisions } from '../lib/previsions'
 import {
   estimateMatchStats,
@@ -842,6 +844,7 @@ export default function Analyse() {
           {activeTab === 'pro' && <MultiAnalyse />}
           {activeTab === 'live' && <Live embedded />}
         </div>
+        <LegalDisclaimer className="mt-5" />
       </div>
     )
   }
@@ -1295,6 +1298,7 @@ export default function Analyse() {
           )}
         </div>
       </div>
+      <LegalDisclaimer className="mt-5" />
     </div>
   )
 }
@@ -1588,6 +1592,17 @@ function TopPicks({ result, onAdd }) {
                 </div>
                 <div className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
                   {pick.market}
+                </div>
+                <div className="font-mono text-[0.46rem] text-gray-600">
+                  {(() => {
+                    const comparison = buildOddsComparison({
+                      probability: pick.p,
+                      marketOdd: calibrateOdd(pick.p),
+                      market: pick.market,
+                      selection: pick.selection,
+                    })
+                    return `${comparison.source} · ${comparison.observedTime} · ${formatOddsComparison(comparison)}`
+                  })()}
                 </div>
               </div>
               <span className="font-mono text-[0.72rem] font-bold text-white">{pct(pick.p)}</span>

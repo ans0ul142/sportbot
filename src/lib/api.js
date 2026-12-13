@@ -781,6 +781,50 @@ export function buildWorldRequestPlan({ dates = worldDates() } = {}) {
 }
 
 /** ESPN scoreboard → format interne. */
+/** Cote américaine (+150 / -110) ou décimale → décimale. */
+export function americanToDecimal(value) {
+  const number = Number(value)
+  if (!Number.isFinite(number)) return null
+  if (number > 1 && number < 100) return Math.round(number * 100) / 100
+  if (number >= 100) return Math.round((number / 100 + 1) * 100) / 100
+  if (number <= -100) return Math.round((100 / Math.abs(number) + 1) * 100) / 100
+  return null
+}
+
+/** Extrait les cotes ESPN `odds` / `pickcenter` quand le flux les expose. */
+export function extractEspnOdds(competition) {
+  const entry =
+    (Array.isArray(competition?.odds) && competition.odds[0]) ||
+    (Array.isArray(competition?.pickcenter) && competition.pickcenter[0]) ||
+    competition?.odds ||
+    null
+  if (!entry || typeof entry !== 'object') return null
+
+  const home = americanToDecimal(
+    entry.homeTeamOdds?.moneyLine ?? entry.homeTeamOdds?.value ?? entry.homeMoneyLine,
+  )
+  const away = americanToDecimal(
+    entry.awayTeamOdds?.moneyLine ?? entry.awayTeamOdds?.value ?? entry.awayMoneyLine,
+  )
+  const draw = americanToDecimal(
+    entry.drawOdds?.moneyLine ?? entry.drawOdds?.value ?? entry.drawMoneyLine,
+  )
+  const over = americanToDecimal(entry.overOdds ?? entry.over?.value)
+  const under = americanToDecimal(entry.underOdds ?? entry.under?.value)
+
+  if (![home, away, draw, over, under].some((odd) => Number.isFinite(odd))) return null
+  return {
+    home,
+    draw,
+    away,
+    over25: over,
+    under25: under,
+    line: Number(entry.overUnder ?? entry.total?.value ?? 2.5) || 2.5,
+    provider: 'ESPN',
+    observedAt: new Date().toISOString(),
+  }
+}
+
 export function normalizeEspnEvent(event, source, leagueMeta = null) {
   const competition = event?.competitions?.[0] || {}
   const competitors = Array.isArray(competition.competitors) ? competition.competitors : []
@@ -837,7 +881,7 @@ export function normalizeEspnEvent(event, source, leagueMeta = null) {
         ? { home: homeScore, away: awayScore }
         : null,
     minute: event.status?.displayClock || null,
-    odds: null,
+    odds: extractEspnOdds(competition),
   }
 }
 

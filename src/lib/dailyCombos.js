@@ -20,6 +20,7 @@ import {
   analyzeMatchForStrategy,
   SAFE_THRESHOLD,
 } from './bettingStrategy.js'
+import { buildOddsComparison } from './odds.js'
 
 /** 13 familles, dans l'ordre d'affichage du dashboard. */
 export const DAILY_FAMILIES = [
@@ -292,13 +293,24 @@ const SORTERS = {
 }
 
 /** Sélectionne `count` candidats sur des matchs distincts. */
-function pickDistinct(candidates, family) {
+function pickDistinct(candidates, family, usedSelections = new Set()) {
   const filter = family.filter || (() => true)
   const sorter = SORTERS[family.sort] || SORTERS.probability
   const usedMatches = new Set()
   const picks = []
 
-  for (const candidate of [...candidates].filter(filter).sort(sorter)) {
+  const keyOf = (candidate) =>
+    `${candidate.matchId}|${candidate.market}|${candidate.selection}`
+  const ordered = [...candidates]
+    .filter(filter)
+    .sort((a, b) => {
+      const aUsed = usedSelections.has(keyOf(a))
+      const bUsed = usedSelections.has(keyOf(b))
+      if (aUsed !== bUsed) return aUsed ? 1 : -1
+      return sorter(a, b)
+    })
+
+  for (const candidate of ordered) {
     if (picks.length >= family.count) break
     if (usedMatches.has(candidate.matchId)) continue
     usedMatches.add(candidate.matchId)
@@ -323,6 +335,15 @@ function makeCombo(sport, family, picks) {
     kickoff: pick.kickoff,
     leagueId: pick.leagueId,
     leagueName: pick.leagueName,
+    oddsComparison: buildOddsComparison({
+      probability: pick.p,
+      marketOdd: pick.odds,
+      selected: pick.selection,
+      market: pick.market,
+      selection: pick.selection,
+      source: 'Calibration marché',
+      observedAt: new Date(),
+    }),
   }))
 
   const totalOdds = round2(mapped.reduce((acc, pick) => acc * pick.odds, 1))
@@ -471,6 +492,14 @@ function strategyPick(prediction, signal) {
     level: signal.level,
     rule: signal.id,
     ruleLabel: signal.label,
+    oddsComparison: buildOddsComparison({
+      probability: signal.successRate / 100,
+      marketOdd: odds,
+      market: `Stratégie R${signal.code || signal.id}`,
+      selection: signal.tip,
+      source: 'Calibration 1xBet',
+      observedAt: new Date(),
+    }),
     status: 'pending',
   }
 }
@@ -564,10 +593,14 @@ export function generateDailyCombos(predictionsBySport = {}, fallbackCombos = []
       ? predictionsBySport[sport]
       : []
     const candidates = predictions.flatMap((prediction) => candidatesFromPrediction(prediction))
+    const usedSelections = new Set()
 
     for (const family of DAILY_FAMILIES) {
-      const picks = candidates.length ? pickDistinct(candidates, family) : []
+      const picks = candidates.length ? pickDistinct(candidates, family, usedSelections) : []
       const complete = picks.length === family.count
+      for (const pick of picks) {
+        usedSelections.add(`${pick.matchId}|${pick.market}|${pick.selection}`)
+      }
 
       combos.push(
         complete

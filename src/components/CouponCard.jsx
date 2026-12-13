@@ -5,11 +5,16 @@ import { leagueById } from '../data/leagues'
 import { sportById } from '../data/sports'
 import { useAuth } from '../lib/auth'
 import {
+  BOOKMAKER_LINKS,
   buildComboShareText,
+  copyText,
+  formatTicketFor1xBet,
+  formatTicketForBetclic,
   openShare,
   telegramShareUrl,
   whatsappShareUrl,
 } from '../lib/share'
+import { buildOddsComparison, formatOddsComparison } from '../lib/odds'
 import TeamCrest from './TeamCrest'
 import { formatOdds } from '../lib/format'
 
@@ -31,6 +36,13 @@ export default function CouponCard({
 
   const shareText = () =>
     buildComboShareText(combo, { ref: user?.referralCode || null, locked })
+
+  const copyBookmakerTicket = async (provider) => {
+    const ticket =
+      provider === 'oneXBet' ? formatTicketFor1xBet(combo) : formatTicketForBetclic(combo)
+    await copyText(ticket)
+    openShare(BOOKMAKER_LINKS[provider])
+  }
 
   return (
     <div
@@ -105,6 +117,24 @@ export default function CouponCard({
                       {pick.successRate ? ` · ${pick.successRate}%` : ''}
                     </div>
                   )}
+                  {!locked && (() => {
+                    const comparison =
+                      pick.oddsComparison ||
+                      buildOddsComparison({
+                        probability: pick.probability || 1 / Number(pick.odds),
+                        marketOdd: pick.odds,
+                        market: pick.market,
+                        selection: pick.selection,
+                      })
+                    return (
+                      <div
+                        className="mt-1 font-mono text-[0.46rem] leading-relaxed text-gray-600"
+                        title={comparison.explanation}
+                      >
+                        {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
+                      </div>
+                    )
+                  })()}
                 </div>
 
                 <div className="flex flex-col items-end pt-0.5">
@@ -171,6 +201,33 @@ export default function CouponCard({
           </span>
         </div>
       </div>
+
+      {!locked && (
+        <div className="flex gap-1.5 border-t border-white/[0.07] px-4 py-2">
+          <button
+            type="button"
+            onClick={(event) => {
+              event.preventDefault()
+              event.stopPropagation()
+              copyBookmakerTicket('oneXBet')
+            }}
+            className="flex-1 rounded-md border border-accent-gold/25 bg-accent-gold/[0.05] px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-gold"
+          >
+            Copier 1xBet
+          </button>
+          <button
+            type="button"
+            onClick={(event) => {
+              event.preventDefault()
+              event.stopPropagation()
+              copyBookmakerTicket('betclic')
+            }}
+            className="flex-1 rounded-md border border-white/10 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-gray-400"
+          >
+            Copier Betclic
+          </button>
+        </div>
+      )}
     </div>
   )
 }

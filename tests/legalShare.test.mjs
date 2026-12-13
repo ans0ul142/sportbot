@@ -1,0 +1,71 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+
+import {
+  BET_WARNING,
+  formatTicketFor1xBet,
+  formatTicketForBetclic,
+} from '../src/lib/share.js'
+
+const COMBO = {
+  id: 'test-combo',
+  label: 'COMBINÉ TEST',
+  totalOdds: 4.2,
+  picks: [
+    {
+      matchId: 'm1',
+      home: 'Arsenal',
+      away: 'Chelsea',
+      market: '1X2',
+      selection: 'Victoire Arsenal',
+      odds: 1.8,
+    },
+    {
+      matchId: 'm2',
+      home: 'PSG',
+      away: 'Lyon',
+      market: 'Total buts 2.5',
+      selection: 'Plus de 2,5 buts',
+      odds: 1.9,
+    },
+    {
+      matchId: 'm3',
+      home: 'Real',
+      away: 'Barca',
+      market: 'Stratégie 1xBet · R9A',
+      ruleLabel: 'Touches',
+      selection: 'Victoire Real',
+      odds: 1.7,
+    },
+  ],
+}
+
+test('ticket 1xBet : terminologie V1/V2, Oui/Non et marché spécial', () => {
+  const ticket = formatTicketFor1xBet(COMBO)
+  assert.match(ticket, /V1/)
+  assert.match(ticket, /Plus de 2,5 buts/)
+  assert.match(ticket, /Touches : V1/)
+  assert.match(ticket, /18\+/)
+  assert.ok(ticket.includes(BET_WARNING))
+})
+
+test('ticket Betclic : terminologie Équipe 1, +2,5 et mention 1xBet', () => {
+  const ticket = formatTicketForBetclic(COMBO)
+  assert.match(ticket, /Résultat du match : Équipe 1/)
+  assert.match(ticket, /Nombre total de buts : \+2,5/)
+  assert.match(ticket, /exclusif.*1xBet|1xBet/)
+  assert.ok(ticket.includes(BET_WARNING))
+})
+
+test('LegalDisclaimer contient les deux variantes 18+', async () => {
+  const component = await readFile(
+    new URL('../src/components/LegalDisclaimer.jsx', import.meta.url),
+    'utf8',
+  )
+  assert.match(component, /18\+/)
+  assert.match(component, /Jeu responsable/)
+  assert.match(component, /1xBet/)
+  assert.match(component, /Betclic/)
+  assert.match(component, /variant === 'full'/)
+})
