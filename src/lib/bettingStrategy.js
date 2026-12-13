@@ -91,17 +91,27 @@ function probabilityForTip(tip, markets) {
   return 0
 }
 
-/** Probabilité que la 1re MT ait moins (ou plus) de buts que la 2e. */
-function halvesDirectionProbability(firstMarkets, secondMarkets, firstLower) {
-  let probability = 0
+/** Les 3 issues « Score dans chaque mi-temps » : 1<2, 1=2, 1>2. */
+function halvesOutcomeProbabilities(firstMarkets, secondMarkets) {
+  let less = 0
+  let equal = 0
+  let greater = 0
   for (const [firstTotal, firstP] of Object.entries(firstMarkets.totals)) {
     for (const [secondTotal, secondP] of Object.entries(secondMarkets.totals)) {
       const a = Number(firstTotal)
       const b = Number(secondTotal)
-      if (firstLower ? a < b : a > b) probability += firstP * secondP
+      const p = firstP * secondP
+      if (a < b) less += p
+      else if (a > b) greater += p
+      else equal += p
     }
   }
-  return clamp(probability, 0, 1)
+  const total = less + equal + greater || 1
+  return {
+    less: less / total,
+    equal: equal / total,
+    greater: greater / total,
+  }
 }
 
 /** Construit toutes les cotes et les 12 signaux pour un match. */
@@ -228,7 +238,24 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
     : 0
 
   const firstLower = ht2TwoTwo >= 19
-  const directionProbability = halvesDirectionProbability(ht1Markets, ht2Markets, firstLower)
+  const halvesOutcomes = halvesOutcomeProbabilities(ht1Markets, ht2Markets)
+  const halfChoices = [
+    { key: 'less', label: '1 < 2', probability: halvesOutcomes.less },
+    { key: 'equal', label: '1 = 2', probability: halvesOutcomes.equal },
+    { key: 'greater', label: '1 > 2', probability: halvesOutcomes.greater },
+  ].map((choice) => ({
+    ...choice,
+    successRate: percentage(choice.probability),
+    odds: calibrateOdd(choice.probability, margin),
+  }))
+  const bestHalfChoice = [...halfChoices].sort(
+    (a, b) => b.probability - a.probability || a.key.localeCompare(b.key),
+  )[0]
+  const halfDirectionHint = firstLower
+    ? '2-2 2e MT ≥ 19 → 1 < 2 favorisé'
+    : '2-2 2e MT < 19 → 1 > 2 favorisé'
+  const lowScoringHint =
+    trMarkets.goals.over25 < 0.42 ? ' · match fermé → 1 = 2 favorisé' : ''
   const offenseFavoriteWinProbability = offenseFavoriteHome
     ? trMarkets.result.home
     : trMarkets.result.away
@@ -349,11 +376,13 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
     {
       id: 12,
       label: 'Score dans chaque mi-temps',
-      rule: 'Double chance 12 ≥ 1,5 puis 2-2 en 2e MT ≥ 19 → 1re < 2e, sinon 1re > 2e',
+      rule: `Double chance 12 ≥ 1,5 et 2-2 2e MT ≥ 19 → 1 < 2 ; 2-2 2e MT < 19 → 1 > 2 ; équilibre faible en buts → 1 = 2 (${halfDirectionHint}${lowScoringHint})`,
       triggered: dc12Odd >= 1.5 || ht2TwoTwo >= 19,
-      tip: firstLower ? '1re MT < 2e MT' : '1re MT > 2e MT',
-      odds: odd('ht2:2-2', ht2TwoTwo),
-      successRate: percentage(directionProbability),
+      tip: `Score dans chaque mi-temps : ${bestHalfChoice.label}`,
+      odds: bestHalfChoice.odds,
+      successRate: bestHalfChoice.successRate,
+      bestOutcome: bestHalfChoice.label,
+      options: halfChoices,
     },
     {
       id: 13,

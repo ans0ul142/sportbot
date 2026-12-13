@@ -58,6 +58,26 @@ test('ticket Betclic : terminologie Équipe 1, +2,5 et mention 1xBet', () => {
   assert.ok(ticket.includes(BET_WARNING))
 })
 
+test('ticket 1xBet : Score dans chaque mi-temps 1 < 2 / 1 = 2 / 1 > 2', () => {
+  for (const choice of ['1 < 2', '1 = 2', '1 > 2']) {
+    const ticket = formatTicketFor1xBet({
+      ...COMBO,
+      picks: [
+        {
+          matchId: 'm12',
+          home: 'Arsenal',
+          away: 'Chelsea',
+          market: 'Stratégie 1xBet · R12',
+          ruleLabel: 'Score dans chaque mi-temps',
+          selection: `Score dans chaque mi-temps : ${choice}`,
+          odds: 1.62,
+        },
+      ],
+    })
+    assert.ok(ticket.includes(`Score dans chaque mi-temps : ${choice}`))
+  }
+})
+
 test('LegalDisclaimer contient les deux variantes 18+', async () => {
   const component = await readFile(
     new URL('../src/components/LegalDisclaimer.jsx', import.meta.url),

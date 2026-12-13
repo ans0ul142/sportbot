@@ -74,6 +74,8 @@ export function collectStrategySignals(analyses) {
         successRate: signal.successRate,
         level: signal.level,
         condition: signal.rule,
+        options: signal.options || null,
+        bestOutcome: signal.bestOutcome || null,
       })
     }
   }

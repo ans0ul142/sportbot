@@ -81,6 +81,9 @@ export function formatTicketFor1xBet(combo) {
       term = `Tirs cadrés : ${side === 'home' ? 'V1' : side === 'away' ? 'V2' : selection}`
     } else if (/dégagement|degage/.test(market)) {
       term = `Dégagements de but : ${side === 'home' ? 'V1' : side === 'away' ? 'V2' : selection}`
+    } else if (/score dans chaque|mi-temps.*[<>=]/.test(market)) {
+      const triple = selection.match(/1\s*[<>=]\s*2/)
+      term = `Score dans chaque mi-temps : ${triple?.[0] || selection.replace(/.*:\s*/, '')}`
     }
     lines.push(`• ${home} – ${away} | ${term} | cote ${pick.odds ?? '—'}`)
   }

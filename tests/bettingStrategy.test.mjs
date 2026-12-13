@@ -84,7 +84,7 @@ test('les règles 1 à 12 utilisent le bon couple condition → pari', () => {
   assert.equal(byId[10].triggered, true)
   assert.equal(byId[11].code, '9C')
   assert.equal(byId[11].triggered, true)
-  assert.equal(byId[12].tip, '1re MT < 2e MT') // 2-2 MT2 = 20
+  assert.match(byId[12].tip, /^Score dans chaque mi-temps : 1 [<=>] 2$/)
   assert.equal(byId[13].triggered, true)
   assert.equal(byId[14].tip, '+2,5 buts') // 0-0 TR = 20
   for (const signal of strategy.signals) {
@@ -136,6 +136,27 @@ test('9A / 9B / 9C : trois marchés indépendants avec cote et taux propres', ()
     assert.ok(signal.successRate >= 0 && signal.successRate <= 100)
     assert.ok(signal.comboEligible)
   }
+})
+
+test('Règle 12 : évalue les 3 issues et retient la plus probable', () => {
+  const rule = buildBettingStrategy(PREDICTION).signals.find((signal) => signal.id === 12)
+  assert.equal(rule.options.length, 3)
+  assert.deepEqual(
+    rule.options.map((option) => option.label),
+    ['1 < 2', '1 = 2', '1 > 2'],
+  )
+  for (const option of rule.options) {
+    assert.ok(option.probability > 0 && option.probability <= 1)
+    assert.ok(option.odds > 1)
+    assert.ok(option.successRate >= 0 && option.successRate <= 100)
+  }
+  const sum = rule.options.reduce((acc, option) => acc + option.probability, 0)
+  assert.ok(Math.abs(sum - 1) < 0.001)
+  const best = [...rule.options].sort((a, b) => b.probability - a.probability)[0]
+  assert.equal(rule.bestOutcome, best.label)
+  assert.equal(rule.successRate, best.successRate)
+  assert.equal(rule.odds, best.odds)
+  assert.match(rule.tip, new RegExp(`: ${best.label}$`))
 })
 
 test('analyzeMatchForStrategy classe les signaux par taux et niveau', () => {

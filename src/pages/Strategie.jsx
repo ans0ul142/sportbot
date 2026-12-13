@@ -289,6 +289,22 @@ export default function Strategie({ embedded = false }) {
                           </>
                         )
                       })()}
+                      {Array.isArray(signal.options) && (
+                        <div className="grid w-full grid-cols-3 gap-1">
+                          {signal.options.map((option) => (
+                            <span
+                              key={option.label}
+                              className={`rounded border px-1 py-0.5 font-mono text-[0.48rem] ${
+                                option.label === signal.bestOutcome
+                                  ? 'border-accent-green/40 bg-accent-green/10 text-accent-green'
+                                  : 'border-white/8 text-gray-500'
+                              }`}
+                            >
+                              {option.label} · {frNumber(option.odds)} · {option.successRate}%
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>

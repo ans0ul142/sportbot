@@ -181,6 +181,25 @@ export default function BettingStrategyPanel({ prediction }) {
               <div className="mt-0.5 text-[0.64rem] text-gray-400">
                 {signal.tip || 'Aucun tip'}
               </div>
+              {Array.isArray(signal.options) && signal.options.length > 0 && (
+                <div className="mt-1 grid grid-cols-3 gap-1">
+                  {signal.options.map((option) => (
+                    <div
+                      key={option.label}
+                      className={`rounded-md border px-1 py-0.5 text-center ${
+                        option.label === signal.bestOutcome
+                          ? 'border-accent-green/40 bg-accent-green/10 text-accent-green'
+                          : 'border-white/8 text-gray-500'
+                      }`}
+                    >
+                      <div className="font-mono text-[0.5rem]">{option.label}</div>
+                      <div className="font-mono text-[0.48rem]">
+                        {frNumber(option.odds)} · {option.successRate}%
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
               {signal.id === 14 && !signal.comboEligible && (
                 <div className="mt-0.5 font-mono text-[0.5rem] uppercase tracking-wide text-gray-600">
                   Indicatif — Tableau 0-0 exclu des combinés
