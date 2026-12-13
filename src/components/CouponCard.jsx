@@ -127,12 +127,17 @@ export default function CouponCard({
                         selection: pick.selection,
                       })
                     return (
-                      <div
-                        className="mt-1 font-mono text-[0.46rem] leading-relaxed text-gray-600"
-                        title={comparison.explanation}
-                      >
-                        {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
-                      </div>
+                      <>
+                        <div
+                          className="mt-1 font-mono text-[0.46rem] leading-relaxed text-gray-600"
+                          title={comparison.explanation}
+                        >
+                          {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
+                        </div>
+                        <div className="mt-0.5 truncate text-[0.44rem] text-gray-600" title={comparison.explanation}>
+                          {comparison.explanation}
+                        </div>
+                      </>
                     )
                   })()}
                 </div>

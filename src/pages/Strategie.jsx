@@ -279,9 +279,14 @@ export default function Strategie({ embedded = false }) {
                           selection: signal.tip,
                         })
                         return (
-                          <span className="w-full text-[0.5rem] text-gray-600">
-                            {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
-                          </span>
+                          <>
+                            <span className="w-full text-[0.5rem] text-gray-600">
+                              {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
+                            </span>
+                            <span className="w-full truncate text-[0.46rem] text-gray-600">
+                              {comparison.explanation}
+                            </span>
+                          </>
                         )
                       })()}
                     </div>
@@ -381,9 +386,12 @@ function StrategyComboCard({ combo }) {
                   selection: pick.selection,
                 })
               return (
-                <div className="font-mono text-[0.48rem] text-gray-600">
-                  {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
-                </div>
+                <>
+                  <div className="font-mono text-[0.48rem] text-gray-600">
+                    {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
+                  </div>
+                  <div className="truncate text-[0.46rem] text-gray-600">{comparison.explanation}</div>
+                </>
               )
             })()}
           </div>

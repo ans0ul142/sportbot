@@ -1601,7 +1601,12 @@ function TopPicks({ result, onAdd }) {
                       market: pick.market,
                       selection: pick.selection,
                     })
-                    return `${comparison.source} · ${comparison.observedTime} · ${formatOddsComparison(comparison)}`
+                    return (
+                      <>
+                        <div>{comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}</div>
+                        <div className="truncate text-gray-600">{comparison.explanation}</div>
+                      </>
+                    )
                   })()}
                 </div>
               </div>

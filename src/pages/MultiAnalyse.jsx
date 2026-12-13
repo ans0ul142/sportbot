@@ -225,9 +225,14 @@ export default function MultiAnalyse() {
                             selection: pick.selection,
                           })
                         return (
-                          <span className="block text-[0.48rem] text-gray-600">
-                            {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
-                          </span>
+                          <>
+                            <span className="block text-[0.48rem] text-gray-600">
+                              {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
+                            </span>
+                            <span className="block truncate text-[0.46rem] text-gray-600">
+                              {comparison.explanation}
+                            </span>
+                          </>
                         )
                       })()}
                     </span>
