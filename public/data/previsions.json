@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T15:52:14.176Z",
+  "generatedAt": "2026-12-13T15:54:09.392Z",
   "season": "2026-27",
   "source": "openfootball+espn+thesportsdb",
   "leagues": {
@@ -3927,82 +3927,6 @@
           }
         },
         {
-          "fixtureId": "espn-football-401878746",
-          "sport": "football",
-          "home": "Arsenal",
-          "away": "AFC Bournemouth",
-          "leagueId": "espn-football-soccer-eng-1",
-          "leagueName": "Premier League",
-          "kickoffISO": "2026-12-13T14:00:00.000Z",
-          "probs": {
-            "home": 0.510798904404965,
-            "draw": 0.26655702642555357,
-            "away": 0.22264406916948104,
-            "over25": 0.5154941630826959,
-            "btts": 0.542223151938175
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.6885648976873469,
-            "awayGoals": 1.0488461735842964,
-            "totalGoals": 2.7374110712716435,
-            "homeShots": 13.050300471069983,
-            "awayShots": 12.139251903946183,
-            "homeShotsOnTarget": 4.4371021601637946,
-            "awayShotsOnTarget": 4.127345647341703,
-            "homeCorners": 5.19971509191004,
-            "awayCorners": 4.868644955601477,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 29,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 5,
-              "last5": [
-                "V",
-                "V",
-                "V",
-                "V",
-                "D"
-              ],
-              "goalsFor": 1.6,
-              "goalsAgainst": 0.8
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "D",
-                "N",
-                "N",
-                "N",
-                "D"
-              ],
-              "goalsFor": 1.2,
-              "goalsAgainst": 1.6
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.46,
-              "goalsAgainst": 1.1,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.28,
-              "goalsAgainst": 1.46,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
           "fixtureId": "espn-football-401878745",
           "sport": "football",
           "home": "Brighton & Hove Albion",
@@ -4853,76 +4777,6 @@
           }
         },
         {
-          "fixtureId": "espn-football-401874766",
-          "sport": "football",
-          "home": "Internazionale",
-          "away": "Torino",
-          "leagueId": "espn-football-soccer-ita-1",
-          "leagueName": "Serie A",
-          "kickoffISO": "2026-12-13T14:00:00.000Z",
-          "probs": {
-            "home": 0.291734048977598,
-            "draw": 0.30648782149498505,
-            "away": 0.4017781295274171,
-            "over25": 0.4173492739233506,
-            "btts": 0.4882978687806066
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.0626553934800773,
-            "awayGoals": 1.2880059570837108,
-            "totalGoals": 2.3506613505637883,
-            "homeShots": 10,
-            "awayShots": 11.662113641828116,
-            "homeShotsOnTarget": 3.4000000000000004,
-            "awayShotsOnTarget": 3.9651186382215595,
-            "homeCorners": 3.920506392083855,
-            "awayCorners": 4.694362260950579,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 29,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 0.83,
-              "goalsAgainst": 1.52
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "D",
-                "D",
-                "V",
-                "D",
-                "N"
-              ],
-              "goalsFor": 1,
-              "goalsAgainst": 1.6
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 0.83,
-              "goalsAgainst": 1.52,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.19,
-              "goalsAgainst": 1.46,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
           "fixtureId": "espn-football-401874761",
           "sport": "football",
           "home": "Parma",
@@ -5195,70 +5049,6 @@
             "away": {
               "goalsFor": 1.46,
               "goalsAgainst": 1.83,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "espn-football-401880096",
-          "sport": "football",
-          "home": "Lincoln City",
-          "away": "Norwich City",
-          "leagueId": "espn-football-soccer-eng-2",
-          "leagueName": "Championship",
-          "kickoffISO": "2026-12-13T14:00:00.000Z",
-          "probs": {
-            "home": 0.18341363906845265,
-            "draw": 0.22213158720212042,
-            "away": 0.5944547737294272,
-            "over25": 0.6395768958453242,
-            "btts": 0.611689978789816
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.1415543743857646,
-            "awayGoals": 2.1535171369174684,
-            "totalGoals": 3.2950715113032327,
-            "homeShots": 11.499483499522938,
-            "awayShots": 14.865204595986162,
-            "homeShotsOnTarget": 3.9098243898377993,
-            "awayShotsOnTarget": 5.054169562635296,
-            "homeCorners": 4.634811914358713,
-            "awayCorners": 5.853140973807077,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 37,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.16,
-              "goalsAgainst": 1.83
-            },
-            "away": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.85,
-              "goalsAgainst": 1.14
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.16,
-              "goalsAgainst": 1.83,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.85,
-              "goalsAgainst": 1.14,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -6484,7 +6274,7 @@
         }
       ],
       "source": "espn+thesportsdb",
-      "error": "ESPN soccer/alg.1 2026-12-13 : HTTP 400 · ESPN soccer/mar.1 2026-12-13 : HTTP 400 · ESPN soccer/civ.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-13 : HTTP 400 · ESPN soccer/egy.1 2026-12-13 : HTTP 400 · ESPN soccer/tun.1 2026-12-13 : HTTP 400 · ESPN soccer/kor.1 2026-12-13 : HTTP 400 · ESPN soccer/civ.1 2026-12-14 : HTTP 400 · ESPN soccer/kor.1 2026-12-14 : HTTP 400 · ESPN soccer/cmr.1 2026-12-14 : HTTP 400 · ESPN soccer/mar.1 2026-12-14 : HTTP 400 · ESPN soccer/alg.1 2026-12-14 : HTTP 400 · ESPN soccer/egy.1 2026-12-14 : HTTP 400 · ESPN soccer/tun.1 2026-12-14 : HTTP 400"
+      "error": "ESPN soccer/civ.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-13 : HTTP 400 · ESPN soccer/egy.1 2026-12-13 : HTTP 400 · ESPN soccer/alg.1 2026-12-13 : HTTP 400 · ESPN soccer/mar.1 2026-12-13 : HTTP 400 · ESPN soccer/tun.1 2026-12-13 : HTTP 400 · ESPN soccer/kor.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-14 : HTTP 400 · ESPN soccer/kor.1 2026-12-14 : HTTP 400 · ESPN soccer/egy.1 2026-12-14 : HTTP 400 · ESPN soccer/mar.1 2026-12-14 : HTTP 400 · ESPN soccer/tun.1 2026-12-14 : HTTP 400 · ESPN soccer/civ.1 2026-12-14 : HTTP 400 · ESPN soccer/alg.1 2026-12-14 : HTTP 400"
     }
   },
   "bySport": {
@@ -10414,82 +10204,6 @@
               }
             },
             {
-              "fixtureId": "espn-football-401878746",
-              "sport": "football",
-              "home": "Arsenal",
-              "away": "AFC Bournemouth",
-              "leagueId": "espn-football-soccer-eng-1",
-              "leagueName": "Premier League",
-              "kickoffISO": "2026-12-13T14:00:00.000Z",
-              "probs": {
-                "home": 0.510798904404965,
-                "draw": 0.26655702642555357,
-                "away": 0.22264406916948104,
-                "over25": 0.5154941630826959,
-                "btts": 0.542223151938175
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.6885648976873469,
-                "awayGoals": 1.0488461735842964,
-                "totalGoals": 2.7374110712716435,
-                "homeShots": 13.050300471069983,
-                "awayShots": 12.139251903946183,
-                "homeShotsOnTarget": 4.4371021601637946,
-                "awayShotsOnTarget": 4.127345647341703,
-                "homeCorners": 5.19971509191004,
-                "awayCorners": 4.868644955601477,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 29,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 5,
-                  "last5": [
-                    "V",
-                    "V",
-                    "V",
-                    "V",
-                    "D"
-                  ],
-                  "goalsFor": 1.6,
-                  "goalsAgainst": 0.8
-                },
-                "away": {
-                  "played": 5,
-                  "last5": [
-                    "D",
-                    "N",
-                    "N",
-                    "N",
-                    "D"
-                  ],
-                  "goalsFor": 1.2,
-                  "goalsAgainst": 1.6
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.46,
-                  "goalsAgainst": 1.1,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.28,
-                  "goalsAgainst": 1.46,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
               "fixtureId": "espn-football-401878745",
               "sport": "football",
               "home": "Brighton & Hove Albion",
@@ -11340,76 +11054,6 @@
               }
             },
             {
-              "fixtureId": "espn-football-401874766",
-              "sport": "football",
-              "home": "Internazionale",
-              "away": "Torino",
-              "leagueId": "espn-football-soccer-ita-1",
-              "leagueName": "Serie A",
-              "kickoffISO": "2026-12-13T14:00:00.000Z",
-              "probs": {
-                "home": 0.291734048977598,
-                "draw": 0.30648782149498505,
-                "away": 0.4017781295274171,
-                "over25": 0.4173492739233506,
-                "btts": 0.4882978687806066
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.0626553934800773,
-                "awayGoals": 1.2880059570837108,
-                "totalGoals": 2.3506613505637883,
-                "homeShots": 10,
-                "awayShots": 11.662113641828116,
-                "homeShotsOnTarget": 3.4000000000000004,
-                "awayShotsOnTarget": 3.9651186382215595,
-                "homeCorners": 3.920506392083855,
-                "awayCorners": 4.694362260950579,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 29,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 0.83,
-                  "goalsAgainst": 1.52
-                },
-                "away": {
-                  "played": 5,
-                  "last5": [
-                    "D",
-                    "D",
-                    "V",
-                    "D",
-                    "N"
-                  ],
-                  "goalsFor": 1,
-                  "goalsAgainst": 1.6
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 0.83,
-                  "goalsAgainst": 1.52,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.19,
-                  "goalsAgainst": 1.46,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
               "fixtureId": "espn-football-401874761",
               "sport": "football",
               "home": "Parma",
@@ -11682,70 +11326,6 @@
                 "away": {
                   "goalsFor": 1.46,
                   "goalsAgainst": 1.83,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
-              "fixtureId": "espn-football-401880096",
-              "sport": "football",
-              "home": "Lincoln City",
-              "away": "Norwich City",
-              "leagueId": "espn-football-soccer-eng-2",
-              "leagueName": "Championship",
-              "kickoffISO": "2026-12-13T14:00:00.000Z",
-              "probs": {
-                "home": 0.18341363906845265,
-                "draw": 0.22213158720212042,
-                "away": 0.5944547737294272,
-                "over25": 0.6395768958453242,
-                "btts": 0.611689978789816
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.1415543743857646,
-                "awayGoals": 2.1535171369174684,
-                "totalGoals": 3.2950715113032327,
-                "homeShots": 11.499483499522938,
-                "awayShots": 14.865204595986162,
-                "homeShotsOnTarget": 3.9098243898377993,
-                "awayShotsOnTarget": 5.054169562635296,
-                "homeCorners": 4.634811914358713,
-                "awayCorners": 5.853140973807077,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 37,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.16,
-                  "goalsAgainst": 1.83
-                },
-                "away": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.85,
-                  "goalsAgainst": 1.14
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.16,
-                  "goalsAgainst": 1.83,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.85,
-                  "goalsAgainst": 1.14,
                   "foulsCommitted": "",
                   "foulsWon": "",
                   "shots": "",
@@ -12971,11 +12551,11 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/alg.1 2026-12-13 : HTTP 400 · ESPN soccer/mar.1 2026-12-13 : HTTP 400 · ESPN soccer/civ.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-13 : HTTP 400 · ESPN soccer/egy.1 2026-12-13 : HTTP 400 · ESPN soccer/tun.1 2026-12-13 : HTTP 400 · ESPN soccer/kor.1 2026-12-13 : HTTP 400 · ESPN soccer/civ.1 2026-12-14 : HTTP 400 · ESPN soccer/kor.1 2026-12-14 : HTTP 400 · ESPN soccer/cmr.1 2026-12-14 : HTTP 400 · ESPN soccer/mar.1 2026-12-14 : HTTP 400 · ESPN soccer/alg.1 2026-12-14 : HTTP 400 · ESPN soccer/egy.1 2026-12-14 : HTTP 400 · ESPN soccer/tun.1 2026-12-14 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-13 : HTTP 400 · ESPN soccer/egy.1 2026-12-13 : HTTP 400 · ESPN soccer/alg.1 2026-12-13 : HTTP 400 · ESPN soccer/mar.1 2026-12-13 : HTTP 400 · ESPN soccer/tun.1 2026-12-13 : HTTP 400 · ESPN soccer/kor.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-14 : HTTP 400 · ESPN soccer/kor.1 2026-12-14 : HTTP 400 · ESPN soccer/egy.1 2026-12-14 : HTTP 400 · ESPN soccer/mar.1 2026-12-14 : HTTP 400 · ESPN soccer/tun.1 2026-12-14 : HTTP 400 · ESPN soccer/civ.1 2026-12-14 : HTTP 400 · ESPN soccer/alg.1 2026-12-14 : HTTP 400"
         }
       },
       "totals": {
-        "fixtures": 90,
+        "fixtures": 87,
         "leagues": 6
       }
     },
@@ -14227,7 +13807,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/alg.1 2026-12-13 : HTTP 400 · ESPN soccer/mar.1 2026-12-13 : HTTP 400 · ESPN soccer/civ.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-13 : HTTP 400 · ESPN soccer/egy.1 2026-12-13 : HTTP 400 · ESPN soccer/tun.1 2026-12-13 : HTTP 400 · ESPN soccer/kor.1 2026-12-13 : HTTP 400 · ESPN soccer/civ.1 2026-12-14 : HTTP 400 · ESPN soccer/kor.1 2026-12-14 : HTTP 400 · ESPN soccer/cmr.1 2026-12-14 : HTTP 400 · ESPN soccer/mar.1 2026-12-14 : HTTP 400 · ESPN soccer/alg.1 2026-12-14 : HTTP 400 · ESPN soccer/egy.1 2026-12-14 : HTTP 400 · ESPN soccer/tun.1 2026-12-14 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-13 : HTTP 400 · ESPN soccer/egy.1 2026-12-13 : HTTP 400 · ESPN soccer/alg.1 2026-12-13 : HTTP 400 · ESPN soccer/mar.1 2026-12-13 : HTTP 400 · ESPN soccer/tun.1 2026-12-13 : HTTP 400 · ESPN soccer/kor.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-14 : HTTP 400 · ESPN soccer/kor.1 2026-12-14 : HTTP 400 · ESPN soccer/egy.1 2026-12-14 : HTTP 400 · ESPN soccer/mar.1 2026-12-14 : HTTP 400 · ESPN soccer/tun.1 2026-12-14 : HTTP 400 · ESPN soccer/civ.1 2026-12-14 : HTTP 400 · ESPN soccer/alg.1 2026-12-14 : HTTP 400"
         }
       },
       "totals": {
@@ -14367,7 +13947,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/alg.1 2026-12-13 : HTTP 400 · ESPN soccer/mar.1 2026-12-13 : HTTP 400 · ESPN soccer/civ.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-13 : HTTP 400 · ESPN soccer/egy.1 2026-12-13 : HTTP 400 · ESPN soccer/tun.1 2026-12-13 : HTTP 400 · ESPN soccer/kor.1 2026-12-13 : HTTP 400 · ESPN soccer/civ.1 2026-12-14 : HTTP 400 · ESPN soccer/kor.1 2026-12-14 : HTTP 400 · ESPN soccer/cmr.1 2026-12-14 : HTTP 400 · ESPN soccer/mar.1 2026-12-14 : HTTP 400 · ESPN soccer/alg.1 2026-12-14 : HTTP 400 · ESPN soccer/egy.1 2026-12-14 : HTTP 400 · ESPN soccer/tun.1 2026-12-14 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-13 : HTTP 400 · ESPN soccer/egy.1 2026-12-13 : HTTP 400 · ESPN soccer/alg.1 2026-12-13 : HTTP 400 · ESPN soccer/mar.1 2026-12-13 : HTTP 400 · ESPN soccer/tun.1 2026-12-13 : HTTP 400 · ESPN soccer/kor.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-14 : HTTP 400 · ESPN soccer/kor.1 2026-12-14 : HTTP 400 · ESPN soccer/egy.1 2026-12-14 : HTTP 400 · ESPN soccer/mar.1 2026-12-14 : HTTP 400 · ESPN soccer/tun.1 2026-12-14 : HTTP 400 · ESPN soccer/civ.1 2026-12-14 : HTTP 400 · ESPN soccer/alg.1 2026-12-14 : HTTP 400"
         }
       },
       "totals": {
@@ -14762,7 +14342,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "ESPN soccer/alg.1 2026-12-13 : HTTP 400 · ESPN soccer/mar.1 2026-12-13 : HTTP 400 · ESPN soccer/civ.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-13 : HTTP 400 · ESPN soccer/egy.1 2026-12-13 : HTTP 400 · ESPN soccer/tun.1 2026-12-13 : HTTP 400 · ESPN soccer/kor.1 2026-12-13 : HTTP 400 · ESPN soccer/civ.1 2026-12-14 : HTTP 400 · ESPN soccer/kor.1 2026-12-14 : HTTP 400 · ESPN soccer/cmr.1 2026-12-14 : HTTP 400 · ESPN soccer/mar.1 2026-12-14 : HTTP 400 · ESPN soccer/alg.1 2026-12-14 : HTTP 400 · ESPN soccer/egy.1 2026-12-14 : HTTP 400 · ESPN soccer/tun.1 2026-12-14 : HTTP 400"
+          "error": "ESPN soccer/civ.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-13 : HTTP 400 · ESPN soccer/egy.1 2026-12-13 : HTTP 400 · ESPN soccer/alg.1 2026-12-13 : HTTP 400 · ESPN soccer/mar.1 2026-12-13 : HTTP 400 · ESPN soccer/tun.1 2026-12-13 : HTTP 400 · ESPN soccer/kor.1 2026-12-13 : HTTP 400 · ESPN soccer/cmr.1 2026-12-14 : HTTP 400 · ESPN soccer/kor.1 2026-12-14 : HTTP 400 · ESPN soccer/egy.1 2026-12-14 : HTTP 400 · ESPN soccer/mar.1 2026-12-14 : HTTP 400 · ESPN soccer/tun.1 2026-12-14 : HTTP 400 · ESPN soccer/civ.1 2026-12-14 : HTTP 400 · ESPN soccer/alg.1 2026-12-14 : HTTP 400"
         }
       },
       "totals": {
@@ -14772,10 +14352,10 @@
     }
   },
   "totals": {
-    "fixtures": 146,
+    "fixtures": 143,
     "leagues": 9,
     "bySport": {
-      "football": 90,
+      "football": 87,
       "basketball": 40,
       "volleyball": 4,
       "tennis": 0,
@@ -18044,7 +17624,7 @@
       "tagline": "13 règles actives · réussite ≥ 60 % · cote > 1,35",
       "confidence": 69,
       "averageSuccessRate": 69,
-      "totalOdds": 4.97,
+      "totalOdds": 5,
       "status": "pending",
       "stake": 3000,
       "generated": true,
@@ -18052,25 +17632,6 @@
       "strategy": true,
       "qualified": 5,
       "picks": [
-        {
-          "matchId": "espn-football-401878746",
-          "home": "Arsenal",
-          "away": "AFC Bournemouth",
-          "kickoffISO": "2026-12-13T14:00:00.000Z",
-          "kickoff": "14:00",
-          "leagueId": "espn-football-soccer-eng-1",
-          "leagueName": "Premier League",
-          "market": "Stratégie 1xBet · R2",
-          "selection": "+0,5 but 1re mi-temps",
-          "tip": "+0,5 but 1re mi-temps",
-          "odds": 1.36,
-          "confidence": 70,
-          "successRate": 70,
-          "level": "safe",
-          "rule": 2,
-          "ruleLabel": "+0,5 but en 1re mi-temps",
-          "status": "pending"
-        },
         {
           "matchId": "espn-football-401875028",
           "home": "Napoli",
@@ -18107,6 +17668,25 @@
           "level": "safe",
           "rule": 9,
           "ruleLabel": "Touches — Victoire du favori offensif",
+          "status": "pending"
+        },
+        {
+          "matchId": "of-2026-12-20-ACF_Fiorentina-Bologna_FC_1909",
+          "home": "ACF Fiorentina",
+          "away": "Bologna FC 1909",
+          "kickoffISO": "2026-12-20T00:00:00",
+          "kickoff": "00:00",
+          "leagueId": "seriea",
+          "leagueName": "Serie A",
+          "market": "Stratégie 1xBet · R2",
+          "selection": "+0,5 but 1re mi-temps",
+          "tip": "+0,5 but 1re mi-temps",
+          "odds": 1.37,
+          "confidence": 69,
+          "successRate": 69,
+          "level": "safe",
+          "rule": 2,
+          "ruleLabel": "+0,5 but en 1re mi-temps",
           "status": "pending"
         },
         {
@@ -18150,7 +17730,7 @@
       ]
     }
   ],
-  "combosGeneratedAt": "2026-12-13T15:52:14.176Z",
+  "combosGeneratedAt": "2026-12-13T15:54:09.392Z",
   "teamStats": {
     "leeds united": {
       "team": "Leeds United FC",
@@ -18397,7 +17977,7 @@
       "firstHalfGoals": 0.53,
       "secondHalfGoals": 0.67,
       "form": 50,
-      "source": "openfootball"
+      "source": "previsions"
     },
     "coventry city": {
       "team": "Coventry City",
@@ -18419,7 +17999,7 @@
       "source": "estimate"
     },
     "arsenal": {
-      "team": "Arsenal",
+      "team": "Arsenal FC",
       "played": 5,
       "goalsFor": 1.6,
       "goalsAgainst": 0.8,
@@ -18435,7 +18015,7 @@
       "firstHalfGoals": 0.7,
       "secondHalfGoals": 0.9,
       "form": 50,
-      "source": "estimate"
+      "source": "previsions"
     },
     "manchester united": {
       "team": "Manchester United",
@@ -19217,7 +18797,7 @@
       "source": "previsions"
     },
     "torino": {
-      "team": "Torino",
+      "team": "Torino FC",
       "played": 5,
       "goalsFor": 1,
       "goalsAgainst": 1.6,
@@ -19233,7 +18813,7 @@
       "firstHalfGoals": 0.44,
       "secondHalfGoals": 0.56,
       "form": 50,
-      "source": "estimate"
+      "source": "previsions"
     },
     "cagliari": {
       "team": "Cagliari Calcio",
@@ -20204,25 +19784,6 @@
       "form": 50,
       "source": "estimate"
     },
-    "internazionale": {
-      "team": "Internazionale",
-      "played": 8,
-      "goalsFor": 0.83,
-      "goalsAgainst": 1.52,
-      "xg": 0.81,
-      "xga": 1.49,
-      "shots": 5.86,
-      "shotsOnTarget": 2.23,
-      "corners": 2.77,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.37,
-      "secondHalfGoals": 0.46,
-      "form": 50,
-      "source": "estimate"
-    },
     "parma": {
       "team": "Parma",
       "played": 8,
@@ -20296,44 +19857,6 @@
       "btts": 0.52,
       "firstHalfGoals": 1.05,
       "secondHalfGoals": 1.33,
-      "form": 50,
-      "source": "estimate"
-    },
-    "lincoln city": {
-      "team": "Lincoln City",
-      "played": 8,
-      "goalsFor": 1.16,
-      "goalsAgainst": 1.83,
-      "xg": 1.14,
-      "xga": 1.79,
-      "shots": 8.18,
-      "shotsOnTarget": 3.11,
-      "corners": 3.87,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.51,
-      "secondHalfGoals": 0.65,
-      "form": 50,
-      "source": "estimate"
-    },
-    "norwich city": {
-      "team": "Norwich City",
-      "played": 8,
-      "goalsFor": 1.85,
-      "goalsAgainst": 1.14,
-      "xg": 1.81,
-      "xga": 1.12,
-      "shots": 13.05,
-      "shotsOnTarget": 4.96,
-      "corners": 6.16,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.81,
-      "secondHalfGoals": 1.04,
       "form": 50,
       "source": "estimate"
     },
@@ -21060,5 +20583,5 @@
       "source": "estimate"
     }
   },
-  "durationMs": 1112
+  "durationMs": 1011
 }
