@@ -78,13 +78,25 @@ test('ticket 1xBet : Score dans chaque mi-temps 1 < 2 / 1 = 2 / 1 > 2', () => {
   }
 })
 
-test('le pied de page ne garde que le lien mentions légales, sans encart', async () => {
+test('LegalDisclaimer full uniquement dans le pied de page et Legal.jsx', async () => {
+  const component = await readFile(
+    new URL('../src/components/LegalDisclaimer.jsx', import.meta.url),
+    'utf8',
+  )
+  assert.match(component, /18\+/)
+  assert.match(component, /limitation de responsabilité/)
+  assert.match(component, /variant !== 'full'/)
+  assert.doesNotMatch(component, /AlertTriangle/)
+
   const layout = await readFile(
     new URL('../src/components/AppLayout.jsx', import.meta.url),
     'utf8',
   )
   assert.match(layout, /\/mentions-legales/)
-  assert.doesNotMatch(layout, /LegalDisclaimer/)
+  assert.match(layout, /LegalDisclaimer variant="full"/)
+
+  const legal = await readFile(new URL('../src/pages/Legal.jsx', import.meta.url), 'utf8')
+  assert.match(legal, /LegalDisclaimer variant="full"/)
 
   for (const page of [
     'Dashboard.jsx',
@@ -94,9 +106,8 @@ test('le pied de page ne garde que le lien mentions légales, sans encart', asyn
     'Matches.jsx',
     'Live.jsx',
     'History.jsx',
-    'Legal.jsx',
   ]) {
     const source = await readFile(new URL(`../src/pages/${page}`, import.meta.url), 'utf8')
-    assert.doesNotMatch(source, /LegalDisclaimer/, `${page} ne doit plus afficher l’encart`)
+    assert.doesNotMatch(source, /LegalDisclaimer/, `${page} ne doit pas afficher l’encart`)
   }
 })

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import SportBackdrop from './SportBackdrop'
+import LegalDisclaimer from './LegalDisclaimer'
 import { Logo } from './ui'
 import { formatDateFR } from '../lib/format'
 import { MAIN_NAV_LINKS } from '../config/navigation'
@@ -156,13 +157,14 @@ export default function AppLayout() {
         <main id="contenu" tabIndex={-1} className="flex-1 px-4 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-7">
           <Outlet />
         </main>
-        <footer className="px-4 pb-28 sm:px-6 lg:px-8 lg:pb-6">
+        <footer className="space-y-3 px-4 pb-28 sm:px-6 lg:px-8 lg:pb-6">
           <NavLink
             to="/mentions-legales"
             className="font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-600 underline decoration-white/10 transition hover:text-gray-400"
           >
             Mentions légales
           </NavLink>
+          <LegalDisclaimer variant="full" />
         </footer>
       </div>
 

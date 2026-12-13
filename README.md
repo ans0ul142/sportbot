@@ -242,9 +242,9 @@ propose le bouton **Actualiser les pronostics**. Les sélections sont diversifi�
 par rotation des marchés. Les cotes sont comparées entre **1xBet (~5,5 % de
 marge)**, **Betclic (~7,5 %)** et le consensus, avec source et heure de relevé ;
 les boutons **Copier 1xBet / Copier Betclic** formatent les tickets selon la
-terminologie de chaque bookmaker. Les mentions légales et le rappel 18+ sont
-regroupés sur la page **`/mentions-legales`**, accessible par un lien discret
-dans le pied de page ; les tickets partagés conservent leur avertissement.
+terminologie de chaque bookmaker. La mention légale complète 18+ est affichée
+uniquement dans le **pied de page global** et sur la page **`/mentions-legales`**,
+sans encart sur les pages de pronostics.
 
 ### Paiement hybride (Mobile Money)
 

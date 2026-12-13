@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom'
 import site from '../config/site'
 import { SectionHead } from '../components/ui'
+import LegalDisclaimer from '../components/LegalDisclaimer'
 
 const UPDATED = '25 novembre 2026'
 
@@ -203,6 +204,8 @@ export default function Legal() {
           </section>
         ))}
       </div>
+
+      <LegalDisclaimer variant="full" className="mt-8" />
     </div>
   )
 }
