@@ -34,7 +34,6 @@ import {
 } from '../lib/prediction'
 import { predictSport } from '../lib/sportAnalysis'
 import { Badge, ConfidenceRing } from '../components/ui'
-import LegalDisclaimer from '../components/LegalDisclaimer'
 import SportSelector from '../components/SportSelector'
 import SportBackdrop from '../components/SportBackdrop'
 import { useBasket } from '../lib/basket'
@@ -844,7 +843,6 @@ export default function Analyse() {
           {activeTab === 'pro' && <MultiAnalyse />}
           {activeTab === 'live' && <Live embedded />}
         </div>
-        <LegalDisclaimer className="mt-5" />
       </div>
     )
   }
@@ -1292,7 +1290,6 @@ export default function Analyse() {
           )}
         </div>
       </div>
-      <LegalDisclaimer className="mt-5" />
     </div>
   )
 }

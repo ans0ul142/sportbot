@@ -12,7 +12,6 @@ import { generateDailyCombos } from '../lib/dailyCombos'
 import { analyzeWorldMatch } from '../lib/strategyBoard'
 import { normalizeTeamName } from '../lib/predictions'
 import CouponCard from '../components/CouponCard'
-import LegalDisclaimer from '../components/LegalDisclaimer'
 import SportBackdrop from '../components/SportBackdrop'
 import SportSelector from '../components/SportSelector'
 import { Button, LiveDot } from '../components/ui'
@@ -345,8 +344,6 @@ export default function Dashboard() {
           <Flame className="h-3.5 w-3.5 text-accent-red" /> Générer
         </Button>
       </div>
-
-      <LegalDisclaimer className="mt-6" />
     </div>
   )
 }

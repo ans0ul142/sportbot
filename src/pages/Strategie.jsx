@@ -17,7 +17,6 @@ import {
 import { buildOddsComparison, formatOddsComparison } from '../lib/odds'
 import { frNumber } from '../lib/format'
 import { Badge } from '../components/ui'
-import LegalDisclaimer from '../components/LegalDisclaimer'
 
 const MANUAL_ODDS = [
   { key: 'tr:0-0', label: '0-0 TR' },
@@ -349,8 +348,6 @@ export default function Strategie({ embedded = false }) {
           </div>
         )}
       </section>
-
-      <LegalDisclaimer className="mt-5" />
     </div>
   )
 }

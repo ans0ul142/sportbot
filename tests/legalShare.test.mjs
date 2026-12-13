@@ -78,14 +78,25 @@ test('ticket 1xBet : Score dans chaque mi-temps 1 < 2 / 1 = 2 / 1 > 2', () => {
   }
 })
 
-test('LegalDisclaimer contient les deux variantes 18+', async () => {
-  const component = await readFile(
-    new URL('../src/components/LegalDisclaimer.jsx', import.meta.url),
+test('le pied de page ne garde que le lien mentions légales, sans encart', async () => {
+  const layout = await readFile(
+    new URL('../src/components/AppLayout.jsx', import.meta.url),
     'utf8',
   )
-  assert.match(component, /18\+/)
-  assert.match(component, /Jeu responsable/)
-  assert.match(component, /1xBet/)
-  assert.match(component, /Betclic/)
-  assert.match(component, /variant === 'full'/)
+  assert.match(layout, /\/mentions-legales/)
+  assert.doesNotMatch(layout, /LegalDisclaimer/)
+
+  for (const page of [
+    'Dashboard.jsx',
+    'ComboDetail.jsx',
+    'Analyse.jsx',
+    'Strategie.jsx',
+    'Matches.jsx',
+    'Live.jsx',
+    'History.jsx',
+    'Legal.jsx',
+  ]) {
+    const source = await readFile(new URL(`../src/pages/${page}`, import.meta.url), 'utf8')
+    assert.doesNotMatch(source, /LegalDisclaimer/, `${page} ne doit plus afficher l’encart`)
+  }
 })

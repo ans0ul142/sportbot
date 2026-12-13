@@ -4,7 +4,6 @@ import { Check, Clock, Filter, Trophy, X } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { summarizeHistory } from '../lib/comboHistory'
 import { SPORTS, sportById } from '../data/sports'
-import LegalDisclaimer from '../components/LegalDisclaimer'
 import { Badge } from '../components/ui'
 import { frNumber } from '../lib/format'
 
@@ -141,8 +140,6 @@ export default function History({ embedded = false }) {
           ))}
         </div>
       )}
-
-      <LegalDisclaimer className="mt-6" />
     </div>
   )
 }

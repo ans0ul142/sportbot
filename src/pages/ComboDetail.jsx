@@ -21,7 +21,6 @@ import {
 } from '../lib/share'
 import { buildOddsComparison, formatOddsComparison } from '../lib/odds'
 import CouponCard from '../components/CouponCard'
-import LegalDisclaimer from '../components/LegalDisclaimer'
 import TeamCrest from '../components/TeamCrest'
 import { Badge, Button, ConfidenceRing, SectionHead } from '../components/ui'
 import { frNumber } from '../lib/format'
@@ -313,8 +312,6 @@ export default function ComboDetail() {
           </div>
         </div>
       </div>
-
-      <LegalDisclaimer className="mt-4" />
     </div>
   )
 }
