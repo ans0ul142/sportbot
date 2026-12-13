@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T20:47:42.476Z",
+  "generatedAt": "2026-12-13T22:17:21.157Z",
   "season": "2026-27",
   "source": "openfootball+espn+thesportsdb",
   "leagues": {
@@ -3730,81 +3730,6 @@
       "playedMatches": 0,
       "fixtures": [
         {
-          "fixtureId": "espn-football-401879207",
-          "sport": "football",
-          "home": "Crystal Palace",
-          "away": "Manchester United",
-          "leagueId": "espn-football-soccer-eng-1",
-          "leagueName": "Premier League",
-          "kickoffISO": "2026-12-13T19:00:00.000Z",
-          "probs": {
-            "home": 0.3382531081314012,
-            "draw": 0.2430317141913138,
-            "away": 0.4187151776772855,
-            "over25": 0.6750350075431989,
-            "btts": 0.6880052503175342
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.6409981348710134,
-            "awayGoals": 1.8368526708978519,
-            "totalGoals": 3.477850805768865,
-            "homeShots": 12.802563904101246,
-            "awayShots": 13.050300471069983,
-            "homeShotsOnTarget": 4.352871727394424,
-            "awayShotsOnTarget": 4.4371021601637946,
-            "homeCorners": 5.109903238918631,
-            "awayCorners": 5.19971509191004,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 28,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 4,
-              "last5": [
-                "D",
-                "D",
-                "V",
-                "D"
-              ],
-              "goalsFor": 1.5,
-              "goalsAgainst": 2.75
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "D",
-                "V",
-                "N",
-                "D",
-                "N"
-              ],
-              "goalsFor": 1.6,
-              "goalsAgainst": 1.6
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.41,
-              "goalsAgainst": 1.91,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.46,
-              "goalsAgainst": 1.46,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
           "fixtureId": "espn-football-401879205",
           "sport": "football",
           "home": "Hull City",
@@ -3878,76 +3803,6 @@
           }
         },
         {
-          "fixtureId": "espn-football-401882769",
-          "sport": "football",
-          "home": "Real Madrid",
-          "away": "Osasuna",
-          "leagueId": "espn-football-soccer-esp-1",
-          "leagueName": "La Liga",
-          "kickoffISO": "2026-12-13T20:00:00.000Z",
-          "probs": {
-            "home": 0.5810341267379151,
-            "draw": 0.2178733820647744,
-            "away": 0.20109249119731035,
-            "over25": 0.6802583801413454,
-            "btts": 0.6524596755852551
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 2.2315806166523267,
-            "awayGoals": 1.2744436758711355,
-            "totalGoals": 3.5060242925234624,
-            "homeShots": 15.559092829421834,
-            "awayShots": 12.951671211936034,
-            "homeShotsOnTarget": 5.290091562003424,
-            "awayShotsOnTarget": 4.403568212058252,
-            "homeCorners": 6.101001739241042,
-            "awayCorners": 5.1639777949432215,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 28,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 7,
-              "last5": [
-                "V",
-                "D",
-                "V",
-                "V",
-                "D"
-              ],
-              "goalsFor": 2.5714285714285716,
-              "goalsAgainst": 1.1428571428571428
-            },
-            "away": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.44,
-              "goalsAgainst": 1.49
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 2.01,
-              "goalsAgainst": 1.24,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.44,
-              "goalsAgainst": 1.49,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
           "fixtureId": "espn-football-401882772",
           "sport": "football",
           "home": "Espanyol",
@@ -4004,146 +3859,6 @@
             "away": {
               "goalsFor": 2.3,
               "goalsAgainst": 1.84,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "espn-football-401876368",
-          "sport": "football",
-          "home": "Lyon",
-          "away": "Marseille",
-          "leagueId": "espn-football-soccer-fra-1",
-          "leagueName": "Ligue 1",
-          "kickoffISO": "2026-12-13T19:45:00.000Z",
-          "probs": {
-            "home": 0.620793726289259,
-            "draw": 0.19113429836711032,
-            "away": 0.18807197534363088,
-            "over25": 0.7692592670530743,
-            "btts": 0.7135599249447556
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 2.614961564234344,
-            "awayGoals": 1.4360788450642734,
-            "totalGoals": 4.051040409298617,
-            "homeShots": 15.644052372239145,
-            "awayShots": 13.390806279422163,
-            "homeShotsOnTarget": 5.31897780656131,
-            "awayShotsOnTarget": 4.5528741350035355,
-            "homeCorners": 6.131279849476176,
-            "awayCorners": 5.322906474223771,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 37,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 2.03,
-              "goalsAgainst": 1.35
-            },
-            "away": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.53,
-              "goalsAgainst": 1.79
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 2.03,
-              "goalsAgainst": 1.35,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.53,
-              "goalsAgainst": 1.79,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "espn-football-401875028",
-          "sport": "football",
-          "home": "Napoli",
-          "away": "AC Milan",
-          "leagueId": "espn-football-soccer-ita-1",
-          "leagueName": "Serie A",
-          "kickoffISO": "2026-12-13T19:45:00.000Z",
-          "probs": {
-            "home": 0.31530068036474945,
-            "draw": 0.28157886693360956,
-            "away": 0.4031204527016405,
-            "over25": 0.5144736645473821,
-            "btts": 0.5660080781996057
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.2706675531102647,
-            "awayGoals": 1.4625362209864046,
-            "totalGoals": 2.733203774096669,
-            "homeShots": 12.601514754874552,
-            "awayShots": 13.958624023332325,
-            "homeShotsOnTarget": 4.284515016657348,
-            "awayShotsOnTarget": 4.745932167932991,
-            "homeCorners": 5.036900869619172,
-            "awayCorners": 5.527707983925666,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 30,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 5,
-              "last5": [
-                "V",
-                "D",
-                "D",
-                "V",
-                "N"
-              ],
-              "goalsFor": 1.4,
-              "goalsAgainst": 1.2
-            },
-            "away": {
-              "played": 5,
-              "last5": [
-                "V",
-                "V",
-                "N",
-                "N",
-                "V"
-              ],
-              "goalsFor": 2,
-              "goalsAgainst": 0.8
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.37,
-              "goalsAgainst": 1.28,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.65,
-              "goalsAgainst": 1.1,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -4476,70 +4191,6 @@
             "away": {
               "goalsFor": 1.71,
               "goalsAgainst": 1.12,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "espn-football-401875520",
-          "sport": "football",
-          "home": "Ajax Amsterdam",
-          "away": "SC Cambuur",
-          "leagueId": "espn-football-soccer-ned-1",
-          "leagueName": "Eredivisie",
-          "kickoffISO": "2026-12-13T19:00:00.000Z",
-          "probs": {
-            "home": 0.5859554514154452,
-            "draw": 0.29034293062015026,
-            "away": 0.12370161796440451,
-            "over25": 0.31733883468198615,
-            "btts": 0.3268158531868429
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.4466726157116878,
-            "awayGoals": 0.5312166358145564,
-            "totalGoals": 1.977889251526244,
-            "homeShots": 12.70236478137824,
-            "awayShots": 10,
-            "homeShotsOnTarget": 4.3188040256686016,
-            "awayShotsOnTarget": 3.4000000000000004,
-            "homeCorners": 5.073533358591499,
-            "awayCorners": 3.920506392083855,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 37,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.39,
-              "goalsAgainst": 0.74
-            },
-            "away": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 0.83,
-              "goalsAgainst": 1.27
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.39,
-              "goalsAgainst": 0.74,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 0.83,
-              "goalsAgainst": 1.27,
               "foulsCommitted": "",
               "foulsWon": "",
               "shots": "",
@@ -8474,81 +8125,6 @@
           "playedMatches": 0,
           "fixtures": [
             {
-              "fixtureId": "espn-football-401879207",
-              "sport": "football",
-              "home": "Crystal Palace",
-              "away": "Manchester United",
-              "leagueId": "espn-football-soccer-eng-1",
-              "leagueName": "Premier League",
-              "kickoffISO": "2026-12-13T19:00:00.000Z",
-              "probs": {
-                "home": 0.3382531081314012,
-                "draw": 0.2430317141913138,
-                "away": 0.4187151776772855,
-                "over25": 0.6750350075431989,
-                "btts": 0.6880052503175342
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.6409981348710134,
-                "awayGoals": 1.8368526708978519,
-                "totalGoals": 3.477850805768865,
-                "homeShots": 12.802563904101246,
-                "awayShots": 13.050300471069983,
-                "homeShotsOnTarget": 4.352871727394424,
-                "awayShotsOnTarget": 4.4371021601637946,
-                "homeCorners": 5.109903238918631,
-                "awayCorners": 5.19971509191004,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 28,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 4,
-                  "last5": [
-                    "D",
-                    "D",
-                    "V",
-                    "D"
-                  ],
-                  "goalsFor": 1.5,
-                  "goalsAgainst": 2.75
-                },
-                "away": {
-                  "played": 5,
-                  "last5": [
-                    "D",
-                    "V",
-                    "N",
-                    "D",
-                    "N"
-                  ],
-                  "goalsFor": 1.6,
-                  "goalsAgainst": 1.6
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.41,
-                  "goalsAgainst": 1.91,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.46,
-                  "goalsAgainst": 1.46,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
               "fixtureId": "espn-football-401879205",
               "sport": "football",
               "home": "Hull City",
@@ -8622,76 +8198,6 @@
               }
             },
             {
-              "fixtureId": "espn-football-401882769",
-              "sport": "football",
-              "home": "Real Madrid",
-              "away": "Osasuna",
-              "leagueId": "espn-football-soccer-esp-1",
-              "leagueName": "La Liga",
-              "kickoffISO": "2026-12-13T20:00:00.000Z",
-              "probs": {
-                "home": 0.5810341267379151,
-                "draw": 0.2178733820647744,
-                "away": 0.20109249119731035,
-                "over25": 0.6802583801413454,
-                "btts": 0.6524596755852551
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 2.2315806166523267,
-                "awayGoals": 1.2744436758711355,
-                "totalGoals": 3.5060242925234624,
-                "homeShots": 15.559092829421834,
-                "awayShots": 12.951671211936034,
-                "homeShotsOnTarget": 5.290091562003424,
-                "awayShotsOnTarget": 4.403568212058252,
-                "homeCorners": 6.101001739241042,
-                "awayCorners": 5.1639777949432215,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 28,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 7,
-                  "last5": [
-                    "V",
-                    "D",
-                    "V",
-                    "V",
-                    "D"
-                  ],
-                  "goalsFor": 2.5714285714285716,
-                  "goalsAgainst": 1.1428571428571428
-                },
-                "away": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.44,
-                  "goalsAgainst": 1.49
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 2.01,
-                  "goalsAgainst": 1.24,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.44,
-                  "goalsAgainst": 1.49,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
               "fixtureId": "espn-football-401882772",
               "sport": "football",
               "home": "Espanyol",
@@ -8748,146 +8254,6 @@
                 "away": {
                   "goalsFor": 2.3,
                   "goalsAgainst": 1.84,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
-              "fixtureId": "espn-football-401876368",
-              "sport": "football",
-              "home": "Lyon",
-              "away": "Marseille",
-              "leagueId": "espn-football-soccer-fra-1",
-              "leagueName": "Ligue 1",
-              "kickoffISO": "2026-12-13T19:45:00.000Z",
-              "probs": {
-                "home": 0.620793726289259,
-                "draw": 0.19113429836711032,
-                "away": 0.18807197534363088,
-                "over25": 0.7692592670530743,
-                "btts": 0.7135599249447556
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 2.614961564234344,
-                "awayGoals": 1.4360788450642734,
-                "totalGoals": 4.051040409298617,
-                "homeShots": 15.644052372239145,
-                "awayShots": 13.390806279422163,
-                "homeShotsOnTarget": 5.31897780656131,
-                "awayShotsOnTarget": 4.5528741350035355,
-                "homeCorners": 6.131279849476176,
-                "awayCorners": 5.322906474223771,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 37,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 2.03,
-                  "goalsAgainst": 1.35
-                },
-                "away": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.53,
-                  "goalsAgainst": 1.79
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 2.03,
-                  "goalsAgainst": 1.35,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.53,
-                  "goalsAgainst": 1.79,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
-              "fixtureId": "espn-football-401875028",
-              "sport": "football",
-              "home": "Napoli",
-              "away": "AC Milan",
-              "leagueId": "espn-football-soccer-ita-1",
-              "leagueName": "Serie A",
-              "kickoffISO": "2026-12-13T19:45:00.000Z",
-              "probs": {
-                "home": 0.31530068036474945,
-                "draw": 0.28157886693360956,
-                "away": 0.4031204527016405,
-                "over25": 0.5144736645473821,
-                "btts": 0.5660080781996057
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.2706675531102647,
-                "awayGoals": 1.4625362209864046,
-                "totalGoals": 2.733203774096669,
-                "homeShots": 12.601514754874552,
-                "awayShots": 13.958624023332325,
-                "homeShotsOnTarget": 4.284515016657348,
-                "awayShotsOnTarget": 4.745932167932991,
-                "homeCorners": 5.036900869619172,
-                "awayCorners": 5.527707983925666,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 30,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 5,
-                  "last5": [
-                    "V",
-                    "D",
-                    "D",
-                    "V",
-                    "N"
-                  ],
-                  "goalsFor": 1.4,
-                  "goalsAgainst": 1.2
-                },
-                "away": {
-                  "played": 5,
-                  "last5": [
-                    "V",
-                    "V",
-                    "N",
-                    "N",
-                    "V"
-                  ],
-                  "goalsFor": 2,
-                  "goalsAgainst": 0.8
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.37,
-                  "goalsAgainst": 1.28,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.65,
-                  "goalsAgainst": 1.1,
                   "foulsCommitted": "",
                   "foulsWon": "",
                   "shots": "",
@@ -9228,70 +8594,6 @@
               }
             },
             {
-              "fixtureId": "espn-football-401875520",
-              "sport": "football",
-              "home": "Ajax Amsterdam",
-              "away": "SC Cambuur",
-              "leagueId": "espn-football-soccer-ned-1",
-              "leagueName": "Eredivisie",
-              "kickoffISO": "2026-12-13T19:00:00.000Z",
-              "probs": {
-                "home": 0.5859554514154452,
-                "draw": 0.29034293062015026,
-                "away": 0.12370161796440451,
-                "over25": 0.31733883468198615,
-                "btts": 0.3268158531868429
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.4466726157116878,
-                "awayGoals": 0.5312166358145564,
-                "totalGoals": 1.977889251526244,
-                "homeShots": 12.70236478137824,
-                "awayShots": 10,
-                "homeShotsOnTarget": 4.3188040256686016,
-                "awayShotsOnTarget": 3.4000000000000004,
-                "homeCorners": 5.073533358591499,
-                "awayCorners": 3.920506392083855,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 37,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.39,
-                  "goalsAgainst": 0.74
-                },
-                "away": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 0.83,
-                  "goalsAgainst": 1.27
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.39,
-                  "goalsAgainst": 0.74,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 0.83,
-                  "goalsAgainst": 1.27,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
               "fixtureId": "espn-football-401885369",
               "sport": "football",
               "home": "FC Porto",
@@ -9489,7 +8791,7 @@
         }
       },
       "totals": {
-        "fixtures": 64,
+        "fixtures": 59,
         "leagues": 6
       }
     },
@@ -10120,37 +9422,6 @@
               "inputStats": null
             },
             {
-              "fixtureId": "espn-basketball-401921136",
-              "sport": "basketball",
-              "home": "Texas Tech Red Raiders",
-              "away": "USC Trojans",
-              "leagueId": "espn-basketball-basketball-mens-college-basketball",
-              "leagueName": "NCAA Basketball",
-              "kickoffISO": "2026-12-13T19:00:00.000Z",
-              "probs": {
-                "home": 0.622078818156972,
-                "draw": 0,
-                "away": 0.37792118184302803
-              },
-              "expected": {
-                "home": 113.8591666048048,
-                "away": 110.51036758701642,
-                "total": 224.36953419182123,
-                "unit": "points",
-                "label": "Points attendus",
-                "secondary": {
-                  "label": "Marge projetée",
-                  "value": 3.34879901778838,
-                  "unit": "pts"
-                }
-              },
-              "expectedGoals": null,
-              "confidence": 39,
-              "marketsCount": 17,
-              "teamStats": null,
-              "inputStats": null
-            },
-            {
               "fixtureId": "espn-basketball-401921705",
               "sport": "basketball",
               "home": "Houston Cougars",
@@ -10714,7 +9985,7 @@
         }
       },
       "totals": {
-        "fixtures": 39,
+        "fixtures": 38,
         "leagues": 1
       }
     },
@@ -11131,11 +10402,11 @@
     }
   },
   "totals": {
-    "fixtures": 115,
+    "fixtures": 109,
     "leagues": 9,
     "bySport": {
-      "football": 64,
-      "basketball": 39,
+      "football": 59,
+      "basketball": 38,
       "volleyball": 1,
       "tennis": 0,
       "hockey": 11
@@ -11176,8 +10447,8 @@
             "consensus": 1.03,
             "probability": 94,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.529Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.133Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 94 % offre une cote de marché de 1.06.",
             "marketLabel": "Over/Under 2.5"
           }
@@ -11217,8 +10488,8 @@
             "consensus": 1.04,
             "probability": 92,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.532Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.135Z",
+            "observedTime": "22:17",
             "explanation": "FC Barcelona ou nul retenu car la probabilité IA de 92 % offre une cote de marché de 1.09.",
             "marketLabel": "Double chance"
           }
@@ -11243,8 +10514,8 @@
             "consensus": 1.04,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.533Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.136Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 91 % offre une cote de marché de 1.09.",
             "marketLabel": "Over/Under 2.5"
           }
@@ -11258,7 +10529,7 @@
       "styleKey": "equilibre",
       "tagline": "Le bon compromis cote / sécurité",
       "confidence": 62,
-      "totalOdds": 4.17,
+      "totalOdds": 4.2,
       "status": "pending",
       "stake": 3000,
       "generated": true,
@@ -11284,36 +10555,10 @@
             "consensus": 1.54,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.535Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.138Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "Over/Under 2.5"
-          }
-        },
-        {
-          "matchId": "espn-football-401876368",
-          "market": "1X2",
-          "selection": "Lyon",
-          "odds": 1.61,
-          "confidence": 62,
-          "status": "pending",
-          "probability": 0.620793726289259,
-          "home": "Lyon",
-          "away": "Marseille",
-          "kickoff": "19:45",
-          "leagueId": "espn-football-soccer-fra-1",
-          "leagueName": "Ligue 1",
-          "oddsComparison": {
-            "oneXBet": 1.52,
-            "betclic": 1.49,
-            "market": 1.61,
-            "consensus": 1.54,
-            "probability": 62,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.535Z",
-            "observedTime": "20:47",
-            "explanation": "Lyon retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
-            "marketLabel": "1X2"
           }
         },
         {
@@ -11336,10 +10581,36 @@
             "consensus": 1.54,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.535Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.138Z",
+            "observedTime": "22:17",
             "explanation": "Real Betis Balompié ou nul retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "Double chance"
+          }
+        },
+        {
+          "matchId": "of-2026-12-19-Brentford_FC-Newcastle_United_FC",
+          "market": "Les deux équipes marquent",
+          "selection": "Oui",
+          "odds": 1.62,
+          "confidence": 62,
+          "status": "pending",
+          "probability": 0.6182652687993752,
+          "home": "Brentford FC",
+          "away": "Newcastle United FC",
+          "kickoff": "15:00",
+          "leagueId": "epl",
+          "leagueName": "Premier League",
+          "oddsComparison": {
+            "oneXBet": 1.53,
+            "betclic": 1.5,
+            "market": 1.62,
+            "consensus": 1.55,
+            "probability": 62,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-13T22:17:22.138Z",
+            "observedTime": "22:17",
+            "explanation": "Oui retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
+            "marketLabel": "Les deux équipes marquent"
           }
         }
       ]
@@ -11377,8 +10648,8 @@
             "consensus": 1.72,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.536Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.140Z",
+            "observedTime": "22:17",
             "explanation": "Oui retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "Les deux équipes marquent"
           }
@@ -11403,8 +10674,8 @@
             "consensus": 1.72,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.537Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.140Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "Over/Under 2.5"
           }
@@ -11429,8 +10700,8 @@
             "consensus": 1.72,
             "probability": 55,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.537Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.140Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 55 % offre une cote de marché de 1.80.",
             "marketLabel": "Over/Under 2.5"
           }
@@ -11444,7 +10715,7 @@
       "styleKey": "daily-combo",
       "tagline": "Le coupon de la chance",
       "confidence": 9,
-      "totalOdds": 20934.31,
+      "totalOdds": 19224.33,
       "status": "pending",
       "stake": 1000,
       "generated": true,
@@ -11470,8 +10741,8 @@
             "consensus": 17.28,
             "probability": 6,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.540Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.141Z",
+            "observedTime": "22:17",
             "explanation": "Moins de 2,5 buts retenu car la probabilité IA de 6 % offre une cote de marché de 18.06.",
             "marketLabel": "Over/Under 2.5"
           }
@@ -11496,8 +10767,8 @@
             "consensus": 11.87,
             "probability": 8,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.540Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.142Z",
+            "observedTime": "22:17",
             "explanation": "Real Sociedad de Fútbol retenu car la probabilité IA de 8 % offre une cote de marché de 12.41.",
             "marketLabel": "1X2"
           }
@@ -11522,35 +10793,35 @@
             "consensus": 11.06,
             "probability": 9,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.540Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.142Z",
+            "observedTime": "22:17",
             "explanation": "Moins de 2,5 buts retenu car la probabilité IA de 9 % offre une cote de marché de 11.56.",
             "marketLabel": "Over/Under 2.5"
           }
         },
         {
-          "matchId": "espn-football-401875520",
+          "matchId": "of-2026-12-19-Brighton_&_Hove_Albion_FC-Ipswich_Town_FC",
           "market": "1X2",
-          "selection": "SC Cambuur",
-          "odds": 8.08,
-          "confidence": 12,
+          "selection": "Ipswich Town FC",
+          "odds": 7.42,
+          "confidence": 13,
           "status": "pending",
-          "probability": 0.12370161796440451,
-          "home": "Ajax Amsterdam",
-          "away": "SC Cambuur",
-          "kickoff": "19:00",
-          "leagueId": "espn-football-soccer-ned-1",
-          "leagueName": "Eredivisie",
+          "probability": 0.1348133773130626,
+          "home": "Brighton & Hove Albion FC",
+          "away": "Ipswich Town FC",
+          "kickoff": "15:00",
+          "leagueId": "epl",
+          "leagueName": "Premier League",
           "oddsComparison": {
-            "oneXBet": 7.64,
-            "betclic": 7.48,
-            "market": 8.08,
-            "consensus": 7.73,
-            "probability": 12,
+            "oneXBet": 7.01,
+            "betclic": 6.86,
+            "market": 7.42,
+            "consensus": 7.1,
+            "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.540Z",
-            "observedTime": "20:47",
-            "explanation": "SC Cambuur retenu car la probabilité IA de 12 % offre une cote de marché de 8.08.",
+            "observedAt": "2026-12-13T22:17:22.142Z",
+            "observedTime": "22:17",
+            "explanation": "Ipswich Town FC retenu car la probabilité IA de 13 % offre une cote de marché de 7.42.",
             "marketLabel": "1X2"
           }
         }
@@ -11563,7 +10834,7 @@
       "styleKey": "mycombi",
       "tagline": "Profil : match maîtrisé",
       "confidence": 88,
-      "totalOdds": 1.29,
+      "totalOdds": 1.31,
       "status": "pending",
       "stake": 2500,
       "generated": true,
@@ -11589,35 +10860,35 @@
             "consensus": 1.08,
             "probability": 88,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.542Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.143Z",
+            "observedTime": "22:17",
             "explanation": "Pas de match nul retenu car la probabilité IA de 88 % offre une cote de marché de 1.13.",
             "marketLabel": "Double chance"
           }
         },
         {
-          "matchId": "espn-football-401875520",
+          "matchId": "of-2026-12-19-Brighton_&_Hove_Albion_FC-Ipswich_Town_FC",
           "market": "Double chance",
-          "selection": "Ajax Amsterdam ou nul",
-          "odds": 1.14,
-          "confidence": 88,
+          "selection": "Brighton & Hove Albion FC ou nul",
+          "odds": 1.16,
+          "confidence": 87,
           "status": "pending",
-          "probability": 0.8762983820355955,
-          "home": "Ajax Amsterdam",
-          "away": "SC Cambuur",
-          "kickoff": "19:00",
-          "leagueId": "espn-football-soccer-ned-1",
-          "leagueName": "Eredivisie",
+          "probability": 0.8651866226869372,
+          "home": "Brighton & Hove Albion FC",
+          "away": "Ipswich Town FC",
+          "kickoff": "15:00",
+          "leagueId": "epl",
+          "leagueName": "Premier League",
           "oddsComparison": {
-            "oneXBet": 1.08,
-            "betclic": 1.06,
-            "market": 1.14,
-            "consensus": 1.09,
-            "probability": 88,
+            "oneXBet": 1.09,
+            "betclic": 1.07,
+            "market": 1.16,
+            "consensus": 1.11,
+            "probability": 87,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.543Z",
-            "observedTime": "20:47",
-            "explanation": "Ajax Amsterdam ou nul retenu car la probabilité IA de 88 % offre une cote de marché de 1.14.",
+            "observedAt": "2026-12-13T22:17:22.143Z",
+            "observedTime": "22:17",
+            "explanation": "Brighton & Hove Albion FC ou nul retenu car la probabilité IA de 87 % offre une cote de marché de 1.16.",
             "marketLabel": "Double chance"
           }
         }
@@ -11687,8 +10958,8 @@
             "consensus": 1.12,
             "probability": 85,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.544Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.143Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 85 % offre une cote de marché de 1.17.",
             "marketLabel": "Over/Under 2.5"
           }
@@ -11713,8 +10984,8 @@
             "consensus": 1.13,
             "probability": 84,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.545Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.143Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 84 % offre une cote de marché de 1.18.",
             "marketLabel": "Over/Under 2.5"
           }
@@ -11739,8 +11010,8 @@
             "consensus": 1.23,
             "probability": 77,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.545Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.143Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 77 % offre une cote de marché de 1.29.",
             "marketLabel": "Over/Under 2.5"
           }
@@ -11780,8 +11051,8 @@
             "consensus": 1.44,
             "probability": 67,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.545Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.144Z",
+            "observedTime": "22:17",
             "explanation": "Oui retenu car la probabilité IA de 67 % offre une cote de marché de 1.50.",
             "marketLabel": "Les deux équipes marquent"
           }
@@ -11806,8 +11077,8 @@
             "consensus": 1.44,
             "probability": 67,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.545Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.144Z",
+            "observedTime": "22:17",
             "explanation": "Gaziantep FK ou nul retenu car la probabilité IA de 67 % offre une cote de marché de 1.50.",
             "marketLabel": "Double chance"
           }
@@ -11832,8 +11103,8 @@
             "consensus": 1.44,
             "probability": 67,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.546Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.144Z",
+            "observedTime": "22:17",
             "explanation": "Oui retenu car la probabilité IA de 67 % offre une cote de marché de 1.50.",
             "marketLabel": "Les deux équipes marquent"
           }
@@ -11873,8 +11144,8 @@
             "consensus": 10.51,
             "probability": 9,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.547Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.145Z",
+            "observedTime": "22:17",
             "explanation": "Non retenu car la probabilité IA de 9 % offre une cote de marché de 10.98.",
             "marketLabel": "Les deux équipes marquent"
           }
@@ -11899,8 +11170,8 @@
             "consensus": 8.2,
             "probability": 12,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.547Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.145Z",
+            "observedTime": "22:17",
             "explanation": "Match nul retenu car la probabilité IA de 12 % offre une cote de marché de 8.57.",
             "marketLabel": "1X2"
           }
@@ -11925,8 +11196,8 @@
             "consensus": 7.99,
             "probability": 12,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.547Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.145Z",
+            "observedTime": "22:17",
             "explanation": "Non retenu car la probabilité IA de 12 % offre une cote de marché de 8.35.",
             "marketLabel": "Les deux équipes marquent"
           }
@@ -11939,8 +11210,8 @@
       "label": "COMBINE IA",
       "styleKey": "ia",
       "tagline": "Sélection algorithmique premium",
-      "confidence": 89,
-      "totalOdds": 1.45,
+      "confidence": 87,
+      "totalOdds": 1.53,
       "status": "pending",
       "stake": 4000,
       "generated": true,
@@ -11966,8 +11237,8 @@
             "consensus": 1.05,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.550Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.147Z",
+            "observedTime": "22:17",
             "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Les deux équipes marquent"
           }
@@ -11992,35 +11263,35 @@
             "consensus": 1.09,
             "probability": 88,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.551Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.147Z",
+            "observedTime": "22:17",
             "explanation": "Oui retenu car la probabilité IA de 88 % offre une cote de marché de 1.14.",
             "marketLabel": "Les deux équipes marquent"
           }
         },
         {
-          "matchId": "of-2026-12-19-Brighton_&_Hove_Albion_FC-Ipswich_Town_FC",
+          "matchId": "espn-football-401875032",
           "market": "Double chance",
-          "selection": "Brighton & Hove Albion FC ou nul",
-          "odds": 1.16,
-          "confidence": 87,
+          "selection": "Pas de match nul",
+          "odds": 1.22,
+          "confidence": 82,
           "status": "pending",
-          "probability": 0.8651866226869372,
-          "home": "Brighton & Hove Albion FC",
-          "away": "Ipswich Town FC",
-          "kickoff": "15:00",
-          "leagueId": "epl",
-          "leagueName": "Premier League",
+          "probability": 0.8197159838711929,
+          "home": "Atalanta",
+          "away": "Genoa",
+          "kickoff": "17:30",
+          "leagueId": "espn-football-soccer-ita-1",
+          "leagueName": "Serie A",
           "oddsComparison": {
-            "oneXBet": 1.09,
-            "betclic": 1.07,
-            "market": 1.16,
-            "consensus": 1.11,
-            "probability": 87,
+            "oneXBet": 1.15,
+            "betclic": 1.13,
+            "market": 1.22,
+            "consensus": 1.17,
+            "probability": 82,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.551Z",
-            "observedTime": "20:47",
-            "explanation": "Brighton & Hove Albion FC ou nul retenu car la probabilité IA de 87 % offre une cote de marché de 1.16.",
+            "observedAt": "2026-12-13T22:17:22.147Z",
+            "observedTime": "22:17",
+            "explanation": "Pas de match nul retenu car la probabilité IA de 82 % offre une cote de marché de 1.22.",
             "marketLabel": "Double chance"
           }
         }
@@ -12033,38 +11304,12 @@
       "styleKey": "ia",
       "tagline": "Le fun coupon : petit prix, grosse cote",
       "confidence": 14,
-      "totalOdds": 361.5,
+      "totalOdds": 332.76,
       "status": "pending",
       "stake": 500,
       "generated": true,
       "fallback": false,
       "picks": [
-        {
-          "matchId": "of-2026-12-19-Brighton_&_Hove_Albion_FC-Ipswich_Town_FC",
-          "market": "1X2",
-          "selection": "Ipswich Town FC",
-          "odds": 7.42,
-          "confidence": 13,
-          "status": "pending",
-          "probability": 0.1348133773130626,
-          "home": "Brighton & Hove Albion FC",
-          "away": "Ipswich Town FC",
-          "kickoff": "15:00",
-          "leagueId": "epl",
-          "leagueName": "Premier League",
-          "oddsComparison": {
-            "oneXBet": 7.01,
-            "betclic": 6.86,
-            "market": 7.42,
-            "consensus": 7.1,
-            "probability": 13,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.552Z",
-            "observedTime": "20:47",
-            "explanation": "Ipswich Town FC retenu car la probabilité IA de 13 % offre une cote de marché de 7.42.",
-            "marketLabel": "1X2"
-          }
-        },
         {
           "matchId": "of-2026-12-19-SV_07_Elversberg-Hamburger_SV",
           "market": "1X2",
@@ -12085,8 +11330,8 @@
             "consensus": 6.69,
             "probability": 14,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.552Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.147Z",
+            "observedTime": "22:17",
             "explanation": "Hamburger SV retenu car la probabilité IA de 14 % offre une cote de marché de 7.00.",
             "marketLabel": "1X2"
           }
@@ -12111,10 +11356,36 @@
             "consensus": 6.66,
             "probability": 14,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.552Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.147Z",
+            "observedTime": "22:17",
             "explanation": "SV Werder Bremen retenu car la probabilité IA de 14 % offre une cote de marché de 6.96.",
             "marketLabel": "1X2"
+          }
+        },
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "market": "Over/Under 2.5",
+          "selection": "Moins de 2,5 buts",
+          "odds": 6.83,
+          "confidence": 15,
+          "status": "pending",
+          "probability": 0.14635425066912588,
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "00:00",
+          "leagueId": "liga",
+          "leagueName": "La Liga",
+          "oddsComparison": {
+            "oneXBet": 6.46,
+            "betclic": 6.32,
+            "market": 6.83,
+            "consensus": 6.54,
+            "probability": 15,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-13T22:17:22.148Z",
+            "observedTime": "22:17",
+            "explanation": "Moins de 2,5 buts retenu car la probabilité IA de 15 % offre une cote de marché de 6.83.",
+            "marketLabel": "Over/Under 2.5"
           }
         }
       ]
@@ -12126,7 +11397,7 @@
       "styleKey": "ia",
       "tagline": "Le marché du total, sur mesure",
       "confidence": 77,
-      "totalOdds": 1.68,
+      "totalOdds": 1.69,
       "status": "pending",
       "stake": 3000,
       "generated": true,
@@ -12152,35 +11423,35 @@
             "consensus": 1.23,
             "probability": 77,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.552Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.148Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 77 % offre une cote de marché de 1.29.",
             "marketLabel": "Over/Under 2.5"
           }
         },
         {
-          "matchId": "espn-football-401876368",
+          "matchId": "of-2026-12-19-1._FSV_Mainz_05-1._FC_Köln",
           "market": "Over/Under 2.5",
           "selection": "Plus de 2,5 buts",
-          "odds": 1.3,
-          "confidence": 77,
+          "odds": 1.31,
+          "confidence": 76,
           "status": "pending",
-          "probability": 0.7692592670530743,
-          "home": "Lyon",
-          "away": "Marseille",
-          "kickoff": "19:45",
-          "leagueId": "espn-football-soccer-fra-1",
-          "leagueName": "Ligue 1",
+          "probability": 0.7645671594138772,
+          "home": "1. FSV Mainz 05",
+          "away": "1. FC Köln",
+          "kickoff": "00:00",
+          "leagueId": "bundesliga",
+          "leagueName": "Bundesliga",
           "oddsComparison": {
-            "oneXBet": 1.23,
-            "betclic": 1.2,
-            "market": 1.3,
-            "consensus": 1.24,
-            "probability": 77,
+            "oneXBet": 1.24,
+            "betclic": 1.21,
+            "market": 1.31,
+            "consensus": 1.25,
+            "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.552Z",
-            "observedTime": "20:47",
-            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 77 % offre une cote de marché de 1.30.",
+            "observedAt": "2026-12-13T22:17:22.148Z",
+            "observedTime": "22:17",
+            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 76 % offre une cote de marché de 1.31.",
             "marketLabel": "Over/Under 2.5"
           }
         }
@@ -12219,8 +11490,8 @@
             "consensus": 1.26,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.560Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.154Z",
+            "observedTime": "22:17",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -12260,8 +11531,8 @@
             "consensus": 1.26,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.564Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.156Z",
+            "observedTime": "22:17",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -12286,8 +11557,8 @@
             "consensus": 1.26,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.565Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.156Z",
+            "observedTime": "22:17",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -12327,8 +11598,8 @@
             "consensus": 1.54,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.566Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.157Z",
+            "observedTime": "22:17",
             "explanation": "Brooklyn Nets gagne (1) retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "Vainqueur"
           }
@@ -12353,8 +11624,8 @@
             "consensus": 1.54,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.567Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.157Z",
+            "observedTime": "22:17",
             "explanation": "Oklahoma City Thunder gagne (1) retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "Vainqueur"
           }
@@ -12379,8 +11650,8 @@
             "consensus": 1.54,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.567Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.157Z",
+            "observedTime": "22:17",
             "explanation": "Indiana Pacers gagne (1) retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "Vainqueur"
           }
@@ -12420,8 +11691,8 @@
             "consensus": 1.76,
             "probability": 54,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.568Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.159Z",
+            "observedTime": "22:17",
             "explanation": "Écart de 0 à 4 pts retenu car la probabilité IA de 54 % offre une cote de marché de 1.84.",
             "marketLabel": "Écart"
           }
@@ -12446,8 +11717,8 @@
             "consensus": 1.76,
             "probability": 54,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.568Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.159Z",
+            "observedTime": "22:17",
             "explanation": "Écart de 0 à 4 pts retenu car la probabilité IA de 54 % offre une cote de marché de 1.84.",
             "marketLabel": "Écart"
           }
@@ -12472,8 +11743,8 @@
             "consensus": 1.76,
             "probability": 54,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.569Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.159Z",
+            "observedTime": "22:17",
             "explanation": "Écart de 0 à 4 pts retenu car la probabilité IA de 54 % offre une cote de marché de 1.84.",
             "marketLabel": "Écart"
           }
@@ -12513,8 +11784,8 @@
             "consensus": 7.16,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.571Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.161Z",
+            "observedTime": "22:17",
             "explanation": "Brooklyn Nets par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -12539,8 +11810,8 @@
             "consensus": 7.16,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.571Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.161Z",
+            "observedTime": "22:17",
             "explanation": "Oklahoma City Thunder par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -12565,8 +11836,8 @@
             "consensus": 7.16,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.571Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.161Z",
+            "observedTime": "22:17",
             "explanation": "Indiana Pacers par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -12591,8 +11862,8 @@
             "consensus": 7.16,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.572Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.161Z",
+            "observedTime": "22:17",
             "explanation": "Chicago Bulls par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -12632,8 +11903,8 @@
             "consensus": 1.54,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.572Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.161Z",
+            "observedTime": "22:17",
             "explanation": "Brooklyn Nets retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "1X2"
           }
@@ -12658,8 +11929,8 @@
             "consensus": 1.54,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.572Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.161Z",
+            "observedTime": "22:17",
             "explanation": "Oklahoma City Thunder retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "1X2"
           }
@@ -12699,8 +11970,8 @@
             "consensus": 1.64,
             "probability": 58,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.573Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.162Z",
+            "observedTime": "22:17",
             "explanation": "Brooklyn Nets mène à la mi-temps (MT) retenu car la probabilité IA de 58 % offre une cote de marché de 1.71.",
             "marketLabel": "Mi-temps"
           }
@@ -12725,8 +11996,8 @@
             "consensus": 1.64,
             "probability": 58,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.573Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.162Z",
+            "observedTime": "22:17",
             "explanation": "Oklahoma City Thunder mène à la mi-temps (MT) retenu car la probabilité IA de 58 % offre une cote de marché de 1.71.",
             "marketLabel": "Mi-temps"
           }
@@ -12766,8 +12037,8 @@
             "consensus": 1.26,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.574Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.163Z",
+            "observedTime": "22:17",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -12792,8 +12063,8 @@
             "consensus": 1.26,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.574Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.163Z",
+            "observedTime": "22:17",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -12818,8 +12089,8 @@
             "consensus": 1.26,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.575Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.163Z",
+            "observedTime": "22:17",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -12859,8 +12130,8 @@
             "consensus": 1.54,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.576Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.164Z",
+            "observedTime": "22:17",
             "explanation": "Indiana Pacers retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "1X2"
           }
@@ -12885,8 +12156,8 @@
             "consensus": 1.54,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.576Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.164Z",
+            "observedTime": "22:17",
             "explanation": "Chicago Bulls gagne (1) retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "Vainqueur"
           }
@@ -12911,8 +12182,8 @@
             "consensus": 1.54,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.576Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.164Z",
+            "observedTime": "22:17",
             "explanation": "San Antonio Spurs gagne (1) retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "Vainqueur"
           }
@@ -12952,8 +12223,8 @@
             "consensus": 7.16,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.578Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.165Z",
+            "observedTime": "22:17",
             "explanation": "San Antonio Spurs par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -12978,8 +12249,8 @@
             "consensus": 7.16,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.578Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.165Z",
+            "observedTime": "22:17",
             "explanation": "Sacramento Kings par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -13004,8 +12275,8 @@
             "consensus": 7.16,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.578Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.165Z",
+            "observedTime": "22:17",
             "explanation": "Charlotte Hornets par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -13045,8 +12316,8 @@
             "consensus": 1.26,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.582Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.168Z",
+            "observedTime": "22:17",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -13071,8 +12342,8 @@
             "consensus": 1.26,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.582Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.169Z",
+            "observedTime": "22:17",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -13097,8 +12368,8 @@
             "consensus": 1.26,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.582Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.169Z",
+            "observedTime": "22:17",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -13138,8 +12409,8 @@
             "consensus": 7.16,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.583Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.169Z",
+            "observedTime": "22:17",
             "explanation": "Detroit Pistons par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -13164,8 +12435,8 @@
             "consensus": 7.16,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.583Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.169Z",
+            "observedTime": "22:17",
             "explanation": "Orlando Magic par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -13190,8 +12461,8 @@
             "consensus": 7.16,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.584Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.169Z",
+            "observedTime": "22:17",
             "explanation": "Boston Celtics par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -13231,8 +12502,8 @@
             "consensus": 1.26,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.584Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.170Z",
+            "observedTime": "22:17",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -13257,8 +12528,8 @@
             "consensus": 1.26,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.584Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.170Z",
+            "observedTime": "22:17",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -13298,8 +12569,8 @@
             "consensus": 1.16,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.585Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.170Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total points"
           }
@@ -14250,8 +13521,8 @@
             "consensus": 1.05,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.588Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.172Z",
+            "observedTime": "22:17",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -14291,8 +13562,8 @@
             "consensus": 1.05,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.589Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.173Z",
+            "observedTime": "22:17",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -14317,8 +13588,8 @@
             "consensus": 1.05,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.589Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.173Z",
+            "observedTime": "22:17",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -14358,8 +13629,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.590Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.173Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 1.5 buts retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Période"
           }
@@ -14384,8 +13655,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.590Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.174Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 1.5 buts retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Période"
           }
@@ -14410,8 +13681,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.590Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.174Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 1.5 buts retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Période"
           }
@@ -14451,8 +13722,8 @@
             "consensus": 1.72,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.591Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.174Z",
+            "observedTime": "22:17",
             "explanation": "New York Rangers gagne (prolongation incluse) (1) retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "Vainqueur"
           }
@@ -14477,8 +13748,8 @@
             "consensus": 1.72,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.591Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.174Z",
+            "observedTime": "22:17",
             "explanation": "Toronto Maple Leafs gagne (prolongation incluse) (1) retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "Vainqueur"
           }
@@ -14503,8 +13774,8 @@
             "consensus": 1.72,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.591Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.174Z",
+            "observedTime": "22:17",
             "explanation": "St. Louis Blues gagne (prolongation incluse) (1) retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "Vainqueur"
           }
@@ -14544,8 +13815,8 @@
             "consensus": 23.05,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.593Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.176Z",
+            "observedTime": "22:17",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -14570,8 +13841,8 @@
             "consensus": 23.05,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.593Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.176Z",
+            "observedTime": "22:17",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -14596,8 +13867,8 @@
             "consensus": 23.05,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.593Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.176Z",
+            "observedTime": "22:17",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -14622,8 +13893,8 @@
             "consensus": 23.05,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.593Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.176Z",
+            "observedTime": "22:17",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -14663,8 +13934,8 @@
             "consensus": 1.72,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.593Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.176Z",
+            "observedTime": "22:17",
             "explanation": "New York Rangers retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "1X2"
           }
@@ -14689,8 +13960,8 @@
             "consensus": 1.72,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.593Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.176Z",
+            "observedTime": "22:17",
             "explanation": "Toronto Maple Leafs retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "1X2"
           }
@@ -14730,8 +14001,8 @@
             "consensus": 1.39,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.594Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.177Z",
+            "observedTime": "22:17",
             "explanation": "Columbus Blue Jackets +1.5 (+1.5) retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -14756,8 +14027,8 @@
             "consensus": 1.39,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.594Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.177Z",
+            "observedTime": "22:17",
             "explanation": "Anaheim Ducks +1.5 (+1.5) retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -14797,8 +14068,8 @@
             "consensus": 1.05,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.594Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.177Z",
+            "observedTime": "22:17",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -14823,8 +14094,8 @@
             "consensus": 1.05,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.594Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.177Z",
+            "observedTime": "22:17",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -14849,8 +14120,8 @@
             "consensus": 1.05,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.594Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.177Z",
+            "observedTime": "22:17",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -14890,8 +14161,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.595Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.177Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 1.5 buts retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Période"
           }
@@ -14916,8 +14187,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.595Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.177Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 1.5 buts retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Période"
           }
@@ -14942,8 +14213,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.595Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.177Z",
+            "observedTime": "22:17",
             "explanation": "Plus de 1.5 buts retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Période"
           }
@@ -14983,8 +14254,8 @@
             "consensus": 23.05,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.596Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.178Z",
+            "observedTime": "22:17",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -15009,8 +14280,8 @@
             "consensus": 23.05,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.596Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.178Z",
+            "observedTime": "22:17",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -15035,8 +14306,8 @@
             "consensus": 23.05,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.596Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.178Z",
+            "observedTime": "22:17",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -15076,8 +14347,8 @@
             "consensus": 1.05,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.597Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.178Z",
+            "observedTime": "22:17",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -15102,8 +14373,8 @@
             "consensus": 1.05,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.597Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.178Z",
+            "observedTime": "22:17",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -15128,8 +14399,8 @@
             "consensus": 1.05,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.598Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.178Z",
+            "observedTime": "22:17",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -15169,8 +14440,8 @@
             "consensus": 23.05,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.599Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.179Z",
+            "observedTime": "22:17",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -15195,8 +14466,8 @@
             "consensus": 23.05,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.599Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.179Z",
+            "observedTime": "22:17",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -15221,8 +14492,8 @@
             "consensus": 23.05,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.600Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.179Z",
+            "observedTime": "22:17",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -15262,8 +14533,8 @@
             "consensus": 1.05,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.600Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.179Z",
+            "observedTime": "22:17",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -15288,8 +14559,8 @@
             "consensus": 1.05,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-13T20:47:43.600Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.179Z",
+            "observedTime": "22:17",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -15336,8 +14607,8 @@
             "consensus": 1.25,
             "probability": 75,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-13T20:47:43.631Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.200Z",
+            "observedTime": "22:17",
             "explanation": "+0,5 but 1re mi-temps retenu car la probabilité IA de 75 % offre une cote de marché de 1.27.",
             "marketLabel": "Stratégie R2"
           },
@@ -15367,8 +14638,8 @@
             "consensus": 1.25,
             "probability": 75,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-13T20:47:43.631Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.200Z",
+            "observedTime": "22:17",
             "explanation": "+0,5 but 1re mi-temps retenu car la probabilité IA de 75 % offre une cote de marché de 1.27.",
             "marketLabel": "Stratégie R2"
           },
@@ -15398,8 +14669,8 @@
             "consensus": 1.25,
             "probability": 75,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-13T20:47:43.631Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.200Z",
+            "observedTime": "22:17",
             "explanation": "Au moins une équipe +1,5 but (TR) retenu car la probabilité IA de 75 % offre une cote de marché de 1.26.",
             "marketLabel": "Stratégie R13"
           },
@@ -15429,8 +14700,8 @@
             "consensus": 1.25,
             "probability": 75,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-13T20:47:43.631Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.200Z",
+            "observedTime": "22:17",
             "explanation": "+1,5 buts TR retenu car la probabilité IA de 75 % offre une cote de marché de 1.26.",
             "marketLabel": "Stratégie R5"
           },
@@ -15460,8 +14731,8 @@
             "consensus": 1.25,
             "probability": 75,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-13T20:47:43.631Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.200Z",
+            "observedTime": "22:17",
             "explanation": "Au moins une équipe +1,5 but (TR) retenu car la probabilité IA de 75 % offre une cote de marché de 1.26.",
             "marketLabel": "Stratégie R13"
           },
@@ -15475,9 +14746,9 @@
       "label": "STRATÉGIE FUN 5",
       "styleKey": "daily-combo",
       "tagline": "13 règles actives · réussite ≥ 60 % · cote > 1,35",
-      "confidence": 69,
-      "averageSuccessRate": 69,
-      "totalOdds": 5,
+      "confidence": 68,
+      "averageSuccessRate": 68,
+      "totalOdds": 5.11,
       "status": "pending",
       "stake": 3000,
       "generated": true,
@@ -15485,37 +14756,6 @@
       "strategy": true,
       "qualified": 5,
       "picks": [
-        {
-          "matchId": "espn-football-401875028",
-          "home": "Napoli",
-          "away": "AC Milan",
-          "kickoffISO": "2026-12-13T19:45:00.000Z",
-          "kickoff": "19:45",
-          "leagueId": "espn-football-soccer-ita-1",
-          "leagueName": "Serie A",
-          "market": "Stratégie 1xBet · R2",
-          "selection": "+0,5 but 1re mi-temps",
-          "tip": "+0,5 but 1re mi-temps",
-          "odds": 1.36,
-          "confidence": 70,
-          "successRate": 70,
-          "level": "safe",
-          "rule": 2,
-          "ruleLabel": "+0,5 but en 1re mi-temps",
-          "oddsComparison": {
-            "oneXBet": 1.35,
-            "betclic": 1.32,
-            "market": 1.36,
-            "consensus": 1.34,
-            "probability": 70,
-            "source": "Calibration 1xBet",
-            "observedAt": "2026-12-13T20:47:43.649Z",
-            "observedTime": "20:47",
-            "explanation": "+0,5 but 1re mi-temps retenu car la probabilité IA de 70 % offre une cote de marché de 1.36.",
-            "marketLabel": "Stratégie R2"
-          },
-          "status": "pending"
-        },
         {
           "matchId": "of-2026-12-19-Brighton_&_Hove_Albion_FC-Ipswich_Town_FC",
           "home": "Brighton & Hove Albion FC",
@@ -15540,8 +14780,8 @@
             "consensus": 1.36,
             "probability": 69,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-13T20:47:43.650Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.210Z",
+            "observedTime": "22:17",
             "explanation": "Victoire Brighton & Hove Albion FC retenu car la probabilité IA de 69 % offre une cote de marché de 1.37.",
             "marketLabel": "Stratégie R9A"
           },
@@ -15571,8 +14811,8 @@
             "consensus": 1.36,
             "probability": 69,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-13T20:47:43.650Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.210Z",
+            "observedTime": "22:17",
             "explanation": "+0,5 but 1re mi-temps retenu car la probabilité IA de 69 % offre une cote de marché de 1.37.",
             "marketLabel": "Stratégie R2"
           },
@@ -15602,8 +14842,8 @@
             "consensus": 1.38,
             "probability": 68,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-13T20:47:43.650Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.210Z",
+            "observedTime": "22:17",
             "explanation": "But dans chaque mi-temps retenu car la probabilité IA de 68 % offre une cote de marché de 1.40.",
             "marketLabel": "Stratégie R7"
           },
@@ -15633,17 +14873,48 @@
             "consensus": 1.38,
             "probability": 68,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-13T20:47:43.650Z",
-            "observedTime": "20:47",
+            "observedAt": "2026-12-13T22:17:22.210Z",
+            "observedTime": "22:17",
             "explanation": "But dans chaque mi-temps retenu car la probabilité IA de 68 % offre une cote de marché de 1.40.",
             "marketLabel": "Stratégie R7"
+          },
+          "status": "pending"
+        },
+        {
+          "matchId": "of-2026-12-19-AFC_Bournemouth-Coventry_City_FC",
+          "home": "AFC Bournemouth",
+          "away": "Coventry City FC",
+          "kickoffISO": "2026-12-19T15:00:00",
+          "kickoff": "15:00",
+          "leagueId": "epl",
+          "leagueName": "Premier League",
+          "market": "Stratégie 1xBet · R2",
+          "selection": "+0,5 but 1re mi-temps",
+          "tip": "+0,5 but 1re mi-temps",
+          "odds": 1.39,
+          "confidence": 68,
+          "successRate": 68,
+          "level": "safe",
+          "rule": 2,
+          "ruleLabel": "+0,5 but en 1re mi-temps",
+          "oddsComparison": {
+            "oneXBet": 1.39,
+            "betclic": 1.36,
+            "market": 1.39,
+            "consensus": 1.38,
+            "probability": 68,
+            "source": "Calibration 1xBet",
+            "observedAt": "2026-12-13T22:17:22.210Z",
+            "observedTime": "22:17",
+            "explanation": "+0,5 but 1re mi-temps retenu car la probabilité IA de 68 % offre une cote de marché de 1.39.",
+            "marketLabel": "Stratégie R2"
           },
           "status": "pending"
         }
       ]
     }
   ],
-  "combosGeneratedAt": "2026-12-13T20:47:42.476Z",
+  "combosGeneratedAt": "2026-12-13T22:17:21.157Z",
   "teamStats": {
     "leeds united": {
       "team": "Leeds United FC",
@@ -15855,7 +15126,7 @@
       "source": "previsions"
     },
     "crystal palace": {
-      "team": "Crystal Palace",
+      "team": "Crystal Palace FC",
       "played": 4,
       "goalsFor": 1.5,
       "goalsAgainst": 2.75,
@@ -15871,7 +15142,7 @@
       "firstHalfGoals": 0.66,
       "secondHalfGoals": 0.84,
       "form": 50,
-      "source": "estimate"
+      "source": "previsions"
     },
     "bournemouth": {
       "team": "AFC Bournemouth",
@@ -15931,7 +15202,7 @@
       "source": "previsions"
     },
     "manchester united": {
-      "team": "Manchester United",
+      "team": "Manchester United FC",
       "played": 5,
       "goalsFor": 1.6,
       "goalsAgainst": 1.6,
@@ -15947,7 +15218,7 @@
       "firstHalfGoals": 0.7,
       "secondHalfGoals": 0.9,
       "form": 50,
-      "source": "estimate"
+      "source": "previsions"
     },
     "liverpool": {
       "team": "Liverpool FC",
@@ -16349,15 +15620,15 @@
       "source": "previsions"
     },
     "real madrid": {
-      "team": "Real Madrid",
+      "team": "Real Madrid CF",
       "played": 7,
       "goalsFor": 2.57,
       "goalsAgainst": 1.14,
       "xg": 2.52,
       "xga": 1.12,
-      "shots": 18.13,
+      "shots": 18.14,
       "shotsOnTarget": 6.89,
-      "corners": 8.56,
+      "corners": 8.57,
       "foulsCommitted": 12,
       "foulsWon": 12,
       "over25": 0.52,
@@ -16365,7 +15636,7 @@
       "firstHalfGoals": 1.13,
       "secondHalfGoals": 1.44,
       "form": 50,
-      "source": "estimate"
+      "source": "previsions"
     },
     "sevilla": {
       "team": "Sevilla FC",
@@ -16422,7 +15693,7 @@
       "firstHalfGoals": 0.88,
       "secondHalfGoals": 1.12,
       "form": 50,
-      "source": "openfootball"
+      "source": "previsions"
     },
     "como 1907": {
       "team": "Como 1907",
@@ -16577,7 +15848,7 @@
       "source": "previsions"
     },
     "napoli": {
-      "team": "Napoli",
+      "team": "SSC Napoli",
       "played": 5,
       "goalsFor": 1.4,
       "goalsAgainst": 1.2,
@@ -16593,7 +15864,7 @@
       "firstHalfGoals": 0.62,
       "secondHalfGoals": 0.78,
       "form": 50,
-      "source": "estimate"
+      "source": "previsions"
     },
     "acf fiorentina": {
       "team": "ACF Fiorentina",
@@ -17431,25 +16702,6 @@
       "form": 50,
       "source": "previsions"
     },
-    "osasuna": {
-      "team": "Osasuna",
-      "played": 8,
-      "goalsFor": 1.44,
-      "goalsAgainst": 1.49,
-      "xg": 1.41,
-      "xga": 1.46,
-      "shots": 10.16,
-      "shotsOnTarget": 3.86,
-      "corners": 4.8,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.63,
-      "secondHalfGoals": 0.81,
-      "form": 50,
-      "source": "estimate"
-    },
     "espanyol": {
       "team": "Espanyol",
       "played": 8,
@@ -17485,44 +16737,6 @@
       "btts": 0.52,
       "firstHalfGoals": 1.01,
       "secondHalfGoals": 1.29,
-      "form": 50,
-      "source": "estimate"
-    },
-    "lyon": {
-      "team": "Lyon",
-      "played": 8,
-      "goalsFor": 2.03,
-      "goalsAgainst": 1.35,
-      "xg": 1.99,
-      "xga": 1.32,
-      "shots": 14.32,
-      "shotsOnTarget": 5.44,
-      "corners": 6.76,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.89,
-      "secondHalfGoals": 1.14,
-      "form": 50,
-      "source": "estimate"
-    },
-    "marseille": {
-      "team": "Marseille",
-      "played": 8,
-      "goalsFor": 1.53,
-      "goalsAgainst": 1.79,
-      "xg": 1.5,
-      "xga": 1.75,
-      "shots": 10.8,
-      "shotsOnTarget": 4.1,
-      "corners": 5.1,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.67,
-      "secondHalfGoals": 0.86,
       "form": 50,
       "source": "estimate"
     },
@@ -17678,44 +16892,6 @@
       "form": 50,
       "source": "estimate"
     },
-    "ajax amsterdam": {
-      "team": "Ajax Amsterdam",
-      "played": 8,
-      "goalsFor": 1.39,
-      "goalsAgainst": 0.74,
-      "xg": 1.36,
-      "xga": 0.73,
-      "shots": 9.81,
-      "shotsOnTarget": 3.73,
-      "corners": 4.63,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.61,
-      "secondHalfGoals": 0.78,
-      "form": 50,
-      "source": "estimate"
-    },
-    "cambuur": {
-      "team": "SC Cambuur",
-      "played": 8,
-      "goalsFor": 0.83,
-      "goalsAgainst": 1.27,
-      "xg": 0.81,
-      "xga": 1.24,
-      "shots": 5.86,
-      "shotsOnTarget": 2.23,
-      "corners": 2.77,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.37,
-      "secondHalfGoals": 0.46,
-      "form": 50,
-      "source": "estimate"
-    },
     "porto": {
       "team": "FC Porto",
       "played": 8,
@@ -17831,5 +17007,5 @@
       "source": "estimate"
     }
   },
-  "durationMs": 1177
+  "durationMs": 1055
 }
