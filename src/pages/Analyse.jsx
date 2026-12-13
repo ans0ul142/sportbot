@@ -50,7 +50,7 @@ import {
 } from '../lib/teamStats'
 import Live from './Live'
 import MultiAnalyse from './MultiAnalyse'
-import Strategie from './Strategie'
+import { HUB_TABS } from '../config/navigation'
 
 /* ------------------------------------------------------------------ outils */
 
@@ -404,13 +404,6 @@ function buildTopPicks(result) {
 }
 
 /* =================================================================== page */
-
-const HUB_TABS = [
-  { id: 'match', label: 'Analyse Match', short: 'Match' },
-  { id: 'pro', label: 'Analyse Pro (Max 15)', short: 'Pro 15' },
-  { id: 'live', label: 'Direct (Live)', short: 'Direct' },
-  { id: 'strategie', label: 'Stratégie 1xBet', short: 'Stratégie' },
-]
 
 function HubTabs({ active, onSelect }) {
   return (
@@ -848,7 +841,6 @@ export default function Analyse() {
         <div className="mt-4">
           {activeTab === 'pro' && <MultiAnalyse />}
           {activeTab === 'live' && <Live embedded />}
-          {activeTab === 'strategie' && <Strategie embedded />}
         </div>
       </div>
     )

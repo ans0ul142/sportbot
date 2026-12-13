@@ -2,40 +2,27 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   Calculator,
   CalendarDays,
-  Flame,
   LayoutGrid,
   LogOut,
-  Radio,
-  Share2,
   Shield,
-  ShoppingBag,
   Sparkles,
   User,
 } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import SportBackdrop from './SportBackdrop'
-import { Logo, LiveDot } from './ui'
+import { Logo } from './ui'
 import { formatDateFR } from '../lib/format'
+import { MAIN_NAV_LINKS } from '../config/navigation'
 
-const NAV = [
-  { to: '/dashboard', label: 'Combinés', icon: LayoutGrid, end: true },
-  { to: '/dashboard/analyse', label: 'Analyse', icon: Calculator },
-  { to: '/dashboard/strategie', label: 'Stratégie', icon: Sparkles },
-  { to: '/dashboard/matchs', label: 'Matchs', icon: CalendarDays },
-  { to: '/dashboard/live', label: 'Live', icon: Radio, live: true },
-  { to: '/dashboard/pronos', label: 'Pronos', icon: Flame },
-  { to: '/basket', label: 'Panier', icon: ShoppingBag },
-  { to: '/partenaires', label: 'Parrain', icon: Share2 },
-  { to: '/dashboard/profil', label: 'Profil', icon: User },
-]
+const NAV_ICONS = {
+  grid: LayoutGrid,
+  calendar: CalendarDays,
+  calculator: Calculator,
+  sparkles: Sparkles,
+  user: User,
+}
 
-/** Barre mobile : 4 onglets principaux, aérés et lisibles. */
-const MOBILE_NAV = [
-  { to: '/dashboard', label: 'Combinés', icon: LayoutGrid, end: true },
-  { to: '/dashboard/matchs', label: 'Matchs', icon: CalendarDays },
-  { to: '/dashboard/analyse', label: 'Analyse', icon: Calculator },
-  { to: '/dashboard/profil', label: 'Profil', icon: User },
-]
+const NAV = MAIN_NAV_LINKS.map((item) => ({ ...item, icon: NAV_ICONS[item.icon] || LayoutGrid }))
 
 export default function AppLayout() {
   const { user, signOut } = useAuth()
@@ -84,7 +71,6 @@ export default function AppLayout() {
                     className={`h-4 w-4 ${isActive ? 'text-accent-red' : 'text-gray-500'}`}
                   />
                   <span className="flex-1">{item.label}</span>
-                  {item.live && <LiveDot />}
                 </>
               )}
             </NavLink>
@@ -175,21 +161,21 @@ export default function AppLayout() {
       {/* Barre de navigation mobile */}
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.07] bg-[#0a0a11]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
         <div className="mx-auto flex max-w-lg items-stretch justify-between px-1">
-          {MOBILE_NAV.map((item) => (
+          {NAV.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `relative flex flex-1 flex-col items-center gap-1 py-2.5 transition ${
+                `relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 py-2 transition ${
                   isActive ? 'text-white' : 'text-gray-500'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  <item.icon className={`h-[18px] w-[18px] ${isActive ? 'text-accent-red' : ''}`} />
-                  <span className="font-mono text-[0.5rem] uppercase tracking-[0.06em]">
+                  <item.icon className={`h-4 w-4 ${isActive ? 'text-accent-red' : ''}`} />
+                  <span className="max-w-full truncate font-mono text-[10px] leading-none tracking-[0.02em] sm:text-[11px]">
                     {item.label}
                   </span>
                   {isActive && (
