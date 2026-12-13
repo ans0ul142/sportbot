@@ -18,6 +18,7 @@ paiement sont simulés.
 | Connexion | `/login` | Connexion / inscription locale |
 | Dashboard | `/dashboard` | Les 13 combinés du jour par sport + 2 stratégies football (**67 au total**), filtre par sport, filtres, recherche, paywall |
 | **Analyse de match** | `/dashboard/analyse` | **Moteur de probabilités multi-sport : formulaire et marchés adaptés à la discipline (football, basketball, volleyball, tennis, hockey)** |
+| **Stratégie Pro 1xBet** | `/dashboard/strategie` | **Tableau 0-0, signaux des 13 règles actives sur les matchs du jour, combinés de 5 avec partage** |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
 | Matchs | `/dashboard/matchs` | **Calendriers réels + probabilités calculées** (1N2, +2,5, confiance) ; mode démo avec cotes |
 | Live | `/dashboard/live` | Scores, stats, opportunités IA temps réel |
@@ -263,7 +264,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**136 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**147 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
@@ -410,9 +411,30 @@ le reste du monde, pays par pays. Le budget interne est de **120 requêtes**
 Les pages **Matchs** (onglet **Monde** par défaut, onglets Tous / En direct /
 À venir / Terminés, recherche, filtres Pays/Compétition, regroupement
 Compétition/Pays), **Live** et **Analyseur** (sélection directe d’un match
-mondial) utilisent ce proxy. Le script nocturne s’appuie sur les mêmes matchs
+mondial, matchs LIVE en tête, préremplissage automatique et paramètres d’URL)
+utilisent ce proxy. Le script nocturne s’appuie sur les mêmes matchs
 pour `previsions.json` et les 67 combinés ; les équipes sans historique récent
 utilisent les moyennes de leur discipline.
+
+### Profils statistiques — `/api/team-stats`
+
+[`api/team-stats.js`](api/team-stats.js) croise ESPN Team Stats/Standings,
+OpenFootball, TheSportsDB et des indices publics (TheStatsDontLie, WhoScored,
+SoccerSTATS, FCtables) avec un User-Agent explicite, des délais courts et un
+repli immédiat en cas de 403/429. La réponse contient `teamStats` et
+`formStats` ; elle est mise en cache CDN **6 h**
+(`s-maxage=21600`). Le script enregistre aussi un index `teamStats` par équipe
+dans `previsions.json`, utilisé par l’analyseur ; à défaut, une estimation
+différenciée selon l’équipe et le niveau de compétition est appliquée.
+
+### Page « Stratégie Pro 1xBet »
+
+`/dashboard/strategie` est accessible depuis l’onglet **Stratégie** et le
+bouton en haut de l’analyseur. La page contient, dans l’ordre : le tableau 0-0
+informatif avec calculateur manuel, les signaux des 13 règles actives trouvés
+sur les matchs mondiaux football du jour (filtrables par règle), puis les
+combinés de 5 — un par règle suffisamment représentée, plus STRATÉGIE SAFE 5 et
+STRATÉGIE FUN 5 — avec partage WhatsApp/Telegram.
 
 ### Prévisions des matchs à venir (5 sports)
 

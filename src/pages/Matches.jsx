@@ -369,12 +369,21 @@ export default function Matches() {
   const groups = useMemo(() => groupMatches(visibleMatches, groupBy), [visibleMatches, groupBy])
 
   const openAnalysis = (match) => {
-    navigate('/dashboard/analyse', {
+    const params = new URLSearchParams({
+      sport: match.sport || 'football',
+      home: match.home,
+      away: match.away,
+      league: match.leagueName || leagues.find((l) => l.id === match.leagueId)?.name || '',
+      status: match.status || '',
+    })
+    navigate(`/dashboard/analyse?${params.toString()}`, {
       state: {
+        match,
         sport: match.sport || 'football',
         home: match.home,
         away: match.away,
-        competition: match.leagueName || leagues.find((l) => l.id === match.leagueId)?.name || 'Autre',
+        competition:
+          match.leagueName || leagues.find((l) => l.id === match.leagueId)?.name || 'Autre',
         stats: match.prediction?.inputStats || null,
       },
     })

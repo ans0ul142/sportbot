@@ -1,0 +1,368 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowLeft, Filter, MessageCircle, Send, Sparkles } from 'lucide-react'
+import { fetchWorldMatches } from '../lib/api'
+import { buildBettingStrategy } from '../lib/bettingStrategy'
+import { buildStrategyBoard } from '../lib/strategyBoard'
+import {
+  buildComboShareText,
+  openShare,
+  telegramShareUrl,
+  whatsappShareUrl,
+} from '../lib/share'
+import { frNumber } from '../lib/format'
+import { Badge } from '../components/ui'
+
+const MANUAL_ODDS = [
+  { key: 'tr:0-0', label: '0-0 TR' },
+  { key: 'tr:3-2', label: '3-2 favori' },
+  { key: 'tr:2-2', label: '2-2 TR' },
+  { key: 'tr:1-0', label: '1-0 TR' },
+  { key: 'tr:0-1', label: '0-1 TR' },
+  { key: 'ht1:0-0', label: '0-0 1re MT' },
+  { key: 'ht1:1-1', label: '1-1 1re MT' },
+  { key: 'ht1:2-2', label: '2-2 1re MT' },
+  { key: 'ht2:2-2', label: '2-2 2e MT' },
+  { key: 'dc12', label: 'Double chance 12' },
+  { key: 'ht1Under25', label: 'Total -2,5 1re MT' },
+]
+
+const TABLE = [
+  { range: '2 – 5', tip: '-2,5 buts' },
+  { range: '6 – 9', tip: '-3,5 buts' },
+  { range: '10 – 17', tip: '+1,5 buts' },
+  { range: '18 – 25', tip: '+2,5 buts' },
+  { range: '26+', tip: '+2,5 buts et plus' },
+]
+
+export default function Strategie() {
+  const [world, setWorld] = useState({ matches: [], loading: true, error: null })
+  const [manual, setManual] = useState({})
+  const [ruleFilter, setRuleFilter] = useState('all')
+
+  useEffect(() => {
+    let alive = true
+    fetchWorldMatches()
+      .then((data) => {
+        if (!alive) return
+        setWorld({
+          matches: (data.matches || []).filter(
+            (match) => match.sport === 'football' && match.status !== 'finished',
+          ),
+          loading: false,
+          error: data.error || null,
+        })
+      })
+      .catch((error) => {
+        if (alive) setWorld({ matches: [], loading: false, error: error.message })
+      })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  const board = useMemo(() => buildStrategyBoard(world.matches), [world.matches])
+  const referencePrediction =
+    board.analyses[0]?.prediction || {
+      home: 'Favori',
+      away: 'Outsider',
+      expectedGoals: { homeGoals: 1.45, awayGoals: 1.1, totalGoals: 2.55 },
+      probs: { home: 0.45, draw: 0.27, away: 0.28 },
+    }
+  const calculator = useMemo(
+    () =>
+      referencePrediction
+        ? buildBettingStrategy(referencePrediction, { overrides: manual })
+        : null,
+    [referencePrediction, manual],
+  )
+
+  const filteredGroups = useMemo(
+    () =>
+      ruleFilter === 'all'
+        ? board.groups
+        : board.groups.filter((group) => String(group.rule) === ruleFilter),
+    [board.groups, ruleFilter],
+  )
+
+  const combos = [...board.safeFunCombos, ...board.ruleCombos]
+
+  return (
+    <div className="mx-auto max-w-6xl">
+      <Link
+        to="/dashboard/analyse"
+        className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-gray-500 transition hover:text-white"
+      >
+        <ArrowLeft className="h-3 w-3" /> Retour à l'analyseur
+      </Link>
+
+      <div className="mt-4">
+        <div className="flex items-center gap-2">
+          <Sparkles className="h-4 w-4 text-accent-gold" />
+          <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-accent-gold">
+            Stratégie Pro 1xBet
+          </span>
+        </div>
+        <h1 className="mt-2 font-archivo text-2xl font-black tracking-tight text-white sm:text-3xl">
+          13 règles, les matchs du jour, les combinés
+        </h1>
+        <p className="mt-1 max-w-2xl text-[0.8rem] leading-relaxed text-gray-500">
+          Tableau 0-0 informatif, signaux des 13 règles actives sur les matchs mondiaux
+          football du jour, puis combinés de 5 matchs — sans repli 1X2 ni tableau 0-0.
+        </p>
+      </div>
+
+      {/* Bloc 1 — tableau 0-0 + calculateur */}
+      <section className="card mt-5 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-500">
+              Bloc 1 · Tableau informatif
+            </div>
+            <h2 className="mt-1 font-archivo text-lg font-bold text-white">
+              Score 0-0 — Temps réglementaire
+            </h2>
+          </div>
+          <Badge color="gold">Indicatif · hors combinés</Badge>
+        </div>
+
+        <div className="mt-4 grid gap-5 lg:grid-cols-2">
+          <div className="overflow-hidden rounded-xl border border-white/8">
+            <table className="w-full text-left text-[0.78rem]">
+              <thead className="bg-white/[0.03] font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-500">
+                <tr>
+                  <th className="px-3 py-2">Cote 0-0</th>
+                  <th className="px-3 py-2">Buts</th>
+                  <th className="px-3 py-2">Tip</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TABLE.map((row) => (
+                  <tr key={row.range} className="border-t border-white/[0.05]">
+                    <td className="px-3 py-2 font-mono text-gray-400">{row.range}</td>
+                    <td className="px-3 py-2 text-gray-400">{row.tip.replace(' buts', '')}</td>
+                    <td className="px-3 py-2 font-semibold text-white">{row.tip}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <div className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-gray-500">
+              Calculateur manuel 1xBet
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {MANUAL_ODDS.map((item) => (
+                <label key={item.key} className="block">
+                  <span className="mb-0.5 block font-mono text-[0.48rem] uppercase tracking-wide text-gray-600">
+                    {item.label}
+                  </span>
+                  <input
+                    type="number"
+                    min="1.01"
+                    step="0.01"
+                    value={manual[item.key] ?? ''}
+                    onChange={(event) => {
+                      const value = event.target.value
+                      setManual((current) => {
+                        const next = { ...current }
+                        if (!value) delete next[item.key]
+                        else next[item.key] = Number(value)
+                        return next
+                      })
+                    }}
+                    placeholder="—"
+                    className="field !px-2 !py-1.5 !text-[0.72rem]"
+                  />
+                </label>
+              ))}
+            </div>
+            {calculator && (
+              <div className="mt-2 grid grid-cols-3 gap-2 font-mono text-[0.6rem]">
+                <Mini label="0-0" value={calculator.exactScores.tr['0-0']} />
+                <Mini label="2-2" value={calculator.exactScores.tr['2-2']} />
+                <Mini
+                  label="3-2 favori"
+                  value={calculator.exactScores.tr[calculator.favoriteHome ? '3-2' : '2-3']}
+                />
+              </div>
+            )}
+            <p className="mt-2 text-[0.6rem] leading-relaxed text-gray-500">
+              Saisissez les cotes relevées sur 1xBet : le tableau et les cotes de référence se
+              recalculent. Le tableau 0-0 reste purement informatif.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Bloc 2 — règles trouvées */}
+      <section className="card mt-5 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-500">
+              Bloc 2 · Analyse des matchs du jour
+            </div>
+            <h2 className="mt-1 font-archivo text-lg font-bold text-white">
+              Règles trouvées / validées
+            </h2>
+          </div>
+          <div className="flex items-center gap-2">
+            <Filter className="h-3.5 w-3.5 text-gray-500" />
+            <select
+              value={ruleFilter}
+              onChange={(event) => setRuleFilter(event.target.value)}
+              className="field !py-1.5 !text-[0.7rem]"
+            >
+              <option value="all">Toutes les règles ({board.groups.length})</option>
+              {board.groups.map((group) => (
+                <option key={group.rule} value={String(group.rule)}>
+                  R{group.code} · {group.label} ({group.signals.length})
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {world.loading ? (
+          <p className="mt-4 text-[0.78rem] text-gray-500">Chargement des matchs mondiaux…</p>
+        ) : board.groups.length === 0 ? (
+          <p className="mt-4 text-[0.78rem] text-gray-500">
+            Aucune règle validée sur les matchs disponibles pour le moment.
+          </p>
+        ) : (
+          <div className="mt-4 space-y-3">
+            {filteredGroups.map((group) => (
+              <div key={group.rule} className="rounded-xl border border-white/8">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-3 py-2">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded bg-accent-gold/10 px-1.5 py-0.5 font-mono text-[0.55rem] text-accent-gold">
+                      R{group.code}
+                    </span>
+                    <span className="text-[0.78rem] font-semibold text-white">{group.label}</span>
+                  </div>
+                  <span className="font-mono text-[0.55rem] text-gray-500">
+                    {group.signals.length} match(s)
+                  </span>
+                </div>
+                <div className="divide-y divide-white/[0.04]">
+                  {group.signals.slice(0, 12).map((signal, index) => (
+                    <div
+                      key={`${signal.match?.id}-${index}`}
+                      className="flex flex-wrap items-center gap-2 px-3 py-2 text-[0.7rem]"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-gray-300">
+                          {signal.match?.home} – {signal.match?.away}
+                          <span className="text-gray-600"> · {signal.match?.leagueName}</span>
+                        </div>
+                        <div className="truncate text-[0.55rem] text-gray-600">
+                          Condition b) : {signal.condition}
+                        </div>
+                      </div>
+                      <span className="text-gray-400">{signal.tip}</span>
+                      <span className="font-mono text-accent-green">{frNumber(signal.odds)}</span>
+                      <span className="font-mono text-gray-500">{signal.successRate}%</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Bloc 3 — combinés */}
+      <section className="card mt-5 p-5">
+        <div>
+          <div className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-500">
+            Bloc 3 · Combinés générés
+          </div>
+          <h2 className="mt-1 font-archivo text-lg font-bold text-white">
+            Combinés de 5 matchs issus des règles trouvées
+          </h2>
+          <p className="mt-1 text-[0.7rem] text-gray-500">
+            SAFE 5 ≥ 72 % · cote ≥ 1,25 — FUN 5 ≥ 60 % · cote &gt; 1,35. Un combiné par règle
+            lorsqu’au moins 5 matchs la valident. Aucun repli 1X2/tableau 0-0.
+          </p>
+        </div>
+
+        {combos.length === 0 ? (
+          <p className="mt-4 text-[0.78rem] text-gray-500">
+            Aucun combiné qualifié pour le moment.
+          </p>
+        ) : (
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            {combos.map((combo) => (
+              <StrategyComboCard key={combo.id} combo={combo} />
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  )
+}
+
+function Mini({ label, value }) {
+  return (
+    <div className="rounded-lg border border-white/8 bg-white/[0.02] px-2 py-1.5 text-center">
+      <div className="text-[0.45rem] uppercase tracking-wide text-gray-600">{label}</div>
+      <div className="font-mono text-[0.68rem] font-bold text-white">{frNumber(value)}</div>
+    </div>
+  )
+}
+
+function StrategyComboCard({ combo }) {
+  const share = () => buildComboShareText(combo, { origin: window.location.origin })
+  return (
+    <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <div className="font-archivo text-[0.85rem] font-black text-white">{combo.label}</div>
+          <div className="mt-0.5 text-[0.62rem] text-gray-500">{combo.tagline}</div>
+        </div>
+        <div className="text-right">
+          <div className="font-mono text-[0.5rem] uppercase tracking-wide text-gray-600">
+            Cote totale
+          </div>
+          <div className="font-archivo text-lg font-black text-accent-green">
+            {frNumber(combo.totalOdds)}
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-2 space-y-1.5">
+        {combo.picks.map((pick, index) => (
+          <div key={`${pick.matchId}-${index}`} className="flex items-center gap-2 text-[0.68rem]">
+            <span className="min-w-0 flex-1 truncate text-gray-300">
+              {pick.home} – {pick.away}
+            </span>
+            <span className="text-gray-400">{pick.selection}</span>
+            <span className="font-mono text-accent-green">{frNumber(pick.odds)}</span>
+            <span className="font-mono text-gray-500">{pick.successRate}%</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-3 flex items-center justify-between border-t border-white/[0.06] pt-2">
+        <span className="font-mono text-[0.55rem] text-gray-500">
+          {combo.averageSuccessRate}% réussite moyenne
+        </span>
+        <div className="flex gap-1.5">
+          <button
+            onClick={() => openShare(whatsappShareUrl(share()))}
+            className="inline-flex items-center gap-1 rounded-md border border-accent-green/25 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-green"
+          >
+            <MessageCircle className="h-3 w-3" /> WhatsApp
+          </button>
+          <button
+            onClick={() => openShare(telegramShareUrl(share(), ''))}
+            className="inline-flex items-center gap-1 rounded-md border border-white/10 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-gray-300"
+          >
+            <Send className="h-3 w-3" /> Telegram
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}

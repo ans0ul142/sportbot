@@ -95,13 +95,20 @@ export default function Live() {
   )
 
   const openAnalysis = (match) => {
-    navigate('/dashboard/analyse', {
+    const params = new URLSearchParams({
+      sport: match.sport || 'football',
+      home: match.home,
+      away: match.away,
+      league: match.leagueName || '',
+      status: match.status || '',
+    })
+    navigate(`/dashboard/analyse?${params.toString()}`, {
       state: {
+        match,
         sport: match.sport || 'football',
         home: match.home,
         away: match.away,
         competition: match.leagueName || 'Compétition internationale',
-        stats: null,
       },
     })
   }

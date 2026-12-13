@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import {
   Activity,
   AlertTriangle,
@@ -39,9 +39,15 @@ import SportBackdrop from '../components/SportBackdrop'
 import { useBasket } from '../lib/basket'
 import { leagues } from '../data/leagues'
 import { sportById, sportName } from '../data/sports'
-import { fetchWorldMatches } from '../lib/api'
-import BettingStrategyPanel from '../components/BettingStrategyPanel'
+import { fetchTeamStats, fetchWorldMatches } from '../lib/api'
 import { calibrateOdd } from '../lib/bettingStrategy'
+import { loadPrevisions } from '../lib/previsions'
+import {
+  estimateMatchStats,
+  estimateSportMatchStats,
+  findTeamProfile,
+  profileToFormStats,
+} from '../lib/teamStats'
 
 /* ------------------------------------------------------------------ outils */
 
@@ -235,6 +241,61 @@ const defaultForm = (sportId) => {
   }
 }
 
+/** Statistiques réelles ou estimées pour un match mondial. */
+function statsForWorldMatch(match, sportId = 'football', teamStatsIndex = {}) {
+  if (match?.prediction?.inputStats?.home) {
+    return {
+      stats: match.prediction.inputStats,
+      source: 'previsions',
+      profiles: match.teamStats || null,
+    }
+  }
+
+  if (match?.teamStats?.home) {
+    return {
+      stats: {
+        home: profileToFormStats(match.teamStats.home),
+        away: profileToFormStats(match.teamStats.away),
+      },
+      source: 'teamStats',
+      profiles: match.teamStats,
+    }
+  }
+
+  const indexedHome = findTeamProfile(teamStatsIndex, match?.home)
+  const indexedAway = findTeamProfile(teamStatsIndex, match?.away)
+  if (indexedHome && indexedAway) {
+    return {
+      stats: {
+        home: profileToFormStats(indexedHome),
+        away: profileToFormStats(indexedAway),
+      },
+      source: 'previsions.teamStats',
+      profiles: { home: indexedHome, away: indexedAway },
+    }
+  }
+
+  if ((match?.sport || sportId) !== 'football') {
+    return {
+      stats: estimateSportMatchStats({
+        home: match?.home,
+        away: match?.away,
+        sport: match?.sport || sportId,
+      }),
+      source: 'estimate',
+      profiles: null,
+    }
+  }
+
+  const estimated = estimateMatchStats({
+    home: match?.home,
+    away: match?.away,
+    competition: match?.leagueName || match?.competition || '',
+    sport: match?.sport || sportId,
+  })
+  return { ...estimated, source: 'estimate' }
+}
+
 /* --------------------------------------------------------- presse-papier */
 
 /** Résumé texte de l'analyse, destiné au partage (WhatsApp, Telegram…). */
@@ -356,6 +417,8 @@ export default function Analyse() {
   const [worldMatches, setWorldMatches] = useState([])
   const [worldState, setWorldState] = useState({ loading: true, error: null })
   const [worldSelection, setWorldSelection] = useState('')
+  const [teamStatsIndex, setTeamStatsIndex] = useState({})
+  const selectedMatchRef = useRef('')
   const { add: addToBasket } = useBasket()
   const sportId = form.sport
   const config = SPORT_FORMS[sportId] || SPORT_FORMS.football
@@ -378,8 +441,40 @@ export default function Analyse() {
     }
   }, [])
 
-  // Pré-remplissage depuis la page Matchs : { home, away, competition, sport, stats }.
+  // Profils d'équipes enregistrés par le script nocturne.
   useEffect(() => {
+    let alive = true
+    loadPrevisions().then((previsions) => {
+      if (alive && previsions?.teamStats) setTeamStatsIndex(previsions.teamStats)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  // Pré-remplissage depuis Live/Matchs : match complet (state) ou paramètres
+  // d'URL ?sport=…&home=…&away=…&league=….
+  useEffect(() => {
+    const params = new URLSearchParams(location.search)
+    const fromQuery =
+      params.get('home') && params.get('away')
+        ? {
+            id: `url-${params.get('sport') || 'football'}-${params.get('home')}-${params.get('away')}`,
+            sport: params.get('sport') || 'football',
+            home: params.get('home'),
+            away: params.get('away'),
+            leagueName: params.get('league') || '',
+            status: params.get('status') || 'upcoming',
+            kickoff: '',
+          }
+        : null
+
+    const incoming = location.state?.match || fromQuery
+    if (incoming?.home && incoming?.away) {
+      pickWorldMatch(incoming)
+      return
+    }
+
     const seed = location.state
     if (!seed?.home || !seed?.away) return
 
@@ -405,43 +500,79 @@ export default function Analyse() {
     })
 
     if (seed.stats) {
-      // Les moyennes disponibles suffisent : on calcule directement le résultat.
       applyPrediction(runPrediction(next), next)
     } else {
       setResult(null)
       setDirty(true)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.state])
+  }, [location.state, location.search])
 
-  /** Sélection directe d'un match mondial dans l'analyseur. */
-  const worldOptions = useMemo(
-    () => worldMatches.filter((match) => match.sport === sportId).slice(0, 40),
-    [worldMatches, sportId],
-  )
+  /** Sélection directe d'un match mondial : live d'abord. */
+  const worldOptions = useMemo(() => {
+    const matches = worldMatches.filter((match) => match.sport === sportId)
+    return [...matches]
+      .sort((a, b) => {
+        const liveDiff = Number(b.status === 'live') - Number(a.status === 'live')
+        if (liveDiff) return liveDiff
+        return String(a.kickoffISO || '').localeCompare(String(b.kickoffISO || ''))
+      })
+      .slice(0, 60)
+  }, [worldMatches, sportId])
 
   const pickWorldMatch = (match) => {
-    if (!match) return
+    if (!match?.home || !match?.away) return
     const targetSport = SPORT_FORMS[match.sport] ? match.sport : sportId
     const base = defaultForm(targetSport)
+    const resolved = statsForWorldMatch(match, targetSport, teamStatsIndex)
     const next = {
       ...base,
       home: match.home,
       away: match.away,
-      competition: match.leagueName || base.competition,
+      competition: match.leagueName || match.competition || base.competition,
+      stats: resolved.stats,
     }
+    selectedMatchRef.current = match.id || `${match.home}-${match.away}`
     setForm(next)
     setSeeded({
       home: match.home,
       away: match.away,
       sport: targetSport,
-      withStats: false,
+      withStats: true,
     })
-    setWorldSelection(match.id)
-    setResult(null)
+    setWorldSelection(match.id || '')
     setNarrative('')
-    setDirty(true)
     setLlmState({ status: 'idle', message: '' })
+    setDirty(false)
+    applyPrediction(runPrediction(next), next)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+
+    // Enrichissement serveur (cache 6 h) : les stats réelles remplacent
+    // l'estimation différenciée dès qu'elles arrivent. Le proxy est football.
+    if (targetSport !== 'football') return
+    fetchTeamStats({
+      home: match.home,
+      away: match.away,
+      league: match.leagueName || '',
+      sport: targetSport,
+    }).then((data) => {
+      if (!data?.formStats) return
+      if (selectedMatchRef.current !== (match.id || `${match.home}-${match.away}`)) return
+      const enriched = {
+        ...next,
+        stats: {
+          home: { ...next.stats.home, ...data.formStats.home },
+          away: { ...next.stats.away, ...data.formStats.away },
+        },
+      }
+      setForm(enriched)
+      const prediction = runPrediction(enriched)
+      setResult(prediction)
+      setNarrative(narrativeFor(prediction))
+      setDirty(false)
+    }).catch(() => {
+      /* l'estimation locale reste affichée */
+    })
   }
 
   /** Lance le moteur correspondant à la discipline du formulaire. */
@@ -626,6 +757,12 @@ export default function Analyse() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Link
+            to="/dashboard/strategie"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/30 bg-accent-gold/[0.06] px-3 py-2 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-accent-gold transition hover:bg-accent-gold/10"
+          >
+            <Sparkles className="h-3.5 w-3.5" /> Stratégie Pro 1xBet
+          </Link>
           {result && (
             <button
               onClick={copySummary}
@@ -705,6 +842,7 @@ export default function Analyse() {
                 </option>
                 {worldOptions.map((match) => (
                   <option key={match.id} value={match.id}>
+                    {match.status === 'live' ? '🔴 LIVE · ' : ''}
                     {match.home} – {match.away} · {match.leagueName} · {match.kickoff}
                   </option>
                 ))}
@@ -1029,7 +1167,6 @@ export default function Analyse() {
                   <MarketCorners result={result} />
                   <MarketCards result={result} />
                   <TopScores result={result} />
-                  <BettingStrategyPanel prediction={result} />
                 </>
               ) : (
                 result.sections.map((section) => (

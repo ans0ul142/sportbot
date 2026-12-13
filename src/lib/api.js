@@ -1090,6 +1090,27 @@ export async function fetchWorldMatches({ force = false } = {}) {
   return { ...fallback, via: 'client' }
 }
 
+/**
+ * Profils statistiques avant-match via le proxy `/api/team-stats` (cache 6 h).
+ * Renvoie `{ formStats, teamStats, attempts, source }` ou `null`.
+ */
+export async function fetchTeamStats({ home, away, league = '', sport = 'football' } = {}) {
+  if (!home || !away) return null
+  const query = new URLSearchParams({ home, away, sport })
+  if (league) query.set('league', league)
+  try {
+    const response = await fetch(`/api/team-stats?${query.toString()}`, {
+      headers: { Accept: 'application/json' },
+    })
+    const contentType = response.headers.get('content-type') || ''
+    if (!response.ok || !contentType.includes('json')) return null
+    const data = await response.json()
+    return data?.formStats ? data : null
+  } catch {
+    return null
+  }
+}
+
 /* ------------------------------------------------------------ fournisseurs */
 
 async function fetchFromSportsDb(leagueId, id, limit) {

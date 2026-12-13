@@ -20,6 +20,7 @@ import { formatDateFR } from '../lib/format'
 const NAV = [
   { to: '/dashboard', label: 'Combinés', icon: LayoutGrid, end: true },
   { to: '/dashboard/analyse', label: 'Analyse', icon: Calculator },
+  { to: '/dashboard/strategie', label: 'Stratégie', icon: Sparkles },
   { to: '/dashboard/matchs', label: 'Matchs', icon: CalendarDays },
   { to: '/dashboard/live', label: 'Live', icon: Radio, live: true },
   { to: '/dashboard/pronos', label: 'Pronos', icon: Flame },
@@ -38,7 +39,10 @@ export default function AppLayout() {
 
   // Ces pages dessinent leur propre terrain (sport sélectionné) : on évite
   // d'empiler deux arrière-plans.
-  const pageOwnsBackdrop = pathname === '/dashboard' || pathname === '/dashboard/analyse'
+  const pageOwnsBackdrop =
+    pathname === '/dashboard' ||
+    pathname === '/dashboard/analyse' ||
+    pathname === '/dashboard/strategie'
 
   return (
     <div className="relative isolate flex min-h-dvh bg-dark-bg">

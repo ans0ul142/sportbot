@@ -506,7 +506,7 @@ function makeStrategyCombo(definition, picks) {
 }
 
 /** Analyse chaque match et ne garde QUE les signaux des 13 règles actives. */
-function buildStrategyCombos(predictions) {
+export function buildStrategyCombos(predictions) {
   return STRATEGY_COMBOS.map((definition) => {
     const candidates = []
     for (const prediction of Array.isArray(predictions) ? predictions : []) {

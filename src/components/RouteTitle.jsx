@@ -12,6 +12,7 @@ const TITLES = {
   '/presentation': 'Le service',
   '/dashboard': 'Combinés du jour',
   '/dashboard/analyse': 'Analyse de match',
+  '/dashboard/strategie': 'Stratégie Pro 1xBet',
   '/dashboard/matchs': 'Matchs',
   '/dashboard/live': 'Analyse LIVE',
   '/dashboard/pronos': 'Mes pronos',

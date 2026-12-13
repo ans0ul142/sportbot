@@ -9,6 +9,7 @@ import Funnel from './pages/Funnel'
 import Auth from './pages/Auth'
 import Dashboard from './pages/Dashboard'
 import Analyse from './pages/Analyse'
+import Strategie from './pages/Strategie'
 import ComboDetail from './pages/ComboDetail'
 import Matches from './pages/Matches'
 import Live from './pages/Live'
@@ -78,6 +79,7 @@ export default function App() {
           >
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/dashboard/analyse" element={<Analyse />} />
+            <Route path="/dashboard/strategie" element={<Strategie />} />
             <Route path="/dashboard/matchs" element={<Matches />} />
             <Route path="/dashboard/live" element={<Live />} />
             <Route path="/dashboard/pronos" element={<Pronos />} />
