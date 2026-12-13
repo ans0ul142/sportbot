@@ -56,13 +56,13 @@ test('résolution du mode de paiement et replis', () => {
   // Casse et espaces tolérés
   assert.equal(resolvePaymentMode({ configured: '  MANUAL ', supabaseEnabled: true }), 'manual')
 
-  // Mode absent : manual si Supabase, sinon demo
-  assert.equal(resolvePaymentMode({ supabaseEnabled: true }), 'manual')
+  // Mode absent : aggregator si Supabase, sinon demo
+  assert.equal(resolvePaymentMode({ supabaseEnabled: true }), 'aggregator')
   assert.equal(resolvePaymentMode({ supabaseEnabled: false }), 'demo')
   assert.equal(resolvePaymentMode({}), 'demo')
 
   // Valeur inconnue : comportement par défaut
-  assert.equal(resolvePaymentMode({ configured: 'crypto', supabaseEnabled: true }), 'manual')
+  assert.equal(resolvePaymentMode({ configured: 'crypto', supabaseEnabled: true }), 'aggregator')
   assert.equal(resolvePaymentMode({ configured: 'crypto', supabaseEnabled: false }), 'demo')
 })
 
@@ -167,6 +167,8 @@ test('payload de l’Edge Function create-payment (mode aggregator)', () => {
     plan: PLAN,
     method: 'orange',
     origin: 'https://sportbot.ai/',
+    phone: '+225 07 00 00 00 00',
+    email: 'client@example.com',
   })
 
   assert.equal(payload.user_id, 'uuid-user')
@@ -175,6 +177,11 @@ test('payload de l’Edge Function create-payment (mode aggregator)', () => {
   assert.equal(payload.amount_fcfa, 7500)
   assert.equal(payload.currency, 'XOF')
   assert.equal(payload.payment_method, 'orange')
+  assert.equal(payload.phone, '+225 07 00 00 00 00')
+  assert.deepEqual(payload.customer, {
+    email: 'client@example.com',
+    phone: '+225 07 00 00 00 00',
+  })
   assert.equal(payload.return_url, 'https://sportbot.ai/payment-success')
   assert.equal(payload.redirect_url, payload.return_url)
   assert.match(payload.description, /Sportbot/)
@@ -207,6 +214,14 @@ test('extraction de l’URL de paiement (FedaPay / CinetPay)', () => {
     'https://pay.example/1',
   )
   assert.equal(extractPaymentUrl('https://pay.example/2'), 'https://pay.example/2')
+  assert.equal(
+    extractPaymentUrl({ checkout_url: 'https://pay.genius.ci/checkout/abc' }),
+    'https://pay.genius.ci/checkout/abc',
+  )
+  assert.equal(
+    extractPaymentUrl({ data: { checkout_url: 'https://pay.genius.ci/checkout/xyz' } }),
+    'https://pay.genius.ci/checkout/xyz',
+  )
 
   assert.equal(extractPaymentUrl({ url: 'pas-une-url' }), null)
   assert.equal(extractPaymentUrl({ status: 'pending' }), null)

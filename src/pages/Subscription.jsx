@@ -42,6 +42,8 @@ export default function Subscription() {
   const [planId, setPlanId] = useState('monthly')
   const [method, setMethod] = useState('wave')
   const [reference, setReference] = useState('')
+  const [phone, setPhone] = useState('')
+  const [manualFallback, setManualFallback] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
@@ -51,6 +53,8 @@ export default function Subscription() {
   const merchant = merchantFor(method, paymentConfig.merchants)
   const requiresAccount = REMOTE_PAYMENT_MODES.includes(mode) && !user
   const referenceOk = Boolean(normalizeReference(reference))
+  const phoneOk = phone.replace(/\D/g, '').length >= 8
+  const showManual = mode === 'manual' || (mode === 'aggregator' && manualFallback)
 
   const changePlan = (id) => {
     setPlanId(id)
@@ -151,6 +155,8 @@ export default function Subscription() {
         method,
         origin: typeof window !== 'undefined' ? window.location.origin : '',
         returnUrl: paymentConfig.returnUrl,
+        phone,
+        email: user.email || '',
       })
 
       const { data, error: fnError } = await supabase.functions.invoke('create-payment', {
@@ -176,14 +182,18 @@ export default function Subscription() {
           data?.message || 'Paiement initié. Suivez les instructions envoyées par votre opérateur.',
       })
     } catch (err) {
-      setError(err?.message || 'Initialisation du paiement impossible.')
+      // Repli manuel si GeniusPay est injoignable ou non configuré.
+      setManualFallback(true)
+      setError(
+        `${err?.message || 'Paiement en ligne indisponible.'} — le paiement manuel reste disponible ci-dessous.`,
+      )
     } finally {
       setBusy(false)
     }
   }
 
   const submit = () => {
-    if (mode === 'manual') return payManual()
+    if (showManual) return payManual()
     if (mode === 'aggregator') return payAggregator()
     return payDemo()
   }
@@ -251,14 +261,16 @@ export default function Subscription() {
   /* ------------------------------------------------------------------ formulaire */
 
   const disabled =
-    busy || requiresAccount || (mode === 'manual' && (!referenceOk || !merchant))
+    busy ||
+    requiresAccount ||
+    (mode === 'aggregator' && !manualFallback && !phoneOk) ||
+    (showManual && (!referenceOk || !merchant))
 
-  const submitLabel =
-    mode === 'manual'
-      ? "J'ai payé — envoyer pour vérification"
-      : mode === 'aggregator'
-        ? `Payer ${formatMoney(plan.price, plan.currency)}`
-        : `Payer ${formatMoney(plan.price, plan.currency)}`
+  const submitLabel = showManual
+    ? "J'ai payé — envoyer pour vérification"
+    : mode === 'aggregator'
+      ? 'Payer maintenant (Wave, Orange, MTN, Moov)'
+      : `Payer ${formatMoney(plan.price, plan.currency)}`
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -346,8 +358,28 @@ export default function Subscription() {
         </div>
       </div>
 
+      {/* Mode automatique GeniusPay : numéro Mobile Money */}
+      {mode === 'aggregator' && !manualFallback && (
+        <label className="mt-5 block">
+          <span className="mb-1 block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
+            Numéro Mobile Money <span className="text-accent-red">*</span>
+          </span>
+          <input
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="ex. +225 07 00 00 00 00"
+            inputMode="tel"
+            autoComplete="tel"
+            className="field !py-2 !text-[0.8rem]"
+          />
+          <span className="mt-1 block text-[0.62rem] leading-relaxed text-gray-500">
+            Le numéro qui recevra la demande de paiement {paymentMethodLabel(method)} via GeniusPay.
+          </span>
+        </label>
+      )}
+
       {/* Mode manuel : numéro marchand, montant, référence SMS */}
-      {mode === 'manual' && (
+      {showManual && (
         <div className="mt-5 rounded-2xl border border-accent-gold/25 bg-accent-gold/[0.04] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-accent-gold">
@@ -467,7 +499,9 @@ export default function Subscription() {
             : 'Paiement simulé — prototype'
           : mode === 'manual'
             ? 'Paiement manuel — activation après vérification par un administrateur'
-            : 'Paiement sécurisé via agrégateur (FedaPay / CinetPay)'}
+            : manualFallback
+              ? 'Repli manuel — GeniusPay indisponible'
+              : 'Paiement sécurisé via GeniusPay (Wave, Orange, MTN, Moov)'}
       </div>
     </div>
   )

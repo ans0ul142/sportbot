@@ -7,11 +7,11 @@
  *    · 'manual'      : virement Mobile Money vers un numéro marchand, puis
  *                      validation par un administrateur (payment_transactions).
  *    · 'aggregator'  : appel de l'Edge Function Supabase `create-payment`
- *                      (compatible FedaPay / CinetPay).
+ *                      (GeniusPay V3 : Wave, Orange, MTN, Moov).
  *    · 'demo'        : paiement simulé local (aucune base, aucun réseau).
  *
  *  Règles de repli :
- *    - mode absent + Supabase connecté  → 'manual' ;
+ *    - mode absent + Supabase connecté  → 'aggregator' (GeniusPay, repli manuel UI) ;
  *    - mode absent + Supabase absent    → 'demo' ;
  *    - 'manual'/'aggregator' sans Supabase → 'demo' (impossible de persister).
  *
@@ -28,7 +28,7 @@ export const PAYMENT_MODES = ['manual', 'aggregator', 'demo']
 
 export const PAYMENT_MODE_LABEL = {
   manual: 'Paiement manuel (Mobile Money)',
-  aggregator: 'Paiement en ligne (agrégateur)',
+  aggregator: 'Paiement en ligne (GeniusPay)',
   demo: 'Paiement simulé (démo)',
 }
 
@@ -54,7 +54,7 @@ export function resolvePaymentMode({ configured, supabaseEnabled = false } = {})
     return mode
   }
 
-  return supabaseEnabled ? 'manual' : 'demo'
+  return supabaseEnabled ? 'aggregator' : 'demo'
 }
 
 /** Lit les numéros/liens marchands depuis un objet d'environnement. */
@@ -125,10 +125,18 @@ export function buildPaymentTransaction({ userId, plan, method, reference } = {}
 }
 
 /**
- * Corps envoyé à l'Edge Function `create-payment`.
- * Champs neutres pour rester compatible FedaPay et CinetPay.
+ * Corps envoyé à l'Edge Function `create-payment` (GeniusPay V3).
+ * Champs neutres côté frontend ; l'Edge Function mappe l'opérateur.
  */
-export function buildAggregatorPayload({ userId, plan, method, origin = '', returnUrl = '' } = {}) {
+export function buildAggregatorPayload({
+  userId,
+  plan,
+  method,
+  origin = '',
+  returnUrl = '',
+  phone = '',
+  email = '',
+} = {}) {
   if (!userId) throw new Error('user_id requis')
   if (!plan?.id || !Number.isFinite(Number(plan.price))) throw new Error('formule invalide')
   if (!method) throw new Error('opérateur requis')
@@ -143,6 +151,11 @@ export function buildAggregatorPayload({ userId, plan, method, origin = '', retu
     currency: 'XOF',
     payment_method: String(method).toLowerCase(),
     description: `Sportbot — ${plan.name}`,
+    phone: String(phone || '').trim(),
+    customer: {
+      email: String(email || '').trim(),
+      phone: String(phone || '').trim(),
+    },
     return_url: redirect,
     redirect_url: redirect,
   }

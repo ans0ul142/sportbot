@@ -222,15 +222,25 @@ create table if not exists public.payment_transactions (
   reference      text,
   provider_tx_id text,
   status         text not null default 'pending'
-                   check (status in ('pending', 'approved', 'rejected', 'failed')),
+                   check (status in ('pending', 'approved', 'rejected', 'failed', 'completed', 'paid')),
   metadata       jsonb not null default '{}'::jsonb,
   created_at     timestamptz not null default now(),
+  paid_at        timestamptz,
   reviewed_at    timestamptz,
   reviewed_by    uuid references auth.users (id) on delete set null
 );
 
 create index if not exists payment_transactions_status_created_idx
   on public.payment_transactions (status, created_at desc);
+
+-- Migration GeniusPay : colonne paid_at + statuts completed/paid.
+alter table public.payment_transactions
+  add column if not exists paid_at timestamptz;
+alter table public.payment_transactions
+  drop constraint if exists payment_transactions_status_check;
+alter table public.payment_transactions
+  add constraint payment_transactions_status_check
+  check (status in ('pending', 'approved', 'rejected', 'failed', 'completed', 'paid'));
 create index if not exists payment_transactions_user_idx
   on public.payment_transactions (user_id, created_at desc);
 create index if not exists payment_transactions_reference_idx

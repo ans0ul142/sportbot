@@ -241,24 +241,24 @@ Avec Supabase, ce qui bascule automatiquement :
 | Mode | Comportement |
 |---|---|
 | `manual` | Numéro ou lien marchand (`VITE_MERCHANT_WAVE`, `…_ORANGE`, `…_MTN`, `…_MOOV`), montant exact et **référence SMS obligatoire** → insertion dans `payment_transactions` (`status: pending`) → écran « Paiement en cours de vérification (activation sous quelques minutes) ». |
-| `aggregator` | `supabase.functions.invoke('create-payment', { body })` (compatible FedaPay / CinetPay) → redirection vers l'URL de paiement renvoyée. |
+| `aggregator` | `supabase.functions.invoke('create-payment', { body })` → **GeniusPay V3** (`X-API-Key` / `X-API-Secret`) → redirection vers `checkout_url`. Repli automatique sur le paiement manuel si l’API est indisponible. |
 | `demo` | Paiement simulé local (aucune base, aucun réseau). |
 
-Règles de repli : mode absent → `manual` si Supabase est connecté, sinon `demo` ;
+Règles de repli : mode absent → `aggregator` si Supabase est connecté, sinon `demo` ;
 `manual`/`aggregator` sans Supabase retombent automatiquement en `demo`. Le tunnel
 d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pour
 éviter tout contournement.
 
-- **Validation** : table `payment_transactions` + fonction
+- **Validation manuelle** : table `payment_transactions` + fonction
   `approve_manual_payment(p_tx_id)` dans [`supabase/schema.sql`](supabase/schema.sql).
-  La fonction (réservée aux admins) passe la transaction à `approved` et crée
-  l'abonnement actif (7 jours en hebdo, 30 en mensuel).
-- **Console admin** : onglet **Paiements** listant les transactions `pending`
-  (utilisateur, formule, opérateur, montant, référence SMS) avec le bouton
-  « Valider et activer ».
-- **Edge Function attendue** `create-payment` : corps
-  `{ user_id, plan_id, plan_label, amount_fcfa, currency: 'XOF', payment_method, return_url }`,
-  réponse `{ payment_url }` (ou `{ url }`, y compris sous `data`).
+- **Paiement automatique GeniusPay** : `create-payment` initie le paiement en XOF
+  (2 250 / 7 500), enregistre la transaction `pending` et renvoie `checkout_url`.
+  `payment-webhook` vérifie **HMAC-SHA256** (`X-Webhook-Signature` +
+  `X-Webhook-Timestamp`), passe la transaction à `completed`, prolonge
+  l’abonnement de 7/30 jours et crédite la commission parrain de 25 %
+  (563 / 1 875 FCFA).
+- Secrets Supabase : `GENIUSPAY_API_KEY`, `GENIUSPAY_API_SECRET`,
+  `GENIUSPAY_WEBHOOK_SECRET`, `APP_URL`.
 
 ### Lancer les tests
 
@@ -266,7 +266,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**155 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**156 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par

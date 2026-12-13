@@ -1,94 +1,171 @@
-import { createClient } from 'https://esm.sh'
+/**
+ * Edge Function Supabase — webhook GeniusPay V3.
+ *
+ * Vérifie X-Webhook-Signature (HMAC-SHA256) avec GENIUSPAY_WEBHOOK_SECRET.
+ * GeniusPay signe `${timestamp}.${rawBody}` (le timestamp est optionnel ici
+ * pour rester compatible avec les anciens envois).
+ *
+ * Sur payment.success / completed / succeeded :
+ *   · transaction → completed + paid_at ;
+ *   · abonnement actif +7 jours (weekly) ou +30 jours (monthly) ;
+ *   · commission parrain 25 % (563 / 1 875 FCFA) en pending.
+ */
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { verifyGeniusWebhookSignature } from '../_shared/geniuspay.js'
 
 const PLAN_DAYS: Record<string, number> = { weekly: 7, monthly: 30 }
-// 25 % du montant net : ≈563 FCFA pour 2 250 FCFA (hebdo), 1 875 FCFA pour 7 500 FCFA (mensuel).
+const PLAN_LABELS: Record<string, string> = {
+  weekly: 'Hebdomadaire',
+  monthly: 'Mensuel',
+}
 const AFFILIATE_RATE = 0.25
+const SUCCESS_EVENTS = new Set([
+  'payment.success',
+  'payment.completed',
+  'payment.succeeded',
+  'payment.confirmed',
+])
+const SUCCESS_STATUSES = new Set(['completed', 'success', 'succeeded', 'paid'])
 
 Deno.serve(async (req) => {
+  if (req.method !== 'POST') return new Response('Méthode non autorisée', { status: 405 })
+
+  const rawBody = await req.text()
+  const secret = Deno.env.get('GENIUSPAY_WEBHOOK_SECRET')
+  if (!secret) return new Response('Webhook non configuré', { status: 500 })
+
+  const signature = req.headers.get('x-webhook-signature') || ''
+  const timestamp = req.headers.get('x-webhook-timestamp') || ''
+  if (!signature) return new Response('Signature manquante', { status: 401 })
+  if (!(await verifyGeniusWebhookSignature(rawBody, signature, timestamp, secret))) {
+    return new Response('Signature invalide', { status: 401 })
+  }
+
+  let event: any = {}
   try {
-    // CinetPay envoie les notifications en form-urlencoded ou JSON
-    const contentType = req.headers.get('content-type') || ''
-    let transactionId = ''
-    if (contentType.includes('application/json')) {
-      const body = await req.json()
-      transactionId = body.cpm_trans_id
-    } else {
-      const form = await req.formData()
-      transactionId = String(form.get('cpm_trans_id') || '')
-    }
+    event = JSON.parse(rawBody)
+  } catch {
+    return new Response('Payload invalide', { status: 400 })
+  }
 
-    if (!transactionId) return new Response('Transaction manquante', { status: 400 })
+  const eventName = String(event.event || event.type || '').toLowerCase()
+  const data = event.data || event
+  const status = String(data.status || event.status || '').toLowerCase()
+  const isSuccess = SUCCESS_EVENTS.has(eventName) || SUCCESS_STATUSES.has(status)
+  if (!isSuccess) return new Response('OK — événement ignoré', { status: 200 })
 
-    // Vérification officielle du statut auprès de CinetPay (recommandé en plus du header)
-    const verifyRes = await fetch('https://cinetpay.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        apikey: Deno.env.get('MM_API_KEY')!,
-        site_id: Deno.env.get('CINETPAY_SITE_ID')!,
-        transaction_id: transactionId,
-      }),
-    })
-    const verifyData = await verifyRes.json()
-    if (verifyData.code !== '00' || verifyData.data?.status !== 'ACCEPTED') {
-      return new Response('Paiement non validé', { status: 200 })
-    }
+  const reference = String(
+    data.reference ||
+      data.transaction_reference ||
+      data.metadata?.reference ||
+      event.reference ||
+      '',
+  ).trim()
+  if (!reference) return new Response('Référence manquante', { status: 400 })
 
-    const supabase = createClient(
-      Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
-    )
+  const supabase = createClient(
+    Deno.env.get('SUPABASE_URL')!,
+    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+  )
 
-    const { data: tx } = await supabase
+  const { data: txByReference, error: txError } = await supabase
+    .from('payment_transactions')
+    .select('*')
+    .eq('reference', reference)
+    .maybeSingle()
+  if (txError) return new Response(txError.message, { status: 500 })
+
+  let tx = txByReference
+  if (!tx) {
+    const { data: txByProvider } = await supabase
       .from('payment_transactions')
       .select('*')
-      .eq('reference', transactionId)
-      .single()
+      .eq('provider_tx_id', reference)
+      .maybeSingle()
+    tx = txByProvider
+  }
+  if (!tx) return new Response('Transaction introuvable', { status: 404 })
+  if (['completed', 'paid', 'approved'].includes(String(tx.status))) {
+    return new Response('Déjà traité', { status: 200 })
+  }
 
-    if (!tx || tx.status === 'paid') return new Response('Déjà traité', { status: 200 })
+  const providerTxId =
+    data.gateway_reference || data.id || data.transaction_id || reference
+  const { error: updateError } = await supabase
+    .from('payment_transactions')
+    .update({
+      status: 'completed',
+      provider_tx_id: String(providerTxId),
+      paid_at: new Date().toISOString(),
+    })
+    .eq('id', tx.id)
+  if (updateError) return new Response(updateError.message, { status: 500 })
 
-    await supabase
-      .from('payment_transactions')
-      .update({
-        status: 'paid',
-        provider_tx_id: verifyData.data.operator_id || transactionId,
-        paid_at: new Date().toISOString(),
-      })
-      .eq('id', tx.id)
+  const days = PLAN_DAYS[tx.plan_id] || 30
+  const now = Date.now()
 
-    const days = PLAN_DAYS[tx.plan_id] || 7
-    const expiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString()
+  // Prolonge un abonnement actif s'il existe, sinon part de maintenant.
+  const { data: previous } = await supabase
+    .from('subscriptions')
+    .select('expires_at')
+    .eq('user_id', tx.user_id)
+    .eq('status', 'active')
+    .order('expires_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
 
-    const { data: sub } = await supabase
-      .from('subscriptions')
-      .insert({
-        user_id: tx.user_id,
-        plan_id: tx.plan_id,
-        status: 'active',
-        payment_method: tx.payment_method,
-        expires_at: expiresAt,
-      })
-      .select()
-      .single()
+  const currentExpiry = previous?.expires_at ? new Date(previous.expires_at).getTime() : 0
+  const start = Math.max(now, currentExpiry || 0)
+  const expiresAt = new Date(start + days * 24 * 60 * 60 * 1000).toISOString()
 
-    const { data: profile } = await supabase
+  const { data: subscription, error: subError } = await supabase
+    .from('subscriptions')
+    .insert({
+      user_id: tx.user_id,
+      plan_id: tx.plan_id,
+      plan_label: tx.plan_label || PLAN_LABELS[tx.plan_id] || tx.plan_id,
+      status: 'active',
+      amount: tx.amount_fcfa,
+      currency: 'FCFA',
+      started_at: new Date().toISOString(),
+      expires_at: expiresAt,
+    })
+    .select()
+    .single()
+  if (subError) return new Response(subError.message, { status: 500 })
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('referred_by')
+    .eq('id', tx.user_id)
+    .maybeSingle()
+
+  if (profile?.referred_by) {
+    const { data: referrer } = await supabase
       .from('profiles')
-      .select('referred_by')
-      .eq('id', tx.user_id)
-      .single()
+      .select('id')
+      .eq('referral_code', profile.referred_by)
+      .maybeSingle()
 
-    if (profile?.referred_by && sub) {
+    if (referrer?.id) {
       await supabase.from('affiliate_commissions').insert({
-        referrer_id: profile.referred_by,
+        partner_id: referrer.id,
         referred_user_id: tx.user_id,
-        subscription_id: sub.id,
-        amount_fcfa: Math.round(tx.amount_fcfa * AFFILIATE_RATE),
+        amount: Math.round(Number(tx.amount_fcfa) * AFFILIATE_RATE),
+        currency: 'FCFA',
         status: 'pending',
+        plan_label: tx.plan_label || PLAN_LABELS[tx.plan_id] || tx.plan_id,
       })
     }
-
-    return new Response('OK', { status: 200 })
-  } catch (err) {
-    return new Response((err as Error).message, { status: 500 })
   }
+
+  return new Response(
+    JSON.stringify({
+      received: true,
+      reference,
+      subscription_id: subscription?.id || null,
+      expires_at: expiresAt,
+    }),
+    { status: 200, headers: { 'Content-Type': 'application/json' } },
+  )
 })
