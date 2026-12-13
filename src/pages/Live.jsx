@@ -180,7 +180,7 @@ export default function Live() {
             title="Aucun match en direct"
             description={
               world.error
-                ? `Direct indisponible (${world.error}). Réessayez dans quelques minutes.`
+                ? 'Direct indisponible pour le moment. Réessayez dans quelques minutes.'
                 : 'Reviens à l’heure des rencontres. Les prochains matchs sont ci-dessous.'
             }
             action={

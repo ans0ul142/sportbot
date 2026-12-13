@@ -390,9 +390,8 @@ chaque fournisseur), dernière synchronisation, purge du cache.
   (Europe : UEFA Champions/Europa/Conference, Premier League, Championship,
   Liga, Serie A, Bundesliga, Ligue 1/2, Eredivisie, Primeira, Süper Lig, Pro
   League, Scottish Premiership ; Afrique : CAF Champions/Confederation,
-  Côte d’Ivoire, Cameroun, Algérie, Égypte, Maroc, Tunisie, Afrique du Sud,
-  Nigeria ; Amériques : Brasileirão, Argentine, Liga MX, MLS, Libertadores ;
-  Asie : Saudi Pro League, AFC Champions, J1, K League), `basketball/nba`,
+  Afrique du Sud, Nigeria ; Amériques : Brasileirão, Argentine, Liga MX, MLS,
+  Libertadores ; Asie : Saudi Pro League, AFC Champions, J1), `basketball/nba`,
   `basketball/mens-college-basketball`, `tennis/atp`, `tennis/wta`,
   `hockey/nhl` ;
 - **TheSportsDB** : `eventsday.php?d=…&s=…` sur les 5 sports, notamment
@@ -406,7 +405,8 @@ Pays, compétition et logos sont normalisés même si la ligue n’est pas dans
 [`src/data/leagues.js`](src/data/leagues.js). Un filtre exclut les équipes
 jeunesse/U19/réserves/académies, et le tri place les grandes compétitions avant
 le reste du monde, pays par pays. Le budget interne est de **120 requêtes**
-(88 principales + 32 de sécurité), sans aucune clé API.
+(74 principales + 46 de sécurité), sans aucune clé API. Les championnats
+africains non couverts par ESPN sont fournis par TheSportsDB.
 
 Les pages **Matchs** (onglet **Monde** par défaut, onglets Tous / En direct /
 À venir / Terminés, recherche, filtres Pays/Compétition, regroupement

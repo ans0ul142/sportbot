@@ -460,12 +460,6 @@ const ESPN_FOOTBALL_COMPETITIONS = [
   // Afrique
   footballSource('caf.champions', 'CAF Champions League', 'Afrique'),
   footballSource('caf.confed', 'CAF Confederation Cup', 'Afrique'),
-  footballSource('civ.1', "Ligue 1 Côte d'Ivoire", "Côte d'Ivoire"),
-  footballSource('cmr.1', 'Ligue 1 Cameroun', 'Cameroun'),
-  footballSource('alg.1', 'Ligue 1 Algérie', 'Algérie'),
-  footballSource('egy.1', 'Egyptian Premier League', 'Égypte'),
-  footballSource('mar.1', 'Botola Pro', 'Maroc'),
-  footballSource('tun.1', 'Ligue 1 Tunisie', 'Tunisie'),
   footballSource('rsa.1', 'South African Premier Division', 'Afrique du Sud'),
   footballSource('nga.1', 'Nigeria Premier Football League', 'Nigeria'),
   // Amériques
@@ -478,7 +472,6 @@ const ESPN_FOOTBALL_COMPETITIONS = [
   footballSource('ksa.1', 'Saudi Pro League', 'Arabie Saoudite'),
   footballSource('afc.champions', 'AFC Champions League', 'Asie'),
   footballSource('jpn.1', 'J1 League', 'Japon'),
-  footballSource('kor.1', 'K League 1', 'Corée du Sud'),
 ]
 
 /**

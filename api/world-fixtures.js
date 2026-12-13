@@ -36,9 +36,13 @@ export default async function handler(req, res) {
     res.setHeader('Content-Type', 'application/json; charset=utf-8')
     res.setHeader('Cache-Control', 's-maxage=180, stale-while-revalidate=300')
     res.setHeader('CDN-Cache-Control', 's-maxage=180, stale-while-revalidate=300')
+    // Les détails techniques ESPN/TheSportsDB restent côté serveur : le client
+    // ne reçoit qu'une indication courte et exploitable.
+    const { error: _technicalError, ...safeWorld } = world
     res.status(200).json({
-      ...world,
+      ...safeWorld,
       matches,
+      error: world.matches.length ? null : 'Données mondiales temporairement indisponibles.',
       filteredBy: { sport, status },
       generatedAt: new Date().toISOString(),
     })
@@ -47,7 +51,7 @@ export default async function handler(req, res) {
     res.status(502).json({
       matches: [],
       bySport: {},
-      error: error?.message || 'Erreur de récupération des matchs mondiaux.',
+      error: 'Données mondiales temporairement indisponibles.',
       generatedAt: new Date().toISOString(),
     })
   }

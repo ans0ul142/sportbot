@@ -419,6 +419,7 @@ export default function Analyse() {
   const [worldSelection, setWorldSelection] = useState('')
   const [teamStatsIndex, setTeamStatsIndex] = useState({})
   const selectedMatchRef = useRef('')
+  const pendingMatchRef = useRef(null)
   const { add: addToBasket } = useBasket()
   const sportId = form.sport
   const config = SPORT_FORMS[sportId] || SPORT_FORMS.football
@@ -430,7 +431,17 @@ export default function Analyse() {
     fetchWorldMatches()
       .then((data) => {
         if (!alive) return
-        setWorldMatches(Array.isArray(data.matches) ? data.matches : [])
+        const remote = Array.isArray(data.matches) ? data.matches : []
+        setWorldMatches(() => {
+          const pending = pendingMatchRef.current
+          if (!pending) return remote
+          const alreadyThere = remote.some(
+            (match) =>
+              match.id === pending.id ||
+              (match.home === pending.home && match.away === pending.away),
+          )
+          return alreadyThere ? remote : [pending, ...remote]
+        })
         setWorldState({ loading: false, error: data.error || null })
       })
       .catch((error) => {
@@ -471,7 +482,22 @@ export default function Analyse() {
 
     const incoming = location.state?.match || fromQuery
     if (incoming?.home && incoming?.away) {
-      pickWorldMatch(incoming)
+      const normalized = {
+        ...incoming,
+        id:
+          incoming.id ||
+          `injected-${incoming.sport || 'football'}-${incoming.home}-${incoming.away}`,
+      }
+      pendingMatchRef.current = normalized
+      setWorldMatches((prev) => {
+        const alreadyThere = prev.some(
+          (match) =>
+            match.id === normalized.id ||
+            (match.home === normalized.home && match.away === normalized.away),
+        )
+        return alreadyThere ? prev : [normalized, ...prev]
+      })
+      pickWorldMatch(normalized)
       return
     }
 
@@ -513,12 +539,14 @@ export default function Analyse() {
     const matches = worldMatches.filter((match) => match.sport === sportId)
     return [...matches]
       .sort((a, b) => {
+        if (a.id === worldSelection) return -1
+        if (b.id === worldSelection) return 1
         const liveDiff = Number(b.status === 'live') - Number(a.status === 'live')
         if (liveDiff) return liveDiff
         return String(a.kickoffISO || '').localeCompare(String(b.kickoffISO || ''))
       })
       .slice(0, 60)
-  }, [worldMatches, sportId])
+  }, [worldMatches, sportId, worldSelection])
 
   const pickWorldMatch = (match) => {
     if (!match?.home || !match?.away) return
@@ -849,7 +877,6 @@ export default function Analyse() {
               </select>
               <p className="mt-1.5 text-[0.62rem] leading-relaxed text-gray-500">
                 ESPN + TheSportsDB · sélection directe pour préremplir l'analyse.
-                {worldState.error ? ` (${worldState.error})` : ''}
               </p>
             </FormSection>
           </Card>

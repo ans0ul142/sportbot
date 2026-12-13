@@ -618,7 +618,7 @@ export default function Matches() {
         <div className="mt-4 flex items-start gap-2 rounded-xl border border-accent-gold/25 bg-accent-gold/[0.06] p-3 text-[0.74rem] leading-relaxed text-gray-300">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-accent-gold" />
           <span>
-            Données indisponibles ({data.error}). Vérifiez votre connexion, ou passez en mode démo
+            Données indisponibles. Vérifiez votre connexion, ou passez en mode démo
             pour continuer à tester avec les cotes.
           </span>
         </div>
@@ -637,8 +637,8 @@ export default function Matches() {
             <div className="mt-4 flex items-start gap-2 rounded-xl border border-accent-gold/25 bg-accent-gold/[0.06] p-3 text-[0.72rem] leading-relaxed text-gray-300">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-accent-gold" />
               <span>
-                Direct indisponible pour {sport?.name.toLowerCase()}
-                {data.error ? ` (${data.error})` : ''} — affichage des matchs de démonstration.
+                Direct indisponible pour {sport?.name.toLowerCase()} — affichage des matchs de
+                démonstration.
               </span>
             </div>
             <MatchGroups
