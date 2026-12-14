@@ -33,11 +33,12 @@ const PREDICTION = {
   probs: { home: 0.48, draw: 0.27, away: 0.25 },
 }
 
-test('calibration des cotes : marge bookmaker ~5,5 %', () => {
-  assert.equal(BOOKMAKER_MARGIN, 0.055)
-  assert.equal(calibrateOdd(0.5), 1.89)
-  assert.equal(calibrateOdd(0.25), 3.78)
-  assert.ok(calibrateOdd(0.00001) >= 1.01)
+test('calibration des cotes : marge 1xBet ~4,5 % et plancher réaliste', () => {
+  assert.equal(BOOKMAKER_MARGIN, 0.045)
+  assert.equal(calibrateOdd(0.5), 1.91)
+  assert.equal(calibrateOdd(0.25), 3.82)
+  assert.equal(calibrateOdd(0.95), 1.45)
+  assert.ok(calibrateOdd(0.00001) >= 1.45)
 })
 
 test('matrice des scores exacts TR / 1re MT / 2e MT', () => {
@@ -147,7 +148,7 @@ test('Règle 12 : évalue les 3 issues et retient la plus probable', () => {
   )
   for (const option of rule.options) {
     assert.ok(option.probability > 0 && option.probability <= 1)
-    assert.ok(option.odds > 1)
+    assert.ok(option.odds >= 1.45, `cote 1xBet irréaliste : ${option.odds}`)
     assert.ok(option.successRate >= 0 && option.successRate <= 100)
   }
   const sum = rule.options.reduce((acc, option) => acc + option.probability, 0)

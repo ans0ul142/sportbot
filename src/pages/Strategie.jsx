@@ -9,12 +9,11 @@ import {
   buildComboShareText,
   copyText,
   formatTicketFor1xBet,
-  formatTicketForBetclic,
   openShare,
   telegramShareUrl,
   whatsappShareUrl,
 } from '../lib/share'
-import { buildOddsComparison, formatOddsComparison } from '../lib/odds'
+import { buildOddsComparison, formatOneXBetComparison } from '../lib/odds'
 import { frNumber } from '../lib/format'
 import { Badge } from '../components/ui'
 
@@ -44,6 +43,9 @@ export default function Strategie({ embedded = false }) {
   const [world, setWorld] = useState({ matches: [], loading: true, error: null })
   const [manual, setManual] = useState({})
   const [ruleFilter, setRuleFilter] = useState('all')
+  const [calcMatchId, setCalcMatchId] = useState('')
+  const [customPicks, setCustomPicks] = useState([])
+  const [customCopied, setCustomCopied] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -67,8 +69,10 @@ export default function Strategie({ embedded = false }) {
   }, [])
 
   const board = useMemo(() => buildStrategyBoard(world.matches), [world.matches])
+  const calcEntry =
+    board.analyses.find((entry) => entry.match.id === calcMatchId) || board.analyses[0] || null
   const referencePrediction =
-    board.analyses[0]?.prediction || {
+    calcEntry?.prediction || {
       home: 'Favori',
       away: 'Outsider',
       expectedGoals: { homeGoals: 1.45, awayGoals: 1.1, totalGoals: 2.55 },
@@ -81,6 +85,49 @@ export default function Strategie({ embedded = false }) {
         : null,
     [referencePrediction, manual],
   )
+
+  const customCombo = useMemo(() => {
+    const totalOdds = customPicks.length
+      ? Math.round(customPicks.reduce((acc, pick) => acc * pick.odds, 1) * 100) / 100
+      : 0
+    return {
+      id: 'custom-1xbet',
+      label: 'TICKET 1xBet PERSONNALISÉ',
+      totalOdds,
+      picks: customPicks,
+    }
+  }, [customPicks])
+
+  const addCustomPick = (signal) => {
+    if (!calcEntry || !signal?.triggered || !signal.tip || signal.comboEligible === false) return
+    const match = calcEntry.match
+    const pick = {
+      matchId: match.id || `${match.home}-${match.away}`,
+      home: match.home,
+      away: match.away,
+      kickoff: match.kickoff || '',
+      leagueName: match.leagueName || '',
+      market: `Stratégie 1xBet · R${signal.code || signal.id}`,
+      ruleLabel: signal.label,
+      selection: signal.tip,
+      odds: signal.odds,
+      successRate: signal.successRate,
+      rule: signal.id,
+      status: 'pending',
+    }
+    setCustomPicks((current) => {
+      const withoutMatch = current.filter((item) => item.matchId !== pick.matchId)
+      const next = [...withoutMatch, pick]
+      return next.slice(-5)
+    })
+  }
+
+  const copyCustomTicket = async () => {
+    if (!customPicks.length) return
+    await copyText(formatTicketFor1xBet(customCombo))
+    setCustomCopied(true)
+    setTimeout(() => setCustomCopied(false), 1800)
+  }
 
   const filteredGroups = useMemo(
     () =>
@@ -167,6 +214,26 @@ export default function Strategie({ embedded = false }) {
             <div className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-gray-500">
               Calculateur manuel 1xBet
             </div>
+            <label className="mt-2 block">
+              <span className="mb-1 block font-mono text-[0.48rem] uppercase tracking-wide text-gray-600">
+                Match à analyser (cotes relevées sur 1xBet)
+              </span>
+              <select
+                value={calcEntry?.match.id || ''}
+                onChange={(event) => {
+                  setCalcMatchId(event.target.value)
+                  setManual({})
+                }}
+                disabled={!board.analyses.length}
+                className="field !py-1.5 !text-[0.7rem]"
+              >
+                {board.analyses.map((entry) => (
+                  <option key={entry.match.id} value={entry.match.id}>
+                    {entry.match.home} – {entry.match.away} · {entry.match.leagueName}
+                  </option>
+                ))}
+              </select>
+            </label>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {MANUAL_ODDS.map((item) => (
                 <label key={item.key} className="block">
@@ -205,8 +272,88 @@ export default function Strategie({ embedded = false }) {
             )}
             <p className="mt-2 text-[0.6rem] leading-relaxed text-gray-500">
               Saisissez les cotes relevées sur 1xBet : le tableau et les cotes de référence se
-              recalculent. Le tableau 0-0 reste purement informatif.
+              recalculent. Le tableau 0-0 reste purement informatif. Ajoutez les signaux validés
+              au ticket ci-dessous (1 match par sélection, 5 matchs maximum).
             </p>
+
+            {calculator && (
+              <div className="mt-3 max-h-48 space-y-1 overflow-y-auto pr-1">
+                {calculator.signals
+                  .filter(
+                    (signal) =>
+                      signal.triggered && signal.tip && signal.comboEligible !== false,
+                  )
+                  .map((signal) => (
+                    <div
+                      key={signal.id}
+                      className="flex items-center gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-2 py-1.5 text-[0.62rem]"
+                    >
+                      <span className="min-w-0 flex-1 truncate text-gray-300">
+                        R{signal.code || signal.id} · {signal.tip}
+                      </span>
+                      <span className="font-mono text-accent-green">{frNumber(signal.odds)}</span>
+                      <button
+                        onClick={() => addCustomPick(signal)}
+                        className="rounded border border-accent-gold/30 px-1.5 py-0.5 font-mono text-[0.5rem] text-accent-gold"
+                      >
+                        + Ajouter
+                      </button>
+                    </div>
+                  ))}
+              </div>
+            )}
+
+            {customPicks.length > 0 && (
+              <div className="mt-3 rounded-xl border border-accent-gold/25 bg-accent-gold/[0.04] p-3">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[0.52rem] uppercase tracking-[0.12em] text-accent-gold">
+                    Ticket 1xBet personnalisé · {customPicks.length}/5
+                  </span>
+                  <button
+                    onClick={() => setCustomPicks([])}
+                    className="font-mono text-[0.5rem] uppercase text-gray-500 hover:text-white"
+                  >
+                    Vider
+                  </button>
+                </div>
+                <div className="mt-2 space-y-1">
+                  {customPicks.map((pick) => (
+                    <div key={pick.matchId} className="flex items-center gap-2 text-[0.62rem]">
+                      <span className="min-w-0 flex-1 truncate text-gray-300">
+                        {pick.home} – {pick.away}
+                      </span>
+                      <span className="truncate text-gray-400">{pick.selection}</span>
+                      <span className="font-mono text-accent-green">{frNumber(pick.odds)}</span>
+                      <button
+                        onClick={() =>
+                          setCustomPicks((current) =>
+                            current.filter((item) => item.matchId !== pick.matchId),
+                          )
+                        }
+                        aria-label="Retirer du ticket"
+                        className="text-gray-500 hover:text-accent-red"
+                      >
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-2 flex items-center justify-between border-t border-white/8 pt-2">
+                  <span className="font-mono text-[0.55rem] text-gray-500">
+                    Cote totale {frNumber(customCombo.totalOdds)}
+                  </span>
+                  <button
+                    onClick={copyCustomTicket}
+                    className="rounded-md border border-accent-gold/30 bg-accent-gold/[0.08] px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-gold"
+                  >
+                    {customCopied ? 'Copié ✓' : 'Copier le ticket 1xBet'}
+                  </button>
+                </div>
+                <p className="mt-1 font-mono text-[0.46rem] text-gray-600">
+                  Cotes calibrées 1xBet (à vérifier sur votre coupon 1xBet avant validation)
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -288,7 +435,7 @@ export default function Strategie({ embedded = false }) {
                         return (
                           <>
                             <span className="w-full text-[0.5rem] text-gray-600">
-                              {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
+                              {comparison.source} · {comparison.observedTime} · {formatOneXBetComparison(comparison)}
                             </span>
                             <span className="w-full truncate text-[0.46rem] text-gray-600">
                               {comparison.explanation}
@@ -334,6 +481,9 @@ export default function Strategie({ embedded = false }) {
             SAFE 5 ≥ 72 % · cote ≥ 1,25 — FUN 5 ≥ 60 % · cote &gt; 1,35. Un combiné par règle
             lorsqu’au moins 5 matchs la valident. Aucun repli 1X2/tableau 0-0.
           </p>
+          <p className="mt-1 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-gray-600">
+            Cotes calibrées 1xBet (à vérifier sur votre coupon 1xBet avant validation)
+          </p>
         </div>
 
         {combos.length === 0 ? (
@@ -363,11 +513,9 @@ function Mini({ label, value }) {
 
 function StrategyComboCard({ combo }) {
   const share = () => buildComboShareText(combo, { origin: window.location.origin })
-  const copyBookmaker = async (provider) => {
-    const ticket =
-      provider === 'oneXBet' ? formatTicketFor1xBet(combo) : formatTicketForBetclic(combo)
-    await copyText(ticket)
-    openShare(BOOKMAKER_LINKS[provider])
+  const copyBookmaker = async () => {
+    await copyText(formatTicketFor1xBet(combo))
+    openShare(BOOKMAKER_LINKS.oneXBet)
   }
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
@@ -409,7 +557,7 @@ function StrategyComboCard({ combo }) {
               return (
                 <>
                   <div className="font-mono text-[0.48rem] text-gray-600">
-                    {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
+                    {comparison.source} · {comparison.observedTime} · {formatOneXBetComparison(comparison)}
                   </div>
                   <div className="truncate text-[0.46rem] text-gray-600">{comparison.explanation}</div>
                 </>
@@ -423,7 +571,7 @@ function StrategyComboCard({ combo }) {
         <span className="font-mono text-[0.55rem] text-gray-500">
           {combo.averageSuccessRate}% réussite moyenne
         </span>
-        <div className="flex gap-1.5">
+        <div className="flex flex-wrap gap-1.5">
           <button
             onClick={() => openShare(whatsappShareUrl(share()))}
             className="inline-flex items-center gap-1 rounded-md border border-accent-green/25 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-green"
@@ -437,19 +585,16 @@ function StrategyComboCard({ combo }) {
             <Send className="h-3 w-3" /> Telegram
           </button>
           <button
-            onClick={() => copyBookmaker('oneXBet')}
+            onClick={() => copyBookmaker()}
             className="rounded-md border border-accent-gold/25 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-gold"
           >
             Copier 1xBet
           </button>
-          <button
-            onClick={() => copyBookmaker('betclic')}
-            className="rounded-md border border-white/10 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-gray-300"
-          >
-            Copier Betclic
-          </button>
         </div>
       </div>
+      <p className="mt-2 font-mono text-[0.44rem] leading-relaxed text-gray-600">
+        Cotes calibrées 1xBet (à vérifier sur votre coupon 1xBet avant validation)
+      </p>
     </div>
   )
 }

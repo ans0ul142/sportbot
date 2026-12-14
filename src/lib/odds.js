@@ -4,17 +4,36 @@
  * réellement présentes dans les flux ESPN quand elles existent.
  */
 export const BOOKMAKER_REFERENCES = {
-  oneXBet: { label: '1xBet', margin: 0.055, url: 'https://1xbet.ci' },
+  oneXBet: { label: '1xBet', margin: 0.045, url: 'https://1xbet.ci' },
   betclic: { label: 'Betclic', margin: 0.075, url: 'https://betclic.ci' },
+}
+
+/** Marges 1xBet par type de marché. */
+export const ONE_XBET_MARGINS = {
+  main: 0.045, // 1N2, Double chance, Totaux, BTTS
+  stats: 0.065, // Touches, Tirs cadrés, Dégagements, Mi-temps
+  exact: 0.085, // Scores exacts
+}
+export const MIN_ONE_XBET_ODDS = 1.45
+
+/** Détermine la marge 1xBet adaptée au libellé du marché. */
+export function oneXBetMarketMargin(market = '') {
+  const text = String(market || '').toLowerCase()
+  if (/score exact|score dans chaque|tableau.*0-0/.test(text)) return ONE_XBET_MARGINS.exact
+  if (/touches|tirs|dégagement|degage|mi-temps|mi temps|1re|2e|but dans chaque|nul au moins|équipe.*\+1,5/.test(text)) {
+    return ONE_XBET_MARGINS.stats
+  }
+  return ONE_XBET_MARGINS.main
 }
 
 const round2 = (value) => Math.round(Number(value) * 100) / 100
 
 /** Cote bookmaker à partir d'une probabilité et d'une marge. */
-export function referenceOdd(probability, margin) {
+export function referenceOdd(probability, margin = ONE_XBET_MARGINS.main, { min = MIN_ONE_XBET_ODDS } = {}) {
   const p = Number(probability)
   if (!Number.isFinite(p) || p <= 0.001) return 1000
-  return Math.max(1.01, round2((1 - margin) / Math.min(p, 0.999)))
+  const raw = (1 - Number(margin || 0)) / Math.min(p, 0.999)
+  return Math.max(min, round2(raw))
 }
 
 export function impliedProbability(odd) {
@@ -36,8 +55,8 @@ export function buildOddsComparison({
 } = {}) {
   const p = Number(probability)
   const probabilityPct = Number.isFinite(p) ? Math.round(Math.max(0, Math.min(1, p)) * 100) : null
-  const oneXBet = referenceOdd(p, BOOKMAKER_REFERENCES.oneXBet.margin)
-  const betclic = referenceOdd(p, BOOKMAKER_REFERENCES.betclic.margin)
+  const oneXBet = referenceOdd(p, oneXBetMarketMargin(market), { min: MIN_ONE_XBET_ODDS })
+  const betclic = referenceOdd(p, BOOKMAKER_REFERENCES.betclic.margin, { min: 1.01 })
   const marketOdds =
     Number.isFinite(Number(marketOdd)) && Number(marketOdd) > 1
       ? round2(Number(marketOdd))
@@ -71,6 +90,12 @@ export function buildOddsComparison({
 export function formatOddsComparison(comparison) {
   if (!comparison) return ''
   return `1xBet ~${comparison.oneXBet} · Betclic ~${comparison.betclic} · IA ${comparison.probability ?? '—'} %`
+}
+
+/** Variante 100 % 1xBet pour l'onglet Stratégie. */
+export function formatOneXBetComparison(comparison) {
+  if (!comparison) return ''
+  return `1xBet ~${comparison.oneXBet} · IA ${comparison.probability ?? '—'} %`
 }
 
 /** Explication lisible d'une sélection. */

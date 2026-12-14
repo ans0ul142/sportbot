@@ -25,7 +25,10 @@
  */
 import { marketsFromMatrix, scoreMatrix } from './prediction.js'
 
-export const BOOKMAKER_MARGIN = 0.055
+export const BOOKMAKER_MARGIN = 0.045
+export const STATS_MARGIN = 0.065
+export const EXACT_SCORE_MARGIN = 0.085
+export const MIN_ONE_XBET_ODDS = 1.45
 export const ACTIVE_STRATEGY_RULES = 13
 export const STRATEGY_RULES = 14 // 13 règles actives + le Tableau 0-0 informatif
 export const ULTRA_SAFE_THRESHOLD = 80
@@ -35,16 +38,16 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 const round2 = (value) => Math.round(value * 100) / 100
 const percentage = (probability) => Math.round(clamp(Number(probability) || 0, 0, 1) * 100)
 
-/** Cote bookmaker à partir d'une probabilité (marge incluse). */
-export function calibrateOdd(probability, margin = BOOKMAKER_MARGIN) {
+/** Cote 1xBet à partir d'une probabilité (marge incluse, plancher réaliste). */
+export function calibrateOdd(probability, margin = BOOKMAKER_MARGIN, { min = MIN_ONE_XBET_ODDS } = {}) {
   const p = Number(probability)
   if (!Number.isFinite(p) || p <= 0) return 1000
   const safeMargin = clamp(Number(margin) || 0, 0, 0.5)
-  return Math.max(1.01, round2((1 - safeMargin) / p))
+  return Math.max(min, round2((1 - safeMargin) / p))
 }
 
 /** Matrice de cotes exactes `home-away` jusqu'à 6 buts par équipe. */
-export function exactScoreOdds(lambdaHome, lambdaAway, margin = BOOKMAKER_MARGIN) {
+export function exactScoreOdds(lambdaHome, lambdaAway, margin = EXACT_SCORE_MARGIN) {
   const home = clamp(Number(lambdaHome) || 0, 0.05, 6)
   const away = clamp(Number(lambdaAway) || 0, 0.05, 6)
   const matrix = scoreMatrix(home, away)
@@ -123,13 +126,20 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
     Number(prediction?.meta?.lambdaA) || Number(expected.awayGoals ?? expected.away) || 1.1
   const firstHalfShare = clamp(Number(prediction?.meta?.firstHalfShare) || 0.45, 0.35, 0.55)
 
-  const tr = exactScoreOdds(lambdaHome, lambdaAway, margin)
-  const ht1 = exactScoreOdds(lambdaHome * firstHalfShare, lambdaAway * firstHalfShare, margin)
+  const tr = exactScoreOdds(lambdaHome, lambdaAway, margin + 0.04)
+  const ht1 = exactScoreOdds(
+    lambdaHome * firstHalfShare,
+    lambdaAway * firstHalfShare,
+    margin + 0.04,
+  )
   const ht2 = exactScoreOdds(
     lambdaHome * (1 - firstHalfShare),
     lambdaAway * (1 - firstHalfShare),
-    margin,
+    margin + 0.04,
   )
+
+  const mainMargin = margin
+  const statsMargin = margin + 0.02
 
   const trMarkets = marketsFromMatrix(scoreMatrix(lambdaHome, lambdaAway))
   const ht1Markets = marketsFromMatrix(
@@ -189,8 +199,8 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
   const doubleChance12 =
     prediction?.doubleChance?.[12] ??
     (prediction?.probs ? 1 - prediction.probs.draw : 0.7)
-  const dc12Odd = odd('dc12', calibrateOdd(doubleChance12, margin))
-  const ht1Under25 = odd('ht1Under25', calibrateOdd(1 - ht1Markets.goals.over25, margin))
+  const dc12Odd = odd('dc12', calibrateOdd(doubleChance12, mainMargin))
+  const ht1Under25 = odd('ht1Under25', calibrateOdd(1 - ht1Markets.goals.over25, statsMargin))
 
   const trZeroZero = trOdd('0-0')
   const favorite32 = odd('tr:3-2', tr[favoriteScore])
@@ -201,21 +211,21 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
   const ht2TwoTwo = ht2Odd('2-2')
   const minTr = safestOdd(trResolved)
 
-  const over15Tr = odd('tr:over15', calibrateOdd(trMarkets.goals.over15, margin))
-  const over25Tr = odd('tr:over25', calibrateOdd(trMarkets.goals.over25, margin))
-  const under35Tr = odd('tr:under35', calibrateOdd(1 - trMarkets.goals.over35, margin))
-  const bttsOdd = odd('tr:btts', calibrateOdd(trMarkets.goals.bttsYes, margin))
-  const over15Second = odd('ht2:over15', calibrateOdd(ht2Markets.goals.over15, margin))
+  const over15Tr = odd('tr:over15', calibrateOdd(trMarkets.goals.over15, mainMargin))
+  const over25Tr = odd('tr:over25', calibrateOdd(trMarkets.goals.over25, mainMargin))
+  const under35Tr = odd('tr:under35', calibrateOdd(1 - trMarkets.goals.over35, mainMargin))
+  const bttsOdd = odd('tr:btts', calibrateOdd(trMarkets.goals.bttsYes, mainMargin))
+  const over15Second = odd('ht2:over15', calibrateOdd(ht2Markets.goals.over15, statsMargin))
   const over05FirstProbability = 1 - (ht1Markets.totals[0] || 0)
-  const over05First = odd('ht1:over05', calibrateOdd(over05FirstProbability, margin))
+  const over05First = odd('ht1:over05', calibrateOdd(over05FirstProbability, statsMargin))
   const goalEachHalfProbability =
     (1 - (ht1Markets.totals[0] || 0)) * (1 - (ht2Markets.totals[0] || 0))
-  const goalEachHalf = odd('halves:goal', calibrateOdd(goalEachHalfProbability, margin))
+  const goalEachHalf = odd('halves:goal', calibrateOdd(goalEachHalfProbability, statsMargin))
   const drawAtLeastOneHalfProbability =
     1 - (1 - ht1Markets.result.draw) * (1 - ht2Markets.result.draw)
   const drawAtLeastOneHalf = odd(
     'halves:draw',
-    calibrateOdd(drawAtLeastOneHalfProbability, margin),
+    calibrateOdd(drawAtLeastOneHalfProbability, statsMargin),
   )
 
   const teamOver15Probability = (() => {
@@ -228,7 +238,7 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
     }
     return clamp(atLeastOne, 0, 1)
   })()
-  const teamOver15 = odd('tr:teamOver15', calibrateOdd(teamOver15Probability, margin))
+  const teamOver15 = odd('tr:teamOver15', calibrateOdd(teamOver15Probability, statsMargin))
 
   const tableTip = tableTipFor(trZeroZero)
   const tableProbability = tableTip
@@ -246,7 +256,7 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
   ].map((choice) => ({
     ...choice,
     successRate: percentage(choice.probability),
-    odds: calibrateOdd(choice.probability, margin),
+    odds: calibrateOdd(choice.probability, statsMargin),
   }))
   const bestHalfChoice = [...halfChoices].sort(
     (a, b) => b.probability - a.probability || a.key.localeCompare(b.key),
@@ -347,7 +357,7 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       rule: 'Attaque/possession projetée : V1 si domicile offensif, V2 si extérieur offensif',
       triggered: true,
       tip: `Victoire ${offenseFavoriteName}`,
-      odds: odd('tr:touches', calibrateOdd(offenseFavoriteWinProbability, margin)),
+      odds: odd('tr:touches', calibrateOdd(offenseFavoriteWinProbability, mainMargin)),
       successRate: percentage(offenseFavoriteWinProbability),
       stat: 'attaque / possession projetée',
     },
@@ -358,7 +368,7 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       rule: 'Tirs cadrés projetés : V1 ou V2 selon le favori du match',
       triggered: true,
       tip: `Victoire ${shotsFavoriteName}`,
-      odds: odd('tr:shots', calibrateOdd(shotsFavoriteWinProbability, margin)),
+      odds: odd('tr:shots', calibrateOdd(shotsFavoriteWinProbability, mainMargin)),
       successRate: percentage(shotsFavoriteWinProbability),
       stat: 'tirs cadrés projetés',
     },
@@ -369,7 +379,7 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       rule: 'Pression offensive subie : V2 si domicile favori, V1 si extérieur favori',
       triggered: true,
       tip: `Victoire ${outsiderName}`,
-      odds: odd('tr:outsider', calibrateOdd(outsiderWinProbability, margin)),
+      odds: odd('tr:outsider', calibrateOdd(outsiderWinProbability, mainMargin)),
       successRate: percentage(outsiderWinProbability),
       stat: 'pression offensive subie',
     },

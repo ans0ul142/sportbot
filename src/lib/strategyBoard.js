@@ -99,6 +99,19 @@ export function groupSignalsByRule(signals) {
 }
 
 function toPick(signal) {
+  const liveOdds = signal.match?.odds
+  const selectionText = String(signal.tip || '').toLowerCase()
+  let realOdd = null
+  if (liveOdds && [9, 10, 11].includes(signal.rule)) {
+    if (signal.match?.home && selectionText.includes(String(signal.match.home).toLowerCase())) {
+      realOdd = liveOdds.home
+    } else if (
+      signal.match?.away &&
+      selectionText.includes(String(signal.match.away).toLowerCase())
+    ) {
+      realOdd = liveOdds.away
+    }
+  }
   return {
     matchId: signal.match?.id || `${signal.match?.home}-${signal.match?.away}`,
     home: signal.match?.home,
@@ -116,11 +129,11 @@ function toPick(signal) {
     ruleLabel: signal.label,
     oddsComparison: buildOddsComparison({
       probability: signal.successRate / 100,
-      marketOdd: signal.odds,
+      marketOdd: realOdd || signal.odds,
       market: `R${signal.code}`,
       selection: signal.tip,
-      source: 'Calibration 1xBet',
-      observedAt: new Date(),
+      source: realOdd ? 'ESPN (cote réelle)' : 'Calibration 1xBet',
+      observedAt: realOdd && liveOdds?.observedAt ? liveOdds.observedAt : new Date(),
     }),
     status: 'pending',
   }

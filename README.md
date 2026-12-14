@@ -279,7 +279,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**170 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**172 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
@@ -493,7 +493,9 @@ ancien.
 ### Stratégie 1xBet (13 règles actives + tableau 0-0)
 
 [`src/lib/bettingStrategy.js`](src/lib/bettingStrategy.js) calcule les cotes
-calibrées (marge 5,5 %), les scores exacts TR / 1re MT / 2e MT et
+calibrées 1xBet selon le type de marché (≈4,5 % sur 1N2/totaux, ≈6,5 % sur les
+marchés statistiques et mi-temps, ≈8,5 % sur les scores exacts, plancher
+réaliste 1,45), les scores exacts TR / 1re MT / 2e MT et
 `analyzeMatchForStrategy(fixture)` qui renvoie **14 signaux** : 13 règles
 actives avec un **taux de réussite estimé** et un niveau (`ultra-safe` ≥ 80 %,
 `safe` ≥ 60 %), plus le Tableau 0-0 informatif. La Règle 9 est découpée en

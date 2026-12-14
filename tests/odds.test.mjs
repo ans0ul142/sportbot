@@ -5,16 +5,21 @@ import {
   BOOKMAKER_REFERENCES,
   buildOddsComparison,
   formatOddsComparison,
+  oneXBetMarketMargin,
   referenceOdd,
 } from '../src/lib/odds.js'
 import { americanToDecimal, extractEspnOdds } from '../src/lib/api.js'
 
 test('références 1xBet / Betclic : marges et cotes cohérentes', () => {
-  assert.equal(BOOKMAKER_REFERENCES.oneXBet.margin, 0.055)
+  assert.equal(BOOKMAKER_REFERENCES.oneXBet.margin, 0.045)
   assert.equal(BOOKMAKER_REFERENCES.betclic.margin, 0.075)
-  assert.equal(referenceOdd(0.5, 0.055), 1.89)
+  assert.equal(referenceOdd(0.5, 0.045), 1.91)
   assert.equal(referenceOdd(0.5, 0.075), 1.85)
-  assert.ok(referenceOdd(0.64, 0.055) > referenceOdd(0.64, 0.075))
+  assert.equal(referenceOdd(0.95, 0.045), 1.45)
+  assert.ok(referenceOdd(0.64, 0.045) > referenceOdd(0.64, 0.075))
+  assert.equal(oneXBetMarketMargin('Score exact 2-1'), 0.085)
+  assert.equal(oneXBetMarketMargin('Touches V1'), 0.065)
+  assert.equal(oneXBetMarketMargin('Total buts 2.5'), 0.045)
 })
 
 test('comparaison transparente avec source, heure et explication', () => {
