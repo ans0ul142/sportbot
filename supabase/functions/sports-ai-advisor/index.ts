@@ -165,7 +165,10 @@ Deno.serve(async (req) => {
       live_context,
     } = body || {};
 
-    if (action === "generate_combo" && (!Array.isArray(matches_list) || matches_list.length > MAX_MATCHES)) {
+    if (
+      ["generate_combo", "scan_matches"].includes(action) &&
+      (!Array.isArray(matches_list) || matches_list.length > MAX_MATCHES)
+    ) {
       return new Response(JSON.stringify({ error: `matches_list limité à ${MAX_MATCHES} matchs` }), {
         status: 400,
         headers: { ...cors, "Content-Type": "application/json" },
@@ -177,9 +180,9 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
-    // CAS 1 : Analyse d'un match + proposition de pari selon la stratégie
-    if (action === "analyze_match") {
-      const auditMatch = /^audit-/.test(String(match?.id || ""));
+    // CAS 1 : analyse de match, audit d'historique ou avis live.
+    if (["analyze_match", "audit_history", "analyze_live"].includes(action)) {
+      const auditMatch = action === "audit_history" || /^audit-/.test(String(match?.id || ""));
       let cached = null;
       if (!auditMatch) {
         const result = await supabase
@@ -197,8 +200,8 @@ Deno.serve(async (req) => {
         });
       }
 
-      const audit = Boolean(audit_context);
-      const live = Boolean(live_context);
+      const audit = action === "audit_history" || Boolean(audit_context);
+      const live = action === "analyze_live" || Boolean(live_context);
       const systemPrompt = audit
         ? `Tu es un auditeur objectif des performances de pronostics sportifs.
 Analyse les statistiques globales et les 10 derniers combinés fournis.
@@ -258,9 +261,19 @@ Réponds strictement en JSON :
       });
     }
 
-    // CAS 2 : Génération d'un combiné par discipline
-    if (action === "generate_combo") {
-      const systemPrompt = `Tu es un expert en construction de tickets combinés pour la discipline : ${discipline}.
+    // CAS 2 : génération d'un combiné ou radar des 3 meilleures opportunités.
+    if (["generate_combo", "scan_matches"].includes(action)) {
+      const systemPrompt =
+        action === "scan_matches"
+          ? `Tu es un scout de paris 1xBet. À partir de 'matches_list', retiens exactement les 3 meilleures opportunités individuelles (une sélection par match, cotes calibrées 1xBet).
+Réponds strictement en JSON :
+{
+  "selections": [
+    { "match_id": "...", "match_name": "...", "market_id": "...", "selection": "...", "odds": 1.65, "reasoning": "1 phrase" }
+  ],
+  "global_advice": "conseil court pour le jour"
+}`
+          : `Tu es un expert en construction de tickets combinés pour la discipline : ${discipline}.
       Stratégie : ${strategy.name} (${strategy.rules}).
       Sélectionne entre 3 et 5 matchs maximum parmi 'matches_list' (un seul pari par match).
       Réponds strictement en JSON :
@@ -275,6 +288,7 @@ Réponds strictement en JSON :
       const aiResponse = await callLLMWithFallback(systemPrompt, { matches_list });
 
       return new Response(JSON.stringify({
+        action,
         discipline,
         strategy_name: strategy.name,
         combo_data: aiResponse.result,

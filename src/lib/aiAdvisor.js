@@ -127,7 +127,7 @@ export async function auditHistoryWithAI(summary, recentCombos = [], userId = 'l
 
   const { data, error } = await supabase.functions.invoke('sports-ai-advisor', {
     body: {
-      action: 'analyze_match',
+      action: 'audit_history',
       audit_context: auditContext,
       match: {
         id: cacheId,
@@ -176,7 +176,7 @@ export async function analyzeLiveMatchWithAI(match) {
 
   const { data, error } = await supabase.functions.invoke('sports-ai-advisor', {
     body: {
-      action: 'analyze_match',
+      action: 'analyze_live',
       live_context: {
         score,
         minute,
@@ -285,7 +285,7 @@ export async function scanTopMatchesWithAI(matches, sportName = 'Multi-sport') {
 
   const { data, error } = await supabase.functions.invoke('sports-ai-advisor', {
     body: {
-      action: 'generate_combo',
+      action: 'scan_matches',
       discipline: sportName || 'Multi-sport',
       matches_list: candidates,
       strategy: {
@@ -331,41 +331,6 @@ export async function scanTopMatchesWithAI(matches, sportName = 'Multi-sport') {
     suggestions,
     advice: data?.combo_data?.global_advice || data?.global_advice || '',
   }
-}
-
-/**
- * Analyse un match spécifique et choisit le meilleur pari 1xBet selon la stratégie
- */
-export async function analyzeMatchWithAI({ match, markets, strategy }) {
-  requireAdvisor()
-  // Pré-filtrage strict côté client selon le plancher de cote de la stratégie (ex: 1.45)
-  const eligibleMarkets = markets.filter((m) => Number(m.odds) >= (strategy.minOdds || 1.45))
-
-  if (eligibleMarkets.length === 0) {
-    throw new Error("Aucun marché disponible ne respecte la cote minimale de cette stratégie.")
-  }
-
-  const { data, error } = await supabase.functions.invoke('sports-ai-advisor', {
-    body: {
-      action: 'analyze_match',
-      match: {
-        id: match.id,
-        name: `${match.homeTeam} vs ${match.awayTeam}`,
-        discipline: match.sport || match.discipline,
-        league: match.league,
-        date: match.date,
-        stats: match.stats || {},
-      },
-      available_markets: eligibleMarkets,
-      strategy: {
-        name: strategy.name,
-        rules: strategy.rules,
-      },
-    },
-  })
-
-  if (error) throw error
-  return data
 }
 
 /**

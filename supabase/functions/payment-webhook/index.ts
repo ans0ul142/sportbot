@@ -2,8 +2,9 @@
  * Edge Function Supabase — webhook GeniusPay V3.
  *
  * Vérifie X-Webhook-Signature (HMAC-SHA256) avec GENIUSPAY_WEBHOOK_SECRET.
- * GeniusPay signe `${timestamp}.${rawBody}` (le timestamp est optionnel ici
- * pour rester compatible avec les anciens envois).
+ * X-Webhook-Timestamp est obligatoire et doit avoir moins de 5 minutes.
+ * Le traitement métier est délégué à la RPC atomique
+ * `process_payment_webhook` (verrouillage + idempotence + abonnement + commission).
  *
  * Sur payment.success / completed / succeeded :
  *   · transaction → completed + paid_at ;
@@ -13,12 +14,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { verifyGeniusWebhookSignature } from '../_shared/geniuspay.js'
 
-const PLAN_DAYS: Record<string, number> = { weekly: 7, monthly: 30 }
-const PLAN_LABELS: Record<string, string> = {
-  weekly: 'Hebdomadaire',
-  monthly: 'Mensuel',
-}
-const AFFILIATE_RATE = 0.25
 const SUCCESS_EVENTS = new Set([
   'payment.success',
   'payment.completed',
@@ -37,8 +32,9 @@ Deno.serve(async (req) => {
   const signature = req.headers.get('x-webhook-signature') || ''
   const timestamp = req.headers.get('x-webhook-timestamp') || ''
   if (!signature) return new Response('Signature manquante', { status: 401 })
+  if (!timestamp) return new Response('Timestamp manquant', { status: 401 })
   if (!(await verifyGeniusWebhookSignature(rawBody, signature, timestamp, secret))) {
-    return new Response('Signature invalide', { status: 401 })
+    return new Response('Signature invalide ou expirée', { status: 401 })
   }
 
   let event: any = {}
@@ -68,103 +64,32 @@ Deno.serve(async (req) => {
     Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
   )
 
-  const { data: txByReference, error: txError } = await supabase
-    .from('payment_transactions')
-    .select('*')
-    .eq('reference', reference)
-    .maybeSingle()
-  if (txError) return new Response(txError.message, { status: 500 })
+  const providerTxId = String(
+    data.gateway_reference || data.id || data.transaction_id || reference,
+  )
 
-  let tx = txByReference
-  if (!tx) {
-    const { data: txByProvider } = await supabase
-      .from('payment_transactions')
-      .select('*')
-      .eq('provider_tx_id', reference)
-      .maybeSingle()
-    tx = txByProvider
+  // RPC atomique : verrouillage FOR UPDATE, idempotence, abonnement et commission
+  // sont exécutés dans une seule transaction PostgreSQL.
+  const { data: result, error: rpcError } = await supabase.rpc(
+    'process_payment_webhook',
+    {
+      p_reference: reference,
+      p_provider_tx_id: providerTxId,
+      p_status: 'completed',
+    },
+  )
+  if (rpcError) return new Response(rpcError.message, { status: 500 })
+  if (!result || result.found === false) {
+    return new Response('Transaction introuvable', { status: 404 })
   }
-  if (!tx) return new Response('Transaction introuvable', { status: 404 })
-  if (['completed', 'paid', 'approved'].includes(String(tx.status))) {
-    return new Response('Déjà traité', { status: 200 })
-  }
-
-  const providerTxId =
-    data.gateway_reference || data.id || data.transaction_id || reference
-  const { error: updateError } = await supabase
-    .from('payment_transactions')
-    .update({
-      status: 'completed',
-      provider_tx_id: String(providerTxId),
-      paid_at: new Date().toISOString(),
-    })
-    .eq('id', tx.id)
-  if (updateError) return new Response(updateError.message, { status: 500 })
-
-  const days = PLAN_DAYS[tx.plan_id] || 30
-  const now = Date.now()
-
-  // Prolonge un abonnement actif s'il existe, sinon part de maintenant.
-  const { data: previous } = await supabase
-    .from('subscriptions')
-    .select('expires_at')
-    .eq('user_id', tx.user_id)
-    .eq('status', 'active')
-    .order('expires_at', { ascending: false })
-    .limit(1)
-    .maybeSingle()
-
-  const currentExpiry = previous?.expires_at ? new Date(previous.expires_at).getTime() : 0
-  const start = Math.max(now, currentExpiry || 0)
-  const expiresAt = new Date(start + days * 24 * 60 * 60 * 1000).toISOString()
-
-  const { data: subscription, error: subError } = await supabase
-    .from('subscriptions')
-    .insert({
-      user_id: tx.user_id,
-      plan_id: tx.plan_id,
-      plan_label: tx.plan_label || PLAN_LABELS[tx.plan_id] || tx.plan_id,
-      status: 'active',
-      amount: tx.amount_fcfa,
-      currency: 'FCFA',
-      started_at: new Date().toISOString(),
-      expires_at: expiresAt,
-    })
-    .select()
-    .single()
-  if (subError) return new Response(subError.message, { status: 500 })
-
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('referred_by')
-    .eq('id', tx.user_id)
-    .maybeSingle()
-
-  if (profile?.referred_by) {
-    const { data: referrer } = await supabase
-      .from('profiles')
-      .select('id')
-      .eq('referral_code', profile.referred_by)
-      .maybeSingle()
-
-    if (referrer?.id) {
-      await supabase.from('affiliate_commissions').insert({
-        partner_id: referrer.id,
-        referred_user_id: tx.user_id,
-        amount: Math.round(Number(tx.amount_fcfa) * AFFILIATE_RATE),
-        currency: 'FCFA',
-        status: 'pending',
-        plan_label: tx.plan_label || PLAN_LABELS[tx.plan_id] || tx.plan_id,
-      })
-    }
+  if (result.ignored) {
+    return new Response('OK — événement ignoré', { status: 200 })
   }
 
   return new Response(
     JSON.stringify({
       received: true,
-      reference,
-      subscription_id: subscription?.id || null,
-      expires_at: expiresAt,
+      ...result,
     }),
     { status: 200, headers: { 'Content-Type': 'application/json' } },
   )

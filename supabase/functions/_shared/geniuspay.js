@@ -1,6 +1,8 @@
 /** Helpers GeniusPay partagés (webhook HMAC-SHA256). */
 const encoder = new TextEncoder()
 
+export const WEBHOOK_MAX_AGE_SECONDS = 300
+
 export async function hmacHex(secret, message) {
   const key = await crypto.subtle.importKey(
     'raw',
@@ -29,13 +31,18 @@ export async function verifyGeniusWebhookSignature(
   signature,
   timestamp,
   secret,
+  { now = Date.now(), maxAgeSeconds = WEBHOOK_MAX_AGE_SECONDS } = {},
 ) {
-  if (!signature || !secret) return false
+  if (!signature || !secret || !timestamp) return false
   const provided = String(signature).replace(/^sha256=/i, '').trim().toLowerCase()
-  const candidates = timestamp ? [`${timestamp}.${rawBody}`, rawBody] : [rawBody]
-  for (const candidate of candidates) {
-    const expected = await hmacHex(secret, candidate)
-    if (timingSafeEqual(expected, provided)) return true
-  }
-  return false
+  if (!/^[0-9a-f]{64}$/.test(provided)) return false
+
+  // Fraîcheur obligatoire : bloque les rejeux au-delà de 5 minutes.
+  const parsedTimestamp = Number(timestamp)
+  if (!Number.isFinite(parsedTimestamp) || parsedTimestamp <= 0) return false
+  const timestampMs = parsedTimestamp > 1e12 ? parsedTimestamp : parsedTimestamp * 1000
+  if (Math.abs(now - timestampMs) > maxAgeSeconds * 1000) return false
+
+  const expected = await hmacHex(secret, `${timestamp}.${rawBody}`)
+  return timingSafeEqual(expected, provided)
 }

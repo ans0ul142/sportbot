@@ -47,14 +47,14 @@ jobs:
             console.log('Prévisions par sport →', summary)
           "
 
-      - name: Committer si le fichier a changé
+      - name: Committer si les fichiers ont changé
         run: |
-          if git diff --quiet -- public/data/previsions.json; then
+          git add public/data/previsions.json public/data/history.json
+          if git diff --cached --quiet; then
             echo "Aucun changement : rien à committer."
             exit 0
           fi
           git config user.name  "sportbot-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add public/data/previsions.json
-          git commit -m "chore: prévisions du $(date -u +%Y-%m-%d)"
+          git commit -m "chore: prévisions et historique du $(date -u +%Y-%m-%d)"
           git push

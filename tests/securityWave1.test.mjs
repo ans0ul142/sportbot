@@ -26,7 +26,8 @@ test('Edge Function IA : origine, taille de payload, plafond de matchs et audit 
   assert.match(fn, /MAX_MATCHES = 15/)
   assert.match(fn, /JSON\.stringify\(body\)\.length > MAX_PAYLOAD_LENGTH/)
   assert.match(fn, /matches_list\.length > MAX_MATCHES/)
-  assert.match(fn, /const auditMatch = \/\^audit-\//)
+  assert.match(fn, /auditMatch/)
+  assert.match(fn, /action === "audit_history" \|\| \/\^audit-\//)
   assert.match(fn, /if \(!auditMatch\) \{\s*await supabase\.from\("ai_analyses"\)/)
 })
 

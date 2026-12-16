@@ -387,17 +387,34 @@ async function main() {
     .reverse()
     .slice(0, 10)
 
+  let historyFailure = null
   try {
     const results = await fetchWorldResultsForDates(pendingDates)
     history = updateHistory(history, buildResultsMap(results.matches), { now: new Date() })
     console.log(
-      `  ✓ historique : ${history.combos.length} combinés, ${results.matches.length} résultats finaux vérifiés`,
+      `  ✓ historique : ${history.combos.length} combinés, ${results.matches.length} résultats finaux vérifiés (${results.requests} requêtes)`,
     )
+    if (results.attempts?.length) {
+      console.warn(
+        `  ⚠ historique : ${results.attempts.length} source(s) en échec — ${results.attempts.slice(0, 3).join(' · ')}`,
+      )
+    }
   } catch (error) {
-    console.warn(`  ⚠ historique : résultats indisponibles (${error.message})`)
+    historyFailure = error
+    console.error(
+      '  ✗ historique : échec critique de la récupération des résultats (history.json conservé en attente)',
+      error,
+    )
     history = updateHistory(history, {}, { now: new Date() })
   }
+
   await writeFile(HISTORY, JSON.stringify(history, null, 2), 'utf8')
+  if (historyFailure) {
+    console.error(
+      `  ✗ historique : ${history.combos.length} combinés conservés en attente ; nouvelle tentative au prochain passage.`,
+    )
+    process.exitCode = 1
+  }
 
   const summary = Object.entries(output.totals.bySport)
     .map(([sport, count]) => `${sport} ${count}`)
