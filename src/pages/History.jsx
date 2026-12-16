@@ -1,9 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, ChevronDown, Clock, Filter, Sparkles, Trophy, X } from 'lucide-react'
+import { Check, ChevronDown, Clock, Filter, Sparkles, Trash2, Trophy, X } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { summarizeHistory } from '../lib/comboHistory'
 import { auditHistoryWithAI } from '../lib/aiAdvisor'
+import {
+  deleteUserCombo,
+  fetchUserCombos,
+  updateUserComboStatus,
+} from '../lib/comboStorage'
 import { SPORTS, sportById } from '../data/sports'
 import { Badge } from '../components/ui'
 import { frNumber } from '../lib/format'
@@ -22,21 +27,27 @@ export default function History({ embedded = false }) {
   const [sport, setSport] = useState('all')
   const [date, setDate] = useState('all')
   const [audit, setAudit] = useState({ open: false, loading: false, data: null, error: null })
+  const [actionError, setActionError] = useState(null)
 
   useEffect(() => {
     let alive = true
-    fetch('/data/history.json', { cache: 'no-cache' })
+    const staticRequest = fetch('/data/history.json', { cache: 'no-cache' })
       .then((response) => (response.ok ? response.json() : { combos: [] }))
-      .then((data) => {
-        if (alive) setHistory({ combos: data.combos || [], generatedAt: data.generatedAt, loading: false })
+      .catch(() => ({ combos: [] }))
+    const userRequest = fetchUserCombos(user?.id).catch(() => [])
+
+    Promise.all([staticRequest, userRequest]).then(([data, userCombos]) => {
+      if (!alive) return
+      setHistory({
+        combos: [...userCombos, ...(data.combos || [])],
+        generatedAt: data.generatedAt || null,
+        loading: false,
       })
-      .catch(() => {
-        if (alive) setHistory({ combos: [], generatedAt: null, loading: false })
-      })
+    })
     return () => {
       alive = false
     }
-  }, [])
+  }, [user?.id])
 
   const summary = useMemo(() => summarizeHistory(history.combos), [history.combos])
   const dates = useMemo(
@@ -75,6 +86,37 @@ export default function History({ embedded = false }) {
         data: null,
         error: error?.message || 'Audit IA indisponible pour le moment.',
       })
+    }
+  }
+
+  const changeUserComboStatus = async (combo, nextStatus) => {
+    setActionError(null)
+    try {
+      const updated = await updateUserComboStatus(combo.id, nextStatus)
+      setHistory((current) => ({
+        ...current,
+        combos: current.combos.map((item) =>
+          item.historyId === combo.historyId ? { ...item, ...updated } : item,
+        ),
+      }))
+    } catch (error) {
+      setActionError(error?.message || 'Mise à jour du ticket impossible.')
+    }
+  }
+
+  const removeUserCombo = async (combo) => {
+    if (typeof window !== 'undefined' && !window.confirm('Supprimer ce ticket de votre historique ?')) {
+      return
+    }
+    setActionError(null)
+    try {
+      await deleteUserCombo(combo.id)
+      setHistory((current) => ({
+        ...current,
+        combos: current.combos.filter((item) => item.historyId !== combo.historyId),
+      }))
+    } catch (error) {
+      setActionError(error?.message || 'Suppression du ticket impossible.')
     }
   }
 
@@ -243,6 +285,10 @@ export default function History({ embedded = false }) {
         </select>
       </div>
 
+      {actionError && (
+        <p className="mt-3 text-[0.68rem] text-accent-gold">{actionError}</p>
+      )}
+
       {history.loading ? (
         <p className="mt-8 text-center text-[0.8rem] text-gray-500">Chargement de l’historique…</p>
       ) : filtered.length === 0 ? (
@@ -252,7 +298,12 @@ export default function History({ embedded = false }) {
       ) : (
         <div className="mt-5 space-y-3">
           {filtered.map((combo) => (
-            <HistoryCombo key={combo.historyId || `${combo.date}-${combo.id}`} combo={combo} />
+            <HistoryCombo
+              key={combo.historyId || `${combo.date}-${combo.id}`}
+              combo={combo}
+              onStatus={changeUserComboStatus}
+              onDelete={removeUserCombo}
+            />
           ))}
         </div>
       )}
@@ -272,8 +323,9 @@ function Stat({ label, value, hint, color = 'text-white' }) {
   )
 }
 
-function HistoryCombo({ combo }) {
+function HistoryCombo({ combo, onStatus, onDelete }) {
   const sport = sportById(combo.sport)
+  const isUserCombo = combo.isUserCombo === true
   const badge =
     combo.status === 'won'
       ? { color: 'green', label: 'GAGNÉ', icon: Check }
@@ -292,16 +344,53 @@ function HistoryCombo({ combo }) {
           <Badge color={badge.color}>
             <Icon className="h-2.5 w-2.5" /> {badge.label}
           </Badge>
+          {isUserCombo && <Badge color="muted">Mon ticket IA</Badge>}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-[0.55rem] text-gray-500">
             {combo.picks?.length || 0} sélection(s)
           </span>
           <span className="font-mono text-[0.75rem] font-bold text-accent-green">
             {frNumber(combo.totalOdds)}
           </span>
+          {isUserCombo && (
+            <div className="flex flex-wrap items-center gap-1">
+              <button
+                onClick={() => onStatus?.(combo, 'won')}
+                title="Marquer ce ticket comme gagné"
+                className="rounded border border-accent-green/25 px-1.5 py-0.5 font-mono text-[0.46rem] uppercase tracking-wide text-accent-green transition hover:bg-accent-green/10"
+              >
+                Gagné
+              </button>
+              <button
+                onClick={() => onStatus?.(combo, 'lost')}
+                title="Marquer ce ticket comme perdu"
+                className="rounded border border-accent-red/25 px-1.5 py-0.5 font-mono text-[0.46rem] uppercase tracking-wide text-accent-red transition hover:bg-accent-red/10"
+              >
+                Perdu
+              </button>
+              <button
+                onClick={() => onDelete?.(combo)}
+                title="Supprimer ce ticket de l’historique"
+                className="inline-flex items-center gap-0.5 rounded border border-white/10 px-1.5 py-0.5 font-mono text-[0.46rem] uppercase tracking-wide text-gray-400 transition hover:border-accent-red/30 hover:text-accent-red"
+              >
+                <Trash2 className="h-2.5 w-2.5" /> Supprimer
+              </button>
+            </div>
+          )}
         </div>
       </div>
+      {isUserCombo && combo.aiAdvice && (
+        <div className="border-b border-white/[0.04] px-4 py-1.5 text-[0.62rem] leading-relaxed text-gray-500">
+          <Sparkles className="mr-1 inline h-2.5 w-2.5 text-accent-gold" />
+          {combo.aiAdvice}
+          {combo.providerUsed && (
+            <span className="ml-1.5 font-mono text-[0.46rem] uppercase text-gray-600">
+              · {combo.providerUsed}
+            </span>
+          )}
+        </div>
+      )}
       <div className="divide-y divide-white/[0.04]">
         {(combo.picks || []).map((pick, index) => {
           const evaluation = pick.evaluation || { status: 'pending' }

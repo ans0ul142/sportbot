@@ -1,6 +1,6 @@
-import { supabase } from './supabase'
-import { calibrateOdd } from './bettingStrategy'
-import { analyzeWorldMatch } from './strategyBoard'
+import { supabase } from './supabase.js'
+import { calibrateOdd } from './bettingStrategy.js'
+import { analyzeWorldMatch } from './strategyBoard.js'
 
 const todayKey = () => new Date().toISOString().slice(0, 10)
 

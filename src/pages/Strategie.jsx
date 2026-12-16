@@ -14,6 +14,8 @@ import {
   whatsappShareUrl,
 } from '../lib/share'
 import { buildOddsComparison, formatOneXBetComparison } from '../lib/odds'
+import { saveGeneratedCombo } from '../lib/comboStorage'
+import { useAuth } from '../lib/auth'
 import { frNumber } from '../lib/format'
 import { Badge } from '../components/ui'
 
@@ -40,12 +42,14 @@ const TABLE = [
 ]
 
 export default function Strategie({ embedded = false }) {
+  const { user } = useAuth()
   const [world, setWorld] = useState({ matches: [], loading: true, error: null })
   const [manual, setManual] = useState({})
   const [ruleFilter, setRuleFilter] = useState('all')
   const [calcMatchId, setCalcMatchId] = useState('')
   const [customPicks, setCustomPicks] = useState([])
   const [customCopied, setCustomCopied] = useState(false)
+  const [customSave, setCustomSave] = useState({ saving: false, saved: false, error: null })
 
   useEffect(() => {
     let alive = true
@@ -127,6 +131,27 @@ export default function Strategie({ embedded = false }) {
     await copyText(formatTicketFor1xBet(customCombo))
     setCustomCopied(true)
     setTimeout(() => setCustomCopied(false), 1800)
+  }
+
+  const saveCustomCombo = async () => {
+    if (!customPicks.length || customSave.saving || customSave.saved) return
+    setCustomSave({ saving: true, saved: false, error: null })
+    try {
+      await saveGeneratedCombo({
+        combo: customCombo,
+        sport: 'football',
+        aiAdvice: 'Ticket 1xBet personnalisé à partir des cotes relevées manuellement.',
+        providerUsed: 'Cotes 1xBet relevées manuellement',
+        userId: user?.id,
+      })
+      setCustomSave({ saving: false, saved: true, error: null })
+    } catch (error) {
+      setCustomSave({
+        saving: false,
+        saved: false,
+        error: error?.message || 'Sauvegarde impossible pour le moment.',
+      })
+    }
   }
 
   const filteredGroups = useMemo(
@@ -342,16 +367,37 @@ export default function Strategie({ embedded = false }) {
                   <span className="font-mono text-[0.55rem] text-gray-500">
                     Cote totale {frNumber(customCombo.totalOdds)}
                   </span>
-                  <button
-                    onClick={copyCustomTicket}
-                    className="rounded-md border border-accent-gold/30 bg-accent-gold/[0.08] px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-gold"
-                  >
-                    {customCopied ? 'Copié ✓' : 'Copier le ticket 1xBet'}
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      onClick={saveCustomCombo}
+                      disabled={customSave.saving || customSave.saved}
+                      className="rounded-md border border-accent-green/30 bg-accent-green/[0.06] px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-green disabled:opacity-50"
+                    >
+                      {customSave.saving
+                        ? 'Sauvegarde…'
+                        : customSave.saved
+                          ? 'Sauvegardé ✓'
+                          : 'Sauvegarder dans l’historique'}
+                    </button>
+                    <button
+                      onClick={copyCustomTicket}
+                      className="rounded-md border border-accent-gold/30 bg-accent-gold/[0.08] px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-gold"
+                    >
+                      {customCopied ? 'Copié ✓' : 'Copier le ticket 1xBet'}
+                    </button>
+                  </div>
                 </div>
                 <p className="mt-1 font-mono text-[0.46rem] text-gray-600">
                   Cotes calibrées 1xBet (à vérifier sur votre coupon 1xBet avant validation)
                 </p>
+                {customSave.saved && (
+                  <p className="mt-1 font-mono text-[0.48rem] text-accent-green">
+                    Sauvegardé dans votre historique
+                  </p>
+                )}
+                {customSave.error && (
+                  <p className="mt-1 text-[0.58rem] text-accent-gold">{customSave.error}</p>
+                )}
               </div>
             )}
           </div>
@@ -512,10 +558,32 @@ function Mini({ label, value }) {
 }
 
 function StrategyComboCard({ combo }) {
+  const { user } = useAuth()
+  const [saveState, setSaveState] = useState({ saving: false, saved: false, error: null })
   const share = () => buildComboShareText(combo, { origin: window.location.origin })
   const copyBookmaker = async () => {
     await copyText(formatTicketFor1xBet(combo))
     openShare(BOOKMAKER_LINKS.oneXBet)
+  }
+  const saveCombo = async () => {
+    if (saveState.saving || saveState.saved) return
+    setSaveState({ saving: true, saved: false, error: null })
+    try {
+      await saveGeneratedCombo({
+        combo,
+        sport: combo.sport || 'football',
+        aiAdvice: `Combiné ${combo.label} — ${combo.averageSuccessRate}% de réussite moyenne, cotes calibrées 1xBet.`,
+        providerUsed: 'Calibration 1xBet',
+        userId: user?.id,
+      })
+      setSaveState({ saving: false, saved: true, error: null })
+    } catch (error) {
+      setSaveState({
+        saving: false,
+        saved: false,
+        error: error?.message || 'Sauvegarde impossible pour le moment.',
+      })
+    }
   }
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
@@ -590,11 +658,25 @@ function StrategyComboCard({ combo }) {
           >
             Copier 1xBet
           </button>
+          <button
+            onClick={saveCombo}
+            disabled={saveState.saving || saveState.saved}
+            className="rounded-md border border-accent-green/25 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-green disabled:opacity-50"
+          >
+            {saveState.saving
+              ? 'Sauvegarde…'
+              : saveState.saved
+                ? 'Sauvegardé ✓'
+                : 'Sauvegarder dans l’historique'}
+          </button>
         </div>
       </div>
       <p className="mt-2 font-mono text-[0.44rem] leading-relaxed text-gray-600">
         Cotes calibrées 1xBet (à vérifier sur votre coupon 1xBet avant validation)
       </p>
+      {saveState.error && (
+        <p className="mt-1 text-[0.58rem] text-accent-gold">{saveState.error}</p>
+      )}
     </div>
   )
 }

@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { RefreshCw, Sparkles, Wand2, Zap } from 'lucide-react'
 import { useAuth } from '../lib/auth'
+import { isSupabaseEnabled } from '../lib/supabase'
+import { saveGeneratedCombo } from '../lib/comboStorage'
 import { matches } from '../data/matches'
 import { leagueById } from '../data/leagues'
 import { DEFAULT_SPORT, sportById } from '../data/sports'
@@ -86,6 +88,10 @@ function buildFootballCombo(profile = 'equilibre', seed = 0) {
 
   const picks = chosen.map((entry) => ({
     matchId: entry.match.id,
+    home: entry.match.home,
+    away: entry.match.away,
+    kickoff: entry.match.kickoff || '',
+    leagueName: leagueById(entry.match.leagueId)?.name || '',
     market: entry.pick.market,
     selection: entry.pick.selection,
     odds: Number((1 / entry.pick.prob).toFixed(2)),
@@ -128,6 +134,10 @@ function buildMarketCombo(sportId, profile = 'equilibre', seed = 0) {
 
   const picks = chosen.map((entry) => ({
     matchId: entry.match.id,
+    home: entry.match.home,
+    away: entry.match.away,
+    kickoff: entry.match.kickoff || '',
+    leagueName: leagueById(entry.match.leagueId)?.name || '',
     market: entry.market,
     selection: entry.selection,
     odds: Number((1 / entry.probability).toFixed(2)),
@@ -168,22 +178,66 @@ function buildCombo(sportId, profile, seed) {
 }
 
 export default function Pronos() {
-  const { onboarding } = useAuth()
+  const { onboarding, user } = useAuth()
   const [sportId, setSportId] = useState(onboarding.sport || DEFAULT_SPORT)
   const [seed, setSeed] = useState(0)
   const profile = onboarding.profile || 'equilibre'
   const [combo, setCombo] = useState(() => buildCombo(onboarding.sport || DEFAULT_SPORT, profile, 0))
+  const [saveState, setSaveState] = useState({ saving: false, saved: false, error: null })
+  const savedKeys = useRef(new Set())
+
+  /** Sauvegarde automatique du combiné généré dans user_combos. */
+  const persistCombo = async (nextCombo, nextSportId, nextSeed) => {
+    if (!nextCombo?.picks?.length) return
+    const key = `${nextSportId}|${nextCombo.label}|${nextSeed}`
+    if (savedKeys.current.has(key)) return
+    savedKeys.current.add(key)
+    if (!isSupabaseEnabled) {
+      setSaveState({ saving: false, saved: false, error: 'Historique cloud indisponible.' })
+      return
+    }
+    setSaveState({ saving: true, saved: false, error: null })
+    try {
+      const saved = await saveGeneratedCombo({
+        combo: nextCombo,
+        sport: nextSportId,
+        aiAdvice: `Combiné ${nextCombo.label} généré sur mesure par le moteur Sportbot.`,
+        providerUsed: 'Moteur local Sportbot',
+        userId: user?.id,
+      })
+      setSaveState({ saving: false, saved: Boolean(saved), error: null })
+    } catch (error) {
+      savedKeys.current.delete(key)
+      setSaveState({
+        saving: false,
+        saved: false,
+        error: error?.message || 'Sauvegarde de l’historique indisponible.',
+      })
+    }
+  }
+
+  /** Génère un combiné puis le sauvegarde automatiquement. */
+  const generateAICombo = async (nextSportId = sportId, nextSeed = seed) => {
+    const nextCombo = buildCombo(nextSportId, profile, nextSeed)
+    setSportId(nextSportId)
+    setSeed(nextSeed)
+    setCombo(nextCombo)
+    await persistCombo(nextCombo, nextSportId, nextSeed)
+    return nextCombo
+  }
+
+  useEffect(() => {
+    // Le premier combiné affiché est lui aussi archivé dans l'historique.
+    void persistCombo(combo, sportId, seed)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const changeSport = (id) => {
-    setSportId(id)
-    setSeed(0)
-    setCombo(buildCombo(id, profile, 0))
+    void generateAICombo(id, 0)
   }
 
   const regenerate = () => {
-    const nextSeed = seed + 1
-    setSeed(nextSeed)
-    setCombo(buildCombo(sportId, profile, nextSeed))
+    void generateAICombo(sportId, seed + 1)
   }
 
   const style = comboStyles[combo.styleKey] || comboStyles.equilibre
@@ -225,6 +279,19 @@ export default function Pronos() {
         <span className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-gray-600">
           Génération #{seed + 1} · cote {frNumber(combo.totalOdds)}
         </span>
+        {saveState.saving && (
+          <span className="font-mono text-[0.55rem] uppercase tracking-[0.08em] text-gray-500">
+            Sauvegarde…
+          </span>
+        )}
+        {saveState.saved && (
+          <span className="inline-flex items-center gap-1 font-mono text-[0.55rem] uppercase tracking-[0.08em] text-accent-green">
+            <Sparkles className="h-3 w-3" /> Sauvegardé dans votre historique
+          </span>
+        )}
+        {saveState.error && (
+          <span className="text-[0.62rem] text-accent-gold">{saveState.error}</span>
+        )}
       </div>
 
       <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_300px]">
