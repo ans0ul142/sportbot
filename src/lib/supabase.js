@@ -45,7 +45,12 @@ function createSupabaseClient(url, key) {
   }
 }
 
-export const supabase = createSupabaseClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+export let supabase = createSupabaseClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
+/** Réservé aux tests : remplace le client pour mocker les appels réseau. */
+export function setSupabaseClientForTests(client) {
+  supabase = client
+}
 
 /** Vrai uniquement si les variables sont fournies ET que le client a pu être créé. */
 export const isSupabaseEnabled = Boolean(supabase)

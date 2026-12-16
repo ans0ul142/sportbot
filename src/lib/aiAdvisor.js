@@ -11,6 +11,64 @@ const requireAdvisor = () => {
   return supabase
 }
 
+const throwAdvisorError = (error) => {
+  if (!error) return
+  throw error instanceof Error ? error : new Error(error?.message || 'Service IA indisponible.')
+}
+
+const MIN_AI_ODDS = 1.4
+
+const resolveOddsFloor = (minOdds, strategy) => {
+  const requested = Number.isFinite(Number(minOdds))
+    ? Number(minOdds)
+    : Number.isFinite(Number(strategy?.minOdds))
+      ? Number(strategy.minOdds)
+      : 1.45
+  return Math.max(MIN_AI_ODDS, requested)
+}
+
+/**
+ * Analyse un match via l'action standardisée `analyze_match`.
+ * Les marchés sous le plancher (1,40 minimum, 1,45 par défaut) sont écartés.
+ */
+export async function analyzeMatchWithSupabaseAI({
+  match,
+  markets = [],
+  strategy = {},
+  minOdds,
+} = {}) {
+  const client = requireAdvisor()
+  const floor = resolveOddsFloor(minOdds, strategy)
+  const eligibleMarkets = (markets || []).filter(
+    (market) => Number(market?.odds) >= floor,
+  )
+  if (eligibleMarkets.length === 0) {
+    throw new Error('Aucun marché disponible ne respecte la cote minimale de cette stratégie.')
+  }
+  const home = match?.home || match?.homeTeam || 'Domicile'
+  const away = match?.away || match?.awayTeam || 'Extérieur'
+  const { data, error } = await client.functions.invoke('sports-ai-advisor', {
+    body: {
+      action: 'analyze_match',
+      match: {
+        id: match?.id || `${home}-${away}`,
+        name: `${home} vs ${away}`,
+        discipline: match?.sport || match?.discipline || 'football',
+        league: match?.leagueName || match?.league || '',
+        date: match?.date || match?.kickoffISO || '',
+        stats: match?.stats || {},
+      },
+      available_markets: eligibleMarkets,
+      strategy: {
+        name: strategy?.name || 'analyze-match',
+        rules: strategy?.rules || '',
+      },
+    },
+  })
+  throwAdvisorError(error)
+  return data
+}
+
 const normalizeProbs = (match, prediction) => {
   const raw = prediction?.probs || match?.probs || {}
   const home = clamp(Number(raw.home) || 0.43, 0.05, 0.9)
@@ -146,7 +204,7 @@ export async function auditHistoryWithAI(summary, recentCombos = [], userId = 'l
       },
     },
   })
-  if (error) throw error
+  throwAdvisorError(error)
   const analysis = data?.analysis_data || data || {}
   return {
     provider: data?.provider_used || 'IA',
@@ -205,7 +263,7 @@ export async function analyzeLiveMatchWithAI(match) {
       },
     },
   })
-  if (error) throw error
+  throwAdvisorError(error)
   const analysis = data?.analysis_data || {}
   const selected =
     markets.find((market) => market.id === analysis.selected_market_id) ||
@@ -295,7 +353,7 @@ export async function scanTopMatchesWithAI(matches, sportName = 'Multi-sport') {
       },
     },
   })
-  if (error) throw error
+  throwAdvisorError(error)
 
   const selections = data?.combo_data?.selections || data?.selections || []
   const suggestions = []
@@ -336,31 +394,50 @@ export async function scanTopMatchesWithAI(matches, sportName = 'Multi-sport') {
 /**
  * Génère un ticket combiné 1xBet (3 à 5 matchs) pour une discipline donnée
  */
-export async function generateDisciplineComboWithAI({ discipline, matches, strategy }) {
-  requireAdvisor()
-  // On ne garde que les matchs de la discipline avec au moins un marché valide (>= plancher)
-  const candidates = matches
-    .filter((m) => (m.sport || m.discipline)?.toLowerCase() === discipline.toLowerCase())
-    .map((m) => ({
-      id: m.id,
-      name: `${m.homeTeam} vs ${m.awayTeam}`,
-      markets: (m.markets || []).filter((mk) => Number(mk.odds) >= (strategy.minOdds || 1.45)),
-    }))
+export async function generateComboWithSupabaseAI({
+  discipline,
+  matches = [],
+  strategy = {},
+  minOdds,
+} = {}) {
+  const client = requireAdvisor()
+  const floor = resolveOddsFloor(minOdds, strategy)
+  const candidates = (matches || [])
+    .filter(
+      (m) =>
+        !discipline ||
+        String(m.sport || m.discipline || '').toLowerCase() === String(discipline).toLowerCase(),
+    )
+    .map((m) => {
+      const home = m.home || m.homeTeam || 'Domicile'
+      const away = m.away || m.awayTeam || 'Extérieur'
+      return {
+        id: m.id || `${home}-${away}`,
+        name: `${home} vs ${away}`,
+        markets: (m.markets || []).filter(
+          (market) => Number(market?.odds) >= floor,
+        ),
+      }
+    })
     .filter((m) => m.markets.length > 0)
-    .slice(0, 15) // Limite à 15 matchs max pour garder une réponse rapide et gratuite
+    .slice(0, 15)
 
-  const { data, error } = await supabase.functions.invoke('sports-ai-advisor', {
+  const { data, error } = await client.functions.invoke('sports-ai-advisor', {
     body: {
       action: 'generate_combo',
       discipline,
       matches_list: candidates,
       strategy: {
-        name: strategy.name,
-        rules: strategy.rules,
+        name: strategy?.name || 'generate-combo',
+        rules: strategy?.rules || '',
       },
     },
   })
-
-  if (error) throw error
+  throwAdvisorError(error)
   return data
+}
+
+/** Alias historique conservé pour compatibilité. */
+export async function generateDisciplineComboWithAI(args = {}) {
+  return generateComboWithSupabaseAI(args)
 }

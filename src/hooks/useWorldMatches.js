@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { fetchWorldMatches } from '../lib/api'
+import { fetchWorldMatches } from '../lib/api.js'
 
 const CACHE_TTL = 5 * 60 * 1000
 
@@ -120,6 +120,23 @@ export function useWorldMatches({ enabled = true } = {}) {
   }, [])
 
   return { ...state, reload }
+}
+
+export const WORLD_MATCHES_CACHE_TTL = CACHE_TTL
+
+/** Aides de test : inspection/contrôle du cache mémoire sans rendu React. */
+export function __resetWorldMatchesCache() {
+  cache = null
+  inflight = null
+  subscribers.clear()
+}
+
+export function __seedWorldMatchesCache(data, at = Date.now()) {
+  cache = { at, data: normalize(data) }
+}
+
+export async function __loadWorldMatchesForTests(options = {}) {
+  return loadWorld(options)
 }
 
 export default useWorldMatches

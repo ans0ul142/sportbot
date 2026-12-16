@@ -28,7 +28,7 @@ test('Vite sépare les vendors et reste compatible build:single', async () => {
 test('useWorldMatches centralise le cache et remplace les fetch dupliqués', async () => {
   const hook = await read('src/hooks/useWorldMatches.js')
   assert.match(hook, /export function useWorldMatches/)
-  assert.match(hook, /import \{ fetchWorldMatches \} from '\.\.\/lib\/api'/)
+  assert.match(hook, /import \{ fetchWorldMatches \} from '\.\.\/lib\/api(?:\.js)?'/)
   assert.match(hook, /let cache = null/)
   assert.match(hook, /subscribers/)
   assert.match(hook, /const reload = useCallback/)
