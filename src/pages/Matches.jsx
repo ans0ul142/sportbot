@@ -24,6 +24,7 @@ import {
   supportsLiveFixtures,
 } from '../lib/api'
 import { ageInHours, leaguePredictions, loadPrevisions } from '../lib/previsions'
+import { scanTopMatchesWithAI } from '../lib/aiAdvisor'
 import { useBasket } from '../lib/basket'
 import TeamCrest from '../components/TeamCrest'
 import SportSelector from '../components/SportSelector'
@@ -180,6 +181,7 @@ export default function Matches() {
   const [competitionFilter, setCompetitionFilter] = useState('all')
   const [groupBy, setGroupBy] = useState('competition')
   const [statusTab, setStatusTab] = useState('all')
+  const [radar, setRadar] = useState({ loading: false, data: null, error: null })
 
   const sport = sportById(sportId)
   const liveSupported = supportsLiveFixtures(sportId)
@@ -368,6 +370,33 @@ export default function Matches() {
 
   const groups = useMemo(() => groupMatches(visibleMatches, groupBy), [visibleMatches, groupBy])
 
+  const runRadar = async () => {
+    if (radar.loading || visibleMatches.length === 0) return
+    setRadar({ loading: true, data: null, error: null })
+    try {
+      const data = await scanTopMatchesWithAI(visibleMatches, sport?.name || 'Multi-sport')
+      setRadar({ loading: false, data, error: null })
+    } catch (error) {
+      setRadar({
+        loading: false,
+        data: null,
+        error: error?.message || 'Radar IA indisponible pour le moment.',
+      })
+    }
+  }
+
+  const addRadarPick = (suggestion) => {
+    add({
+      matchId: suggestion.matchId,
+      market: suggestion.market || 'Radar IA',
+      selection: suggestion.selection,
+      odds: suggestion.odds,
+      home: suggestion.home,
+      away: suggestion.away,
+      kickoff: suggestion.kickoff || '',
+    })
+  }
+
   const openAnalysis = (match) => {
     const params = new URLSearchParams({
       tab: 'match',
@@ -445,6 +474,14 @@ export default function Matches() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-300 transition hover:bg-white/5 disabled:opacity-40"
           >
             <RefreshCw className={`h-3 w-3 ${loading ? 'animate-spin' : ''}`} /> Actualiser
+          </button>
+          <button
+            onClick={runRadar}
+            disabled={radar.loading || visibleMatches.length === 0}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/30 bg-accent-gold/[0.06] px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-gold transition hover:bg-accent-gold/10 disabled:opacity-40"
+          >
+            <Sparkles className={`h-3 w-3 ${radar.loading ? 'animate-pulse' : ''}`} />
+            {radar.loading ? 'Radar…' : 'Radar IA (Top 3)'}
           </button>
         </div>
       </div>
@@ -622,6 +659,88 @@ export default function Matches() {
             Données indisponibles. Vérifiez votre connexion, ou passez en mode démo
             pour continuer à tester avec les cotes.
           </span>
+        </div>
+      )}
+
+      {(radar.loading || radar.error || radar.data) && (
+        <div className="card mt-4 border-accent-gold/20 p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-3.5 w-3.5 text-accent-gold" />
+              <span className="font-archivo text-[0.82rem] font-bold text-white">
+                Radar IA · Top 3 opportunités
+              </span>
+              {radar.data?.provider && <Badge color="gold">{radar.data.provider}</Badge>}
+            </div>
+            <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
+              {sport?.name} · filtres actifs
+            </span>
+          </div>
+
+          {radar.loading ? (
+            <p className="mt-2 text-[0.7rem] text-gray-500">
+              Scan des {Math.min(visibleMatches.length, 12)} matchs visibles et calibrage 1xBet…
+            </p>
+          ) : radar.error ? (
+            <p className="mt-2 text-[0.72rem] leading-relaxed text-accent-gold">{radar.error}</p>
+          ) : radar.data ? (
+            <>
+              {radar.data.suggestions?.length > 0 ? (
+                <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                  {radar.data.suggestions.map((suggestion, index) => {
+                    const active = has(`${suggestion.matchId}-${suggestion.market || 'Radar IA'}`)
+                    return (
+                      <div
+                        key={`${suggestion.matchId}-${index}`}
+                        className="rounded-lg border border-white/8 bg-white/[0.02] p-2.5"
+                      >
+                        <div className="truncate text-[0.62rem] text-gray-500">
+                          {suggestion.matchName}
+                        </div>
+                        <div className="mt-0.5 text-[0.74rem] font-semibold leading-snug text-white">
+                          {suggestion.selection}
+                        </div>
+                        <div className="mt-1 flex items-center justify-between gap-2">
+                          <span className="font-mono text-[0.72rem] font-bold text-accent-green">
+                            {frNumber(suggestion.odds)}
+                          </span>
+                          <button
+                            onClick={() => addRadarPick(suggestion)}
+                            disabled={active}
+                            className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide transition ${
+                              active
+                                ? 'border-accent-green/40 bg-accent-green/10 text-accent-green'
+                                : 'border-accent-gold/30 text-accent-gold hover:bg-accent-gold/10'
+                            }`}
+                          >
+                            <ShoppingBag className="h-2.5 w-2.5" />
+                            {active ? 'Ajouté' : '+ Panier'}
+                          </button>
+                        </div>
+                        {suggestion.reasoning && (
+                          <p className="mt-1.5 text-[0.6rem] leading-relaxed text-gray-500">
+                            {suggestion.reasoning}
+                          </p>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              ) : (
+                <p className="mt-2 text-[0.72rem] text-gray-500">
+                  L’IA n’a pas retenu d’opportunité exploitable sur ces filtres.
+                </p>
+              )}
+              {radar.data.advice && (
+                <p className="mt-2 text-[0.66rem] leading-relaxed text-gray-500">
+                  {radar.data.advice}
+                </p>
+              )}
+              <p className="mt-2 font-mono text-[0.44rem] uppercase tracking-[0.08em] text-gray-600">
+                Cotes calibrées 1xBet (à vérifier sur votre coupon 1xBet avant validation)
+              </p>
+            </>
+          ) : null}
         </div>
       )}
 

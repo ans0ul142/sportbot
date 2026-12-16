@@ -1,14 +1,348 @@
-import { supabase } from './supabase'; // Adaptez selon le chemin de votre client Supabase
+import { supabase } from './supabase'
+import { calibrateOdd } from './bettingStrategy'
+import { analyzeWorldMatch } from './strategyBoard'
+
+const todayKey = () => new Date().toISOString().slice(0, 10)
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
+
+const requireAdvisor = () => {
+  if (!supabase) {
+    throw new Error('Service IA indisponible : configuration Supabase manquante.')
+  }
+  return supabase
+}
+
+const normalizeProbs = (match, prediction) => {
+  const raw = prediction?.probs || match?.probs || {}
+  const home = clamp(Number(raw.home) || 0.43, 0.05, 0.9)
+  const draw = clamp(Number(raw.draw) || 0.27, 0.05, 0.6)
+  const away = clamp(Number(raw.away) || 0.3, 0.05, 0.9)
+  const total = home + draw + away
+  return { home: home / total, draw: draw / total, away: away / total }
+}
+
+const predictionFor = (match) => {
+  if (match?.prediction?.probs) return match.prediction
+  if (match?.home && match?.away) {
+    try {
+      return analyzeWorldMatch(match)?.prediction || null
+    } catch {
+      return null
+    }
+  }
+  return null
+}
+
+/** Marchés live calibrés 1xBet pour le match en cours. */
+function liveMarkets(match) {
+  const prediction = predictionFor(match)
+  const probs = normalizeProbs(match, prediction)
+  const minute = clamp(Number(match.minute) || 0, 0, 90)
+  const remainingFactor = clamp((90 - minute) / 90, 0.05, 1)
+  const home = match.home || 'Domicile'
+  const away = match.away || 'Extérieur'
+
+  return [
+    {
+      id: 'live-1x2-home',
+      market: 'Résultat final',
+      label: `Victoire ${home}`,
+      selection: `Victoire ${home}`,
+      odds: calibrateOdd(probs.home, 0.045),
+      probability: Math.round(probs.home * 100),
+    },
+    {
+      id: 'live-1x2-draw',
+      market: 'Résultat final',
+      label: 'Match nul',
+      selection: 'Match nul',
+      odds: calibrateOdd(probs.draw, 0.045),
+      probability: Math.round(probs.draw * 100),
+    },
+    {
+      id: 'live-1x2-away',
+      market: 'Résultat final',
+      label: `Victoire ${away}`,
+      selection: `Victoire ${away}`,
+      odds: calibrateOdd(probs.away, 0.045),
+      probability: Math.round(probs.away * 100),
+    },
+    {
+      id: 'live-next-goal-home',
+      market: 'Prochain but',
+      label: `${home} marque le prochain but`,
+      selection: `${home} marque le prochain but`,
+      odds: calibrateOdd(clamp(probs.home + 0.08, 0.2, 0.8), 0.065),
+      probability: Math.round(clamp(probs.home + 0.08, 0.2, 0.8) * 100),
+    },
+    {
+      id: 'live-next-goal-away',
+      market: 'Prochain but',
+      label: `${away} marque le prochain but`,
+      selection: `${away} marque le prochain but`,
+      odds: calibrateOdd(clamp(probs.away + 0.05, 0.15, 0.75), 0.065),
+      probability: Math.round(clamp(probs.away + 0.05, 0.15, 0.75) * 100),
+    },
+    {
+      id: 'live-total-remaining',
+      market: 'Total buts restants',
+      label: 'Plus de 0,5 but restant',
+      selection: 'Plus de 0,5 but restant',
+      odds: calibrateOdd(clamp(0.82 - remainingFactor * 0.25, 0.4, 0.88), 0.045),
+      probability: Math.round(clamp(0.82 - remainingFactor * 0.25, 0.4, 0.88) * 100),
+    },
+  ]
+}
+
+/**
+ * Audit IA de l'historique : points forts, erreurs récurrentes et conseil.
+ * L'identifiant de cache est quotidien pour éviter de rappeler le LLM.
+ */
+export async function auditHistoryWithAI(summary, recentCombos = []) {
+  requireAdvisor()
+  const cacheId = `audit-history-${todayKey()}`
+  const recent = (recentCombos || []).slice(0, 10).map((combo) => ({
+    date: combo.date,
+    label: combo.label,
+    sport: combo.sport,
+    status: combo.status,
+    totalOdds: combo.totalOdds,
+    picks: (combo.picks || []).map((pick) => ({
+      match: `${pick.home} – ${pick.away}`,
+      selection: pick.selection,
+      odds: pick.odds,
+      status: pick.evaluation?.status || pick.status,
+    })),
+  }))
+  const auditContext = {
+    winRate: summary?.winRate ?? 0,
+    avgWinningOdds: summary?.avgWinningOdds ?? 0,
+    total: summary?.total ?? 0,
+    won: summary?.won ?? 0,
+    lost: summary?.lost ?? 0,
+    pending: summary?.pending ?? 0,
+    recent_combos: recent,
+  }
+
+  const { data, error } = await supabase.functions.invoke('sports-ai-advisor', {
+    body: {
+      action: 'analyze_match',
+      audit_context: auditContext,
+      match: {
+        id: cacheId,
+        name: 'Audit des performances historiques',
+        discipline: 'general',
+        league: 'Sportbot',
+        stats: auditContext,
+      },
+      available_markets: [
+        { id: 'audit', label: 'Audit global', odds: 1.45 },
+      ],
+      strategy: {
+        name: 'audit-history',
+        rules:
+          'Analyser objectivement le taux de réussite, les disciplines performantes, les erreurs récurrentes et proposer un ajustement concret.',
+      },
+    },
+  })
+  if (error) throw error
+  const analysis = data?.analysis_data || data || {}
+  return {
+    provider: data?.provider_used || 'IA',
+    analysis,
+    strengths: analysis.strengths || [],
+    weaknesses: analysis.weaknesses || analysis.recurring_mistakes || [],
+    recurringMistakes: analysis.recurring_mistakes || analysis.weaknesses || [],
+    advice: analysis.adjustment_advice || analysis.advice || analysis.reasoning || '',
+    summary: analysis.summary || analysis.reasoning || '',
+    cached: Boolean(data?.cached),
+  }
+}
+
+/**
+ * Avis IA express sur un match en direct.
+ * Retourne le pari live suggéré, sa cote calibrée 1xBet et une explication courte.
+ */
+export async function analyzeLiveMatchWithAI(match) {
+  requireAdvisor()
+  if (!match?.home || !match?.away) {
+    throw new Error('Match incomplet pour le Flash IA.')
+  }
+  const score = `${match.score?.home ?? 0}-${match.score?.away ?? 0}`
+  const minute = match.minute || 0
+  const markets = liveMarkets(match)
+  const matchId = `live-${match.id || `${match.home}-${match.away}`}-${minute}-${score}`
+
+  const { data, error } = await supabase.functions.invoke('sports-ai-advisor', {
+    body: {
+      action: 'analyze_match',
+      live_context: {
+        score,
+        minute,
+        home: match.home,
+        away: match.away,
+        leagueName: match.leagueName || '',
+        sport: match.sport || 'football',
+      },
+      match: {
+        id: matchId,
+        name: `${match.home} vs ${match.away}`,
+        discipline: match.sport || 'football',
+        league: match.leagueName || '',
+        date: new Date().toISOString(),
+        stats: {
+          score: match.score || { home: 0, away: 0 },
+          minute,
+          status: 'live',
+          sport: match.sport || 'football',
+        },
+      },
+      available_markets: markets,
+      strategy: {
+        name: 'live-flash',
+        rules: 'Choisir un seul pari live pertinent parmi les marchés fournis et expliquer en 2 phrases maximum.',
+      },
+    },
+  })
+  if (error) throw error
+  const analysis = data?.analysis_data || {}
+  const selected =
+    markets.find((market) => market.id === analysis.selected_market_id) ||
+    markets.find((market) => market.label === analysis.selection_label) ||
+    markets[0]
+  return {
+    provider: data?.provider_used || 'IA',
+    marketId: selected?.id || analysis.selected_market_id || 'live-1x2-home',
+    market: selected?.market || 'Résultat final',
+    selection: analysis.selection_label || selected?.label || selected?.selection || 'Victoire domicile',
+    odds: Number(analysis.odds) || selected?.odds || 1.45,
+    confidence: Number(analysis.confidence) || selected?.probability || 0,
+    explanation: analysis.reasoning || 'Avis IA live express.',
+    error: null,
+  }
+}
+
+/**
+ * Radar IA : scanne jusqu'à 12 matchs visibles et renvoie les 3 meilleures
+ * opportunités individuelles du jour, avec leurs cotes calibrées 1xBet.
+ */
+export async function scanTopMatchesWithAI(matches, sportName = 'Multi-sport') {
+  requireAdvisor()
+  const pool = (matches || []).slice(0, 12)
+  if (pool.length === 0) throw new Error('Aucun match visible à scanner.')
+
+  const candidates = pool.map((match) => {
+    const prediction = predictionFor(match)
+    const probs = normalizeProbs(match, prediction)
+    const home = match.home || 'Domicile'
+    const away = match.away || 'Extérieur'
+    const markets = [
+      {
+        id: `${match.id}-1x2-home`,
+        market: '1X2',
+        label: `Victoire ${home}`,
+        selection: home,
+        odds: calibrateOdd(probs.home, 0.045),
+        probability: Math.round(probs.home * 100),
+      },
+      {
+        id: `${match.id}-1x2-away`,
+        market: '1X2',
+        label: `Victoire ${away}`,
+        selection: away,
+        odds: calibrateOdd(probs.away, 0.045),
+        probability: Math.round(probs.away * 100),
+      },
+      {
+        id: `${match.id}-over25`,
+        market: 'Total buts 2.5',
+        label: 'Plus de 2,5 buts',
+        selection: 'Plus de 2,5 buts',
+        odds: calibrateOdd(0.52, 0.045),
+        probability: 52,
+      },
+      {
+        id: `${match.id}-btts`,
+        market: 'Les deux équipes marquent',
+        label: 'Les deux équipes marquent : Oui',
+        selection: 'Oui',
+        odds: calibrateOdd(0.56, 0.045),
+        probability: 56,
+      },
+    ]
+    return {
+      id: match.id,
+      name: `${home} vs ${away}`,
+      home,
+      away,
+      leagueName: match.leagueName || '',
+      kickoff: match.kickoff || '',
+      probability: Math.round(Math.max(probs.home, probs.draw, probs.away) * 100),
+      markets,
+    }
+  })
+
+  const { data, error } = await supabase.functions.invoke('sports-ai-advisor', {
+    body: {
+      action: 'generate_combo',
+      discipline: sportName || 'Multi-sport',
+      matches_list: candidates,
+      strategy: {
+        name: 'radar-top3',
+        rules:
+          'Sélectionner exactement les 3 meilleures opportunités individuelles parmi les marchés fournis. Une seule sélection par match, cotes 1xBet calibrées.',
+      },
+    },
+  })
+  if (error) throw error
+
+  const selections = data?.combo_data?.selections || data?.selections || []
+  const suggestions = []
+  for (const selection of selections) {
+    const entry =
+      candidates.find((candidate) => String(candidate.id) === String(selection.match_id)) ||
+      candidates.find((candidate) => candidate.name === selection.match_name)
+    if (!entry) continue
+    const market =
+      entry.markets.find((item) => item.id === selection.market_id) ||
+      entry.markets.find((item) => item.label === selection.selection) ||
+      entry.markets[0]
+    suggestions.push({
+      matchId: entry.id,
+      home: entry.home,
+      away: entry.away,
+      matchName: entry.name,
+      leagueName: entry.leagueName,
+      kickoff: entry.kickoff,
+      marketId: market?.id,
+      market: market?.market || '1X2',
+      selection: selection.selection || market?.label || market?.selection,
+      label: selection.selection || market?.label || market?.selection,
+      odds: Number(selection.odds) || market?.odds || 1.45,
+      confidence: Number(selection.confidence) || market?.probability || 0,
+      reasoning: selection.reasoning || selection.reason || '',
+    })
+    if (suggestions.length >= 3) break
+  }
+
+  return {
+    provider: data?.provider_used || 'IA',
+    suggestions,
+    advice: data?.combo_data?.global_advice || data?.global_advice || '',
+  }
+}
 
 /**
  * Analyse un match spécifique et choisit le meilleur pari 1xBet selon la stratégie
  */
 export async function analyzeMatchWithAI({ match, markets, strategy }) {
+  requireAdvisor()
   // Pré-filtrage strict côté client selon le plancher de cote de la stratégie (ex: 1.45)
-  const eligibleMarkets = markets.filter((m) => Number(m.odds) >= (strategy.minOdds || 1.45));
+  const eligibleMarkets = markets.filter((m) => Number(m.odds) >= (strategy.minOdds || 1.45))
 
   if (eligibleMarkets.length === 0) {
-    throw new Error("Aucun marché disponible ne respecte la cote minimale de cette stratégie.");
+    throw new Error("Aucun marché disponible ne respecte la cote minimale de cette stratégie.")
   }
 
   const { data, error } = await supabase.functions.invoke('sports-ai-advisor', {
@@ -28,16 +362,17 @@ export async function analyzeMatchWithAI({ match, markets, strategy }) {
         rules: strategy.rules,
       },
     },
-  });
+  })
 
-  if (error) throw error;
-  return data;
+  if (error) throw error
+  return data
 }
 
 /**
  * Génère un ticket combiné 1xBet (3 à 5 matchs) pour une discipline donnée
  */
 export async function generateDisciplineComboWithAI({ discipline, matches, strategy }) {
+  requireAdvisor()
   // On ne garde que les matchs de la discipline avec au moins un marché valide (>= plancher)
   const candidates = matches
     .filter((m) => (m.sport || m.discipline)?.toLowerCase() === discipline.toLowerCase())
@@ -47,7 +382,7 @@ export async function generateDisciplineComboWithAI({ discipline, matches, strat
       markets: (m.markets || []).filter((mk) => Number(mk.odds) >= (strategy.minOdds || 1.45)),
     }))
     .filter((m) => m.markets.length > 0)
-    .slice(0, 15); // Limite à 15 matchs max pour garder une réponse rapide et gratuite
+    .slice(0, 15) // Limite à 15 matchs max pour garder une réponse rapide et gratuite
 
   const { data, error } = await supabase.functions.invoke('sports-ai-advisor', {
     body: {
@@ -59,8 +394,8 @@ export async function generateDisciplineComboWithAI({ discipline, matches, strat
         rules: strategy.rules,
       },
     },
-  });
+  })
 
-  if (error) throw error;
-  return data;
+  if (error) throw error
+  return data
 }

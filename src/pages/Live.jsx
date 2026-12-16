@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Calculator, RefreshCw, Zap } from 'lucide-react'
+import { Calculator, RefreshCw, Sparkles, Zap } from 'lucide-react'
 import { fetchWorldMatches } from '../lib/api'
+import { analyzeLiveMatchWithAI } from '../lib/aiAdvisor'
+import { frNumber } from '../lib/format'
 import { SPORTS, sportById } from '../data/sports'
 import TeamCrest from '../components/TeamCrest'
 import { Badge, Button, EmptyState, LiveDot } from '../components/ui'
@@ -9,6 +11,23 @@ import { Badge, Button, EmptyState, LiveDot } from '../components/ui'
 /** Score live et heure de jeu à partir du scoreboard ESPN/TheSportsDB. */
 function LiveCard({ match, onAnalyse }) {
   const sport = sportById(match.sport)
+  const [flash, setFlash] = useState({ loading: false, data: null, error: null })
+
+  const runFlash = async () => {
+    if (flash.loading || flash.data) return
+    setFlash({ loading: true, data: null, error: null })
+    try {
+      const data = await analyzeLiveMatchWithAI(match)
+      setFlash({ loading: false, data, error: null })
+    } catch (error) {
+      setFlash({
+        loading: false,
+        data: null,
+        error: error?.message || 'Flash IA indisponible pour le moment.',
+      })
+    }
+  }
+
   return (
     <div className="card overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-2">
@@ -44,16 +63,63 @@ function LiveCard({ match, onAnalyse }) {
         </div>
       </div>
 
+      {(flash.loading || flash.error || flash.data) && (
+        <div className="border-t border-white/[0.06] bg-white/[0.015] px-4 py-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1 font-mono text-[0.5rem] uppercase tracking-[0.12em] text-accent-gold">
+              <Sparkles className="h-3 w-3" /> Flash IA
+            </span>
+            {flash.data?.provider && <Badge color="gold">{flash.data.provider}</Badge>}
+          </div>
+          {flash.loading ? (
+            <p className="mt-1.5 text-[0.68rem] text-gray-500">
+              Analyse du score et de la minute en cours…
+            </p>
+          ) : flash.error ? (
+            <p className="mt-1.5 text-[0.68rem] leading-relaxed text-accent-gold">
+              {flash.error}
+            </p>
+          ) : flash.data ? (
+            <div className="mt-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[0.76rem] font-semibold text-white">
+                  {flash.data.selection}
+                </span>
+                <span className="rounded border border-accent-green/30 bg-accent-green/10 px-1.5 py-0.5 font-mono text-[0.6rem] font-bold text-accent-green">
+                  {frNumber(flash.data.odds)}
+                </span>
+                <span className="font-mono text-[0.5rem] uppercase text-gray-500">
+                  cote calibrée 1xBet
+                </span>
+              </div>
+              <p className="mt-1 text-[0.68rem] leading-relaxed text-gray-400">
+                {flash.data.explanation}
+              </p>
+            </div>
+          ) : null}
+        </div>
+      )}
+
       <div className="flex items-center justify-between border-t border-white/[0.06] bg-black/20 px-4 py-2.5">
         <span className="inline-flex items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-green">
           <Zap className="h-3 w-3" /> En direct
         </span>
-        <button
-          onClick={onAnalyse}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-accent-red/30 bg-accent-red/[0.06] px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-red transition hover:bg-accent-red/10"
-        >
-          <Calculator className="h-3 w-3" /> Analyser
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={runFlash}
+            disabled={flash.loading || Boolean(flash.data)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/30 bg-accent-gold/[0.06] px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-gold transition hover:bg-accent-gold/10 disabled:opacity-50"
+          >
+            <Sparkles className={`h-3 w-3 ${flash.loading ? 'animate-pulse' : ''}`} />
+            {flash.loading ? 'Flash…' : flash.data ? 'Flash IA ✓' : 'Flash IA'}
+          </button>
+          <button
+            onClick={onAnalyse}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-accent-red/30 bg-accent-red/[0.06] px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-red transition hover:bg-accent-red/10"
+          >
+            <Calculator className="h-3 w-3" /> Analyser
+          </button>
+        </div>
       </div>
     </div>
   )

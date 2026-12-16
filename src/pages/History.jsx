@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, Clock, Filter, Trophy, X } from 'lucide-react'
+import { Check, ChevronDown, Clock, Filter, Sparkles, Trophy, X } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { summarizeHistory } from '../lib/comboHistory'
+import { auditHistoryWithAI } from '../lib/aiAdvisor'
 import { SPORTS, sportById } from '../data/sports'
 import { Badge } from '../components/ui'
 import { frNumber } from '../lib/format'
@@ -20,6 +21,7 @@ export default function History({ embedded = false }) {
   const [status, setStatus] = useState('all')
   const [sport, setSport] = useState('all')
   const [date, setDate] = useState('all')
+  const [audit, setAudit] = useState({ open: false, loading: false, data: null, error: null })
 
   useEffect(() => {
     let alive = true
@@ -52,6 +54,30 @@ export default function History({ embedded = false }) {
     [history.combos, status, sport, date],
   )
 
+  const runAudit = async () => {
+    if (audit.loading) return
+    if (audit.open) {
+      setAudit((current) => ({ ...current, open: false }))
+      return
+    }
+    if (audit.data) {
+      setAudit((current) => ({ ...current, open: true }))
+      return
+    }
+    setAudit({ open: true, loading: true, data: null, error: null })
+    try {
+      const data = await auditHistoryWithAI(summary, filtered.slice(0, 10))
+      setAudit({ open: true, loading: false, data, error: null })
+    } catch (error) {
+      setAudit({
+        open: true,
+        loading: false,
+        data: null,
+        error: error?.message || 'Audit IA indisponible pour le moment.',
+      })
+    }
+  }
+
   return (
     <div className={embedded ? '' : 'mx-auto max-w-5xl px-4 py-10 sm:px-6'}>
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -70,6 +96,17 @@ export default function History({ embedded = false }) {
             réglementaire) issus d’ESPN et TheSportsDB.
           </p>
         </div>
+        <button
+          onClick={runAudit}
+          disabled={audit.loading || history.combos.length === 0}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-accent-gold/30 bg-accent-gold/[0.06] px-3.5 py-2.5 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-accent-gold transition hover:bg-accent-gold/10 disabled:opacity-40"
+        >
+          <Sparkles className="h-3.5 w-3.5" />
+          {audit.loading ? 'Analyse IA…' : 'Bilan IA des résultats'}
+          <ChevronDown
+            className={`h-3 w-3 transition ${audit.open ? 'rotate-180' : ''}`}
+          />
+        </button>
         {!user && (
           <Link
             to="/login"
@@ -91,6 +128,85 @@ export default function History({ embedded = false }) {
           color="text-accent-gold"
         />
       </div>
+
+      {audit.open && (
+        <div className="card mt-3 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-accent-gold" />
+              <span className="font-archivo text-[0.86rem] font-bold text-white">
+                Audit IA des performances
+              </span>
+              {audit.data?.provider && <Badge color="gold">{audit.data.provider}</Badge>}
+            </div>
+            <button
+              onClick={() => setAudit((current) => ({ ...current, open: false }))}
+              className="font-mono text-[0.52rem] uppercase text-gray-500 hover:text-white"
+            >
+              Fermer
+            </button>
+          </div>
+
+          {audit.loading ? (
+            <div className="mt-3 flex items-center gap-2 text-[0.72rem] text-gray-500">
+              <Sparkles className="h-3.5 w-3.5 animate-pulse text-accent-gold" />
+              L’IA analyse vos {summary.total} combinés et vos derniers résultats…
+            </div>
+          ) : audit.error ? (
+            <p className="mt-3 text-[0.72rem] leading-relaxed text-accent-gold">
+              {audit.error}
+            </p>
+          ) : audit.data ? (
+            <div className="mt-3 space-y-2.5">
+              {(audit.data.summary || audit.data.advice) && (
+                <p className="text-[0.76rem] leading-relaxed text-gray-300">
+                  {audit.data.summary}
+                </p>
+              )}
+              {audit.data.strengths?.length > 0 && (
+                <div>
+                  <div className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-accent-green">
+                    Points forts
+                  </div>
+                  <ul className="mt-1 space-y-1">
+                    {audit.data.strengths.map((item, index) => (
+                      <li key={index} className="text-[0.72rem] leading-relaxed text-gray-400">
+                        <span className="mr-1.5 text-accent-green">✓</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {audit.data.recurringMistakes?.length > 0 && (
+                <div>
+                  <div className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-accent-red">
+                    Erreurs récurrentes
+                  </div>
+                  <ul className="mt-1 space-y-1">
+                    {audit.data.recurringMistakes.map((item, index) => (
+                      <li key={index} className="text-[0.72rem] leading-relaxed text-gray-400">
+                        <span className="mr-1.5 text-accent-red">!</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {audit.data.advice && (
+                <div className="rounded-lg border border-accent-gold/20 bg-accent-gold/[0.04] p-2.5">
+                  <div className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-accent-gold">
+                    Conseil d’ajustement
+                  </div>
+                  <p className="mt-1 text-[0.72rem] leading-relaxed text-gray-300">
+                    {audit.data.advice}
+                  </p>
+                </div>
+              )}
+            </div>
+          ) : null}
+        </div>
+      )}
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <div className="flex flex-wrap gap-1.5">

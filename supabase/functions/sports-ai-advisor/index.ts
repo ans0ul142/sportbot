@@ -82,7 +82,7 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { action, match, available_markets, strategy, matches_list, discipline } = await req.json();
+    const { action, match, available_markets, strategy, matches_list, discipline, audit_context, live_context } = await req.json();
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -104,7 +104,31 @@ Deno.serve(async (req) => {
         });
       }
 
-      const systemPrompt = `Tu es un analyste sportif strict. 
+      const audit = Boolean(audit_context);
+      const live = Boolean(live_context);
+      const systemPrompt = audit
+        ? `Tu es un auditeur objectif des performances de pronostics sportifs.
+Analyse les statistiques globales et les 10 derniers combinés fournis.
+Réponds strictement en JSON :
+{
+  "summary": "diagnostic synthétique en 2 phrases",
+  "strengths": ["point fort 1", "point fort 2"],
+  "recurring_mistakes": ["erreur récurrente 1", "erreur récurrente 2"],
+  "adjustment_advice": "conseil d'ajustement concret en 1 à 2 phrases",
+  "confidence": 75
+}`
+        : live
+          ? `Tu es un analyste live de paris sportifs 1xBet.
+Analyse le match en cours fourni (score, minute, domicile, extérieur) et choisis UNIQUEMENT un pari parmi 'available_markets'.
+Réponds strictement en JSON :
+{
+  "selected_market_id": "id du marché choisi",
+  "selection_label": "nom du pari",
+  "odds": 1.50,
+  "confidence": 80,
+  "reasoning": "explication courte en 2 phrases maximum"
+}`
+          : `Tu es un analyste sportif strict. 
       Stratégie à appliquer : ${strategy.name} (${strategy.rules}).
       Analyse le match fourni et choisis UNIQUEMENT un pari dans la liste 'available_markets'.
       Réponds strictement en JSON :
@@ -116,7 +140,12 @@ Deno.serve(async (req) => {
         "reasoning": "explication courte en 2 phrases max"
       }`;
 
-      const aiResponse = await callLLMWithFallback(systemPrompt, { match, available_markets });
+      const aiResponse = await callLLMWithFallback(systemPrompt, {
+        match,
+        available_markets,
+        ...(audit ? { audit_context } : {}),
+        ...(live ? { live_context } : {}),
+      });
 
       const record = {
         match_id: String(match.id),
