@@ -6,6 +6,7 @@ import AppLayout from './components/AppLayout'
 import PublicLayout from './components/PublicLayout'
 import RouteTitle from './components/RouteTitle'
 import PageLoader from './components/PageLoader'
+import RequireAdmin from './components/RequireAdmin'
 
 // Routes lazy : le bundle initial ne contient que le shell, les layouts et React.
 const Funnel = lazy(() => import('./pages/Funnel'))
@@ -93,7 +94,14 @@ export default function App() {
             <Route path="/combines/:id" element={<ComboDetail />} />
             <Route path="/basket" element={<Basket />} />
             <Route path="/partenaires" element={<Partner />} />
-            <Route path="/admin" element={<Admin />} />
+            <Route
+              path="/admin"
+              element={
+                <RequireAdmin>
+                  <Admin />
+                </RequireAdmin>
+              }
+            />
           </Route>
 
           <Route path="/payment-success" element={<PaymentSuccess />} />

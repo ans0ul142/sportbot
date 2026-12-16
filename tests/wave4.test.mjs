@@ -4,6 +4,10 @@ import { readFile } from 'node:fs/promises'
 
 import { setSupabaseClientForTests } from '../src/lib/supabase.js'
 import {
+  hmacHex,
+  verifyGeniusWebhookSignature,
+} from '../supabase/functions/_shared/geniuspay.js'
+import {
   analyzeLiveMatchWithAI,
   analyzeMatchWithSupabaseAI,
   auditHistoryWithAI,
@@ -23,6 +27,8 @@ import {
   __resetWorldMatchesCache,
   __seedWorldMatchesCache,
 } from '../src/hooks/useWorldMatches.js'
+
+const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8')
 
 const stubLocalStorage = () => {
   const store = new Map()
@@ -338,4 +344,67 @@ test('dépôt : .gitignore protège les secrets et aucun secret n’est dans le 
   const tracked = await readFile(new URL('../.env.example', import.meta.url), 'utf8')
   assert.match(tracked, /VITE_SUPABASE_ANON_KEY=/)
   assert.doesNotMatch(tracked, /service_role\s*=/i)
+})
+
+test('GeniusPay : timestamp JSON signé accepté sans en-tête, rejeu refusé', async () => {
+  const secret = 'whsec_test_json_ts'
+  const now = Date.now()
+  const timestamp = String(Math.floor(now / 1000))
+  const payload = {
+    event: 'payment.success',
+    timestamp,
+    data: { reference: 'SBJSON1', status: 'completed' },
+  }
+  const rawBody = JSON.stringify(payload)
+  const signature = await hmacHex(secret, `${timestamp}.${rawBody}`)
+
+  assert.equal(
+    await verifyGeniusWebhookSignature(rawBody, signature, '', secret, { now }),
+    true,
+    'le timestamp JSON signé doit être accepté si l’en-tête HTTP est absent',
+  )
+
+  const oldTimestamp = String(Math.floor((now - 301_000) / 1000))
+  const oldPayload = { ...payload, timestamp: oldTimestamp }
+  const oldRaw = JSON.stringify(oldPayload)
+  const oldSignature = await hmacHex(secret, `${oldTimestamp}.${oldRaw}`)
+  assert.equal(
+    await verifyGeniusWebhookSignature(oldRaw, oldSignature, '', secret, { now }),
+    false,
+    'un timestamp JSON de plus de 5 minutes doit être refusé',
+  )
+
+  const createdAt = new Date(now).toISOString()
+  const isoPayload = { event: 'payment.success', created_at: createdAt, data: payload.data }
+  const isoRaw = JSON.stringify(isoPayload)
+  const isoSignature = await hmacHex(secret, `${createdAt}.${isoRaw}`)
+  assert.equal(
+    await verifyGeniusWebhookSignature(isoRaw, isoSignature, '', secret, { now }),
+    true,
+    'created_at ISO signé doit aussi servir de repli',
+  )
+})
+
+test('garde /admin et notification de paiement authentifiée', async () => {
+  const guard = await read('src/components/RequireAdmin.jsx')
+  assert.match(guard, /import \{ Navigate \} from 'react-router-dom'/)
+  assert.match(guard, /import PageLoader from '\.\/PageLoader'/)
+  assert.match(guard, /if \(loading\) return <PageLoader/)
+  assert.match(guard, /return <Navigate to="\/dashboard" replace \/>/)
+  assert.match(guard, /is_admin/)
+  const app = await read('src/App.jsx')
+  assert.match(app, /path="\/admin"/)
+  assert.match(app, /<RequireAdmin>\s*<Admin \/>\s*<\/RequireAdmin>/s)
+
+  const notify = await read('supabase/functions/notify-admin-payment/index.ts')
+  assert.match(notify, /Authorization/)
+  assert.match(notify, /getUser\(token\)/)
+  assert.match(notify, /is_admin === true/)
+  assert.match(notify, /if \(!token\) return json\(\{ error: 'Non authentifié' \}, 401/)
+  assert.match(notify, /Origine non autorisée/)
+  assert.match(notify, /resolveAllowedOrigin/)
+  assert.match(notify, /\.\.\.vercel\.app|\.vercel\.app/)
+  assert.match(notify, /APP_URL/)
+  assert.match(notify, /tx\.user_id === user\.id/)
+  assert.match(notify, /tx\.status !== 'pending'/)
 })

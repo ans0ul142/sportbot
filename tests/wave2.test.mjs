@@ -22,13 +22,14 @@ test('webhook : appelle la RPC atomique et exige un timestamp frais', async () =
   assert.match(webhook, /p_reference: reference/)
   assert.match(webhook, /p_provider_tx_id: providerTxId/)
   assert.match(webhook, /p_status: 'completed'/)
-  assert.match(webhook, /Timestamp manquant/)
+  assert.doesNotMatch(webhook, /Timestamp manquant/)
   assert.doesNotMatch(webhook, /from\('subscriptions'\)/)
   assert.doesNotMatch(webhook, /from\('affiliate_commissions'\)/)
 
   const shared = await read('supabase/functions/_shared/geniuspay.js')
   assert.match(shared, /WEBHOOK_MAX_AGE_SECONDS = 300/)
-  assert.match(shared, /Math\.abs\(now - timestampMs\) > maxAgeSeconds \* 1000/)
+  assert.match(shared, /Math\.abs\(now - parsedMs\) > maxAgeSeconds \* 1000/)
+  assert.match(shared, /candidates = \[headerTimestamp\]|candidates = \[\]/)
   assert.doesNotMatch(shared, /`\$\{timestamp\}\.\$\{rawBody\}`, rawBody/)
 })
 

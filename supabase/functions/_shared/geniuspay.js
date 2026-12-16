@@ -33,16 +33,47 @@ export async function verifyGeniusWebhookSignature(
   secret,
   { now = Date.now(), maxAgeSeconds = WEBHOOK_MAX_AGE_SECONDS } = {},
 ) {
-  if (!signature || !secret || !timestamp) return false
+  if (!signature || !secret) return false
   const provided = String(signature).replace(/^sha256=/i, '').trim().toLowerCase()
   if (!/^[0-9a-f]{64}$/.test(provided)) return false
 
-  // Fraîcheur obligatoire : bloque les rejeux au-delà de 5 minutes.
-  const parsedTimestamp = Number(timestamp)
-  if (!Number.isFinite(parsedTimestamp) || parsedTimestamp <= 0) return false
-  const timestampMs = parsedTimestamp > 1e12 ? parsedTimestamp : parsedTimestamp * 1000
-  if (Math.abs(now - timestampMs) > maxAgeSeconds * 1000) return false
+  const headerTimestamp = timestamp === null || timestamp === undefined
+    ? ''
+    : String(timestamp).trim()
 
-  const expected = await hmacHex(secret, `${timestamp}.${rawBody}`)
-  return timingSafeEqual(expected, provided)
+  // Si l'en-tête HTTP est absent, on accepte le timestamp/created_at du JSON
+  // signé (repli compatible GeniusPay). S'il est présent mais invalide, aucun
+  // repli n'est tenté : la fraîcheur doit être vérifiée sur la valeur annoncée.
+  let candidates = []
+  if (headerTimestamp) {
+    candidates = [headerTimestamp]
+  } else {
+    try {
+      const payload = JSON.parse(rawBody)
+      candidates = [
+        payload?.timestamp,
+        payload?.created_at,
+        payload?.data?.timestamp,
+        payload?.data?.created_at,
+      ]
+        .filter((value) => value !== null && value !== undefined && String(value).trim() !== '')
+        .map((value) => String(value))
+    } catch {
+      candidates = []
+    }
+  }
+
+  for (const candidate of candidates) {
+    const numeric = Number(candidate)
+    const parsedMs = Number.isFinite(numeric) && numeric > 0
+      ? numeric > 1e12
+        ? numeric
+        : numeric * 1000
+      : Date.parse(candidate)
+    if (!Number.isFinite(parsedMs)) continue
+    if (Math.abs(now - parsedMs) > maxAgeSeconds * 1000) continue
+    const expected = await hmacHex(secret, `${candidate}.${rawBody}`)
+    if (timingSafeEqual(expected, provided)) return true
+  }
+  return false
 }

@@ -2,7 +2,8 @@
  * Edge Function Supabase — webhook GeniusPay V3.
  *
  * Vérifie X-Webhook-Signature (HMAC-SHA256) avec GENIUSPAY_WEBHOOK_SECRET.
- * X-Webhook-Timestamp est obligatoire et doit avoir moins de 5 minutes.
+ * La fraîcheur (≤ 5 minutes) utilise X-Webhook-Timestamp ou, en repli, le
+ * champ timestamp / created_at du payload JSON couvert par la signature.
  * Le traitement métier est délégué à la RPC atomique
  * `process_payment_webhook` (verrouillage + idempotence + abonnement + commission).
  *
@@ -32,7 +33,6 @@ Deno.serve(async (req) => {
   const signature = req.headers.get('x-webhook-signature') || ''
   const timestamp = req.headers.get('x-webhook-timestamp') || ''
   if (!signature) return new Response('Signature manquante', { status: 401 })
-  if (!timestamp) return new Response('Timestamp manquant', { status: 401 })
   if (!(await verifyGeniusWebhookSignature(rawBody, signature, timestamp, secret))) {
     return new Response('Signature invalide ou expirée', { status: 401 })
   }
