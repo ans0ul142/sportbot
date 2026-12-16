@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Filter, MessageCircle, Send, Sparkles } from 'lucide-react'
 import { useWorldMatches } from '../hooks/useWorldMatches'
@@ -15,7 +15,8 @@ import {
 } from '../lib/share'
 import { buildOddsComparison } from '../lib/odds'
 import OddsComparisonNote from '../components/OddsComparisonNote'
-import { saveGeneratedCombo } from '../lib/comboStorage'
+import { saveGeneratedCombo, fetchUserCombos } from '../lib/comboStorage'
+import { summarizeHistory } from '../lib/comboHistory'
 import { useAuth } from '../lib/auth'
 import { frNumber } from '../lib/format'
 import { Badge } from '../components/ui'
@@ -45,12 +46,40 @@ const TABLE = [
 export default function Strategie({ embedded = false }) {
   const { user } = useAuth()
   const { matches: worldMatches, loading: worldLoading } = useWorldMatches()
+  const [strategyStats, setStrategyStats] = useState({
+    total: 0,
+    won: 0,
+    lost: 0,
+    pending: 0,
+    winRate: 0,
+    avgWinningOdds: 0,
+    loaded: false,
+  })
   const [manual, setManual] = useState({})
   const [ruleFilter, setRuleFilter] = useState('all')
   const [calcMatchId, setCalcMatchId] = useState('')
   const [customPicks, setCustomPicks] = useState([])
   const [customCopied, setCustomCopied] = useState(false)
   const [customSave, setCustomSave] = useState({ saving: false, saved: false, error: null })
+
+  useEffect(() => {
+    let alive = true
+    const staticRequest = fetch('/data/history.json', { cache: 'no-cache' })
+      .then((response) => (response.ok ? response.json() : { combos: [] }))
+      .catch(() => ({ combos: [] }))
+    const userRequest = fetchUserCombos(user?.id).catch(() => [])
+    Promise.all([staticRequest, userRequest]).then(([data, userCombos]) => {
+      if (!alive) return
+      const strategyCombos = [...userCombos, ...(data.combos || [])].filter(
+        (combo) => combo.sport === 'strategie-1xbet',
+      )
+      const stats = summarizeHistory(strategyCombos)
+      setStrategyStats({ ...stats, loaded: true })
+    })
+    return () => {
+      alive = false
+    }
+  }, [user?.id])
 
   const board = useMemo(
     () =>
@@ -127,7 +156,7 @@ export default function Strategie({ embedded = false }) {
     try {
       await saveGeneratedCombo({
         combo: customCombo,
-        sport: 'football',
+        sport: 'strategie-1xbet',
         aiAdvice: 'Ticket 1xBet personnalisé à partir des cotes relevées manuellement.',
         providerUsed: 'Cotes 1xBet relevées manuellement',
         userId: user?.id,
@@ -162,12 +191,35 @@ export default function Strategie({ embedded = false }) {
           >
             <ArrowLeft className="h-3 w-3" /> Retour à l'analyseur
           </Link>
-          <Link
-            to="/dashboard/historique"
-            className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-accent-gold underline decoration-accent-gold/30"
-          >
-            Historique & Résultats
-          </Link>
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <Badge
+              color={
+                strategyStats.won + strategyStats.lost === 0
+                  ? 'muted'
+                  : strategyStats.winRate >= 50
+                    ? 'green'
+                    : 'red'
+              }
+            >
+              {strategyStats.loaded
+                ? `Réussite vérifiée : ${strategyStats.winRate}%${strategyStats.won + strategyStats.lost > 0
+                    ? ` (${strategyStats.won}/${strategyStats.won + strategyStats.lost})`
+                    : ''}`
+                : 'Réussite vérifiée : …'}
+            </Badge>
+            <Link
+              to="/dashboard/historique?sport=strategie-1xbet"
+              className="rounded-lg border border-accent-gold/30 bg-accent-gold/[0.06] px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-gold"
+            >
+              Historique Stratégie
+            </Link>
+            <Link
+              to="/dashboard/historique"
+              className="font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-500 underline decoration-white/15 hover:text-white"
+            >
+              Historique & Résultats
+            </Link>
+          </div>
         </div>
       )}
 
@@ -556,7 +608,7 @@ function StrategyComboCard({ combo }) {
     try {
       await saveGeneratedCombo({
         combo,
-        sport: combo.sport || 'football',
+        sport: 'strategie-1xbet',
         aiAdvice: `Combiné ${combo.label} — ${combo.averageSuccessRate}% de réussite moyenne, cotes calibrées 1xBet.`,
         providerUsed: 'Calibration 1xBet',
         userId: user?.id,

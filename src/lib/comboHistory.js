@@ -46,12 +46,153 @@ function selectionSide(selection, home, away) {
   return null
 }
 
+/** Décompose les mi-temps à partir du score final et du score à la pause. */
+function halfBreakdown(result) {
+  if (result.halfHome === null || result.halfAway === null) return null
+  return {
+    firstHome: result.halfHome,
+    firstAway: result.halfAway,
+    secondHome: result.home - result.halfHome,
+    secondAway: result.away - result.halfAway,
+  }
+}
+
+/** Identifie la règle 1xBet d'un pick (champ `rule` ou libellé historique). */
+function strategyRuleFor(pick) {
+  const numeric = Number(pick?.rule)
+  if (Number.isInteger(numeric) && numeric >= 1 && numeric <= 13) return numeric
+  const code = String(pick?.rule ?? '').trim().toUpperCase()
+  if (/^9[ABC]$/.test(code)) return 9
+
+  const marker = `${pick?.market || ''} ${pick?.ruleLabel || ''}`
+  // Sans champ `rule`, on n'infère une règle que pour un pick explicitement
+  // marqué Stratégie 1xBet : un « Moins de 2,5 buts » générique ne doit pas
+  // être évalué comme la règle 3.
+  if (!/stratégie|strategie|1xbet|\br\d+[a-z]?\b|touches|tirs cadr|dégagement|degage/i.test(marker)) {
+    return null
+  }
+
+  const text = `${marker} ${pick?.selection || ''}`.toLowerCase()
+  if (/touches|tirs cadr|dégagement|degage/.test(text)) return 9
+  if (/score dans chaque|1re mt\s*[<>=]/.test(text)) return 12
+  if (/2e mi-temps/.test(text) && /1,5/.test(text)) return 1
+  if (/1re mi-temps/.test(text) && /0,5/.test(text)) return 2
+  if (/2,5 buts/.test(text)) return 3
+  if (/les 2 équipes marquent|btts/.test(text)) return 4
+  if (/au moins une équipe.*1,5/.test(text)) return 13
+  if (/1,5 buts?/.test(text) && /(tr|temps réglementaire)/.test(text)) return 5
+  if (/-3,5 buts/.test(text)) return 6
+  if (/but dans chaque mi-temps/.test(text)) return 7
+  if (/nul au moins dans une mi-temps/.test(text)) return 8
+  return null
+}
+
+/**
+ * Évalue une sélection Stratégie 1xBet à partir du score final.
+ * Les marchés statistiques (touches, tirs cadrés, dégagements) restent pending :
+ * les résultats publics exploités ici ne fournissent pas ces statistiques.
+ */
+function evaluateStrategyRule(pick, result) {
+  const rule = strategyRuleFor(pick)
+  if (!rule) return null
+
+  const home = result.home
+  const away = result.away
+  const total = home + away
+  const half = halfBreakdown(result)
+  const actual = `${home}-${away}`
+  const pending = (reason) => ({ status: 'pending', actual, reason })
+
+  if (rule === 9 || rule === 10 || rule === 11) {
+    return pending('Statistiques post-match indisponibles.')
+  }
+  if ([1, 2, 7, 8, 12].includes(rule) && !half) {
+    return pending('Score à la mi-temps indisponible.')
+  }
+
+  switch (rule) {
+    case 1: {
+      const second = half.secondHome + half.secondAway
+      return { status: second > 1.5 ? 'won' : 'lost', actual, expected: '2e MT > 1,5 but' }
+    }
+    case 2: {
+      const first = half.firstHome + half.firstAway
+      return { status: first > 0.5 ? 'won' : 'lost', actual, expected: '1re MT > 0,5 but' }
+    }
+    case 3:
+      return { status: total > 2.5 ? 'won' : 'lost', actual, expected: 'TR > 2,5 buts' }
+    case 4:
+      return { status: home > 0 && away > 0 ? 'won' : 'lost', actual, expected: 'BTTS' }
+    case 5:
+      return { status: total > 1.5 ? 'won' : 'lost', actual, expected: 'TR > 1,5 buts' }
+    case 6:
+      return { status: total < 3.5 ? 'won' : 'lost', actual, expected: 'TR < 3,5 buts' }
+    case 7: {
+      const first = half.firstHome + half.firstAway
+      const second = half.secondHome + half.secondAway
+      return {
+        status: first > 0 && second > 0 ? 'won' : 'lost',
+        actual,
+        expected: 'but dans chaque mi-temps',
+      }
+    }
+    case 8: {
+      const firstDraw = half.firstHome === half.firstAway
+      const secondDraw = half.secondHome === half.secondAway
+      return {
+        status: firstDraw || secondDraw ? 'won' : 'lost',
+        actual,
+        expected: 'nul dans au moins une mi-temps',
+      }
+    }
+    case 12: {
+      const lower = String(pick?.selection || '').toLowerCase()
+      const relation = /1\s*=\s*2/.test(lower)
+        ? '='
+        : /1\s*>\s*2/.test(lower)
+          ? '>'
+          : /1\s*<\s*2/.test(lower)
+            ? '<'
+            : /1re mt\s*<\s*2e mt/.test(lower)
+              ? '<'
+              : /1re mt\s*>\s*2e mt/.test(lower)
+                ? '>'
+                : /1re mt\s*=\s*2e mt/.test(lower)
+                  ? '='
+                  : null
+      if (!relation) return null
+      const actualRelation =
+        half.firstHome < half.firstAway
+          ? '<'
+          : half.firstHome > half.firstAway
+            ? '>'
+            : '='
+      return {
+        status: actualRelation === relation ? 'won' : 'lost',
+        actual: `${half.firstHome}-${half.firstAway}`,
+        expected: `1 ${relation} 2`,
+      }
+    }
+    case 13:
+      return {
+        status: Math.max(home, away) > 1.5 ? 'won' : 'lost',
+        actual,
+        expected: 'une équipe > 1,5 but',
+      }
+    default:
+      return null
+  }
+}
+
 /** Évalue une sélection face à un score final. */
 export function evaluateSelection(pick, rawResult) {
   const result = normalizeResult(rawResult)
   if (!result || !result.finished || result.home === null || result.away === null) {
     return { status: 'pending', reason: 'Résultat non disponible ou match en cours.' }
   }
+
+  const strategyResult = evaluateStrategyRule(pick, result)
+  if (strategyResult) return strategyResult
 
   const home = result.home
   const away = result.away
@@ -174,6 +315,15 @@ export function archiveCombos(combos, { date = new Date().toISOString().slice(0,
     sport: combo.sport,
     label: combo.label,
     styleKey: combo.styleKey,
+    ruleId: combo.ruleId || null,
+    ruleLabel: combo.ruleLabel || null,
+    rule: combo.rule ?? null,
+    ruleCode: combo.ruleCode || null,
+    strategy: combo.strategy === true || combo.sport === 'strategie-1xbet',
+    averageSuccessRate: combo.averageSuccessRate ?? combo.confidence ?? null,
+    qualified: combo.qualified ?? null,
+    stake: combo.stake ?? null,
+    tagline: combo.tagline || '',
     totalOdds: combo.totalOdds,
     confidence: combo.confidence,
     picks: (combo.picks || []).map((pick) => ({
@@ -185,6 +335,12 @@ export function archiveCombos(combos, { date = new Date().toISOString().slice(0,
       market: pick.market,
       selection: pick.selection,
       odds: pick.odds,
+      confidence: pick.confidence ?? null,
+      successRate: pick.successRate ?? null,
+      level: pick.level || null,
+      rule: pick.rule ?? null,
+      ruleId: pick.ruleId || null,
+      ruleLabel: pick.ruleLabel || '',
       status: 'pending',
       evaluation: { status: 'pending' },
     })),

@@ -1,6 +1,1167 @@
 {
-  "generatedAt": "2026-12-16T18:35:30.244Z",
+  "generatedAt": "2026-12-16T19:09:41.339Z",
   "combos": [
+    {
+      "historyId": "2026-12-16|strategie-rule-13",
+      "id": "strategie-rule-13",
+      "date": "2026-12-16",
+      "sport": "strategie-1xbet",
+      "label": "STRATÉGIE R13 · 5",
+      "styleKey": "agressif",
+      "ruleId": "rule-13",
+      "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
+      "rule": 13,
+      "ruleCode": "13",
+      "strategy": true,
+      "averageSuccessRate": 90,
+      "qualified": null,
+      "stake": 2000,
+      "tagline": "73 matchs valident Au moins une équipe marque +1,5 but (TR)",
+      "totalOdds": 6.41,
+      "confidence": 90,
+      "picks": [
+        {
+          "matchId": "espn-football-401915624",
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R13 · Au moins une équipe marque +1,5 but (TR)",
+          "selection": "Au moins une équipe +1,5 but (TR)",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 94,
+          "level": "ultra-safe",
+          "rule": 13,
+          "ruleId": null,
+          "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900848",
+          "home": "Al Riyadh",
+          "away": "Al Ittihad",
+          "kickoff": "",
+          "leagueName": "Saudi Pro League",
+          "market": "R13 · Au moins une équipe marque +1,5 but (TR)",
+          "selection": "Au moins une équipe +1,5 but (TR)",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 92,
+          "level": "ultra-safe",
+          "rule": 13,
+          "ruleId": null,
+          "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "",
+          "leagueName": "La Liga",
+          "market": "R13 · Au moins une équipe marque +1,5 but (TR)",
+          "selection": "Au moins une équipe +1,5 but (TR)",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 90,
+          "level": "ultra-safe",
+          "rule": 13,
+          "ruleId": null,
+          "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900850",
+          "home": "Al Hilal",
+          "away": "Abha",
+          "kickoff": "",
+          "leagueName": "Saudi Pro League",
+          "market": "R13 · Au moins une équipe marque +1,5 but (TR)",
+          "selection": "Au moins une équipe +1,5 but (TR)",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 89,
+          "level": "ultra-safe",
+          "rule": 13,
+          "ruleId": null,
+          "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915626",
+          "home": "Atalanta",
+          "away": "Mjällby AIF",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R13 · Au moins une équipe marque +1,5 but (TR)",
+          "selection": "Au moins une équipe +1,5 but (TR)",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 87,
+          "level": "ultra-safe",
+          "rule": 13,
+          "ruleId": null,
+          "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T19:08:41.079Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|strategie-rule-2",
+      "id": "strategie-rule-2",
+      "date": "2026-12-16",
+      "sport": "strategie-1xbet",
+      "label": "STRATÉGIE R2 · 5",
+      "styleKey": "agressif",
+      "ruleId": "rule-2",
+      "ruleLabel": "+0,5 but en 1re mi-temps",
+      "rule": 2,
+      "ruleCode": "2",
+      "strategy": true,
+      "averageSuccessRate": 88,
+      "qualified": null,
+      "stake": 2000,
+      "tagline": "73 matchs valident +0,5 but en 1re mi-temps",
+      "totalOdds": 6.41,
+      "confidence": 88,
+      "picks": [
+        {
+          "matchId": "espn-football-401915624",
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R2 · +0,5 but en 1re mi-temps",
+          "selection": "+0,5 but 1re mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 91,
+          "level": "ultra-safe",
+          "rule": 2,
+          "ruleId": null,
+          "ruleLabel": "+0,5 but en 1re mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900848",
+          "home": "Al Riyadh",
+          "away": "Al Ittihad",
+          "kickoff": "",
+          "leagueName": "Saudi Pro League",
+          "market": "R2 · +0,5 but en 1re mi-temps",
+          "selection": "+0,5 but 1re mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 89,
+          "level": "ultra-safe",
+          "rule": 2,
+          "ruleId": null,
+          "ruleLabel": "+0,5 but en 1re mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "",
+          "leagueName": "La Liga",
+          "market": "R2 · +0,5 but en 1re mi-temps",
+          "selection": "+0,5 but 1re mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 88,
+          "level": "ultra-safe",
+          "rule": 2,
+          "ruleId": null,
+          "ruleLabel": "+0,5 but en 1re mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900850",
+          "home": "Al Hilal",
+          "away": "Abha",
+          "kickoff": "",
+          "leagueName": "Saudi Pro League",
+          "market": "R2 · +0,5 but en 1re mi-temps",
+          "selection": "+0,5 but 1re mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 86,
+          "level": "ultra-safe",
+          "rule": 2,
+          "ruleId": null,
+          "ruleLabel": "+0,5 but en 1re mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915626",
+          "home": "Atalanta",
+          "away": "Mjällby AIF",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R2 · +0,5 but en 1re mi-temps",
+          "selection": "+0,5 but 1re mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 85,
+          "level": "ultra-safe",
+          "rule": 2,
+          "ruleId": null,
+          "ruleLabel": "+0,5 but en 1re mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T19:08:41.079Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|strategie-rule-9A",
+      "id": "strategie-rule-9A",
+      "date": "2026-12-16",
+      "sport": "strategie-1xbet",
+      "label": "STRATÉGIE R9A · 5",
+      "styleKey": "agressif",
+      "ruleId": "rule-9",
+      "ruleLabel": "Touches — Victoire du favori offensif",
+      "rule": 9,
+      "ruleCode": "9A",
+      "strategy": true,
+      "averageSuccessRate": 71,
+      "qualified": null,
+      "stake": 2000,
+      "tagline": "73 matchs valident Touches — Victoire du favori offensif",
+      "totalOdds": 6.41,
+      "confidence": 71,
+      "picks": [
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "",
+          "leagueName": "La Liga",
+          "market": "R9A · Touches — Victoire du favori offensif",
+          "selection": "Victoire FC Barcelona",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 80,
+          "level": "ultra-safe",
+          "rule": 9,
+          "ruleId": null,
+          "ruleLabel": "Touches — Victoire du favori offensif",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-19-Brighton_&_Hove_Albion_FC-Ipswich_Town_FC",
+          "home": "Brighton & Hove Albion FC",
+          "away": "Ipswich Town FC",
+          "kickoff": "",
+          "leagueName": "Premier League",
+          "market": "R9A · Touches — Victoire du favori offensif",
+          "selection": "Victoire Brighton & Hove Albion FC",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 69,
+          "level": "safe",
+          "rule": 9,
+          "ruleId": null,
+          "ruleLabel": "Touches — Victoire du favori offensif",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-19-FC_Bayern_München-SV_Werder_Bremen",
+          "home": "FC Bayern München",
+          "away": "SV Werder Bremen",
+          "kickoff": "",
+          "leagueName": "Bundesliga",
+          "market": "R9A · Touches — Victoire du favori offensif",
+          "selection": "Victoire FC Bayern München",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 68,
+          "level": "safe",
+          "rule": 9,
+          "ruleId": null,
+          "ruleLabel": "Touches — Victoire du favori offensif",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-19-SV_07_Elversberg-Hamburger_SV",
+          "home": "SV 07 Elversberg",
+          "away": "Hamburger SV",
+          "kickoff": "",
+          "leagueName": "Bundesliga",
+          "market": "R9A · Touches — Victoire du favori offensif",
+          "selection": "Victoire SV 07 Elversberg",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 68,
+          "level": "safe",
+          "rule": 9,
+          "ruleId": null,
+          "ruleLabel": "Touches — Victoire du favori offensif",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915730",
+          "home": "FC Midtjylland",
+          "away": "Hajduk Split",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R9A · Touches — Victoire du favori offensif",
+          "selection": "Victoire FC Midtjylland",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 68,
+          "level": "safe",
+          "rule": 9,
+          "ruleId": null,
+          "ruleLabel": "Touches — Victoire du favori offensif",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T19:08:41.080Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|strategie-rule-9B",
+      "id": "strategie-rule-9B",
+      "date": "2026-12-16",
+      "sport": "strategie-1xbet",
+      "label": "STRATÉGIE R9B · 5",
+      "styleKey": "agressif",
+      "ruleId": "rule-10",
+      "ruleLabel": "Tirs au but (tirs cadrés) — Victoire du favori",
+      "rule": 10,
+      "ruleCode": "9B",
+      "strategy": true,
+      "averageSuccessRate": 71,
+      "qualified": null,
+      "stake": 2000,
+      "tagline": "73 matchs valident Tirs au but (tirs cadrés) — Victoire du favori",
+      "totalOdds": 6.41,
+      "confidence": 71,
+      "picks": [
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "",
+          "leagueName": "La Liga",
+          "market": "R9B · Tirs au but (tirs cadrés) — Victoire du favori",
+          "selection": "Victoire FC Barcelona",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 80,
+          "level": "ultra-safe",
+          "rule": 10,
+          "ruleId": null,
+          "ruleLabel": "Tirs au but (tirs cadrés) — Victoire du favori",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-19-Brighton_&_Hove_Albion_FC-Ipswich_Town_FC",
+          "home": "Brighton & Hove Albion FC",
+          "away": "Ipswich Town FC",
+          "kickoff": "",
+          "leagueName": "Premier League",
+          "market": "R9B · Tirs au but (tirs cadrés) — Victoire du favori",
+          "selection": "Victoire Brighton & Hove Albion FC",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 69,
+          "level": "safe",
+          "rule": 10,
+          "ruleId": null,
+          "ruleLabel": "Tirs au but (tirs cadrés) — Victoire du favori",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-19-FC_Bayern_München-SV_Werder_Bremen",
+          "home": "FC Bayern München",
+          "away": "SV Werder Bremen",
+          "kickoff": "",
+          "leagueName": "Bundesliga",
+          "market": "R9B · Tirs au but (tirs cadrés) — Victoire du favori",
+          "selection": "Victoire FC Bayern München",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 68,
+          "level": "safe",
+          "rule": 10,
+          "ruleId": null,
+          "ruleLabel": "Tirs au but (tirs cadrés) — Victoire du favori",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-19-SV_07_Elversberg-Hamburger_SV",
+          "home": "SV 07 Elversberg",
+          "away": "Hamburger SV",
+          "kickoff": "",
+          "leagueName": "Bundesliga",
+          "market": "R9B · Tirs au but (tirs cadrés) — Victoire du favori",
+          "selection": "Victoire SV 07 Elversberg",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 68,
+          "level": "safe",
+          "rule": 10,
+          "ruleId": null,
+          "ruleLabel": "Tirs au but (tirs cadrés) — Victoire du favori",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915730",
+          "home": "FC Midtjylland",
+          "away": "Hajduk Split",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R9B · Tirs au but (tirs cadrés) — Victoire du favori",
+          "selection": "Victoire FC Midtjylland",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 68,
+          "level": "safe",
+          "rule": 10,
+          "ruleId": null,
+          "ruleLabel": "Tirs au but (tirs cadrés) — Victoire du favori",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T19:08:41.080Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|strategie-rule-9C",
+      "id": "strategie-rule-9C",
+      "date": "2026-12-16",
+      "sport": "strategie-1xbet",
+      "label": "STRATÉGIE R9C · 5",
+      "styleKey": "agressif",
+      "ruleId": "rule-11",
+      "ruleLabel": "Dégagements de but (6 mètres) — Victoire de l’outsider",
+      "rule": 11,
+      "ruleCode": "9C",
+      "strategy": true,
+      "averageSuccessRate": 37,
+      "qualified": null,
+      "stake": 2000,
+      "tagline": "73 matchs valident Dégagements de but (6 mètres) — Victoire de l’outsider",
+      "totalOdds": 118.11,
+      "confidence": 37,
+      "picks": [
+        {
+          "matchId": "espn-football-401900848",
+          "home": "Al Riyadh",
+          "away": "Al Ittihad",
+          "kickoff": "",
+          "leagueName": "Saudi Pro League",
+          "market": "R9C · Dégagements de but (6 mètres) — Victoire de l’outsider",
+          "selection": "Victoire Al Ittihad",
+          "odds": 2.48,
+          "confidence": null,
+          "successRate": 39,
+          "level": "low",
+          "rule": 11,
+          "ruleId": null,
+          "ruleLabel": "Dégagements de but (6 mètres) — Victoire de l’outsider",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915624",
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R9C · Dégagements de but (6 mètres) — Victoire de l’outsider",
+          "selection": "Victoire FC Twente",
+          "odds": 2.43,
+          "confidence": null,
+          "successRate": 39,
+          "level": "low",
+          "rule": 11,
+          "ruleId": null,
+          "ruleLabel": "Dégagements de but (6 mètres) — Victoire de l’outsider",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2027-01-02-Toulouse_FC-Angers_SCO",
+          "home": "Toulouse FC",
+          "away": "Angers SCO",
+          "kickoff": "",
+          "leagueName": "Ligue 1",
+          "market": "R9C · Dégagements de but (6 mètres) — Victoire de l’outsider",
+          "selection": "Victoire Toulouse FC",
+          "odds": 2.67,
+          "confidence": null,
+          "successRate": 36,
+          "level": "low",
+          "rule": 11,
+          "ruleId": null,
+          "ruleLabel": "Dégagements de but (6 mètres) — Victoire de l’outsider",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915617",
+          "home": "Pafos",
+          "away": "Heart of Midlothian",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R9C · Dégagements de but (6 mètres) — Victoire de l’outsider",
+          "selection": "Victoire Pafos",
+          "odds": 2.65,
+          "confidence": null,
+          "successRate": 36,
+          "level": "low",
+          "rule": 11,
+          "ruleId": null,
+          "ruleLabel": "Dégagements de but (6 mètres) — Victoire de l’outsider",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-20-ACF_Fiorentina-Bologna_FC_1909",
+          "home": "ACF Fiorentina",
+          "away": "Bologna FC 1909",
+          "kickoff": "",
+          "leagueName": "Serie A",
+          "market": "R9C · Dégagements de but (6 mètres) — Victoire de l’outsider",
+          "selection": "Victoire Bologna FC 1909",
+          "odds": 2.77,
+          "confidence": null,
+          "successRate": 35,
+          "level": "low",
+          "rule": 11,
+          "ruleId": null,
+          "ruleLabel": "Dégagements de but (6 mètres) — Victoire de l’outsider",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T19:08:41.080Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|strategie-rule-12",
+      "id": "strategie-rule-12",
+      "date": "2026-12-16",
+      "sport": "strategie-1xbet",
+      "label": "STRATÉGIE R12 · 5",
+      "styleKey": "agressif",
+      "ruleId": "rule-12",
+      "ruleLabel": "Score dans chaque mi-temps",
+      "rule": 12,
+      "ruleCode": "12",
+      "strategy": true,
+      "averageSuccessRate": 47,
+      "qualified": null,
+      "stake": 2000,
+      "tagline": "71 matchs valident Score dans chaque mi-temps",
+      "totalOdds": 32.31,
+      "confidence": 47,
+      "picks": [
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "",
+          "leagueName": "La Liga",
+          "market": "R12 · Score dans chaque mi-temps",
+          "selection": "Score dans chaque mi-temps : 1 < 2",
+          "odds": 1.97,
+          "confidence": null,
+          "successRate": 47,
+          "level": "low",
+          "rule": 12,
+          "ruleId": null,
+          "ruleLabel": "Score dans chaque mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900850",
+          "home": "Al Hilal",
+          "away": "Abha",
+          "kickoff": "",
+          "leagueName": "Saudi Pro League",
+          "market": "R12 · Score dans chaque mi-temps",
+          "selection": "Score dans chaque mi-temps : 1 < 2",
+          "odds": 1.99,
+          "confidence": null,
+          "successRate": 47,
+          "level": "low",
+          "rule": 12,
+          "ruleId": null,
+          "ruleLabel": "Score dans chaque mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915626",
+          "home": "Atalanta",
+          "away": "Mjällby AIF",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R12 · Score dans chaque mi-temps",
+          "selection": "Score dans chaque mi-temps : 1 < 2",
+          "odds": 2,
+          "confidence": null,
+          "successRate": 47,
+          "level": "low",
+          "rule": 12,
+          "ruleId": null,
+          "ruleLabel": "Score dans chaque mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-19-Brighton_&_Hove_Albion_FC-Ipswich_Town_FC",
+          "home": "Brighton & Hove Albion FC",
+          "away": "Ipswich Town FC",
+          "kickoff": "",
+          "leagueName": "Premier League",
+          "market": "R12 · Score dans chaque mi-temps",
+          "selection": "Score dans chaque mi-temps : 1 < 2",
+          "odds": 2.04,
+          "confidence": null,
+          "successRate": 46,
+          "level": "low",
+          "rule": 12,
+          "ruleId": null,
+          "ruleLabel": "Score dans chaque mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-19-FC_Bayern_München-SV_Werder_Bremen",
+          "home": "FC Bayern München",
+          "away": "SV Werder Bremen",
+          "kickoff": "",
+          "leagueName": "Bundesliga",
+          "market": "R12 · Score dans chaque mi-temps",
+          "selection": "Score dans chaque mi-temps : 1 < 2",
+          "odds": 2.02,
+          "confidence": null,
+          "successRate": 46,
+          "level": "low",
+          "rule": 12,
+          "ruleId": null,
+          "ruleLabel": "Score dans chaque mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T19:08:41.080Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|strategie-rule-5",
+      "id": "strategie-rule-5",
+      "date": "2026-12-16",
+      "sport": "strategie-1xbet",
+      "label": "STRATÉGIE R5 · 5",
+      "styleKey": "agressif",
+      "ruleId": "rule-5",
+      "ruleLabel": "+1,5 buts temps réglementaire",
+      "rule": 5,
+      "ruleCode": "5",
+      "strategy": true,
+      "averageSuccessRate": 96,
+      "qualified": null,
+      "stake": 2000,
+      "tagline": "58 matchs valident +1,5 buts temps réglementaire",
+      "totalOdds": 6.41,
+      "confidence": 96,
+      "picks": [
+        {
+          "matchId": "espn-football-401915624",
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R5 · +1,5 buts temps réglementaire",
+          "selection": "+1,5 buts TR",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 98,
+          "level": "ultra-safe",
+          "rule": 5,
+          "ruleId": null,
+          "ruleLabel": "+1,5 buts temps réglementaire",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900848",
+          "home": "Al Riyadh",
+          "away": "Al Ittihad",
+          "kickoff": "",
+          "leagueName": "Saudi Pro League",
+          "market": "R5 · +1,5 buts temps réglementaire",
+          "selection": "+1,5 buts TR",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 96,
+          "level": "ultra-safe",
+          "rule": 5,
+          "ruleId": null,
+          "ruleLabel": "+1,5 buts temps réglementaire",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "",
+          "leagueName": "La Liga",
+          "market": "R5 · +1,5 buts temps réglementaire",
+          "selection": "+1,5 buts TR",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 95,
+          "level": "ultra-safe",
+          "rule": 5,
+          "ruleId": null,
+          "ruleLabel": "+1,5 buts temps réglementaire",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900850",
+          "home": "Al Hilal",
+          "away": "Abha",
+          "kickoff": "",
+          "leagueName": "Saudi Pro League",
+          "market": "R5 · +1,5 buts temps réglementaire",
+          "selection": "+1,5 buts TR",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 95,
+          "level": "ultra-safe",
+          "rule": 5,
+          "ruleId": null,
+          "ruleLabel": "+1,5 buts temps réglementaire",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915626",
+          "home": "Atalanta",
+          "away": "Mjällby AIF",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R5 · +1,5 buts temps réglementaire",
+          "selection": "+1,5 buts TR",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 94,
+          "level": "ultra-safe",
+          "rule": 5,
+          "ruleId": null,
+          "ruleLabel": "+1,5 buts temps réglementaire",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T19:08:41.080Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|strategie-rule-7",
+      "id": "strategie-rule-7",
+      "date": "2026-12-16",
+      "sport": "strategie-1xbet",
+      "label": "STRATÉGIE R7 · 5",
+      "styleKey": "agressif",
+      "ruleId": "rule-7",
+      "ruleLabel": "But dans chaque mi-temps",
+      "rule": 7,
+      "ruleCode": "7",
+      "strategy": true,
+      "averageSuccessRate": 80,
+      "qualified": null,
+      "stake": 2000,
+      "tagline": "25 matchs valident But dans chaque mi-temps",
+      "totalOdds": 6.41,
+      "confidence": 80,
+      "picks": [
+        {
+          "matchId": "espn-football-401915624",
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R7 · But dans chaque mi-temps",
+          "selection": "But dans chaque mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 85,
+          "level": "ultra-safe",
+          "rule": 7,
+          "ruleId": null,
+          "ruleLabel": "But dans chaque mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900848",
+          "home": "Al Riyadh",
+          "away": "Al Ittihad",
+          "kickoff": "",
+          "leagueName": "Saudi Pro League",
+          "market": "R7 · But dans chaque mi-temps",
+          "selection": "But dans chaque mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 82,
+          "level": "ultra-safe",
+          "rule": 7,
+          "ruleId": null,
+          "ruleLabel": "But dans chaque mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "",
+          "leagueName": "La Liga",
+          "market": "R7 · But dans chaque mi-temps",
+          "selection": "But dans chaque mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 80,
+          "level": "ultra-safe",
+          "rule": 7,
+          "ruleId": null,
+          "ruleLabel": "But dans chaque mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900850",
+          "home": "Al Hilal",
+          "away": "Abha",
+          "kickoff": "",
+          "leagueName": "Saudi Pro League",
+          "market": "R7 · But dans chaque mi-temps",
+          "selection": "But dans chaque mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 78,
+          "level": "safe",
+          "rule": 7,
+          "ruleId": null,
+          "ruleLabel": "But dans chaque mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915626",
+          "home": "Atalanta",
+          "away": "Mjällby AIF",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R7 · But dans chaque mi-temps",
+          "selection": "But dans chaque mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 76,
+          "level": "safe",
+          "rule": 7,
+          "ruleId": null,
+          "ruleLabel": "But dans chaque mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T19:08:41.080Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|strategie-rule-1",
+      "id": "strategie-rule-1",
+      "date": "2026-12-16",
+      "sport": "strategie-1xbet",
+      "label": "STRATÉGIE R1 · 5",
+      "styleKey": "agressif",
+      "ruleId": "rule-1",
+      "ruleLabel": "+1,5 but en 2e mi-temps",
+      "rule": 1,
+      "ruleCode": "1",
+      "strategy": true,
+      "averageSuccessRate": 73,
+      "qualified": null,
+      "stake": 2000,
+      "tagline": "9 matchs valident +1,5 but en 2e mi-temps",
+      "totalOdds": 6.41,
+      "confidence": 73,
+      "picks": [
+        {
+          "matchId": "espn-football-401915624",
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R1 · +1,5 but en 2e mi-temps",
+          "selection": "+1,5 but 2e mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 81,
+          "level": "ultra-safe",
+          "rule": 1,
+          "ruleId": null,
+          "ruleLabel": "+1,5 but en 2e mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900848",
+          "home": "Al Riyadh",
+          "away": "Al Ittihad",
+          "kickoff": "",
+          "leagueName": "Saudi Pro League",
+          "market": "R1 · +1,5 but en 2e mi-temps",
+          "selection": "+1,5 but 2e mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 77,
+          "level": "safe",
+          "rule": 1,
+          "ruleId": null,
+          "ruleLabel": "+1,5 but en 2e mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900850",
+          "home": "Al Hilal",
+          "away": "Abha",
+          "kickoff": "",
+          "leagueName": "Saudi Pro League",
+          "market": "R1 · +1,5 but en 2e mi-temps",
+          "selection": "+1,5 but 2e mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 72,
+          "level": "safe",
+          "rule": 1,
+          "ruleId": null,
+          "ruleLabel": "+1,5 but en 2e mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915626",
+          "home": "Atalanta",
+          "away": "Mjällby AIF",
+          "kickoff": "",
+          "leagueName": "Ligue Europa Conference",
+          "market": "R1 · +1,5 but en 2e mi-temps",
+          "selection": "+1,5 but 2e mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 70,
+          "level": "safe",
+          "rule": 1,
+          "ruleId": null,
+          "ruleLabel": "+1,5 but en 2e mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-19-FC_Bayern_München-SV_Werder_Bremen",
+          "home": "FC Bayern München",
+          "away": "SV Werder Bremen",
+          "kickoff": "",
+          "leagueName": "Bundesliga",
+          "market": "R1 · +1,5 but en 2e mi-temps",
+          "selection": "+1,5 but 2e mi-temps",
+          "odds": 1.45,
+          "confidence": null,
+          "successRate": 66,
+          "level": "safe",
+          "rule": 1,
+          "ruleId": null,
+          "ruleLabel": "+1,5 but en 2e mi-temps",
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T19:08:41.080Z",
+      "settledAt": null
+    },
     {
       "historyId": "2026-12-16|football-ultra-safe",
       "id": "football-ultra-safe",
@@ -75,7 +1236,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": "2026-12-16T18:35:30.245Z"
+      "settledAt": "2026-12-16T19:09:41.341Z"
     },
     {
       "historyId": "2026-12-16|football-equilibre",
@@ -416,7 +1577,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": "2026-12-16T18:35:30.245Z"
+      "settledAt": "2026-12-16T19:09:41.342Z"
     },
     {
       "historyId": "2026-12-16|football-mycombi-4",
@@ -598,7 +1759,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": "2026-12-16T18:35:30.245Z"
+      "settledAt": "2026-12-16T19:09:41.342Z"
     },
     {
       "historyId": "2026-12-16|football-coupon-fun",
@@ -659,7 +1820,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": "2026-12-16T18:35:30.245Z"
+      "settledAt": "2026-12-16T19:09:41.342Z"
     },
     {
       "historyId": "2026-12-16|football-total-match",
@@ -705,7 +1866,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": "2026-12-16T18:35:30.245Z"
+      "settledAt": "2026-12-16T19:09:41.342Z"
     },
     {
       "historyId": "2026-12-16|basketball-ultra-safe",
@@ -3395,7 +4556,7 @@
       "historyId": "2026-12-16|football-strategie-safe",
       "id": "football-strategie-safe",
       "date": "2026-12-16",
-      "sport": "football",
+      "sport": "strategie-1xbet",
       "label": "STRATÉGIE SAFE 5",
       "styleKey": "safe",
       "totalOdds": 6.41,
@@ -3427,9 +4588,9 @@
           "odds": 1.45,
           "status": "pending",
           "evaluation": {
-            "status": "won",
-            "actual": "X",
-            "expected": "X"
+            "status": "lost",
+            "actual": "0-0",
+            "expected": "TR > 1,5 buts"
           }
         },
         {
@@ -3443,9 +4604,9 @@
           "odds": 1.45,
           "status": "pending",
           "evaluation": {
-            "status": "lost",
-            "actual": "2",
-            "expected": "X"
+            "status": "won",
+            "actual": "1-2",
+            "expected": "une équipe > 1,5 but"
           }
         },
         {
@@ -3481,13 +4642,16 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": "2026-12-16T18:35:30.246Z"
+      "settledAt": "2026-12-16T19:09:41.343Z",
+      "ruleId": "safe-5",
+      "ruleLabel": "STRATÉGIE SAFE 5",
+      "strategy": true
     },
     {
       "historyId": "2026-12-16|football-strategie-fun",
       "id": "football-strategie-fun",
       "date": "2026-12-16",
-      "sport": "football",
+      "sport": "strategie-1xbet",
       "label": "STRATÉGIE FUN 5",
       "styleKey": "daily-combo",
       "totalOdds": 6.41,
@@ -3519,9 +4683,9 @@
           "odds": 1.45,
           "status": "pending",
           "evaluation": {
-            "status": "won",
-            "actual": "X",
-            "expected": "X"
+            "status": "lost",
+            "actual": "0-0",
+            "expected": "TR > 1,5 buts"
           }
         },
         {
@@ -3535,9 +4699,9 @@
           "odds": 1.45,
           "status": "pending",
           "evaluation": {
-            "status": "lost",
-            "actual": "2",
-            "expected": "X"
+            "status": "won",
+            "actual": "1-2",
+            "expected": "une équipe > 1,5 but"
           }
         },
         {
@@ -3573,7 +4737,10 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": "2026-12-16T18:35:30.246Z"
+      "settledAt": "2026-12-16T19:09:41.343Z",
+      "ruleId": "fun-5",
+      "ruleLabel": "STRATÉGIE FUN 5",
+      "strategy": true
     }
   ]
 }

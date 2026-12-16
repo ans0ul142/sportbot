@@ -1,8 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Check, ChevronDown, Clock, Filter, Sparkles, Trash2, Trophy, X } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { summarizeHistory } from '../lib/comboHistory'
+import {
+  filterHistoryCombos,
+  historyRuleOptions,
+  strategyRuleId,
+  strategyRuleLabel,
+} from '../lib/historyFilters'
 import { auditHistoryWithAI } from '../lib/aiAdvisor'
 import { fetchWorldMatches } from '../lib/api'
 import {
@@ -24,9 +30,13 @@ const STATUS_TABS = [
 
 export default function History({ embedded = false }) {
   const { user } = useAuth()
+  const [searchParams] = useSearchParams()
   const [history, setHistory] = useState({ combos: [], generatedAt: null, loading: true })
   const [status, setStatus] = useState('all')
-  const [sport, setSport] = useState('all')
+  const [sport, setSport] = useState(
+    searchParams.get('sport') === 'strategie-1xbet' ? 'strategie-1xbet' : 'all',
+  )
+  const [ruleFilter, setRuleFilter] = useState('all')
   const [date, setDate] = useState('all')
   const [audit, setAudit] = useState({ open: false, loading: false, data: null, error: null })
   const [actionError, setActionError] = useState(null)
@@ -88,20 +98,41 @@ export default function History({ embedded = false }) {
     }
   }, [user?.id])
 
-  const summary = useMemo(() => summarizeHistory(history.combos), [history.combos])
+  useEffect(() => {
+    if (searchParams.get('sport') === 'strategie-1xbet') setSport('strategie-1xbet')
+  }, [searchParams])
+
+  useEffect(() => {
+    if (sport !== 'strategie-1xbet') setRuleFilter('all')
+  }, [sport])
+
+  const strategyCombos = useMemo(
+    () => history.combos.filter((combo) => combo.sport === 'strategie-1xbet'),
+    [history.combos],
+  )
+  const strategyRules = useMemo(() => historyRuleOptions(strategyCombos), [strategyCombos])
+  const summary = useMemo(() => {
+    const scoped =
+      sport === 'strategie-1xbet'
+        ? strategyCombos.filter(
+            (combo) => ruleFilter === 'all' || strategyRuleId(combo) === ruleFilter,
+          )
+        : history.combos
+    return summarizeHistory(scoped)
+  }, [history.combos, strategyCombos, sport, ruleFilter])
   const dates = useMemo(
     () => [...new Set(history.combos.map((combo) => combo.date).filter(Boolean))].sort().reverse(),
     [history.combos],
   )
   const filtered = useMemo(
     () =>
-      history.combos.filter((combo) => {
-        if (status !== 'all' && combo.status !== status) return false
-        if (sport !== 'all' && combo.sport !== sport) return false
-        if (date !== 'all' && combo.date !== date) return false
-        return true
+      filterHistoryCombos(history.combos, {
+        status,
+        sport,
+        rule: ruleFilter,
+        date,
       }),
-    [history.combos, status, sport, date],
+    [history.combos, status, sport, ruleFilter, date],
   )
 
   const runAudit = async () => {
@@ -321,8 +352,48 @@ export default function History({ embedded = false }) {
               {item.name}
             </option>
           ))}
+          <option value="strategie-1xbet">Stratégie 1xBet</option>
         </select>
+        <button
+          onClick={() => setSport('strategie-1xbet')}
+          className={`rounded-full border px-3 py-1.5 font-mono text-[0.54rem] uppercase tracking-[0.08em] transition ${
+            sport === 'strategie-1xbet'
+              ? 'border-accent-gold/50 bg-accent-gold/10 text-accent-gold'
+              : 'border-white/10 text-gray-400 hover:text-white'
+          }`}
+        >
+          Stratégie 1xBet
+        </button>
       </div>
+
+      {sport === 'strategie-1xbet' && (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          {strategyRules.map((option) => (
+            <button
+              key={option.id}
+              onClick={() => setRuleFilter(option.id)}
+              className={`rounded-md border px-2.5 py-1.5 font-mono text-[0.52rem] uppercase tracking-wide transition ${
+                ruleFilter === option.id
+                  ? 'border-accent-gold/50 bg-accent-gold/10 text-white'
+                  : 'border-white/8 text-gray-500 hover:text-white'
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {sport === 'strategie-1xbet' && (
+        <p className="mt-2 font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-600">
+          Bilan Stratégie 1xBet
+          {ruleFilter !== 'all'
+            ? ` · ${strategyRules.find((option) => option.id === ruleFilter)?.label || ''}`
+            : ''}
+          {' '}· {summary.total} combiné{summary.total > 1 ? 's' : ''} suivi
+          {summary.total > 1 ? 's' : ''}
+        </p>
+      )}
 
       {actionError && (
         <p className="mt-3 text-[0.68rem] text-accent-gold">{actionError}</p>
@@ -383,6 +454,7 @@ function Stat({ label, value, hint, color = 'text-white' }) {
 function HistoryCombo({ combo, onStatus, onDelete }) {
   const sport = sportById(combo.sport)
   const isUserCombo = combo.isUserCombo === true
+  const isStrategy = combo.sport === 'strategie-1xbet'
   const badge =
     combo.status === 'won'
       ? { color: 'green', label: 'GAGNÉ', icon: Check }
@@ -396,11 +468,12 @@ function HistoryCombo({ combo, onStatus, onDelete }) {
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-archivo text-[0.85rem] font-bold text-white">{combo.label}</span>
           <span className="text-[0.65rem] text-gray-500">
-            {sport?.emoji} {combo.date}
+            {sport?.emoji || (isStrategy ? '🎯' : '')} {combo.date}
           </span>
           <Badge color={badge.color}>
             <Icon className="h-2.5 w-2.5" /> {badge.label}
           </Badge>
+          {isStrategy && <Badge color="muted">{strategyRuleLabel(combo)}</Badge>}
           {isUserCombo && <Badge color="muted">Mon ticket IA</Badge>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
