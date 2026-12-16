@@ -1,4 +1,3566 @@
 {
-  "generatedAt": null,
-  "combos": []
+  "generatedAt": "2026-12-16T15:25:52.147Z",
+  "combos": [
+    {
+      "historyId": "2026-12-16|football-ultra-safe",
+      "id": "football-ultra-safe",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "ULTRA SAFE",
+      "styleKey": "ultra-safe",
+      "totalOdds": 1.09,
+      "confidence": 92,
+      "picks": [
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "00:00",
+          "leagueName": "La Liga",
+          "market": "Double chance",
+          "selection": "FC Barcelona ou nul",
+          "odds": 1.09,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-safe",
+      "id": "football-safe",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "SAFE",
+      "styleKey": "safe",
+      "totalOdds": 1.19,
+      "confidence": 92,
+      "picks": [
+        {
+          "matchId": "espn-football-401900852",
+          "home": "Al Fayha",
+          "away": "Al Nassr",
+          "kickoff": "16:00",
+          "leagueName": "Saudi Pro League",
+          "market": "Double chance",
+          "selection": "Al Fayha ou nul",
+          "odds": 1.09,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915730",
+          "home": "FC Midtjylland",
+          "away": "Hajduk Split",
+          "kickoff": "20:00",
+          "leagueName": "Ligue Europa Conference",
+          "market": "Double chance",
+          "selection": "FC Midtjylland ou nul",
+          "odds": 1.09,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-equilibre",
+      "id": "football-equilibre",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "EQUILIBRE",
+      "styleKey": "equilibre",
+      "totalOdds": 4.23,
+      "confidence": 62,
+      "picks": [
+        {
+          "matchId": "espn-football-401915617",
+          "home": "Pafos",
+          "away": "Heart of Midlothian",
+          "kickoff": "20:00",
+          "leagueName": "Ligue Europa Conference",
+          "market": "Double chance",
+          "selection": "Pafos ou nul",
+          "odds": 1.62,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-20-Athletic_Club-Real_Betis_Balompié",
+          "home": "Athletic Club",
+          "away": "Real Betis Balompié",
+          "kickoff": "00:00",
+          "leagueName": "La Liga",
+          "market": "Double chance",
+          "selection": "Real Betis Balompié ou nul",
+          "odds": 1.61,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-19-Brentford_FC-Newcastle_United_FC",
+          "home": "Brentford FC",
+          "away": "Newcastle United FC",
+          "kickoff": "15:00",
+          "leagueName": "Premier League",
+          "market": "Les deux équipes marquent",
+          "selection": "Oui",
+          "odds": 1.62,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-agressif",
+      "id": "football-agressif",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "AGRESSIF",
+      "styleKey": "agressif",
+      "totalOdds": 5.83,
+      "confidence": 56,
+      "picks": [
+        {
+          "matchId": "tsdb-2490216",
+          "home": "Jagiellonia Białystok",
+          "away": "Pogoń Szczecin",
+          "kickoff": "17:00",
+          "leagueName": "Polish Ekstraklasa",
+          "market": "Over/Under 2.5",
+          "selection": "Moins de 2,5 buts",
+          "odds": 1.8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401901986",
+          "home": "Richards Bay FC",
+          "away": "Orlando Pirates",
+          "kickoff": "13:30",
+          "leagueName": "South African Premier Division",
+          "market": "Double chance",
+          "selection": "Orlando Pirates ou nul",
+          "odds": 1.8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-20-ACF_Fiorentina-Bologna_FC_1909",
+          "home": "ACF Fiorentina",
+          "away": "Bologna FC 1909",
+          "kickoff": "00:00",
+          "leagueName": "Serie A",
+          "market": "Les deux équipes marquent",
+          "selection": "Oui",
+          "odds": 1.8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-daily-combo",
+      "id": "football-daily-combo",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "DAILY COMBO",
+      "styleKey": "daily-combo",
+      "totalOdds": 20125.93,
+      "confidence": 8,
+      "picks": [
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "00:00",
+          "leagueName": "La Liga",
+          "market": "1X2",
+          "selection": "Real Sociedad de Fútbol",
+          "odds": 12.41,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900852",
+          "home": "Al Fayha",
+          "away": "Al Nassr",
+          "kickoff": "16:00",
+          "leagueName": "Saudi Pro League",
+          "market": "1X2",
+          "selection": "Al Nassr",
+          "odds": 11.9,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915730",
+          "home": "FC Midtjylland",
+          "away": "Hajduk Split",
+          "kickoff": "20:00",
+          "leagueName": "Ligue Europa Conference",
+          "market": "1X2",
+          "selection": "Hajduk Split",
+          "odds": 11.83,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915624",
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "20:00",
+          "leagueName": "Ligue Europa Conference",
+          "market": "Over/Under 2.5",
+          "selection": "Moins de 2,5 buts",
+          "odds": 11.52,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-mycombi-1",
+      "id": "football-mycombi-1",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "MyCombi 1",
+      "styleKey": "mycombi",
+      "totalOdds": 1.25,
+      "confidence": 90,
+      "picks": [
+        {
+          "matchId": "tsdb-2490216",
+          "home": "Jagiellonia Białystok",
+          "away": "Pogoń Szczecin",
+          "kickoff": "17:00",
+          "leagueName": "Polish Ekstraklasa",
+          "market": "Double chance",
+          "selection": "Jagiellonia Białystok ou nul",
+          "odds": 1.12,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915729",
+          "home": "FC Nordsjælland",
+          "away": "KuPS Kuopio",
+          "kickoff": "20:00",
+          "leagueName": "Ligue Europa Conference",
+          "market": "Double chance",
+          "selection": "KuPS Kuopio ou nul",
+          "odds": 1.12,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-mycombi-2",
+      "id": "football-mycombi-2",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "MyCombi 2",
+      "styleKey": "mycombi",
+      "totalOdds": 3.15,
+      "confidence": 68,
+      "picks": [
+        {
+          "matchId": "m5",
+          "market": "Handicap",
+          "selection": "Paris SG -1",
+          "odds": 1.75,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "m11",
+          "market": "1X2",
+          "selection": "PSV Eindhoven",
+          "odds": 1.8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-mycombi-3",
+      "id": "football-mycombi-3",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "MyCombi 3",
+      "styleKey": "mycombi",
+      "totalOdds": 1.38,
+      "confidence": 90,
+      "picks": [
+        {
+          "matchId": "espn-football-401915624",
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "20:00",
+          "leagueName": "Ligue Europa Conference",
+          "market": "Over/Under 2.5",
+          "selection": "Plus de 2,5 buts",
+          "odds": 1.1,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401901986",
+          "home": "Richards Bay FC",
+          "away": "Orlando Pirates",
+          "kickoff": "13:30",
+          "leagueName": "South African Premier Division",
+          "market": "Over/Under 2.5",
+          "selection": "Plus de 2,5 buts",
+          "odds": 1.11,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900853",
+          "home": "Al Fateh",
+          "away": "Al Kholood",
+          "kickoff": "14:30",
+          "leagueName": "Saudi Pro League",
+          "market": "Over/Under 2.5",
+          "selection": "Plus de 2,5 buts",
+          "odds": 1.13,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-mycombi-4",
+      "id": "football-mycombi-4",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "MyCombi 4",
+      "styleKey": "mycombi",
+      "totalOdds": 3.38,
+      "confidence": 67,
+      "picks": [
+        {
+          "matchId": "espn-football-401900850",
+          "home": "Al Hilal",
+          "away": "Abha",
+          "kickoff": "16:00",
+          "leagueName": "Saudi Pro League",
+          "market": "Double chance",
+          "selection": "Al Hilal ou nul",
+          "odds": 1.5,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2027-01-02-ES_Troyes_AC-Stade_Rennais_FC_1901",
+          "home": "ES Troyes AC",
+          "away": "Stade Rennais FC 1901",
+          "kickoff": "00:00",
+          "leagueName": "Ligue 1",
+          "market": "Les deux équipes marquent",
+          "selection": "Oui",
+          "odds": 1.5,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-20-CA_Osasuna-Villarreal_CF",
+          "home": "CA Osasuna",
+          "away": "Villarreal CF",
+          "kickoff": "00:00",
+          "leagueName": "La Liga",
+          "market": "Les deux équipes marquent",
+          "selection": "Oui",
+          "odds": 1.5,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-mycombi-5",
+      "id": "football-mycombi-5",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "MyCombi 5",
+      "styleKey": "mycombi",
+      "totalOdds": 884.75,
+      "confidence": 10,
+      "picks": [
+        {
+          "matchId": "espn-football-401901986",
+          "home": "Richards Bay FC",
+          "away": "Orlando Pirates",
+          "kickoff": "13:30",
+          "leagueName": "South African Premier Division",
+          "market": "Over/Under 2.5",
+          "selection": "Moins de 2,5 buts",
+          "odds": 10.07,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2490216",
+          "home": "Jagiellonia Białystok",
+          "away": "Pogoń Szczecin",
+          "kickoff": "17:00",
+          "leagueName": "Polish Ekstraklasa",
+          "market": "1X2",
+          "selection": "Pogoń Szczecin",
+          "odds": 9.55,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915729",
+          "home": "FC Nordsjælland",
+          "away": "KuPS Kuopio",
+          "kickoff": "20:00",
+          "leagueName": "Ligue Europa Conference",
+          "market": "1X2",
+          "selection": "FC Nordsjælland",
+          "odds": 9.2,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-combine-ia",
+      "id": "football-combine-ia",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "COMBINE IA",
+      "styleKey": "ia",
+      "totalOdds": 1.49,
+      "confidence": 88,
+      "picks": [
+        {
+          "matchId": "espn-football-401915624",
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "20:00",
+          "leagueName": "Ligue Europa Conference",
+          "market": "Les deux équipes marquent",
+          "selection": "Oui",
+          "odds": 1.14,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900848",
+          "home": "Al Riyadh",
+          "away": "Al Ittihad",
+          "kickoff": "14:45",
+          "leagueName": "Saudi Pro League",
+          "market": "Over/Under 2.5",
+          "selection": "Plus de 2,5 buts",
+          "odds": 1.14,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401901986",
+          "home": "Richards Bay FC",
+          "away": "Orlando Pirates",
+          "kickoff": "13:30",
+          "leagueName": "South African Premier Division",
+          "market": "Les deux équipes marquent",
+          "selection": "Oui",
+          "odds": 1.15,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-coupon-fun",
+      "id": "football-coupon-fun",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "COUPON FUN",
+      "styleKey": "ia",
+      "totalOdds": 647.17,
+      "confidence": 12,
+      "picks": [
+        {
+          "matchId": "espn-football-401900853",
+          "home": "Al Fateh",
+          "away": "Al Kholood",
+          "kickoff": "14:30",
+          "leagueName": "Saudi Pro League",
+          "market": "Over/Under 2.5",
+          "selection": "Moins de 2,5 buts",
+          "odds": 8.99,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "00:00",
+          "leagueName": "La Liga",
+          "market": "1X2",
+          "selection": "Match nul",
+          "odds": 8.57,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401915624",
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "20:00",
+          "leagueName": "Ligue Europa Conference",
+          "market": "Les deux équipes marquent",
+          "selection": "Non",
+          "odds": 8.4,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-total-match",
+      "id": "football-total-match",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "BUTS MATCH",
+      "styleKey": "ia",
+      "totalOdds": 1.4,
+      "confidence": 84,
+      "picks": [
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "00:00",
+          "leagueName": "La Liga",
+          "market": "Over/Under 2.5",
+          "selection": "Plus de 2,5 buts",
+          "odds": 1.17,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401901985",
+          "home": "Polokwane City FC",
+          "away": "Golden Arrows",
+          "kickoff": "16:00",
+          "leagueName": "South African Premier Division",
+          "market": "Over/Under 2.5",
+          "selection": "Plus de 2,5 buts",
+          "odds": 1.2,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|basketball-ultra-safe",
+      "id": "basketball-ultra-safe",
+      "date": "2026-12-16",
+      "sport": "basketball",
+      "label": "ULTRA SAFE",
+      "styleKey": "ultra-safe",
+      "totalOdds": 1.32,
+      "confidence": 76,
+      "picks": [
+        {
+          "matchId": "espn-basketball-401906857",
+          "home": "Tennessee Volunteers",
+          "away": "Morehead State Eagles",
+          "kickoff": "01:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Total points",
+          "selection": "Moins de 232.5 pts",
+          "odds": 1.32,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|basketball-safe",
+      "id": "basketball-safe",
+      "date": "2026-12-16",
+      "sport": "basketball",
+      "label": "SAFE",
+      "styleKey": "safe",
+      "totalOdds": 1.74,
+      "confidence": 76,
+      "picks": [
+        {
+          "matchId": "espn-basketball-401906873",
+          "home": "Texas Longhorns",
+          "away": "Memphis Tigers",
+          "kickoff": "02:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Total points",
+          "selection": "Moins de 232.5 pts",
+          "odds": 1.32,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401909691",
+          "home": "Duke Blue Devils",
+          "away": "Grambling Tigers",
+          "kickoff": "01:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Total points",
+          "selection": "Moins de 232.5 pts",
+          "odds": 1.32,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|basketball-equilibre",
+      "id": "basketball-equilibre",
+      "date": "2026-12-16",
+      "sport": "basketball",
+      "label": "EQUILIBRE",
+      "styleKey": "equilibre",
+      "totalOdds": 4.17,
+      "confidence": 62,
+      "picks": [
+        {
+          "matchId": "espn-basketball-401906857",
+          "home": "Tennessee Volunteers",
+          "away": "Morehead State Eagles",
+          "kickoff": "01:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Vainqueur",
+          "selection": "Tennessee Volunteers gagne (1)",
+          "odds": 1.61,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401906873",
+          "home": "Texas Longhorns",
+          "away": "Memphis Tigers",
+          "kickoff": "02:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Vainqueur",
+          "selection": "Texas Longhorns gagne (1)",
+          "odds": 1.61,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401909691",
+          "home": "Duke Blue Devils",
+          "away": "Grambling Tigers",
+          "kickoff": "01:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Vainqueur",
+          "selection": "Duke Blue Devils gagne (1)",
+          "odds": 1.61,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|basketball-agressif",
+      "id": "basketball-agressif",
+      "date": "2026-12-16",
+      "sport": "basketball",
+      "label": "AGRESSIF",
+      "styleKey": "agressif",
+      "totalOdds": 6.23,
+      "confidence": 54,
+      "picks": [
+        {
+          "matchId": "espn-basketball-401906857",
+          "home": "Tennessee Volunteers",
+          "away": "Morehead State Eagles",
+          "kickoff": "01:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Écart",
+          "selection": "Écart de 0 à 4 pts",
+          "odds": 1.84,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401906873",
+          "home": "Texas Longhorns",
+          "away": "Memphis Tigers",
+          "kickoff": "02:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Écart",
+          "selection": "Écart de 0 à 4 pts",
+          "odds": 1.84,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401909691",
+          "home": "Duke Blue Devils",
+          "away": "Grambling Tigers",
+          "kickoff": "01:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Écart",
+          "selection": "Écart de 0 à 4 pts",
+          "odds": 1.84,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|basketball-daily-combo",
+      "id": "basketball-daily-combo",
+      "date": "2026-12-16",
+      "sport": "basketball",
+      "label": "DAILY COMBO",
+      "styleKey": "daily-combo",
+      "totalOdds": 3130.45,
+      "confidence": 13,
+      "picks": [
+        {
+          "matchId": "espn-basketball-401906857",
+          "home": "Tennessee Volunteers",
+          "away": "Morehead State Eagles",
+          "kickoff": "01:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Écart",
+          "selection": "Tennessee Volunteers par 10 à 14 pts",
+          "odds": 7.48,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401906873",
+          "home": "Texas Longhorns",
+          "away": "Memphis Tigers",
+          "kickoff": "02:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Écart",
+          "selection": "Texas Longhorns par 10 à 14 pts",
+          "odds": 7.48,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401909691",
+          "home": "Duke Blue Devils",
+          "away": "Grambling Tigers",
+          "kickoff": "01:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Écart",
+          "selection": "Duke Blue Devils par 10 à 14 pts",
+          "odds": 7.48,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401910117",
+          "home": "Boston Celtics",
+          "away": "Washington Wizards",
+          "kickoff": "00:00",
+          "leagueName": "NBA",
+          "market": "Écart",
+          "selection": "Boston Celtics par 10 à 14 pts",
+          "odds": 7.48,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|basketball-mycombi-1",
+      "id": "basketball-mycombi-1",
+      "date": "2026-12-16",
+      "sport": "basketball",
+      "label": "MyCombi 1",
+      "styleKey": "mycombi",
+      "totalOdds": 2.59,
+      "confidence": 62,
+      "picks": [
+        {
+          "matchId": "espn-basketball-401906857",
+          "home": "Tennessee Volunteers",
+          "away": "Morehead State Eagles",
+          "kickoff": "01:00",
+          "leagueName": "NCAA Basketball",
+          "market": "1X2",
+          "selection": "Tennessee Volunteers",
+          "odds": 1.61,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401906873",
+          "home": "Texas Longhorns",
+          "away": "Memphis Tigers",
+          "kickoff": "02:00",
+          "leagueName": "NCAA Basketball",
+          "market": "1X2",
+          "selection": "Texas Longhorns",
+          "odds": 1.61,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|basketball-mycombi-2",
+      "id": "basketball-mycombi-2",
+      "date": "2026-12-16",
+      "sport": "basketball",
+      "label": "MyCombi 2",
+      "styleKey": "mycombi",
+      "totalOdds": 2.92,
+      "confidence": 58,
+      "picks": [
+        {
+          "matchId": "espn-basketball-401906857",
+          "home": "Tennessee Volunteers",
+          "away": "Morehead State Eagles",
+          "kickoff": "01:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Mi-temps",
+          "selection": "Tennessee Volunteers mène à la mi-temps (MT)",
+          "odds": 1.71,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401906873",
+          "home": "Texas Longhorns",
+          "away": "Memphis Tigers",
+          "kickoff": "02:00",
+          "leagueName": "NCAA Basketball",
+          "market": "Mi-temps",
+          "selection": "Texas Longhorns mène à la mi-temps (MT)",
+          "odds": 1.71,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|basketball-mycombi-3",
+      "id": "basketball-mycombi-3",
+      "date": "2026-12-16",
+      "sport": "basketball",
+      "label": "MyCombi 3",
+      "styleKey": "mycombi",
+      "totalOdds": 2.3,
+      "confidence": 76,
+      "picks": [
+        {
+          "matchId": "espn-basketball-401910117",
+          "home": "Boston Celtics",
+          "away": "Washington Wizards",
+          "kickoff": "00:00",
+          "leagueName": "NBA",
+          "market": "Total points",
+          "selection": "Moins de 232.5 pts",
+          "odds": 1.32,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401910118",
+          "home": "Charlotte Hornets",
+          "away": "LA Clippers",
+          "kickoff": "00:00",
+          "leagueName": "NBA",
+          "market": "Total points",
+          "selection": "Moins de 232.5 pts",
+          "odds": 1.32,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401910119",
+          "home": "Detroit Pistons",
+          "away": "Phoenix Suns",
+          "kickoff": "00:00",
+          "leagueName": "NBA",
+          "market": "Total points",
+          "selection": "Moins de 232.5 pts",
+          "odds": 1.32,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|basketball-mycombi-4",
+      "id": "basketball-mycombi-4",
+      "date": "2026-12-16",
+      "sport": "basketball",
+      "label": "MyCombi 4",
+      "styleKey": "mycombi",
+      "totalOdds": 4.17,
+      "confidence": 62,
+      "picks": [
+        {
+          "matchId": "espn-basketball-401909691",
+          "home": "Duke Blue Devils",
+          "away": "Grambling Tigers",
+          "kickoff": "01:00",
+          "leagueName": "NCAA Basketball",
+          "market": "1X2",
+          "selection": "Duke Blue Devils",
+          "odds": 1.61,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401910117",
+          "home": "Boston Celtics",
+          "away": "Washington Wizards",
+          "kickoff": "00:00",
+          "leagueName": "NBA",
+          "market": "Vainqueur",
+          "selection": "Boston Celtics gagne (1)",
+          "odds": 1.61,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401910118",
+          "home": "Charlotte Hornets",
+          "away": "LA Clippers",
+          "kickoff": "00:00",
+          "leagueName": "NBA",
+          "market": "Vainqueur",
+          "selection": "Charlotte Hornets gagne (1)",
+          "odds": 1.61,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|basketball-mycombi-5",
+      "id": "basketball-mycombi-5",
+      "date": "2026-12-16",
+      "sport": "basketball",
+      "label": "MyCombi 5",
+      "styleKey": "mycombi",
+      "totalOdds": 418.51,
+      "confidence": 13,
+      "picks": [
+        {
+          "matchId": "espn-basketball-401910118",
+          "home": "Charlotte Hornets",
+          "away": "LA Clippers",
+          "kickoff": "00:00",
+          "leagueName": "NBA",
+          "market": "Écart",
+          "selection": "Charlotte Hornets par 10 à 14 pts",
+          "odds": 7.48,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401910119",
+          "home": "Detroit Pistons",
+          "away": "Phoenix Suns",
+          "kickoff": "00:00",
+          "leagueName": "NBA",
+          "market": "Écart",
+          "selection": "Detroit Pistons par 10 à 14 pts",
+          "odds": 7.48,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401910120",
+          "home": "Indiana Pacers",
+          "away": "Golden State Warriors",
+          "kickoff": "00:00",
+          "leagueName": "NBA",
+          "market": "Écart",
+          "selection": "Indiana Pacers par 10 à 14 pts",
+          "odds": 7.48,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|basketball-combine-ia",
+      "id": "basketball-combine-ia",
+      "date": "2026-12-16",
+      "sport": "basketball",
+      "label": "COMBINE IA",
+      "styleKey": "ia",
+      "totalOdds": 2.3,
+      "confidence": 76,
+      "picks": [
+        {
+          "matchId": "espn-basketball-401910120",
+          "home": "Indiana Pacers",
+          "away": "Golden State Warriors",
+          "kickoff": "00:00",
+          "leagueName": "NBA",
+          "market": "Total points",
+          "selection": "Moins de 232.5 pts",
+          "odds": 1.32,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401910121",
+          "home": "Orlando Magic",
+          "away": "Cleveland Cavaliers",
+          "kickoff": "00:00",
+          "leagueName": "NBA",
+          "market": "Total points",
+          "selection": "Moins de 232.5 pts",
+          "odds": 1.32,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401910122",
+          "home": "Brooklyn Nets",
+          "away": "Dallas Mavericks",
+          "kickoff": "00:30",
+          "leagueName": "NBA",
+          "market": "Total points",
+          "selection": "Moins de 232.5 pts",
+          "odds": 1.32,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|basketball-coupon-fun",
+      "id": "basketball-coupon-fun",
+      "date": "2026-12-16",
+      "sport": "basketball",
+      "label": "COUPON FUN",
+      "styleKey": "ia",
+      "totalOdds": 418.51,
+      "confidence": 13,
+      "picks": [
+        {
+          "matchId": "espn-basketball-401910121",
+          "home": "Orlando Magic",
+          "away": "Cleveland Cavaliers",
+          "kickoff": "00:00",
+          "leagueName": "NBA",
+          "market": "Écart",
+          "selection": "Orlando Magic par 10 à 14 pts",
+          "odds": 7.48,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401910122",
+          "home": "Brooklyn Nets",
+          "away": "Dallas Mavericks",
+          "kickoff": "00:30",
+          "leagueName": "NBA",
+          "market": "Écart",
+          "selection": "Brooklyn Nets par 10 à 14 pts",
+          "odds": 7.48,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401910123",
+          "home": "Toronto Raptors",
+          "away": "San Antonio Spurs",
+          "kickoff": "00:30",
+          "leagueName": "NBA",
+          "market": "Écart",
+          "selection": "Toronto Raptors par 10 à 14 pts",
+          "odds": 7.48,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|basketball-total-match",
+      "id": "basketball-total-match",
+      "date": "2026-12-16",
+      "sport": "basketball",
+      "label": "POINTS MATCH",
+      "styleKey": "ia",
+      "totalOdds": 1.74,
+      "confidence": 76,
+      "picks": [
+        {
+          "matchId": "espn-basketball-401910123",
+          "home": "Toronto Raptors",
+          "away": "San Antonio Spurs",
+          "kickoff": "00:30",
+          "leagueName": "NBA",
+          "market": "Total points",
+          "selection": "Moins de 232.5 pts",
+          "odds": 1.32,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-basketball-401910124",
+          "home": "Chicago Bulls",
+          "away": "Utah Jazz",
+          "kickoff": "01:00",
+          "leagueName": "NBA",
+          "market": "Total points",
+          "selection": "Moins de 232.5 pts",
+          "odds": 1.32,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|volleyball-ultra-safe",
+      "id": "volleyball-ultra-safe",
+      "date": "2026-12-16",
+      "sport": "volleyball",
+      "label": "ULTRA SAFE",
+      "styleKey": "ultra-safe",
+      "totalOdds": 1.21,
+      "confidence": 83,
+      "picks": [
+        {
+          "matchId": "tsdb-2553990",
+          "home": "AZS Olsztyn",
+          "away": "ChKS Chełm",
+          "kickoff": "19:30",
+          "leagueName": "Polish PlusLiga",
+          "market": "Total points",
+          "selection": "Plus de 173.5 pts",
+          "odds": 1.21,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|volleyball-safe",
+      "id": "volleyball-safe",
+      "date": "2026-12-16",
+      "sport": "volleyball",
+      "label": "SAFE",
+      "styleKey": "safe",
+      "totalOdds": 1.46,
+      "confidence": 83,
+      "picks": [
+        {
+          "matchId": "tsdb-2557736",
+          "home": "Dynamo Moscow",
+          "away": "Nova",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total points",
+          "selection": "Plus de 173.5 pts",
+          "odds": 1.21,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557737",
+          "home": "Dynamo-Ural Ufa",
+          "away": "Enisey Krasnoyarsk",
+          "kickoff": "14:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total points",
+          "selection": "Plus de 173.5 pts",
+          "odds": 1.21,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|volleyball-equilibre",
+      "id": "volleyball-equilibre",
+      "date": "2026-12-16",
+      "sport": "volleyball",
+      "label": "EQUILIBRE",
+      "styleKey": "equilibre",
+      "totalOdds": 4.1,
+      "confidence": 63,
+      "picks": [
+        {
+          "matchId": "tsdb-2553990",
+          "home": "AZS Olsztyn",
+          "away": "ChKS Chełm",
+          "kickoff": "19:30",
+          "leagueName": "Polish PlusLiga",
+          "market": "Total sets",
+          "selection": "Moins de 4.5 sets",
+          "odds": 1.6,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557736",
+          "home": "Dynamo Moscow",
+          "away": "Nova",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total sets",
+          "selection": "Moins de 4.5 sets",
+          "odds": 1.6,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557737",
+          "home": "Dynamo-Ural Ufa",
+          "away": "Enisey Krasnoyarsk",
+          "kickoff": "14:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total sets",
+          "selection": "Moins de 4.5 sets",
+          "odds": 1.6,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|volleyball-agressif",
+      "id": "volleyball-agressif",
+      "date": "2026-12-16",
+      "sport": "volleyball",
+      "label": "AGRESSIF",
+      "styleKey": "agressif",
+      "totalOdds": 7.41,
+      "confidence": 51,
+      "picks": [
+        {
+          "matchId": "tsdb-2553990",
+          "home": "AZS Olsztyn",
+          "away": "ChKS Chełm",
+          "kickoff": "19:30",
+          "leagueName": "Polish PlusLiga",
+          "market": "Total points",
+          "selection": "Plus de 181.5 pts",
+          "odds": 1.95,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557736",
+          "home": "Dynamo Moscow",
+          "away": "Nova",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total points",
+          "selection": "Plus de 181.5 pts",
+          "odds": 1.95,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557737",
+          "home": "Dynamo-Ural Ufa",
+          "away": "Enisey Krasnoyarsk",
+          "kickoff": "14:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total points",
+          "selection": "Plus de 181.5 pts",
+          "odds": 1.95,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|volleyball-daily-combo",
+      "id": "volleyball-daily-combo",
+      "date": "2026-12-16",
+      "sport": "volleyball",
+      "label": "DAILY COMBO",
+      "styleKey": "daily-combo",
+      "totalOdds": 4096,
+      "confidence": 13,
+      "picks": [
+        {
+          "matchId": "tsdb-2553990",
+          "home": "AZS Olsztyn",
+          "away": "ChKS Chełm",
+          "kickoff": "19:30",
+          "leagueName": "Polish PlusLiga",
+          "market": "Vainqueur",
+          "selection": "AZS Olsztyn 3-0 (3-0)",
+          "odds": 8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557736",
+          "home": "Dynamo Moscow",
+          "away": "Nova",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Vainqueur",
+          "selection": "Dynamo Moscow 3-0 (3-0)",
+          "odds": 8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557737",
+          "home": "Dynamo-Ural Ufa",
+          "away": "Enisey Krasnoyarsk",
+          "kickoff": "14:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Vainqueur",
+          "selection": "Dynamo-Ural Ufa 3-0 (3-0)",
+          "odds": 8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557738",
+          "home": "Zenit St Petersburg",
+          "away": "Kuzbass Kemerovo",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Vainqueur",
+          "selection": "Zenit St Petersburg 3-0 (3-0)",
+          "odds": 8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|volleyball-mycombi-1",
+      "id": "volleyball-mycombi-1",
+      "date": "2026-12-16",
+      "sport": "volleyball",
+      "label": "MyCombi 1",
+      "styleKey": "mycombi",
+      "totalOdds": 4,
+      "confidence": 50,
+      "picks": [
+        {
+          "matchId": "tsdb-2553990",
+          "home": "AZS Olsztyn",
+          "away": "ChKS Chełm",
+          "kickoff": "19:30",
+          "leagueName": "Polish PlusLiga",
+          "market": "Vainqueur",
+          "selection": "AZS Olsztyn remporte le match (1)",
+          "odds": 2,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557736",
+          "home": "Dynamo Moscow",
+          "away": "Nova",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Vainqueur",
+          "selection": "Dynamo Moscow remporte le match (1)",
+          "odds": 2,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|volleyball-mycombi-2",
+      "id": "volleyball-mycombi-2",
+      "date": "2026-12-16",
+      "sport": "volleyball",
+      "label": "MyCombi 2",
+      "styleKey": "mycombi",
+      "totalOdds": 2.1,
+      "confidence": 69,
+      "picks": [
+        {
+          "matchId": "tsdb-2553990",
+          "home": "AZS Olsztyn",
+          "away": "ChKS Chełm",
+          "kickoff": "19:30",
+          "leagueName": "Polish PlusLiga",
+          "market": "Handicap",
+          "selection": "ChKS Chełm remporte au moins 2 sets (+1.5)",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557736",
+          "home": "Dynamo Moscow",
+          "away": "Nova",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Handicap",
+          "selection": "Nova remporte au moins 2 sets (+1.5)",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|volleyball-mycombi-3",
+      "id": "volleyball-mycombi-3",
+      "date": "2026-12-16",
+      "sport": "volleyball",
+      "label": "MyCombi 3",
+      "styleKey": "mycombi",
+      "totalOdds": 1.77,
+      "confidence": 83,
+      "picks": [
+        {
+          "matchId": "tsdb-2557738",
+          "home": "Zenit St Petersburg",
+          "away": "Kuzbass Kemerovo",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total points",
+          "selection": "Plus de 173.5 pts",
+          "odds": 1.21,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557739",
+          "home": "MGTU",
+          "away": "Gazprom-Yugra",
+          "kickoff": "15:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total points",
+          "selection": "Plus de 173.5 pts",
+          "odds": 1.21,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557740",
+          "home": "Zenit Kazan",
+          "away": "Fakel Novy Urengoy",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total points",
+          "selection": "Plus de 173.5 pts",
+          "odds": 1.21,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|volleyball-mycombi-4",
+      "id": "volleyball-mycombi-4",
+      "date": "2026-12-16",
+      "sport": "volleyball",
+      "label": "MyCombi 4",
+      "styleKey": "mycombi",
+      "totalOdds": 4.1,
+      "confidence": 63,
+      "picks": [
+        {
+          "matchId": "tsdb-2557738",
+          "home": "Zenit St Petersburg",
+          "away": "Kuzbass Kemerovo",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total sets",
+          "selection": "Moins de 4.5 sets",
+          "odds": 1.6,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557739",
+          "home": "MGTU",
+          "away": "Gazprom-Yugra",
+          "kickoff": "15:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total sets",
+          "selection": "Moins de 4.5 sets",
+          "odds": 1.6,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557740",
+          "home": "Zenit Kazan",
+          "away": "Fakel Novy Urengoy",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total sets",
+          "selection": "Moins de 4.5 sets",
+          "odds": 1.6,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|volleyball-mycombi-5",
+      "id": "volleyball-mycombi-5",
+      "date": "2026-12-16",
+      "sport": "volleyball",
+      "label": "MyCombi 5",
+      "styleKey": "mycombi",
+      "totalOdds": 512,
+      "confidence": 13,
+      "picks": [
+        {
+          "matchId": "tsdb-2553990",
+          "home": "AZS Olsztyn",
+          "away": "ChKS Chełm",
+          "kickoff": "19:30",
+          "leagueName": "Polish PlusLiga",
+          "market": "Vainqueur",
+          "selection": "ChKS Chełm 3-0 (0-3)",
+          "odds": 8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557736",
+          "home": "Dynamo Moscow",
+          "away": "Nova",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Vainqueur",
+          "selection": "Nova 3-0 (0-3)",
+          "odds": 8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557737",
+          "home": "Dynamo-Ural Ufa",
+          "away": "Enisey Krasnoyarsk",
+          "kickoff": "14:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Vainqueur",
+          "selection": "Enisey Krasnoyarsk 3-0 (0-3)",
+          "odds": 8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|volleyball-combine-ia",
+      "id": "volleyball-combine-ia",
+      "date": "2026-12-16",
+      "sport": "volleyball",
+      "label": "COMBINE IA",
+      "styleKey": "ia",
+      "totalOdds": 1.91,
+      "confidence": 81,
+      "picks": [
+        {
+          "matchId": "tsdb-2553990",
+          "home": "AZS Olsztyn",
+          "away": "ChKS Chełm",
+          "kickoff": "19:30",
+          "leagueName": "Polish PlusLiga",
+          "market": "Total points",
+          "selection": "Moins de 189.5 pts",
+          "odds": 1.24,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557736",
+          "home": "Dynamo Moscow",
+          "away": "Nova",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total points",
+          "selection": "Moins de 189.5 pts",
+          "odds": 1.24,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557737",
+          "home": "Dynamo-Ural Ufa",
+          "away": "Enisey Krasnoyarsk",
+          "kickoff": "14:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total points",
+          "selection": "Moins de 189.5 pts",
+          "odds": 1.24,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|volleyball-coupon-fun",
+      "id": "volleyball-coupon-fun",
+      "date": "2026-12-16",
+      "sport": "volleyball",
+      "label": "COUPON FUN",
+      "styleKey": "ia",
+      "totalOdds": 512,
+      "confidence": 13,
+      "picks": [
+        {
+          "matchId": "tsdb-2557738",
+          "home": "Zenit St Petersburg",
+          "away": "Kuzbass Kemerovo",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Vainqueur",
+          "selection": "Kuzbass Kemerovo 3-0 (0-3)",
+          "odds": 8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557739",
+          "home": "MGTU",
+          "away": "Gazprom-Yugra",
+          "kickoff": "15:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Vainqueur",
+          "selection": "MGTU 3-0 (3-0)",
+          "odds": 8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557740",
+          "home": "Zenit Kazan",
+          "away": "Fakel Novy Urengoy",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Vainqueur",
+          "selection": "Zenit Kazan 3-0 (3-0)",
+          "odds": 8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|volleyball-total-match",
+      "id": "volleyball-total-match",
+      "date": "2026-12-16",
+      "sport": "volleyball",
+      "label": "SETS MATCH",
+      "styleKey": "ia",
+      "totalOdds": 1.54,
+      "confidence": 81,
+      "picks": [
+        {
+          "matchId": "tsdb-2557738",
+          "home": "Zenit St Petersburg",
+          "away": "Kuzbass Kemerovo",
+          "kickoff": "16:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total points",
+          "selection": "Moins de 189.5 pts",
+          "odds": 1.24,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2557739",
+          "home": "MGTU",
+          "away": "Gazprom-Yugra",
+          "kickoff": "15:00",
+          "leagueName": "Russian Volleyball Super League",
+          "market": "Total points",
+          "selection": "Moins de 189.5 pts",
+          "odds": 1.24,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|tennis-ultra-safe",
+      "id": "tennis-ultra-safe",
+      "date": "2026-12-16",
+      "sport": "tennis",
+      "label": "ULTRA SAFE",
+      "styleKey": "ultra-safe",
+      "totalOdds": 1.36,
+      "confidence": 70,
+      "picks": [
+        {
+          "matchId": "t1",
+          "market": "Vainqueur du match",
+          "selection": "Jannik Sinner",
+          "odds": 1.36,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|tennis-safe",
+      "id": "tennis-safe",
+      "date": "2026-12-16",
+      "sport": "tennis",
+      "label": "SAFE",
+      "styleKey": "safe",
+      "totalOdds": 1.88,
+      "confidence": 70,
+      "picks": [
+        {
+          "matchId": "t1",
+          "market": "Vainqueur du match",
+          "selection": "Jannik Sinner",
+          "odds": 1.36,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t5",
+          "market": "Handicap sets",
+          "selection": "Gauff +1,5 sets",
+          "odds": 1.38,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|tennis-equilibre",
+      "id": "tennis-equilibre",
+      "date": "2026-12-16",
+      "sport": "tennis",
+      "label": "EQUILIBRE",
+      "styleKey": "equilibre",
+      "totalOdds": 3.92,
+      "confidence": 60,
+      "picks": [
+        {
+          "matchId": "t4",
+          "market": "Vainqueur du match",
+          "selection": "Casper Ruud",
+          "odds": 1.58,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t1",
+          "market": "Vainqueur du 1er set",
+          "selection": "Jannik Sinner",
+          "odds": 1.6,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t3",
+          "market": "Vainqueur du 1er set",
+          "selection": "Iga Świątek",
+          "odds": 1.55,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|tennis-agressif",
+      "id": "tennis-agressif",
+      "date": "2026-12-16",
+      "sport": "tennis",
+      "label": "AGRESSIF",
+      "styleKey": "agressif",
+      "totalOdds": 6.86,
+      "confidence": 52,
+      "picks": [
+        {
+          "matchId": "t1",
+          "market": "Handicap sets",
+          "selection": "Sinner -1,5 sets",
+          "odds": 1.9,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t2",
+          "market": "Vainqueur du 1er set",
+          "selection": "Alexander Zverev",
+          "odds": 1.9,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t3",
+          "market": "Total jeux",
+          "selection": "Moins de 21,5 jeux",
+          "odds": 1.9,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|tennis-daily-combo",
+      "id": "tennis-daily-combo",
+      "date": "2026-12-16",
+      "sport": "tennis",
+      "label": "DAILY COMBO",
+      "styleKey": "daily-combo",
+      "totalOdds": 83.72,
+      "confidence": 32,
+      "picks": [
+        {
+          "matchId": "t2",
+          "market": "Score exact en sets",
+          "selection": "Medvedev 2-1",
+          "odds": 3.8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t5",
+          "market": "Score exact en sets",
+          "selection": "Rybakina 2-1",
+          "odds": 3.4,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t4",
+          "market": "Score exact en sets",
+          "selection": "Ruud 2-0",
+          "odds": 2.7,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t1",
+          "market": "Score exact en sets",
+          "selection": "Sinner 2-0",
+          "odds": 2.4,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|tennis-mycombi-1",
+      "id": "tennis-mycombi-1",
+      "date": "2026-12-16",
+      "sport": "tennis",
+      "label": "MyCombi 1",
+      "styleKey": "mycombi",
+      "totalOdds": 1.93,
+      "confidence": 68,
+      "picks": [
+        {
+          "matchId": "t1",
+          "market": "Vainqueur du match",
+          "selection": "Jannik Sinner",
+          "odds": 1.36,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t3",
+          "market": "Vainqueur du match",
+          "selection": "Iga Świątek",
+          "odds": 1.42,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|tennis-mycombi-2",
+      "id": "tennis-mycombi-2",
+      "date": "2026-12-16",
+      "sport": "tennis",
+      "label": "MyCombi 2",
+      "styleKey": "mycombi",
+      "totalOdds": 2,
+      "confidence": 68,
+      "picks": [
+        {
+          "matchId": "t5",
+          "market": "Handicap sets",
+          "selection": "Gauff +1,5 sets",
+          "odds": 1.38,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t2",
+          "market": "Handicap sets",
+          "selection": "Medvedev +1,5 sets",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|tennis-mycombi-3",
+      "id": "tennis-mycombi-3",
+      "date": "2026-12-16",
+      "sport": "tennis",
+      "label": "MyCombi 3",
+      "styleKey": "mycombi",
+      "totalOdds": 6.61,
+      "confidence": 53,
+      "picks": [
+        {
+          "matchId": "t1",
+          "market": "Total jeux",
+          "selection": "Plus de 22,5 jeux",
+          "odds": 1.85,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t4",
+          "market": "Total jeux",
+          "selection": "Plus de 22,5 jeux",
+          "odds": 1.88,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t3",
+          "market": "Total jeux",
+          "selection": "Moins de 21,5 jeux",
+          "odds": 1.9,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|tennis-mycombi-4",
+      "id": "tennis-mycombi-4",
+      "date": "2026-12-16",
+      "sport": "tennis",
+      "label": "MyCombi 4",
+      "styleKey": "mycombi",
+      "totalOdds": 3.92,
+      "confidence": 60,
+      "picks": [
+        {
+          "matchId": "t3",
+          "market": "Vainqueur du 1er set",
+          "selection": "Iga Świątek",
+          "odds": 1.55,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t4",
+          "market": "Vainqueur du match",
+          "selection": "Casper Ruud",
+          "odds": 1.58,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t1",
+          "market": "Vainqueur du 1er set",
+          "selection": "Jannik Sinner",
+          "odds": 1.6,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|tennis-mycombi-5",
+      "id": "tennis-mycombi-5",
+      "date": "2026-12-16",
+      "sport": "tennis",
+      "label": "MyCombi 5",
+      "styleKey": "mycombi",
+      "totalOdds": 34.88,
+      "confidence": 30,
+      "picks": [
+        {
+          "matchId": "t2",
+          "market": "Score exact en sets",
+          "selection": "Medvedev 2-1",
+          "odds": 3.8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t5",
+          "market": "Score exact en sets",
+          "selection": "Rybakina 2-1",
+          "odds": 3.4,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t4",
+          "market": "Score exact en sets",
+          "selection": "Ruud 2-0",
+          "odds": 2.7,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|tennis-combine-ia",
+      "id": "tennis-combine-ia",
+      "date": "2026-12-16",
+      "sport": "tennis",
+      "label": "COMBINE IA",
+      "styleKey": "ia",
+      "totalOdds": 2.67,
+      "confidence": 68,
+      "picks": [
+        {
+          "matchId": "t1",
+          "market": "Vainqueur du match",
+          "selection": "Jannik Sinner",
+          "odds": 1.36,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t5",
+          "market": "Handicap sets",
+          "selection": "Gauff +1,5 sets",
+          "odds": 1.38,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t3",
+          "market": "Vainqueur du match",
+          "selection": "Iga Świątek",
+          "odds": 1.42,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|tennis-coupon-fun",
+      "id": "tennis-coupon-fun",
+      "date": "2026-12-16",
+      "sport": "tennis",
+      "label": "COUPON FUN",
+      "styleKey": "ia",
+      "totalOdds": 34.88,
+      "confidence": 30,
+      "picks": [
+        {
+          "matchId": "t2",
+          "market": "Score exact en sets",
+          "selection": "Medvedev 2-1",
+          "odds": 3.8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t5",
+          "market": "Score exact en sets",
+          "selection": "Rybakina 2-1",
+          "odds": 3.4,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t4",
+          "market": "Score exact en sets",
+          "selection": "Ruud 2-0",
+          "odds": 2.7,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|tennis-total-match",
+      "id": "tennis-total-match",
+      "date": "2026-12-16",
+      "sport": "tennis",
+      "label": "JEUX MATCH",
+      "styleKey": "ia",
+      "totalOdds": 3.48,
+      "confidence": 53,
+      "picks": [
+        {
+          "matchId": "t1",
+          "market": "Total jeux",
+          "selection": "Plus de 22,5 jeux",
+          "odds": 1.85,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "t4",
+          "market": "Total jeux",
+          "selection": "Plus de 22,5 jeux",
+          "odds": 1.88,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|hockey-ultra-safe",
+      "id": "hockey-ultra-safe",
+      "date": "2026-12-16",
+      "sport": "hockey",
+      "label": "ULTRA SAFE",
+      "styleKey": "ultra-safe",
+      "totalOdds": 1.1,
+      "confidence": 91,
+      "picks": [
+        {
+          "matchId": "espn-hockey-401892942",
+          "home": "Philadelphia Flyers",
+          "away": "New York Rangers",
+          "kickoff": "00:30",
+          "leagueName": "NHL",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|hockey-safe",
+      "id": "hockey-safe",
+      "date": "2026-12-16",
+      "sport": "hockey",
+      "label": "SAFE",
+      "styleKey": "safe",
+      "totalOdds": 1.21,
+      "confidence": 91,
+      "picks": [
+        {
+          "matchId": "espn-hockey-401892943",
+          "home": "Colorado Avalanche",
+          "away": "New York Islanders",
+          "kickoff": "02:00",
+          "leagueName": "NHL",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892944",
+          "home": "Anaheim Ducks",
+          "away": "Vancouver Canucks",
+          "kickoff": "02:00",
+          "leagueName": "NHL",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|hockey-equilibre",
+      "id": "hockey-equilibre",
+      "date": "2026-12-16",
+      "sport": "hockey",
+      "label": "EQUILIBRE",
+      "styleKey": "equilibre",
+      "totalOdds": 4.25,
+      "confidence": 62,
+      "picks": [
+        {
+          "matchId": "espn-hockey-401892942",
+          "home": "Philadelphia Flyers",
+          "away": "New York Rangers",
+          "kickoff": "00:30",
+          "leagueName": "NHL",
+          "market": "Période",
+          "selection": "Plus de 1.5 buts",
+          "odds": 1.62,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892943",
+          "home": "Colorado Avalanche",
+          "away": "New York Islanders",
+          "kickoff": "02:00",
+          "leagueName": "NHL",
+          "market": "Période",
+          "selection": "Plus de 1.5 buts",
+          "odds": 1.62,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892944",
+          "home": "Anaheim Ducks",
+          "away": "Vancouver Canucks",
+          "kickoff": "02:00",
+          "leagueName": "NHL",
+          "market": "Période",
+          "selection": "Plus de 1.5 buts",
+          "odds": 1.62,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|hockey-agressif",
+      "id": "hockey-agressif",
+      "date": "2026-12-16",
+      "sport": "hockey",
+      "label": "AGRESSIF",
+      "styleKey": "agressif",
+      "totalOdds": 5.83,
+      "confidence": 56,
+      "picks": [
+        {
+          "matchId": "espn-hockey-401892942",
+          "home": "Philadelphia Flyers",
+          "away": "New York Rangers",
+          "kickoff": "00:30",
+          "leagueName": "NHL",
+          "market": "Vainqueur",
+          "selection": "Philadelphia Flyers gagne (prolongation incluse) (1)",
+          "odds": 1.8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892943",
+          "home": "Colorado Avalanche",
+          "away": "New York Islanders",
+          "kickoff": "02:00",
+          "leagueName": "NHL",
+          "market": "Vainqueur",
+          "selection": "Colorado Avalanche gagne (prolongation incluse) (1)",
+          "odds": 1.8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892944",
+          "home": "Anaheim Ducks",
+          "away": "Vancouver Canucks",
+          "kickoff": "02:00",
+          "leagueName": "NHL",
+          "market": "Vainqueur",
+          "selection": "Anaheim Ducks gagne (prolongation incluse) (1)",
+          "odds": 1.8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|hockey-daily-combo",
+      "id": "hockey-daily-combo",
+      "date": "2026-12-16",
+      "sport": "hockey",
+      "label": "DAILY COMBO",
+      "styleKey": "daily-combo",
+      "totalOdds": 336780.7,
+      "confidence": 4,
+      "picks": [
+        {
+          "matchId": "espn-hockey-401892942",
+          "home": "Philadelphia Flyers",
+          "away": "New York Rangers",
+          "kickoff": "00:30",
+          "leagueName": "NHL",
+          "market": "Handicap",
+          "selection": "Score exact 4-2 (EX)",
+          "odds": 24.09,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892943",
+          "home": "Colorado Avalanche",
+          "away": "New York Islanders",
+          "kickoff": "02:00",
+          "leagueName": "NHL",
+          "market": "Handicap",
+          "selection": "Score exact 4-2 (EX)",
+          "odds": 24.09,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892944",
+          "home": "Anaheim Ducks",
+          "away": "Vancouver Canucks",
+          "kickoff": "02:00",
+          "leagueName": "NHL",
+          "market": "Handicap",
+          "selection": "Score exact 4-2 (EX)",
+          "odds": 24.09,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892945",
+          "home": "Vegas Golden Knights",
+          "away": "San Jose Sharks",
+          "kickoff": "03:00",
+          "leagueName": "NHL",
+          "market": "Handicap",
+          "selection": "Score exact 4-2 (EX)",
+          "odds": 24.09,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|hockey-mycombi-1",
+      "id": "hockey-mycombi-1",
+      "date": "2026-12-16",
+      "sport": "hockey",
+      "label": "MyCombi 1",
+      "styleKey": "mycombi",
+      "totalOdds": 3.24,
+      "confidence": 56,
+      "picks": [
+        {
+          "matchId": "espn-hockey-401892942",
+          "home": "Philadelphia Flyers",
+          "away": "New York Rangers",
+          "kickoff": "00:30",
+          "leagueName": "NHL",
+          "market": "1X2",
+          "selection": "Philadelphia Flyers",
+          "odds": 1.8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892943",
+          "home": "Colorado Avalanche",
+          "away": "New York Islanders",
+          "kickoff": "02:00",
+          "leagueName": "NHL",
+          "market": "1X2",
+          "selection": "Colorado Avalanche",
+          "odds": 1.8,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|hockey-mycombi-2",
+      "id": "hockey-mycombi-2",
+      "date": "2026-12-16",
+      "sport": "hockey",
+      "label": "MyCombi 2",
+      "styleKey": "mycombi",
+      "totalOdds": 2.1,
+      "confidence": 69,
+      "picks": [
+        {
+          "matchId": "espn-hockey-401892942",
+          "home": "Philadelphia Flyers",
+          "away": "New York Rangers",
+          "kickoff": "00:30",
+          "leagueName": "NHL",
+          "market": "Handicap",
+          "selection": "New York Rangers +1.5 (+1.5)",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892943",
+          "home": "Colorado Avalanche",
+          "away": "New York Islanders",
+          "kickoff": "02:00",
+          "leagueName": "NHL",
+          "market": "Handicap",
+          "selection": "New York Islanders +1.5 (+1.5)",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|hockey-mycombi-3",
+      "id": "hockey-mycombi-3",
+      "date": "2026-12-16",
+      "sport": "hockey",
+      "label": "MyCombi 3",
+      "styleKey": "mycombi",
+      "totalOdds": 1.33,
+      "confidence": 91,
+      "picks": [
+        {
+          "matchId": "espn-hockey-401892945",
+          "home": "Vegas Golden Knights",
+          "away": "San Jose Sharks",
+          "kickoff": "03:00",
+          "leagueName": "NHL",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892946",
+          "home": "Boston Bruins",
+          "away": "St. Louis Blues",
+          "kickoff": "00:00",
+          "leagueName": "NHL",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892947",
+          "home": "Tampa Bay Lightning",
+          "away": "Calgary Flames",
+          "kickoff": "00:00",
+          "leagueName": "NHL",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|hockey-mycombi-4",
+      "id": "hockey-mycombi-4",
+      "date": "2026-12-16",
+      "sport": "hockey",
+      "label": "MyCombi 4",
+      "styleKey": "mycombi",
+      "totalOdds": 4.25,
+      "confidence": 62,
+      "picks": [
+        {
+          "matchId": "espn-hockey-401892945",
+          "home": "Vegas Golden Knights",
+          "away": "San Jose Sharks",
+          "kickoff": "03:00",
+          "leagueName": "NHL",
+          "market": "Période",
+          "selection": "Plus de 1.5 buts",
+          "odds": 1.62,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892946",
+          "home": "Boston Bruins",
+          "away": "St. Louis Blues",
+          "kickoff": "00:00",
+          "leagueName": "NHL",
+          "market": "Période",
+          "selection": "Plus de 1.5 buts",
+          "odds": 1.62,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892947",
+          "home": "Tampa Bay Lightning",
+          "away": "Calgary Flames",
+          "kickoff": "00:00",
+          "leagueName": "NHL",
+          "market": "Période",
+          "selection": "Plus de 1.5 buts",
+          "odds": 1.62,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|hockey-mycombi-5",
+      "id": "hockey-mycombi-5",
+      "date": "2026-12-16",
+      "sport": "hockey",
+      "label": "MyCombi 5",
+      "styleKey": "mycombi",
+      "totalOdds": 13980.1,
+      "confidence": 4,
+      "picks": [
+        {
+          "matchId": "espn-hockey-401892946",
+          "home": "Boston Bruins",
+          "away": "St. Louis Blues",
+          "kickoff": "00:00",
+          "leagueName": "NHL",
+          "market": "Handicap",
+          "selection": "Score exact 4-2 (EX)",
+          "odds": 24.09,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892947",
+          "home": "Tampa Bay Lightning",
+          "away": "Calgary Flames",
+          "kickoff": "00:00",
+          "leagueName": "NHL",
+          "market": "Handicap",
+          "selection": "Score exact 4-2 (EX)",
+          "odds": 24.09,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892948",
+          "home": "New Jersey Devils",
+          "away": "Toronto Maple Leafs",
+          "kickoff": "00:30",
+          "leagueName": "NHL",
+          "market": "Handicap",
+          "selection": "Score exact 4-2 (EX)",
+          "odds": 24.09,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|hockey-combine-ia",
+      "id": "hockey-combine-ia",
+      "date": "2026-12-16",
+      "sport": "hockey",
+      "label": "COMBINE IA",
+      "styleKey": "ia",
+      "totalOdds": 1.33,
+      "confidence": 91,
+      "picks": [
+        {
+          "matchId": "espn-hockey-401892948",
+          "home": "New Jersey Devils",
+          "away": "Toronto Maple Leafs",
+          "kickoff": "00:30",
+          "leagueName": "NHL",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892949",
+          "home": "Pittsburgh Penguins",
+          "away": "Los Angeles Kings",
+          "kickoff": "00:00",
+          "leagueName": "NHL",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892950",
+          "home": "Washington Capitals",
+          "away": "Detroit Red Wings",
+          "kickoff": "00:00",
+          "leagueName": "NHL",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|hockey-coupon-fun",
+      "id": "hockey-coupon-fun",
+      "date": "2026-12-16",
+      "sport": "hockey",
+      "label": "COUPON FUN",
+      "styleKey": "ia",
+      "totalOdds": 13980.1,
+      "confidence": 4,
+      "picks": [
+        {
+          "matchId": "espn-hockey-401892949",
+          "home": "Pittsburgh Penguins",
+          "away": "Los Angeles Kings",
+          "kickoff": "00:00",
+          "leagueName": "NHL",
+          "market": "Handicap",
+          "selection": "Score exact 4-2 (EX)",
+          "odds": 24.09,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892950",
+          "home": "Washington Capitals",
+          "away": "Detroit Red Wings",
+          "kickoff": "00:00",
+          "leagueName": "NHL",
+          "market": "Handicap",
+          "selection": "Score exact 4-2 (EX)",
+          "odds": 24.09,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892951",
+          "home": "Columbus Blue Jackets",
+          "away": "Seattle Kraken",
+          "kickoff": "00:00",
+          "leagueName": "NHL",
+          "market": "Handicap",
+          "selection": "Score exact 4-2 (EX)",
+          "odds": 24.09,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|hockey-total-match",
+      "id": "hockey-total-match",
+      "date": "2026-12-16",
+      "sport": "hockey",
+      "label": "BUTS MATCH",
+      "styleKey": "ia",
+      "totalOdds": 1.21,
+      "confidence": 91,
+      "picks": [
+        {
+          "matchId": "espn-hockey-401892951",
+          "home": "Columbus Blue Jackets",
+          "away": "Seattle Kraken",
+          "kickoff": "00:00",
+          "leagueName": "NHL",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-hockey-401892952",
+          "home": "Edmonton Oilers",
+          "away": "Dallas Stars",
+          "kickoff": "01:00",
+          "leagueName": "NHL",
+          "market": "Total buts",
+          "selection": "Les deux équipes marquent (Oui)",
+          "odds": 1.1,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-strategie-safe",
+      "id": "football-strategie-safe",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "STRATÉGIE SAFE 5",
+      "styleKey": "safe",
+      "totalOdds": 6.41,
+      "confidence": 94,
+      "picks": [
+        {
+          "matchId": "espn-football-401915624",
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "20:00",
+          "leagueName": "Ligue Europa Conference",
+          "market": "Stratégie 1xBet · R5",
+          "selection": "+1,5 buts TR",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401901986",
+          "home": "Richards Bay FC",
+          "away": "Orlando Pirates",
+          "kickoff": "13:30",
+          "leagueName": "South African Premier Division",
+          "market": "Stratégie 1xBet · R5",
+          "selection": "+1,5 buts TR",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900853",
+          "home": "Al Fateh",
+          "away": "Al Kholood",
+          "kickoff": "14:30",
+          "leagueName": "Saudi Pro League",
+          "market": "Stratégie 1xBet · R13",
+          "selection": "Au moins une équipe +1,5 but (TR)",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900848",
+          "home": "Al Riyadh",
+          "away": "Al Ittihad",
+          "kickoff": "14:45",
+          "leagueName": "Saudi Pro League",
+          "market": "Stratégie 1xBet · R13",
+          "selection": "Au moins une équipe +1,5 but (TR)",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2483948",
+          "home": "Svay Rieng",
+          "away": "Lion City Sailors",
+          "kickoff": "12:00",
+          "leagueName": "ASEAN Club Championship",
+          "market": "Stratégie 1xBet · R6",
+          "selection": "-3,5 buts TR",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-16|football-strategie-fun",
+      "id": "football-strategie-fun",
+      "date": "2026-12-16",
+      "sport": "football",
+      "label": "STRATÉGIE FUN 5",
+      "styleKey": "daily-combo",
+      "totalOdds": 6.41,
+      "confidence": 94,
+      "picks": [
+        {
+          "matchId": "espn-football-401915624",
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "20:00",
+          "leagueName": "Ligue Europa Conference",
+          "market": "Stratégie 1xBet · R5",
+          "selection": "+1,5 buts TR",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401901986",
+          "home": "Richards Bay FC",
+          "away": "Orlando Pirates",
+          "kickoff": "13:30",
+          "leagueName": "South African Premier Division",
+          "market": "Stratégie 1xBet · R5",
+          "selection": "+1,5 buts TR",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900853",
+          "home": "Al Fateh",
+          "away": "Al Kholood",
+          "kickoff": "14:30",
+          "leagueName": "Saudi Pro League",
+          "market": "Stratégie 1xBet · R13",
+          "selection": "Au moins une équipe +1,5 but (TR)",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "espn-football-401900848",
+          "home": "Al Riyadh",
+          "away": "Al Ittihad",
+          "kickoff": "14:45",
+          "leagueName": "Saudi Pro League",
+          "market": "Stratégie 1xBet · R13",
+          "selection": "Au moins une équipe +1,5 but (TR)",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tsdb-2483948",
+          "home": "Svay Rieng",
+          "away": "Lion City Sailors",
+          "kickoff": "12:00",
+          "leagueName": "ASEAN Club Championship",
+          "market": "Stratégie 1xBet · R6",
+          "selection": "-3,5 buts TR",
+          "odds": 1.45,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-16T15:25:51.679Z",
+      "settledAt": null
+    }
+  ]
 }
