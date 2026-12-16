@@ -19,7 +19,8 @@ import {
   telegramShareUrl,
   whatsappShareUrl,
 } from '../lib/share'
-import { buildOddsComparison, formatOddsComparison } from '../lib/odds'
+import { buildOddsComparison } from '../lib/odds'
+import OddsComparisonNote from '../components/OddsComparisonNote'
 import CouponCard from '../components/CouponCard'
 import TeamCrest from '../components/TeamCrest'
 import { Badge, Button, ConfidenceRing, SectionHead } from '../components/ui'
@@ -239,14 +240,10 @@ export default function ComboDetail() {
                           selection: pick.selection,
                         })
                       return (
-                        <div className="mt-1 text-left">
-                          <div className="font-mono text-[0.5rem] text-gray-500">
-                            {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
-                          </div>
-                          <div className="mt-0.5 text-[0.58rem] leading-relaxed text-gray-500">
-                            {comparison.explanation}
-                          </div>
-                        </div>
+                        <OddsComparisonNote
+                          comparison={comparison}
+                          className="mt-1 text-left text-[0.5rem]"
+                        />
                       )
                     })()}
                     <div className="mt-1 flex items-center justify-end gap-2">

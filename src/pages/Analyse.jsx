@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import {
   Activity,
@@ -39,9 +39,11 @@ import SportBackdrop from '../components/SportBackdrop'
 import { useBasket } from '../lib/basket'
 import { competitionsForSport } from '../data/leagues'
 import { sportById, sportName } from '../data/sports'
-import { fetchTeamStats, fetchWorldMatches } from '../lib/api'
+import { fetchTeamStats } from '../lib/api'
 import { calibrateOdd } from '../lib/bettingStrategy'
-import { buildOddsComparison, formatOddsComparison } from '../lib/odds'
+import { copyText } from '../lib/share'
+import { buildOddsComparison } from '../lib/odds'
+import OddsComparisonNote from '../components/OddsComparisonNote'
 import { loadPrevisions } from '../lib/previsions'
 import {
   estimateMatchStats,
@@ -49,9 +51,12 @@ import {
   findTeamProfile,
   profileToFormStats,
 } from '../lib/teamStats'
-import Live from './Live'
-import MultiAnalyse from './MultiAnalyse'
 import { HUB_TABS } from '../config/navigation'
+import { useWorldMatches } from '../hooks/useWorldMatches'
+import PageLoader from '../components/PageLoader'
+
+const Live = lazy(() => import('./Live'))
+const MultiAnalyse = lazy(() => import('./MultiAnalyse'))
 
 /* ------------------------------------------------------------------ outils */
 
@@ -448,13 +453,39 @@ export default function Analyse() {
   const [copied, setCopied] = useState(false)
   const [seeded, setSeeded] = useState(null)
   const [history, setHistory] = useState(readHistory)
-  const [worldMatches, setWorldMatches] = useState([])
-  const [worldState, setWorldState] = useState({ loading: true, error: null })
+  const {
+    matches: worldRemote,
+    loading: worldLoading,
+  } = useWorldMatches()
+  const [worldInjected, setWorldInjected] = useState([])
   const [worldSelection, setWorldSelection] = useState('')
   const [teamStatsIndex, setTeamStatsIndex] = useState({})
   const selectedMatchRef = useRef('')
   const pendingMatchRef = useRef(null)
   const { add: addToBasket } = useBasket()
+  const worldMatches = useMemo(() => {
+    const remote = worldRemote || []
+    const extras = [...worldInjected]
+    const pending = pendingMatchRef.current
+    if (
+      pending &&
+      !extras.some(
+        (match) =>
+          match.id === pending.id ||
+          (match.home === pending.home && match.away === pending.away),
+      )
+    ) {
+      extras.unshift(pending)
+    }
+    const extraIds = new Set(extras.map((match) => match.id))
+    const extraPairs = new Set(extras.map((match) => `${match.home}|${match.away}`))
+    return [
+      ...extras,
+      ...remote.filter(
+        (match) => !extraIds.has(match.id) && !extraPairs.has(`${match.home}|${match.away}`),
+      ),
+    ]
+  }, [worldRemote, worldInjected])
   const sportId = form.sport
   const config = SPORT_FORMS[sportId] || SPORT_FORMS.football
   const sport = sportById(sportId)
@@ -481,33 +512,7 @@ export default function Analyse() {
     })
   }
 
-  // Matchs mondiaux pour la sélection directe dans l'analyseur.
-  useEffect(() => {
-    let alive = true
-    fetchWorldMatches()
-      .then((data) => {
-        if (!alive) return
-        const remote = Array.isArray(data.matches) ? data.matches : []
-        setWorldMatches(() => {
-          const pending = pendingMatchRef.current
-          if (!pending) return remote
-          const alreadyThere = remote.some(
-            (match) =>
-              match.id === pending.id ||
-              (match.home === pending.home && match.away === pending.away),
-          )
-          return alreadyThere ? remote : [pending, ...remote]
-        })
-        setWorldState({ loading: false, error: data.error || null })
-      })
-      .catch((error) => {
-        if (alive) setWorldState({ loading: false, error: error.message })
-      })
-    return () => {
-      alive = false
-    }
-  }, [])
-
+  // Matchs mondiaux : chargés et mis en cache par useWorldMatches.
   // Profils d'équipes enregistrés par le script nocturne.
   useEffect(() => {
     let alive = true
@@ -545,7 +550,7 @@ export default function Analyse() {
           `injected-${incoming.sport || 'football'}-${incoming.home}-${incoming.away}`,
       }
       pendingMatchRef.current = normalized
-      setWorldMatches((prev) => {
+      setWorldInjected((prev) => {
         const alreadyThere = prev.some(
           (match) =>
             match.id === normalized.id ||
@@ -798,24 +803,10 @@ export default function Analyse() {
 
   const copySummary = async () => {
     if (!result) return
-    const text = summaryToText(result, narrative)
-    try {
-      await navigator.clipboard.writeText(text)
+    const ok = await copyText(summaryToText(result, narrative))
+    if (ok) {
       setCopied(true)
       setTimeout(() => setCopied(false), 2200)
-    } catch {
-      // Repli : sélection d'un champ temporaire (navigateurs sans clipboard API)
-      const area = document.createElement('textarea')
-      area.value = text
-      document.body.appendChild(area)
-      area.select()
-      try {
-        document.execCommand('copy')
-        setCopied(true)
-        setTimeout(() => setCopied(false), 2200)
-      } finally {
-        document.body.removeChild(area)
-      }
     }
   }
 
@@ -840,8 +831,10 @@ export default function Analyse() {
       <div className="mx-auto max-w-6xl">
         <HubTabs active={activeTab} onSelect={switchTab} />
         <div className="mt-4">
-          {activeTab === 'pro' && <MultiAnalyse />}
-          {activeTab === 'live' && <Live embedded />}
+          <Suspense fallback={<PageLoader compact />}>
+            {activeTab === 'pro' && <MultiAnalyse />}
+            {activeTab === 'live' && <Live embedded />}
+          </Suspense>
         </div>
       </div>
     )
@@ -929,18 +922,18 @@ export default function Analyse() {
             <FormSection
               icon={Trophy}
               title="Matchs mondiaux"
-              hint={worldState.loading ? 'chargement…' : `${worldOptions.length} matchs`}
+              hint={worldLoading ? 'chargement…' : `${worldOptions.length} matchs`}
             >
               <select
                 value={worldSelection}
                 onChange={(event) =>
                   pickWorldMatch(worldOptions.find((match) => match.id === event.target.value))
                 }
-                disabled={worldState.loading || worldOptions.length === 0}
+                disabled={worldLoading || worldOptions.length === 0}
                 className="field !py-2 !text-[0.78rem]"
               >
                 <option value="">
-                  {worldState.loading
+                  {worldLoading
                     ? 'Chargement des matchs…'
                     : worldOptions.length
                       ? 'Choisir un match mondial…'
@@ -1593,10 +1586,10 @@ function TopPicks({ result, onAdd }) {
                       selection: pick.selection,
                     })
                     return (
-                      <>
-                        <div>{comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}</div>
-                        <div className="truncate text-gray-600">{comparison.explanation}</div>
-                      </>
+                      <OddsComparisonNote
+                        comparison={comparison}
+                        className="text-[0.46rem]"
+                      />
                     )
                   })()}
                 </div>

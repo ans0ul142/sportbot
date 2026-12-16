@@ -14,7 +14,8 @@ import {
   telegramShareUrl,
   whatsappShareUrl,
 } from '../lib/share'
-import { buildOddsComparison, formatOddsComparison } from '../lib/odds'
+import { buildOddsComparison } from '../lib/odds'
+import OddsComparisonNote from './OddsComparisonNote'
 import TeamCrest from './TeamCrest'
 import { formatOdds } from '../lib/format'
 
@@ -127,17 +128,10 @@ export default function CouponCard({
                         selection: pick.selection,
                       })
                     return (
-                      <>
-                        <div
-                          className="mt-1 font-mono text-[0.46rem] leading-relaxed text-gray-600"
-                          title={comparison.explanation}
-                        >
-                          {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
-                        </div>
-                        <div className="mt-0.5 truncate text-[0.44rem] text-gray-600" title={comparison.explanation}>
-                          {comparison.explanation}
-                        </div>
-                      </>
+                      <OddsComparisonNote
+                        comparison={comparison}
+                        className="mt-1 text-[0.46rem]"
+                      />
                     )
                   })()}
                 </div>

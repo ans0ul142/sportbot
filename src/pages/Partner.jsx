@@ -10,6 +10,7 @@ import {
   Wallet,
 } from 'lucide-react'
 import { useAuth } from '../lib/auth'
+import { copyText } from '../lib/share'
 import site from '../config/site'
 import { buildReferralLink, isSupabaseEnabled, sumCommissions, supabase } from '../lib/supabase'
 import { Badge, Button } from '../components/ui'
@@ -116,12 +117,10 @@ export default function Partner() {
 
   const copy = async () => {
     if (!link) return
-    try {
-      await navigator.clipboard.writeText(link)
+    const ok = await copyText(link)
+    if (ok) {
       setCopied(true)
       setTimeout(() => setCopied(false), 2200)
-    } catch {
-      /* clipboard indisponible : le lien reste sélectionnable */
     }
   }
 

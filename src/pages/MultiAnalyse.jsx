@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Check, Copy, MessageCircle, Send, Sparkles, Wand2 } from 'lucide-react'
-import { fetchWorldMatches } from '../lib/api'
+import { useWorldMatches } from '../hooks/useWorldMatches'
 import { analyzeWorldMatch } from '../lib/strategyBoard'
 import {
   MAX_MULTI_MATCHES,
@@ -9,39 +9,20 @@ import {
   buildMultiCoupon,
 } from '../lib/multiCoupon'
 import { openShare, telegramShareUrl, whatsappShareUrl, copyText, formatTicketFor1xBet, formatTicketForBetclic, BOOKMAKER_LINKS } from '../lib/share'
-import { buildOddsComparison, formatOddsComparison } from '../lib/odds'
+import { buildOddsComparison } from '../lib/odds'
+import OddsComparisonNote from '../components/OddsComparisonNote'
 import { frNumber } from '../lib/format'
 import { Badge } from '../components/ui'
 
 export default function MultiAnalyse() {
-  const [world, setWorld] = useState({ matches: [], loading: true, error: null })
+  const { matches: worldMatches, loading: worldLoading } = useWorldMatches()
   const [selected, setSelected] = useState([])
   const [copied, setCopied] = useState(false)
 
-  useEffect(() => {
-    let alive = true
-    fetchWorldMatches()
-      .then((data) => {
-        if (!alive) return
-        setWorld({
-          matches: (data.matches || []).filter(
-            (match) => match.sport === 'football' && match.status !== 'finished',
-          ),
-          loading: false,
-          error: data.error || null,
-        })
-      })
-      .catch((error) => {
-        if (alive) setWorld({ matches: [], loading: false, error: error.message })
-      })
-    return () => {
-      alive = false
-    }
-  }, [])
-
   const entries = useMemo(
     () =>
-      world.matches
+      (worldMatches || [])
+        .filter((match) => match.sport === 'football' && match.status !== 'finished')
         .map((match) => {
           const analysis = analyzeWorldMatch(match)
           if (!analysis) return null
@@ -52,7 +33,7 @@ export default function MultiAnalyse() {
           }
         })
         .filter(Boolean),
-    [world.matches],
+    [worldMatches],
   )
 
   const eligible = useMemo(() => entries.filter((entry) => entry.best), [entries])
@@ -98,12 +79,10 @@ export default function MultiAnalyse() {
   }
 
   const copyCoupon = async () => {
-    try {
-      await navigator.clipboard.writeText(couponText())
+    const ok = await copyText(couponText())
+    if (ok) {
       setCopied(true)
       setTimeout(() => setCopied(false), 1800)
-    } catch {
-      /* clipboard indisponible */
     }
   }
 
@@ -143,7 +122,7 @@ export default function MultiAnalyse() {
         </button>
       </div>
 
-      {world.loading ? (
+      {worldLoading ? (
         <p className="mt-4 text-[0.78rem] text-gray-500">Chargement des matchs…</p>
       ) : eligible.length === 0 ? (
         <p className="mt-4 text-[0.78rem] text-gray-500">
@@ -208,7 +187,7 @@ export default function MultiAnalyse() {
               {coupon.picks.length ? (
                 coupon.picks.map((pick) => (
                   <div key={pick.matchId} className="flex items-start gap-2 text-[0.68rem]">
-                    <span className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-1">
                       <span className="block truncate text-gray-300">
                         {pick.home} – {pick.away}
                       </span>
@@ -225,17 +204,13 @@ export default function MultiAnalyse() {
                             selection: pick.selection,
                           })
                         return (
-                          <>
-                            <span className="block text-[0.48rem] text-gray-600">
-                              {comparison.source} · {comparison.observedTime} · {formatOddsComparison(comparison)}
-                            </span>
-                            <span className="block truncate text-[0.46rem] text-gray-600">
-                              {comparison.explanation}
-                            </span>
-                          </>
+                          <OddsComparisonNote
+                            comparison={comparison}
+                            className="mt-0.5 text-[0.48rem]"
+                          />
                         )
                       })()}
-                    </span>
+                    </div>
                     <span className="font-mono text-accent-green">{frNumber(pick.odds)}</span>
                   </div>
                 ))

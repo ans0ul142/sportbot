@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Calculator, RefreshCw, Sparkles, Zap } from 'lucide-react'
-import { fetchWorldMatches } from '../lib/api'
 import { analyzeLiveMatchWithAI } from '../lib/aiAdvisor'
+import { useWorldMatches } from '../hooks/useWorldMatches'
 import { frNumber } from '../lib/format'
 import { SPORTS, sportById } from '../data/sports'
 import TeamCrest from '../components/TeamCrest'
@@ -127,32 +127,19 @@ function LiveCard({ match, onAnalyse }) {
 
 export default function Live({ embedded = false }) {
   const navigate = useNavigate()
-  const [world, setWorld] = useState({ matches: [], loading: true, error: null, via: null })
+  const {
+    matches: worldMatches,
+    loading: worldLoading,
+    error: worldError,
+    via: worldVia,
+    reload,
+  } = useWorldMatches()
   const [sportFilter, setSportFilter] = useState('all')
-
-  const load = useCallback(async () => {
-    setWorld((current) => ({ ...current, loading: true, error: null }))
-    try {
-      const data = await fetchWorldMatches()
-      setWorld({
-        matches: data.matches || [],
-        loading: false,
-        error: data.error || null,
-        via: data.via || null,
-      })
-    } catch (error) {
-      setWorld({ matches: [], loading: false, error: error.message, via: null })
-    }
-  }, [])
-
-  useEffect(() => {
-    load()
-  }, [load])
 
   const bySport = useMemo(
     () =>
-      world.matches.filter((match) => sportFilter === 'all' || match.sport === sportFilter),
-    [world.matches, sportFilter],
+      worldMatches.filter((match) => sportFilter === 'all' || match.sport === sportFilter),
+    [worldMatches, sportFilter],
   )
   const liveMatches = useMemo(() => bySport.filter((match) => match.status === 'live'), [bySport])
   const nextMatches = useMemo(
@@ -200,14 +187,14 @@ export default function Live({ embedded = false }) {
         </div>
         <div className="flex items-center gap-2">
           <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-600">
-            {world.via === 'server' ? 'Proxy /api' : 'Direct'}
+            {worldVia === 'server' ? 'Proxy /api' : 'Direct'}
           </span>
           <button
-            onClick={load}
-            disabled={world.loading}
+            onClick={reload}
+            disabled={worldLoading}
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-300 transition hover:bg-white/5 disabled:opacity-40"
           >
-            <RefreshCw className={`h-3 w-3 ${world.loading ? 'animate-spin' : ''}`} /> Actualiser
+            <RefreshCw className={`h-3 w-3 ${worldLoading ? 'animate-spin' : ''}`} /> Actualiser
           </button>
         </div>
       </div>
@@ -229,7 +216,7 @@ export default function Live({ embedded = false }) {
         ))}
       </div>
 
-      {world.loading ? (
+      {worldLoading ? (
         <div className="mt-5 space-y-2.5">
           {[0, 1, 2].map((i) => (
             <div key={i} className="card h-[110px] animate-pulse bg-white/[0.02]" />
@@ -246,12 +233,12 @@ export default function Live({ embedded = false }) {
           <EmptyState
             title="Aucun match en direct"
             description={
-              world.error
+              worldError
                 ? 'Direct indisponible pour le moment. Réessayez dans quelques minutes.'
                 : 'Reviens à l’heure des rencontres. Les prochains matchs sont ci-dessous.'
             }
             action={
-              <Button variant="ghost" onClick={load}>
+              <Button variant="ghost" onClick={reload}>
                 <RefreshCw className="h-3.5 w-3.5" /> Réessayer
               </Button>
             }

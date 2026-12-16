@@ -18,6 +18,10 @@ import { resolve } from 'node:path'
 
 const mode = process.argv[2] || 'dev'
 
+// Le build single-file inline tous les imports dynamiques : on désactive les
+// manualChunks dans vite.config.js pour rester compatible avec Rollup.
+if (mode === 'build:single') process.env.VITE_BUILD_SINGLE = '1'
+
 const localTemp = resolve(process.cwd(), '.tmp')
 mkdirSync(localTemp, { recursive: true })
 process.env.TEMP = localTemp

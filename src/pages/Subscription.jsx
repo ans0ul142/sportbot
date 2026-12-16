@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import site from '../config/site'
 import { useAuth } from '../lib/auth'
+import { copyText } from '../lib/share'
 import { hasFullAccess, isSupabaseEnabled, supabase } from '../lib/supabase'
 import {
   buildAggregatorPayload,
@@ -69,11 +70,11 @@ export default function Subscription() {
 
   const copyMerchant = async () => {
     if (!merchant) return
-    try {
-      await navigator.clipboard.writeText(merchant)
+    const ok = await copyText(merchant)
+    if (ok) {
       setCopied(true)
       setTimeout(() => setCopied(false), 2200)
-    } catch {
+    } else {
       setError('Copie impossible — sélectionnez le numéro manuellement.')
     }
   }

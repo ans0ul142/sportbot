@@ -1,31 +1,34 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AuthProvider, useAuth } from './lib/auth'
 import { BasketProvider } from './lib/basket'
 import AppLayout from './components/AppLayout'
 import PublicLayout from './components/PublicLayout'
 import RouteTitle from './components/RouteTitle'
+import PageLoader from './components/PageLoader'
 
-import Funnel from './pages/Funnel'
-import Auth from './pages/Auth'
-import Dashboard from './pages/Dashboard'
-import Analyse from './pages/Analyse'
-import Strategie from './pages/Strategie'
-import ComboDetail from './pages/ComboDetail'
-import Matches from './pages/Matches'
-import Pronos from './pages/Pronos'
-import Profile from './pages/Profile'
-import Basket from './pages/Basket'
-import Subscription from './pages/Subscription'
-import PaymentSuccess from './pages/PaymentSuccess'
-import Blog from './pages/Blog'
-import BlogArticle from './pages/BlogArticle'
-import Legal from './pages/Legal'
-import Presentation from './pages/Presentation'
-import History from './pages/History'
-import Install from './pages/Install'
-import Admin from './pages/Admin'
-import Partner from './pages/Partner'
-import NotFound from './pages/NotFound'
+// Routes lazy : le bundle initial ne contient que le shell, les layouts et React.
+const Funnel = lazy(() => import('./pages/Funnel'))
+const Auth = lazy(() => import('./pages/Auth'))
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Analyse = lazy(() => import('./pages/Analyse'))
+const Strategie = lazy(() => import('./pages/Strategie'))
+const ComboDetail = lazy(() => import('./pages/ComboDetail'))
+const Matches = lazy(() => import('./pages/Matches'))
+const Pronos = lazy(() => import('./pages/Pronos'))
+const Profile = lazy(() => import('./pages/Profile'))
+const Basket = lazy(() => import('./pages/Basket'))
+const Subscription = lazy(() => import('./pages/Subscription'))
+const PaymentSuccess = lazy(() => import('./pages/PaymentSuccess'))
+const Blog = lazy(() => import('./pages/Blog'))
+const BlogArticle = lazy(() => import('./pages/BlogArticle'))
+const Legal = lazy(() => import('./pages/Legal'))
+const Presentation = lazy(() => import('./pages/Presentation'))
+const History = lazy(() => import('./pages/History'))
+const Install = lazy(() => import('./pages/Install'))
+const Admin = lazy(() => import('./pages/Admin'))
+const Partner = lazy(() => import('./pages/Partner'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 function RequireAuth({ children }) {
   const { user, loading } = useAuth()
@@ -50,7 +53,8 @@ export default function App() {
     <AuthProvider>
       <BasketProvider>
         <RouteTitle />
-        <Routes>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
           {/* Tunnel public */}
           <Route path="/" element={<Funnel />} />
           <Route path="/login" element={<Auth />} />
@@ -94,7 +98,8 @@ export default function App() {
 
           <Route path="/payment-success" element={<PaymentSuccess />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
+          </Routes>
+        </Suspense>
       </BasketProvider>
     </AuthProvider>
   )

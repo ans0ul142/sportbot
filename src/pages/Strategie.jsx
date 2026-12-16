@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Filter, MessageCircle, Send, Sparkles } from 'lucide-react'
-import { fetchWorldMatches } from '../lib/api'
+import { useWorldMatches } from '../hooks/useWorldMatches'
 import { buildBettingStrategy } from '../lib/bettingStrategy'
 import { buildStrategyBoard } from '../lib/strategyBoard'
 import {
@@ -13,7 +13,8 @@ import {
   telegramShareUrl,
   whatsappShareUrl,
 } from '../lib/share'
-import { buildOddsComparison, formatOneXBetComparison } from '../lib/odds'
+import { buildOddsComparison } from '../lib/odds'
+import OddsComparisonNote from '../components/OddsComparisonNote'
 import { saveGeneratedCombo } from '../lib/comboStorage'
 import { useAuth } from '../lib/auth'
 import { frNumber } from '../lib/format'
@@ -43,7 +44,7 @@ const TABLE = [
 
 export default function Strategie({ embedded = false }) {
   const { user } = useAuth()
-  const [world, setWorld] = useState({ matches: [], loading: true, error: null })
+  const { matches: worldMatches, loading: worldLoading } = useWorldMatches()
   const [manual, setManual] = useState({})
   const [ruleFilter, setRuleFilter] = useState('all')
   const [calcMatchId, setCalcMatchId] = useState('')
@@ -51,28 +52,15 @@ export default function Strategie({ embedded = false }) {
   const [customCopied, setCustomCopied] = useState(false)
   const [customSave, setCustomSave] = useState({ saving: false, saved: false, error: null })
 
-  useEffect(() => {
-    let alive = true
-    fetchWorldMatches()
-      .then((data) => {
-        if (!alive) return
-        setWorld({
-          matches: (data.matches || []).filter(
-            (match) => match.sport === 'football' && match.status !== 'finished',
-          ),
-          loading: false,
-          error: data.error || null,
-        })
-      })
-      .catch((error) => {
-        if (alive) setWorld({ matches: [], loading: false, error: error.message })
-      })
-    return () => {
-      alive = false
-    }
-  }, [])
-
-  const board = useMemo(() => buildStrategyBoard(world.matches), [world.matches])
+  const board = useMemo(
+    () =>
+      buildStrategyBoard(
+        (worldMatches || []).filter(
+          (match) => match.sport === 'football' && match.status !== 'finished',
+        ),
+      ),
+    [worldMatches],
+  )
   const calcEntry =
     board.analyses.find((entry) => entry.match.id === calcMatchId) || board.analyses[0] || null
   const referencePrediction =
@@ -432,7 +420,7 @@ export default function Strategie({ embedded = false }) {
           </div>
         </div>
 
-        {world.loading ? (
+        {worldLoading ? (
           <p className="mt-4 text-[0.78rem] text-gray-500">Chargement des matchs mondiaux…</p>
         ) : board.groups.length === 0 ? (
           <p className="mt-4 text-[0.78rem] text-gray-500">
@@ -479,14 +467,11 @@ export default function Strategie({ embedded = false }) {
                           selection: signal.tip,
                         })
                         return (
-                          <>
-                            <span className="w-full text-[0.5rem] text-gray-600">
-                              {comparison.source} · {comparison.observedTime} · {formatOneXBetComparison(comparison)}
-                            </span>
-                            <span className="w-full truncate text-[0.46rem] text-gray-600">
-                              {comparison.explanation}
-                            </span>
-                          </>
+                          <OddsComparisonNote
+                            comparison={comparison}
+                            oneXBetOnly
+                            className="w-full text-[0.5rem]"
+                          />
                         )
                       })()}
                       {Array.isArray(signal.options) && (
@@ -623,12 +608,11 @@ function StrategyComboCard({ combo }) {
                   selection: pick.selection,
                 })
               return (
-                <>
-                  <div className="font-mono text-[0.48rem] text-gray-600">
-                    {comparison.source} · {comparison.observedTime} · {formatOneXBetComparison(comparison)}
-                  </div>
-                  <div className="truncate text-[0.46rem] text-gray-600">{comparison.explanation}</div>
-                </>
+                <OddsComparisonNote
+                  comparison={comparison}
+                  oneXBetOnly
+                  className="text-[0.48rem]"
+                />
               )
             })()}
           </div>
