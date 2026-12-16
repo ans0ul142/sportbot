@@ -1,9 +1,49 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+const MAX_PAYLOAD_LENGTH = 25000;
+const MAX_MATCHES = 15;
+const APP_URL = (Deno.env.get("APP_URL") || "").trim();
+
+function corsHeaders(origin: string) {
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+}
+
+function isAllowedOrigin(origin: string) {
+  if (!origin || origin === "null") return false;
+  try {
+    const url = new URL(origin);
+    if (!["http:", "https:"].includes(url.protocol)) return false;
+    if (["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) return true;
+    if (url.hostname === "vercel.app" || url.hostname.endsWith(".vercel.app")) return true;
+    if (APP_URL) {
+      const allowed = new URL(APP_URL);
+      if (url.origin === allowed.origin) return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function resolveAllowedOrigin(req: Request) {
+  const origin = (req.headers.get("origin") || "").trim();
+  if (isAllowedOrigin(origin)) return origin;
+  const referer = (req.headers.get("referer") || "").trim();
+  if (referer) {
+    try {
+      const refOrigin = new URL(referer).origin;
+      if (isAllowedOrigin(refOrigin)) return refOrigin;
+    } catch {
+      /* Referer invalide */
+    }
+  }
+  return null;
+}
 
 const PROVIDERS = [
   {
@@ -77,12 +117,60 @@ async function callLLMWithFallback(systemPrompt: string, userPayload: unknown) {
 }
 
 Deno.serve(async (req) => {
+  const origin = resolveAllowedOrigin(req);
+  if (!origin) {
+    return new Response(JSON.stringify({ error: "Origine non autorisée" }), {
+      status: 403,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  const cors = corsHeaders(origin);
+
   if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
+    return new Response("ok", { headers: cors });
   }
 
   try {
-    const { action, match, available_markets, strategy, matches_list, discipline, audit_context, live_context } = await req.json();
+    const rawBody = await req.text();
+    if (rawBody.length > MAX_PAYLOAD_LENGTH) {
+      return new Response(JSON.stringify({ error: "Payload trop volumineux" }), {
+        status: 413,
+        headers: { ...cors, "Content-Type": "application/json" },
+      });
+    }
+    let body: any;
+    try {
+      body = JSON.parse(rawBody);
+    } catch {
+      return new Response(JSON.stringify({ error: "JSON invalide" }), {
+        status: 400,
+        headers: { ...cors, "Content-Type": "application/json" },
+      });
+    }
+    if (JSON.stringify(body).length > MAX_PAYLOAD_LENGTH) {
+      return new Response(JSON.stringify({ error: "Payload trop volumineux" }), {
+        status: 413,
+        headers: { ...cors, "Content-Type": "application/json" },
+      });
+    }
+
+    const {
+      action,
+      match = {},
+      available_markets = [],
+      strategy = {},
+      matches_list = [],
+      discipline,
+      audit_context,
+      live_context,
+    } = body || {};
+
+    if (action === "generate_combo" && (!Array.isArray(matches_list) || matches_list.length > MAX_MATCHES)) {
+      return new Response(JSON.stringify({ error: `matches_list limité à ${MAX_MATCHES} matchs` }), {
+        status: 400,
+        headers: { ...cors, "Content-Type": "application/json" },
+      });
+    }
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -91,16 +179,21 @@ Deno.serve(async (req) => {
 
     // CAS 1 : Analyse d'un match + proposition de pari selon la stratégie
     if (action === "analyze_match") {
-      const { data: cached } = await supabase
-        .from("ai_analyses")
-        .select("*")
-        .eq("match_id", String(match.id))
-        .eq("strategy_name", strategy.name)
-        .maybeSingle();
+      const auditMatch = /^audit-/.test(String(match?.id || ""));
+      let cached = null;
+      if (!auditMatch) {
+        const result = await supabase
+          .from("ai_analyses")
+          .select("*")
+          .eq("match_id", String(match.id))
+          .eq("strategy_name", strategy.name)
+          .maybeSingle();
+        cached = result.data;
+      }
 
       if (cached) {
         return new Response(JSON.stringify(cached), {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          headers: { ...cors, "Content-Type": "application/json" },
         });
       }
 
@@ -155,10 +248,13 @@ Réponds strictement en JSON :
         provider_used: aiResponse.provider,
       };
 
-      await supabase.from("ai_analyses").upsert(record, { onConflict: "match_id,strategy_name" });
+      // Les audits personnels ne sont jamais écrits dans le cache public.
+      if (!auditMatch) {
+        await supabase.from("ai_analyses").upsert(record, { onConflict: "match_id,strategy_name" });
+      }
 
       return new Response(JSON.stringify(record), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...cors, "Content-Type": "application/json" },
       });
     }
 
@@ -184,7 +280,7 @@ Réponds strictement en JSON :
         combo_data: aiResponse.result,
         provider_used: aiResponse.provider,
       }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...cors, "Content-Type": "application/json" },
       });
     }
 
@@ -192,7 +288,7 @@ Réponds strictement en JSON :
   } catch (error) {
     return new Response(JSON.stringify({ error: error instanceof Error ? error.message : String(error) }), {
       status: 400,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...cors, "Content-Type": "application/json" },
     });
   }
 });

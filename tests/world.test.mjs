@@ -4,12 +4,15 @@
  */
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 
 import {
   WORLD_REQUEST_BUDGET,
   buildWorldRequestPlan,
   competitionTier,
+  createBudgetTracker,
   dateKey,
+  fetchWorldResultsForDates,
   isLowInterestFixture,
   normalizeApiSportsFixture,
   normalizeCountry,
@@ -188,4 +191,39 @@ test('worldLeagueId reste stable et lisible', () => {
   const id = worldLeagueId('apisports', 'football', { id: 39, name: 'Premier League' })
   assert.equal(id, 'apisports-football-39')
   assert.match(worldLeagueId('thesportsdb', 'hockey', { name: 'Ligue Magnus' }), /^thesportsdb-hockey-ligue-magnus$/)
+})
+
+test('createBudgetTracker partage le budget entre les flux ESPN/TheSportsDB', () => {
+  const tracker = createBudgetTracker({ limit: 2, used: 1 })
+  assert.equal(tracker.remaining, 1)
+  assert.equal(tracker.take('ESPN', 'football', '2026-12-16'), true)
+  assert.equal(tracker.used, 1)
+  assert.equal(tracker.take('TheSportsDB', 'football', '2026-12-16'), false)
+  assert.equal(tracker.used, 1)
+  assert.match(tracker.attempts[0], /budget quotidien 120 atteint/)
+  assert.deepEqual(tracker.snapshot().requests, 1)
+})
+
+test('fetchWorldResultsForDates utilise le gestionnaire de budget partagé', async () => {
+  const source = await readFile(new URL('../src/lib/api.js', import.meta.url), 'utf8')
+  const start = source.indexOf('export async function fetchWorldResultsForDates')
+  const end = source.indexOf('export async function fetchWorldMatches', start)
+  const fn = source.slice(start, end)
+  assert.match(fn, /createBudgetTracker/)
+  assert.match(fn, /tracker\.take/)
+  assert.doesNotMatch(fn, /\btakeBudget\(/)
+})
+
+test('fetchWorldResultsForDates s’exécute sans ReferenceError avec fetch mocké', async () => {
+  const original = globalThis.fetch
+  globalThis.fetch = async () =>
+    new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } })
+  try {
+    const result = await fetchWorldResultsForDates(['2026-12-16'])
+    assert.equal(result.requests, 6)
+    assert.ok(Array.isArray(result.matches))
+    assert.ok(Array.isArray(result.attempts))
+  } finally {
+    globalThis.fetch = original
+  }
 })

@@ -2,8 +2,6 @@ import { supabase } from './supabase.js'
 import { calibrateOdd } from './bettingStrategy.js'
 import { analyzeWorldMatch } from './strategyBoard.js'
 
-const todayKey = () => new Date().toISOString().slice(0, 10)
-
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
 const requireAdvisor = () => {
@@ -99,9 +97,11 @@ function liveMarkets(match) {
  * Audit IA de l'historique : points forts, erreurs récurrentes et conseil.
  * L'identifiant de cache est quotidien pour éviter de rappeler le LLM.
  */
-export async function auditHistoryWithAI(summary, recentCombos = []) {
+export async function auditHistoryWithAI(summary, recentCombos = [], userId = 'local') {
   requireAdvisor()
-  const cacheId = `audit-history-${todayKey()}`
+  // Identifiant unique par audit : le cache public n'est jamais partagé entre
+  // utilisateurs (et l'Edge Function ignore le cache pour les match_id audit-*).
+  const cacheId = `audit-history-${userId || 'local'}-${Date.now()}`
   const recent = (recentCombos || []).slice(0, 10).map((combo) => ({
     date: combo.date,
     label: combo.label,

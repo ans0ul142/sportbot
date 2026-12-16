@@ -428,6 +428,41 @@ const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports'
 const ESPN_LEAGUE_BASE = 'https://sports.core.api.espn.com/v2/sports'
 const espnLeagueMemory = new Map()
 
+/**
+ * Gestionnaire de budget partagé entre les flux ESPN/TheSportsDB.
+ * `limit` = nombre de requêtes autorisées, `used` = requêtes déjà consommées
+ * (ex. budget quotidien localStorage). Chaque appel `take()` consomme un crédit
+ * et ajoute un message explicite dans `attempts` si le plafond est atteint.
+ */
+export function createBudgetTracker({
+  limit = WORLD_REQUEST_BUDGET,
+  used = 0,
+  label = WORLD_REQUEST_BUDGET,
+} = {}) {
+  const attempts = []
+  let requests = 0
+  const remaining = Math.max(0, Number(limit) - Number(used || 0))
+
+  return {
+    remaining,
+    attempts,
+    get used() {
+      return requests
+    },
+    take(provider, sport, date) {
+      if (requests >= remaining) {
+        attempts.push(`${provider} ${sport} ${date} : budget quotidien ${label} atteint`)
+        return false
+      }
+      requests += 1
+      return true
+    },
+    snapshot() {
+      return { requests, remaining, attempts: [...attempts] }
+    },
+  }
+}
+
 const footballSource = (path, name, country) => ({
   sport: 'football',
   path: `soccer/${path}`,
@@ -1008,14 +1043,13 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
     }
   }
 
-  const attempts = []
   const rawMatches = []
   const budgetDay = dateKey(new Date())
   const budgetUsed = readWorldBudget(budgetDay)
-  const budgetLimit = Math.max(0, WORLD_REQUEST_BUDGET - budgetUsed)
-  let requests = 0
+  const tracker = createBudgetTracker({ limit: WORLD_REQUEST_BUDGET, used: budgetUsed })
+  const attempts = tracker.attempts
 
-  if (budgetLimit === 0) {
+  if (tracker.remaining === 0) {
     const emptyBySport = Object.fromEntries(SPORT_IDS.map((sport) => [sport, []]))
     return {
       matches: stale?.matches || [],
@@ -1026,15 +1060,6 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
       cached: Boolean(stale),
       error: `Budget quotidien de ${WORLD_REQUEST_BUDGET} requêtes atteint. Réessayez demain ou utilisez le cache.`,
     }
-  }
-
-  const takeBudget = (provider, sport, date) => {
-    if (requests >= budgetLimit) {
-      attempts.push(`${provider} ${sport} ${date} : budget quotidien ${WORLD_REQUEST_BUDGET} atteint`)
-      return false
-    }
-    requests += 1
-    return true
   }
 
   const addMatches = (list, sport) => {
@@ -1055,7 +1080,7 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
   for (const date of dayList) {
     await Promise.all([
       ...ESPN_SOURCES.map(async (source) => {
-        if (!takeBudget('ESPN', source.sport, date)) return
+        if (!tracker.take('ESPN', source.sport, date)) return
         try {
           addMatches(await fetchWorldEspn(date, source), source.sport)
         } catch (error) {
@@ -1063,7 +1088,7 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
         }
       }),
       ...SPORT_IDS.map(async (sport) => {
-        if (!takeBudget('TheSportsDB', sport, date)) return
+        if (!tracker.take('TheSportsDB', sport, date)) return
         try {
           addMatches(await fetchWorldSportsDb(date, sport), sport)
         } catch (error) {
@@ -1081,7 +1106,7 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
   const payload = {
     matches,
     bySport,
-    requests,
+    requests: tracker.used,
     source: 'espn+thesportsdb',
     fetchedAt: Date.now(),
     error: attempts.length ? attempts.join(' · ') : null,
@@ -1090,21 +1115,21 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
   if (matches.length) {
     worldMemoryCache.set(cacheKey, { at: Date.now(), payload })
     writeCache(cacheKey, payload, payload.source)
-    writeWorldBudget(budgetDay, budgetUsed + requests)
+    writeWorldBudget(budgetDay, budgetUsed + tracker.used)
     return { ...payload, cached: false }
   }
 
   if (stale) {
-    writeWorldBudget(budgetDay, budgetUsed + requests)
+    writeWorldBudget(budgetDay, budgetUsed + tracker.used)
     return {
       ...stale,
-      requests,
+      requests: tracker.used,
       cached: true,
       error: `Réseau indisponible — ${attempts.join(' · ') || 'aucun match'}`,
     }
   }
 
-  writeWorldBudget(budgetDay, budgetUsed + requests)
+  writeWorldBudget(budgetDay, budgetUsed + tracker.used)
   return { ...payload, cached: false }
 }
 
@@ -1120,11 +1145,12 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
 export async function fetchWorldResultsForDates(dates = []) {
   const unique = [...new Set((dates || []).filter(Boolean))].slice(0, 12)
   const matches = []
+  const tracker = createBudgetTracker({ limit: WORLD_REQUEST_BUDGET })
 
   for (const date of unique) {
     await Promise.all([
       (async () => {
-        if (!takeBudget('ESPN', 'football', date)) return
+        if (!tracker.take('ESPN', 'football', date)) return
         try {
           const source = {
             sport: 'football',
@@ -1138,7 +1164,7 @@ export async function fetchWorldResultsForDates(dates = []) {
         }
       })(),
       ...SPORT_IDS.map(async (sport) => {
-        if (!takeBudget('TheSportsDB', sport, date)) return
+        if (!tracker.take('TheSportsDB', sport, date)) return
         try {
           matches.push(...(await fetchWorldSportsDb(date, sport)))
         } catch {
@@ -1149,7 +1175,8 @@ export async function fetchWorldResultsForDates(dates = []) {
   }
 
   return {
-    requests: unique.length * 6,
+    requests: tracker.used,
+    attempts: tracker.attempts,
     matches: matches.filter((match) => match.status === 'finished'),
   }
 }

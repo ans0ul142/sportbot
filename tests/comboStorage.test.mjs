@@ -2,7 +2,14 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
-import { autoVerifyPendingCombos, normalizeUserCombo } from '../src/lib/comboStorage.js'
+import {
+  autoVerifyPendingCombos,
+  deleteUserCombo,
+  fetchUserCombos,
+  normalizeUserCombo,
+  saveGeneratedCombo,
+  updateUserComboStatus,
+} from '../src/lib/comboStorage.js'
 
 test('normalizeUserCombo formate un ticket pour HistoryCombo', () => {
   const combo = normalizeUserCombo({
@@ -27,6 +34,63 @@ test('normalizeUserCombo formate un ticket pour HistoryCombo', () => {
   assert.equal(combo.aiAdvice, 'Conseil')
   assert.equal(combo.providerUsed, 'DeepSeek')
   assert.equal(combo.picks[0].evaluation.status, 'pending')
+})
+
+test('repli localStorage pour les tickets visiteurs non connectés', async () => {
+  const store = new Map()
+  const stub = {
+    getItem: (key) => (store.has(key) ? store.get(key) : null),
+    setItem: (key, value) => store.set(key, String(value)),
+    removeItem: (key) => store.delete(key),
+  }
+  const previous = globalThis.localStorage
+  Object.defineProperty(globalThis, 'localStorage', {
+    value: stub,
+    configurable: true,
+    writable: true,
+  })
+  try {
+    const saved = await saveGeneratedCombo({
+      combo: {
+        label: 'Ticket invité',
+        totalOdds: 2.1,
+        picks: [
+          {
+            matchId: 'm1',
+            home: 'Arsenal',
+            away: 'Chelsea',
+            market: '1X2',
+            selection: 'Victoire Arsenal',
+            odds: 2.1,
+          },
+        ],
+      },
+      sport: 'football',
+      userId: null,
+    })
+    assert.equal(saved.isUserCombo, true)
+    assert.match(saved.historyId, /^user-local-/)
+
+    const list = await fetchUserCombos(undefined)
+    assert.equal(list.length, 1)
+    assert.equal(list[0].label, 'Ticket invité')
+
+    const updated = await updateUserComboStatus(saved.id, { status: 'won' })
+    assert.equal(updated.status, 'won')
+    assert.equal((await fetchUserCombos(undefined))[0].status, 'won')
+
+    await deleteUserCombo(saved.id)
+    assert.equal((await fetchUserCombos(undefined)).length, 0)
+  } finally {
+    if (previous === undefined) delete globalThis.localStorage
+    else {
+      Object.defineProperty(globalThis, 'localStorage', {
+        value: previous,
+        configurable: true,
+        writable: true,
+      })
+    }
+  }
 })
 
 test('save/lookup et actions rapides sont câblés dans les pages', async () => {

@@ -2,6 +2,8 @@ import { supabase } from './supabase.js'
 import { evaluateSelection } from './comboHistory.js'
 
 const GUEST_KEY = 'sportbot:guest_id'
+const LOCAL_COMBOS_KEY = 'sportbot:user_combos_local'
+const LOCAL_COMBOS_MAX = 500
 
 const todayKey = () => new Date().toISOString().slice(0, 10)
 
@@ -27,6 +29,38 @@ export function getGuestId() {
   } catch {
     return null
   }
+}
+
+const readLocalCombos = () => {
+  try {
+    if (typeof localStorage === 'undefined') return []
+    const raw = localStorage.getItem(LOCAL_COMBOS_KEY)
+    const parsed = raw ? JSON.parse(raw) : []
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+const writeLocalCombos = (list) => {
+  try {
+    if (typeof localStorage === 'undefined') return
+    localStorage.setItem(LOCAL_COMBOS_KEY, JSON.stringify(list.slice(0, LOCAL_COMBOS_MAX)))
+  } catch {
+    /* quota ou stockage indisponible : l'objet reste utilisable en mémoire */
+  }
+}
+
+const saveLocalCombo = (row) => {
+  const localRow = {
+    ...row,
+    id: `local-${makeId()}`,
+    created_at: new Date().toISOString(),
+    combo_date: row.combo_date || todayKey(),
+  }
+  const list = readLocalCombos()
+  writeLocalCombos([localRow, ...list])
+  return normalizeUserCombo(localRow)
 }
 
 const normalizePick = (pick = {}) => {
@@ -75,17 +109,10 @@ export function normalizeUserCombo(row = {}) {
  * Utilise user.id si connecté, sinon l'identifiant invité local.
  */
 export async function saveGeneratedCombo({ combo, sport, aiAdvice, providerUsed, userId }) {
-  if (!supabase) {
-    throw new Error('Historique cloud indisponible : configuration Supabase manquante.')
-  }
   if (!combo || !Array.isArray(combo.picks) || combo.picks.length === 0) {
     throw new Error('Combiné invalide : aucune sélection à sauvegarder.')
   }
   const guestId = userId ? null : getGuestId()
-  if (!userId && !guestId) {
-    throw new Error('Impossible de créer un identifiant invité pour la sauvegarde.')
-  }
-
   const row = {
     user_id: userId || null,
     guest_id: guestId,
@@ -100,27 +127,33 @@ export async function saveGeneratedCombo({ combo, sport, aiAdvice, providerUsed,
     combo_date: todayKey(),
   }
 
+  // Visiteur non connecté (ou Supabase absent) : repli local, jamais d'écriture anon.
+  if (!userId || !supabase) return saveLocalCombo(row)
+
   const { data, error } = await supabase.from('user_combos').insert(row).select().single()
   if (error) throw error
   return normalizeUserCombo(data)
 }
 
-/** Récupère les tickets de l'utilisateur connecté ou de l'invité local. */
+/** Récupère les tickets de l'utilisateur connecté ou du visiteur local. */
 export async function fetchUserCombos(userId) {
-  if (!supabase) return []
-  const guestId = userId ? null : getGuestId()
-  if (!userId && !guestId) return []
+  if (!userId || !supabase) {
+    return readLocalCombos()
+      .map(normalizeUserCombo)
+      .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
+  }
 
-  let query = supabase.from('user_combos').select('*')
-  query = userId ? query.eq('user_id', userId) : query.eq('guest_id', guestId)
-  const { data, error } = await query.order('created_at', { ascending: false })
+  const { data, error } = await supabase
+    .from('user_combos')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false })
   if (error) throw error
   return (data || []).map(normalizeUserCombo)
 }
 
 /** Met à jour le statut et/ou les évaluations de picks d'un ticket personnel. */
 export async function updateUserComboStatus(comboId, update = {}) {
-  if (!supabase) throw new Error('Historique cloud indisponible.')
   const options = typeof update === 'string' ? { status: update } : update || {}
   const patch = {}
   if (options.status !== undefined) {
@@ -135,6 +168,18 @@ export async function updateUserComboStatus(comboId, update = {}) {
   if (!Object.keys(patch).length) {
     throw new Error('Aucune mise à jour de ticket fournie.')
   }
+
+  // Ticket local (visiteur) ou Supabase absent : mise à jour dans localStorage.
+  if (!supabase || String(comboId).startsWith('local-')) {
+    const list = readLocalCombos()
+    const index = list.findIndex((item) => String(item.id) === String(comboId))
+    if (index === -1) throw new Error('Ticket local introuvable.')
+    const updated = { ...list[index], ...patch }
+    list[index] = updated
+    writeLocalCombos(list)
+    return normalizeUserCombo(updated)
+  }
+
   const { data, error } = await supabase
     .from('user_combos')
     .update(patch)
@@ -252,7 +297,13 @@ export async function autoVerifyPendingCombos(userCombos = [], finishedMatches =
 
 /** Supprime un ticket personnel. */
 export async function deleteUserCombo(id) {
-  if (!supabase) throw new Error('Historique cloud indisponible.')
+  if (!supabase || String(id).startsWith('local-')) {
+    const list = readLocalCombos()
+    const next = list.filter((item) => String(item.id) !== String(id))
+    if (next.length === list.length) throw new Error('Ticket local introuvable.')
+    writeLocalCombos(next)
+    return true
+  }
   const { error } = await supabase.from('user_combos').delete().eq('id', id)
   if (error) throw error
   return true

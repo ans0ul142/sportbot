@@ -116,7 +116,7 @@ export default function History({ embedded = false }) {
     }
     setAudit({ open: true, loading: true, data: null, error: null })
     try {
-      const data = await auditHistoryWithAI(summary, filtered.slice(0, 10))
+      const data = await auditHistoryWithAI(summary, filtered.slice(0, 10), user?.id)
       setAudit({ open: true, loading: false, data, error: null })
     } catch (error) {
       setAudit({

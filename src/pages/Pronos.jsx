@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { RefreshCw, Sparkles, Wand2, Zap } from 'lucide-react'
 import { useAuth } from '../lib/auth'
-import { isSupabaseEnabled } from '../lib/supabase'
 import { saveGeneratedCombo } from '../lib/comboStorage'
 import { matches } from '../data/matches'
 import { leagueById } from '../data/leagues'
@@ -192,10 +191,6 @@ export default function Pronos() {
     const key = `${nextSportId}|${nextCombo.label}|${nextSeed}`
     if (savedKeys.current.has(key)) return
     savedKeys.current.add(key)
-    if (!isSupabaseEnabled) {
-      setSaveState({ saving: false, saved: false, error: 'Historique cloud indisponible.' })
-      return
-    }
     setSaveState({ saving: true, saved: false, error: null })
     try {
       const saved = await saveGeneratedCombo({
