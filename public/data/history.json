@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T15:25:52.147Z",
+  "generatedAt": "2026-12-16T18:35:30.244Z",
   "combos": [
     {
       "historyId": "2026-12-16|football-ultra-safe",
@@ -52,8 +52,9 @@
           "odds": 1.09,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "2",
+            "expected": "X"
           }
         },
         {
@@ -72,9 +73,9 @@
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": null
+      "settledAt": "2026-12-16T18:35:30.245Z"
     },
     {
       "historyId": "2026-12-16|football-equilibre",
@@ -172,8 +173,9 @@
           "odds": 1.8,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "X",
+            "expected": "X"
           }
         },
         {
@@ -232,8 +234,9 @@
           "odds": 11.9,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "away",
+            "expected": "away"
           }
         },
         {
@@ -389,8 +392,9 @@
           "odds": 1.11,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "0",
+            "expected": "> 2.5"
           }
         },
         {
@@ -404,14 +408,15 @@
           "odds": 1.13,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "3",
+            "expected": "> 2.5"
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": null
+      "settledAt": "2026-12-16T18:35:30.245Z"
     },
     {
       "historyId": "2026-12-16|football-mycombi-4",
@@ -494,8 +499,9 @@
           "odds": 10.07,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "0",
+            "expected": "< 2.5"
           }
         },
         {
@@ -584,14 +590,15 @@
           "odds": 1.15,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "0-0",
+            "expected": "Oui"
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": null
+      "settledAt": "2026-12-16T18:35:30.245Z"
     },
     {
       "historyId": "2026-12-16|football-coupon-fun",
@@ -614,8 +621,9 @@
           "odds": 8.99,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "3",
+            "expected": "< 2.5"
           }
         },
         {
@@ -649,9 +657,9 @@
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": null
+      "settledAt": "2026-12-16T18:35:30.245Z"
     },
     {
       "historyId": "2026-12-16|football-total-match",
@@ -689,14 +697,15 @@
           "odds": 1.2,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "1",
+            "expected": "> 2.5"
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": null
+      "settledAt": "2026-12-16T18:35:30.245Z"
     },
     {
       "historyId": "2026-12-16|basketball-ultra-safe",
@@ -3418,8 +3427,9 @@
           "odds": 1.45,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "X",
+            "expected": "X"
           }
         },
         {
@@ -3433,8 +3443,9 @@
           "odds": 1.45,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "2",
+            "expected": "X"
           }
         },
         {
@@ -3468,9 +3479,9 @@
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": null
+      "settledAt": "2026-12-16T18:35:30.246Z"
     },
     {
       "historyId": "2026-12-16|football-strategie-fun",
@@ -3508,8 +3519,9 @@
           "odds": 1.45,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "X",
+            "expected": "X"
           }
         },
         {
@@ -3523,8 +3535,9 @@
           "odds": 1.45,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "2",
+            "expected": "X"
           }
         },
         {
@@ -3558,9 +3571,9 @@
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-16T15:25:51.679Z",
-      "settledAt": null
+      "settledAt": "2026-12-16T18:35:30.246Z"
     }
   ]
 }

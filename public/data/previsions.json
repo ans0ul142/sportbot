@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T15:25:49.922Z",
+  "generatedAt": "2026-12-16T18:35:28.948Z",
   "season": "2026-27",
   "source": "openfootball+espn+thesportsdb",
   "leagues": {
@@ -3730,326 +3730,6 @@
       "name": "Monde",
       "playedMatches": 0,
       "fixtures": [
-        {
-          "fixtureId": "espn-football-401901986",
-          "sport": "football",
-          "home": "Richards Bay FC",
-          "away": "Orlando Pirates",
-          "leagueId": "espn-football-soccer-rsa-1",
-          "leagueName": "South African Premier Division",
-          "kickoffISO": "2026-12-16T13:30:00.000Z",
-          "probs": {
-            "home": 0.44327231223826186,
-            "draw": 0.18429216097221512,
-            "away": 0.3724355267895228,
-            "over25": 0.9006686756835429,
-            "btts": 0.8687858188791207
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 2.7714486403476593,
-            "awayGoals": 2.5608994364201236,
-            "totalGoals": 5.332348076767783,
-            "homeShots": 15.430936886722534,
-            "awayShots": 15.7286360734462,
-            "homeShotsOnTarget": 5.2465185414856625,
-            "awayShotsOnTarget": 5.347736264971709,
-            "homeCorners": 6.055300708194983,
-            "awayCorners": 6.161409170227453,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 38,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.98,
-              "goalsAgainst": 2.04
-            },
-            "away": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 2.05,
-              "goalsAgainst": 1.97
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.98,
-              "goalsAgainst": 2.04,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 2.05,
-              "goalsAgainst": 1.97,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "espn-football-401901985",
-          "sport": "football",
-          "home": "Polokwane City FC",
-          "away": "Golden Arrows",
-          "leagueId": "espn-football-soccer-rsa-1",
-          "leagueName": "South African Premier Division",
-          "kickoffISO": "2026-12-16T16:00:00.000Z",
-          "probs": {
-            "home": 0.5608092306158092,
-            "draw": 0.19006903608136003,
-            "away": 0.24912173330283052,
-            "over25": 0.8342945042042625,
-            "btts": 0.7926865179369728
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 2.72557058232817,
-            "awayGoals": 1.846029932214854,
-            "totalGoals": 4.571600514543023,
-            "homeShots": 15.34501366737106,
-            "awayShots": 14.09764419193699,
-            "homeShotsOnTarget": 5.217304646906161,
-            "awayShotsOnTarget": 4.793199025258577,
-            "homeCorners": 6.024640760767093,
-            "awayCorners": 5.577733510227169,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 37,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.96,
-              "goalsAgainst": 1.67
-            },
-            "away": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.68,
-              "goalsAgainst": 1.95
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.96,
-              "goalsAgainst": 1.67,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.68,
-              "goalsAgainst": 1.95,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "espn-football-401900853",
-          "sport": "football",
-          "home": "Al Fateh",
-          "away": "Al Kholood",
-          "leagueId": "espn-football-soccer-ksa-1",
-          "leagueName": "Saudi Pro League",
-          "kickoffISO": "2026-12-16T14:30:00.000Z",
-          "probs": {
-            "home": 0.399661365500161,
-            "draw": 0.18873583734696864,
-            "away": 0.4116027971528701,
-            "over25": 0.8887299103215686,
-            "btts": 0.858854020746397
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 2.5661774336504206,
-            "awayGoals": 2.6011018471242577,
-            "totalGoals": 5.167279280774679,
-            "homeShots": 15.21538550301566,
-            "awayShots": 15.980184557934168,
-            "homeShotsOnTarget": 5.173231071025325,
-            "awayShotsOnTarget": 5.433262749697618,
-            "homeCorners": 5.978356023250936,
-            "awayCorners": 6.250925857348979,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 38,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.93,
-              "goalsAgainst": 2.02
-            },
-            "away": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 2.11,
-              "goalsAgainst": 1.84
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.93,
-              "goalsAgainst": 2.02,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 2.11,
-              "goalsAgainst": 1.84,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "espn-football-401900847",
-          "sport": "football",
-          "home": "Al Shabab",
-          "away": "Neom SC",
-          "leagueId": "espn-football-soccer-ksa-1",
-          "leagueName": "Saudi Pro League",
-          "kickoffISO": "2026-12-16T14:45:00.000Z",
-          "probs": {
-            "home": 0.47292480560156214,
-            "draw": 0.29481094313545714,
-            "away": 0.23226425126298073,
-            "over25": 0.4247711744339039,
-            "btts": 0.4785534456620683
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.4393437974272805,
-            "awayGoals": 0.9395655374324147,
-            "totalGoals": 2.3789093348596952,
-            "homeShots": 12.550841351889996,
-            "awayShots": 11.390010083856223,
-            "homeShotsOnTarget": 4.267286059642599,
-            "awayShotsOnTarget": 3.872603428511116,
-            "homeCorners": 5.018484351393873,
-            "awayCorners": 4.594682917363407,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 37,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.36,
-              "goalsAgainst": 1.08
-            },
-            "away": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.14,
-              "goalsAgainst": 1.29
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.36,
-              "goalsAgainst": 1.08,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.14,
-              "goalsAgainst": 1.29,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "espn-football-401900852",
-          "sport": "football",
-          "home": "Al Fayha",
-          "away": "Al Nassr",
-          "leagueId": "espn-football-soccer-ksa-1",
-          "leagueName": "Saudi Pro League",
-          "kickoffISO": "2026-12-16T16:00:00.000Z",
-          "probs": {
-            "home": 0.7151420849490309,
-            "draw": 0.2008101683759444,
-            "away": 0.08404774667502418,
-            "over25": 0.5074780232429593,
-            "btts": 0.4057451040125372
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 2.1039224095588382,
-            "awayGoals": 0.6006075224284217,
-            "totalGoals": 2.7045299319872598,
-            "homeShots": 14.235551638484173,
-            "awayShots": 10,
-            "homeShotsOnTarget": 4.840087557084619,
-            "awayShotsOnTarget": 3.4000000000000004,
-            "homeCorners": 5.627314338711377,
-            "awayCorners": 4.013864859597432,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 40,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.71,
-              "goalsAgainst": 0.82
-            },
-            "away": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 0.87,
-              "goalsAgainst": 1.63
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.71,
-              "goalsAgainst": 0.82,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 0.87,
-              "goalsAgainst": 1.63,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
         {
           "fixtureId": "espn-football-401900848",
           "sport": "football",
@@ -9345,326 +9025,6 @@
           "playedMatches": 0,
           "fixtures": [
             {
-              "fixtureId": "espn-football-401901986",
-              "sport": "football",
-              "home": "Richards Bay FC",
-              "away": "Orlando Pirates",
-              "leagueId": "espn-football-soccer-rsa-1",
-              "leagueName": "South African Premier Division",
-              "kickoffISO": "2026-12-16T13:30:00.000Z",
-              "probs": {
-                "home": 0.44327231223826186,
-                "draw": 0.18429216097221512,
-                "away": 0.3724355267895228,
-                "over25": 0.9006686756835429,
-                "btts": 0.8687858188791207
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 2.7714486403476593,
-                "awayGoals": 2.5608994364201236,
-                "totalGoals": 5.332348076767783,
-                "homeShots": 15.430936886722534,
-                "awayShots": 15.7286360734462,
-                "homeShotsOnTarget": 5.2465185414856625,
-                "awayShotsOnTarget": 5.347736264971709,
-                "homeCorners": 6.055300708194983,
-                "awayCorners": 6.161409170227453,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 38,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.98,
-                  "goalsAgainst": 2.04
-                },
-                "away": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 2.05,
-                  "goalsAgainst": 1.97
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.98,
-                  "goalsAgainst": 2.04,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 2.05,
-                  "goalsAgainst": 1.97,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
-              "fixtureId": "espn-football-401901985",
-              "sport": "football",
-              "home": "Polokwane City FC",
-              "away": "Golden Arrows",
-              "leagueId": "espn-football-soccer-rsa-1",
-              "leagueName": "South African Premier Division",
-              "kickoffISO": "2026-12-16T16:00:00.000Z",
-              "probs": {
-                "home": 0.5608092306158092,
-                "draw": 0.19006903608136003,
-                "away": 0.24912173330283052,
-                "over25": 0.8342945042042625,
-                "btts": 0.7926865179369728
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 2.72557058232817,
-                "awayGoals": 1.846029932214854,
-                "totalGoals": 4.571600514543023,
-                "homeShots": 15.34501366737106,
-                "awayShots": 14.09764419193699,
-                "homeShotsOnTarget": 5.217304646906161,
-                "awayShotsOnTarget": 4.793199025258577,
-                "homeCorners": 6.024640760767093,
-                "awayCorners": 5.577733510227169,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 37,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.96,
-                  "goalsAgainst": 1.67
-                },
-                "away": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.68,
-                  "goalsAgainst": 1.95
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.96,
-                  "goalsAgainst": 1.67,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.68,
-                  "goalsAgainst": 1.95,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
-              "fixtureId": "espn-football-401900853",
-              "sport": "football",
-              "home": "Al Fateh",
-              "away": "Al Kholood",
-              "leagueId": "espn-football-soccer-ksa-1",
-              "leagueName": "Saudi Pro League",
-              "kickoffISO": "2026-12-16T14:30:00.000Z",
-              "probs": {
-                "home": 0.399661365500161,
-                "draw": 0.18873583734696864,
-                "away": 0.4116027971528701,
-                "over25": 0.8887299103215686,
-                "btts": 0.858854020746397
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 2.5661774336504206,
-                "awayGoals": 2.6011018471242577,
-                "totalGoals": 5.167279280774679,
-                "homeShots": 15.21538550301566,
-                "awayShots": 15.980184557934168,
-                "homeShotsOnTarget": 5.173231071025325,
-                "awayShotsOnTarget": 5.433262749697618,
-                "homeCorners": 5.978356023250936,
-                "awayCorners": 6.250925857348979,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 38,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.93,
-                  "goalsAgainst": 2.02
-                },
-                "away": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 2.11,
-                  "goalsAgainst": 1.84
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.93,
-                  "goalsAgainst": 2.02,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 2.11,
-                  "goalsAgainst": 1.84,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
-              "fixtureId": "espn-football-401900847",
-              "sport": "football",
-              "home": "Al Shabab",
-              "away": "Neom SC",
-              "leagueId": "espn-football-soccer-ksa-1",
-              "leagueName": "Saudi Pro League",
-              "kickoffISO": "2026-12-16T14:45:00.000Z",
-              "probs": {
-                "home": 0.47292480560156214,
-                "draw": 0.29481094313545714,
-                "away": 0.23226425126298073,
-                "over25": 0.4247711744339039,
-                "btts": 0.4785534456620683
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.4393437974272805,
-                "awayGoals": 0.9395655374324147,
-                "totalGoals": 2.3789093348596952,
-                "homeShots": 12.550841351889996,
-                "awayShots": 11.390010083856223,
-                "homeShotsOnTarget": 4.267286059642599,
-                "awayShotsOnTarget": 3.872603428511116,
-                "homeCorners": 5.018484351393873,
-                "awayCorners": 4.594682917363407,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 37,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.36,
-                  "goalsAgainst": 1.08
-                },
-                "away": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.14,
-                  "goalsAgainst": 1.29
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.36,
-                  "goalsAgainst": 1.08,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.14,
-                  "goalsAgainst": 1.29,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
-              "fixtureId": "espn-football-401900852",
-              "sport": "football",
-              "home": "Al Fayha",
-              "away": "Al Nassr",
-              "leagueId": "espn-football-soccer-ksa-1",
-              "leagueName": "Saudi Pro League",
-              "kickoffISO": "2026-12-16T16:00:00.000Z",
-              "probs": {
-                "home": 0.7151420849490309,
-                "draw": 0.2008101683759444,
-                "away": 0.08404774667502418,
-                "over25": 0.5074780232429593,
-                "btts": 0.4057451040125372
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 2.1039224095588382,
-                "awayGoals": 0.6006075224284217,
-                "totalGoals": 2.7045299319872598,
-                "homeShots": 14.235551638484173,
-                "awayShots": 10,
-                "homeShotsOnTarget": 4.840087557084619,
-                "awayShotsOnTarget": 3.4000000000000004,
-                "homeCorners": 5.627314338711377,
-                "awayCorners": 4.013864859597432,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 40,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.71,
-                  "goalsAgainst": 0.82
-                },
-                "away": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 0.87,
-                  "goalsAgainst": 1.63
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.71,
-                  "goalsAgainst": 0.82,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 0.87,
-                  "goalsAgainst": 1.63,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
               "fixtureId": "espn-football-401900848",
               "sport": "football",
               "home": "Al Riyadh",
@@ -11229,7 +10589,7 @@
         }
       },
       "totals": {
-        "fixtures": 78,
+        "fixtures": 73,
         "leagues": 6
       }
     },
@@ -11239,37 +10599,6 @@
           "name": "Monde",
           "playedMatches": 0,
           "fixtures": [
-            {
-              "fixtureId": "tsdb-2525199",
-              "sport": "basketball",
-              "home": "BK Pardubice",
-              "away": "BC Juventus",
-              "leagueId": "thesportsdb-basketball-4548",
-              "leagueName": "Basketball Champions League",
-              "kickoffISO": "2026-12-16T17:00:00.000Z",
-              "probs": {
-                "home": 0.622078818156972,
-                "draw": 0,
-                "away": 0.37792118184302803
-              },
-              "expected": {
-                "home": 113.8591666048048,
-                "away": 110.51036758701642,
-                "total": 224.36953419182123,
-                "unit": "points",
-                "label": "Points attendus",
-                "secondary": {
-                  "label": "Marge projetée",
-                  "value": 3.34879901778838,
-                  "unit": "pts"
-                }
-              },
-              "expectedGoals": null,
-              "confidence": 39,
-              "marketsCount": 17,
-              "teamStats": null,
-              "inputStats": null
-            },
             {
               "fixtureId": "espn-basketball-401910117",
               "sport": "basketball",
@@ -11767,37 +11096,6 @@
               "inputStats": null
             },
             {
-              "fixtureId": "tsdb-2525211",
-              "sport": "basketball",
-              "home": "Falco KC",
-              "away": "Antwerp Giants",
-              "leagueId": "thesportsdb-basketball-4548",
-              "leagueName": "Basketball Champions League",
-              "kickoffISO": "2026-12-16T17:00:00.000Z",
-              "probs": {
-                "home": 0.622078818156972,
-                "draw": 0,
-                "away": 0.37792118184302803
-              },
-              "expected": {
-                "home": 113.8591666048048,
-                "away": 110.51036758701642,
-                "total": 224.36953419182123,
-                "unit": "points",
-                "label": "Points attendus",
-                "secondary": {
-                  "label": "Marge projetée",
-                  "value": 3.34879901778838,
-                  "unit": "pts"
-                }
-              },
-              "expectedGoals": null,
-              "confidence": 39,
-              "marketsCount": 17,
-              "teamStats": null,
-              "inputStats": null
-            },
-            {
               "fixtureId": "tsdb-2565616",
               "sport": "basketball",
               "home": "Fenerbahçe Basketbol",
@@ -12113,7 +11411,7 @@
         }
       },
       "totals": {
-        "fixtures": 28,
+        "fixtures": 26,
         "leagues": 1
       }
     },
@@ -12131,37 +11429,6 @@
               "leagueId": "thesportsdb-volleyball-5619",
               "leagueName": "Polish PlusLiga",
               "kickoffISO": "2026-12-17T19:30:00.000Z",
-              "probs": {
-                "home": 0.5,
-                "draw": 0,
-                "away": 0.5
-              },
-              "expected": {
-                "home": 2.0625,
-                "away": 2.0625,
-                "total": 4.125,
-                "unit": "sets",
-                "label": "Sets attendus",
-                "secondary": {
-                  "label": "Points attendus",
-                  "value": 181.809375,
-                  "unit": "pts"
-                }
-              },
-              "expectedGoals": null,
-              "confidence": 40,
-              "marketsCount": 17,
-              "teamStats": null,
-              "inputStats": null
-            },
-            {
-              "fixtureId": "tsdb-2557737",
-              "sport": "volleyball",
-              "home": "Dynamo-Ural Ufa",
-              "away": "Enisey Krasnoyarsk",
-              "leagueId": "thesportsdb-volleyball-4545",
-              "leagueName": "Russian Volleyball Super League",
-              "kickoffISO": "2026-12-16T14:00:00.000Z",
               "probs": {
                 "home": 0.5,
                 "draw": 0,
@@ -12315,7 +11582,7 @@
         }
       },
       "totals": {
-        "fixtures": 6,
+        "fixtures": 5,
         "leagues": 1
       }
     },
@@ -12705,37 +11972,6 @@
               "inputStats": null
             },
             {
-              "fixtureId": "tsdb-2506929",
-              "sport": "hockey",
-              "home": "Ak Bars Kazan",
-              "away": "Salavat Yulaev Ufa",
-              "leagueId": "thesportsdb-hockey-4920",
-              "leagueName": "Russian KHL",
-              "kickoffISO": "2026-12-16T16:30:00.000Z",
-              "probs": {
-                "home": 0.5550746527925747,
-                "draw": 0,
-                "away": 0.4449253472074256
-              },
-              "expected": {
-                "home": 3.24,
-                "away": 2.91,
-                "total": 6.15,
-                "unit": "buts",
-                "label": "Buts attendus",
-                "secondary": {
-                  "label": "Marge de buts",
-                  "value": 0.33000000000000007,
-                  "unit": "buts"
-                }
-              },
-              "expectedGoals": null,
-              "confidence": 40,
-              "marketsCount": 29,
-              "teamStats": null,
-              "inputStats": null
-            },
-            {
               "fixtureId": "tsdb-2480773",
               "sport": "hockey",
               "home": "Bílí Tygři Liberec",
@@ -12865,20 +12101,20 @@
         }
       },
       "totals": {
-        "fixtures": 17,
+        "fixtures": 16,
         "leagues": 1
       }
     }
   },
   "totals": {
-    "fixtures": 129,
+    "fixtures": 120,
     "leagues": 9,
     "bySport": {
-      "football": 78,
-      "basketball": 28,
-      "volleyball": 6,
+      "football": 73,
+      "basketball": 26,
+      "volleyball": 5,
       "tennis": 0,
-      "hockey": 17
+      "hockey": 16
     },
     "combos": 67
   },
@@ -12916,8 +12152,8 @@
             "consensus": 1.18,
             "probability": 92,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.532Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.836Z",
+            "observedTime": "18:35",
             "explanation": "FC Barcelona ou nul retenu car la probabilité IA de 92 % offre une cote de marché de 1.09.",
             "marketLabel": "Double chance"
           }
@@ -12931,38 +12167,12 @@
       "styleKey": "safe",
       "tagline": "Deux paris à haute probabilité",
       "confidence": 92,
-      "totalOdds": 1.19,
+      "totalOdds": 1.2,
       "status": "pending",
       "stake": 3000,
       "generated": true,
       "fallback": false,
       "picks": [
-        {
-          "matchId": "espn-football-401900852",
-          "market": "Double chance",
-          "selection": "Al Fayha ou nul",
-          "odds": 1.09,
-          "confidence": 92,
-          "status": "pending",
-          "probability": 0.9159522533249753,
-          "home": "Al Fayha",
-          "away": "Al Nassr",
-          "kickoff": "16:00",
-          "leagueId": "espn-football-soccer-ksa-1",
-          "leagueName": "Saudi Pro League",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.01,
-            "market": 1.09,
-            "consensus": 1.18,
-            "probability": 92,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.537Z",
-            "observedTime": "15:25",
-            "explanation": "Al Fayha ou nul retenu car la probabilité IA de 92 % offre une cote de marché de 1.09.",
-            "marketLabel": "Double chance"
-          }
-        },
         {
           "matchId": "espn-football-401915730",
           "market": "Double chance",
@@ -12983,10 +12193,36 @@
             "consensus": 1.18,
             "probability": 92,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.537Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.841Z",
+            "observedTime": "18:35",
             "explanation": "FC Midtjylland ou nul retenu car la probabilité IA de 92 % offre une cote de marché de 1.09.",
             "marketLabel": "Double chance"
+          }
+        },
+        {
+          "matchId": "espn-football-401915624",
+          "market": "Over/Under 2.5",
+          "selection": "Plus de 2,5 buts",
+          "odds": 1.1,
+          "confidence": 91,
+          "status": "pending",
+          "probability": 0.9131947430088442,
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "20:00",
+          "leagueId": "espn-football-soccer-uefa-europa-conf",
+          "leagueName": "Ligue Europa Conference",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.01,
+            "market": 1.1,
+            "consensus": 1.19,
+            "probability": 91,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.841Z",
+            "observedTime": "18:35",
+            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
+            "marketLabel": "Over/Under 2.5"
           }
         }
       ]
@@ -13024,8 +12260,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.540Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.844Z",
+            "observedTime": "18:35",
             "explanation": "Pafos ou nul retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Double chance"
           }
@@ -13050,8 +12286,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.541Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.844Z",
+            "observedTime": "18:35",
             "explanation": "Real Betis Balompié ou nul retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "Double chance"
           }
@@ -13076,8 +12312,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.541Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.844Z",
+            "observedTime": "18:35",
             "explanation": "Oui retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Les deux équipes marquent"
           }
@@ -13117,36 +12353,10 @@
             "consensus": 1.73,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.543Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.846Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 2,5 buts retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "Over/Under 2.5"
-          }
-        },
-        {
-          "matchId": "espn-football-401901986",
-          "market": "Double chance",
-          "selection": "Orlando Pirates ou nul",
-          "odds": 1.8,
-          "confidence": 56,
-          "status": "pending",
-          "probability": 0.556727687761738,
-          "home": "Richards Bay FC",
-          "away": "Orlando Pirates",
-          "kickoff": "13:30",
-          "leagueId": "espn-football-soccer-rsa-1",
-          "leagueName": "South African Premier Division",
-          "oddsComparison": {
-            "oneXBet": 1.72,
-            "betclic": 1.66,
-            "market": 1.8,
-            "consensus": 1.73,
-            "probability": 56,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.543Z",
-            "observedTime": "15:25",
-            "explanation": "Orlando Pirates ou nul retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
-            "marketLabel": "Double chance"
           }
         },
         {
@@ -13169,10 +12379,36 @@
             "consensus": 1.73,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.543Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.846Z",
+            "observedTime": "18:35",
             "explanation": "Oui retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "Les deux équipes marquent"
+          }
+        },
+        {
+          "matchId": "of-2026-12-20-US_Sassuolo_Calcio-Parma_Calcio_1913",
+          "market": "Over/Under 2.5",
+          "selection": "Plus de 2,5 buts",
+          "odds": 1.8,
+          "confidence": 56,
+          "status": "pending",
+          "probability": 0.556433345683447,
+          "home": "US Sassuolo Calcio",
+          "away": "Parma Calcio 1913",
+          "kickoff": "00:00",
+          "leagueId": "seriea",
+          "leagueName": "Serie A",
+          "oddsComparison": {
+            "oneXBet": 1.72,
+            "betclic": 1.66,
+            "market": 1.8,
+            "consensus": 1.73,
+            "probability": 56,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.847Z",
+            "observedTime": "18:35",
+            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
+            "marketLabel": "Over/Under 2.5"
           }
         }
       ]
@@ -13183,8 +12419,8 @@
       "label": "DAILY COMBO",
       "styleKey": "daily-combo",
       "tagline": "Le coupon de la chance",
-      "confidence": 8,
-      "totalOdds": 20125.93,
+      "confidence": 9,
+      "totalOdds": 16151.48,
       "status": "pending",
       "stake": 1000,
       "generated": true,
@@ -13210,35 +12446,9 @@
             "consensus": 11.91,
             "probability": 8,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.548Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.850Z",
+            "observedTime": "18:35",
             "explanation": "Real Sociedad de Fútbol retenu car la probabilité IA de 8 % offre une cote de marché de 12.41.",
-            "marketLabel": "1X2"
-          }
-        },
-        {
-          "matchId": "espn-football-401900852",
-          "market": "1X2",
-          "selection": "Al Nassr",
-          "odds": 11.9,
-          "confidence": 8,
-          "status": "pending",
-          "probability": 0.08404774667502418,
-          "home": "Al Fayha",
-          "away": "Al Nassr",
-          "kickoff": "16:00",
-          "leagueId": "espn-football-soccer-ksa-1",
-          "leagueName": "Saudi Pro League",
-          "oddsComparison": {
-            "oneXBet": 11.36,
-            "betclic": 11.01,
-            "market": 11.9,
-            "consensus": 11.42,
-            "probability": 8,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.548Z",
-            "observedTime": "15:25",
-            "explanation": "Al Nassr retenu car la probabilité IA de 8 % offre une cote de marché de 11.90.",
             "marketLabel": "1X2"
           }
         },
@@ -13262,8 +12472,8 @@
             "consensus": 11.36,
             "probability": 8,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.548Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.851Z",
+            "observedTime": "18:35",
             "explanation": "Hajduk Split retenu car la probabilité IA de 8 % offre une cote de marché de 11.83.",
             "marketLabel": "1X2"
           }
@@ -13288,10 +12498,36 @@
             "consensus": 11.06,
             "probability": 9,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.548Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.851Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 2,5 buts retenu car la probabilité IA de 9 % offre une cote de marché de 11.52.",
             "marketLabel": "Over/Under 2.5"
+          }
+        },
+        {
+          "matchId": "tsdb-2490216",
+          "market": "1X2",
+          "selection": "Pogoń Szczecin",
+          "odds": 9.55,
+          "confidence": 10,
+          "status": "pending",
+          "probability": 0.1046628075722495,
+          "home": "Jagiellonia Białystok",
+          "away": "Pogoń Szczecin",
+          "kickoff": "17:00",
+          "leagueId": "thesportsdb-football-4422",
+          "leagueName": "Polish Ekstraklasa",
+          "oddsComparison": {
+            "oneXBet": 9.12,
+            "betclic": 8.84,
+            "market": 9.55,
+            "consensus": 9.17,
+            "probability": 10,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.851Z",
+            "observedTime": "18:35",
+            "explanation": "Pogoń Szczecin retenu car la probabilité IA de 10 % offre une cote de marché de 9.55.",
+            "marketLabel": "1X2"
           }
         }
       ]
@@ -13329,8 +12565,8 @@
             "consensus": 1.2,
             "probability": 90,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.550Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.853Z",
+            "observedTime": "18:35",
             "explanation": "Jagiellonia Białystok ou nul retenu car la probabilité IA de 90 % offre une cote de marché de 1.12.",
             "marketLabel": "Double chance"
           }
@@ -13355,8 +12591,8 @@
             "consensus": 1.2,
             "probability": 89,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.550Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.853Z",
+            "observedTime": "18:35",
             "explanation": "KuPS Kuopio ou nul retenu car la probabilité IA de 89 % offre une cote de marché de 1.12.",
             "marketLabel": "Double chance"
           }
@@ -13400,88 +12636,88 @@
       "label": "MyCombi 3",
       "styleKey": "mycombi",
       "tagline": "Profil : rythme et total",
-      "confidence": 90,
-      "totalOdds": 1.38,
+      "confidence": 85,
+      "totalOdds": 1.6,
       "status": "pending",
       "stake": 1500,
       "generated": true,
       "fallback": false,
       "picks": [
         {
-          "matchId": "espn-football-401915624",
+          "matchId": "espn-football-401900848",
           "market": "Over/Under 2.5",
           "selection": "Plus de 2,5 buts",
-          "odds": 1.1,
-          "confidence": 91,
+          "odds": 1.14,
+          "confidence": 88,
           "status": "pending",
-          "probability": 0.9131947430088442,
-          "home": "FC Twente",
-          "away": "Kairat Almaty",
-          "kickoff": "20:00",
-          "leagueId": "espn-football-soccer-uefa-europa-conf",
-          "leagueName": "Ligue Europa Conference",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.01,
-            "market": 1.1,
-            "consensus": 1.19,
-            "probability": 91,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.551Z",
-            "observedTime": "15:25",
-            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
-            "marketLabel": "Over/Under 2.5"
-          }
-        },
-        {
-          "matchId": "espn-football-401901986",
-          "market": "Over/Under 2.5",
-          "selection": "Plus de 2,5 buts",
-          "odds": 1.11,
-          "confidence": 90,
-          "status": "pending",
-          "probability": 0.9006686756835429,
-          "home": "Richards Bay FC",
-          "away": "Orlando Pirates",
-          "kickoff": "13:30",
-          "leagueId": "espn-football-soccer-rsa-1",
-          "leagueName": "South African Premier Division",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.03,
-            "market": 1.11,
-            "consensus": 1.2,
-            "probability": 90,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.552Z",
-            "observedTime": "15:25",
-            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 90 % offre une cote de marché de 1.11.",
-            "marketLabel": "Over/Under 2.5"
-          }
-        },
-        {
-          "matchId": "espn-football-401900853",
-          "market": "Over/Under 2.5",
-          "selection": "Plus de 2,5 buts",
-          "odds": 1.13,
-          "confidence": 89,
-          "status": "pending",
-          "probability": 0.8887299103215686,
-          "home": "Al Fateh",
-          "away": "Al Kholood",
-          "kickoff": "14:30",
+          "probability": 0.8773539919416224,
+          "home": "Al Riyadh",
+          "away": "Al Ittihad",
+          "kickoff": "14:45",
           "leagueId": "espn-football-soccer-ksa-1",
           "leagueName": "Saudi Pro League",
           "oddsComparison": {
             "oneXBet": 1.45,
-            "betclic": 1.04,
-            "market": 1.13,
+            "betclic": 1.05,
+            "market": 1.14,
             "consensus": 1.21,
-            "probability": 89,
+            "probability": 88,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.552Z",
-            "observedTime": "15:25",
-            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 89 % offre une cote de marché de 1.13.",
+            "observedAt": "2026-12-16T18:35:29.854Z",
+            "observedTime": "18:35",
+            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 88 % offre une cote de marché de 1.14.",
+            "marketLabel": "Over/Under 2.5"
+          }
+        },
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "market": "Over/Under 2.5",
+          "selection": "Plus de 2,5 buts",
+          "odds": 1.17,
+          "confidence": 85,
+          "status": "pending",
+          "probability": 0.8536457493308741,
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "00:00",
+          "leagueId": "liga",
+          "leagueName": "La Liga",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.08,
+            "market": 1.17,
+            "consensus": 1.23,
+            "probability": 85,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.854Z",
+            "observedTime": "18:35",
+            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 85 % offre une cote de marché de 1.17.",
+            "marketLabel": "Over/Under 2.5"
+          }
+        },
+        {
+          "matchId": "espn-football-401900850",
+          "market": "Over/Under 2.5",
+          "selection": "Plus de 2,5 buts",
+          "odds": 1.2,
+          "confidence": 83,
+          "status": "pending",
+          "probability": 0.8309885948585318,
+          "home": "Al Hilal",
+          "away": "Abha",
+          "kickoff": "16:00",
+          "leagueId": "espn-football-soccer-ksa-1",
+          "leagueName": "Saudi Pro League",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.11,
+            "market": 1.2,
+            "consensus": 1.25,
+            "probability": 83,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.854Z",
+            "observedTime": "18:35",
+            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 83 % offre une cote de marché de 1.20.",
             "marketLabel": "Over/Under 2.5"
           }
         }
@@ -13520,8 +12756,8 @@
             "consensus": 1.44,
             "probability": 67,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.553Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.855Z",
+            "observedTime": "18:35",
             "explanation": "Al Hilal ou nul retenu car la probabilité IA de 67 % offre une cote de marché de 1.50.",
             "marketLabel": "Double chance"
           }
@@ -13546,8 +12782,8 @@
             "consensus": 1.45,
             "probability": 67,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.553Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.855Z",
+            "observedTime": "18:35",
             "explanation": "Oui retenu car la probabilité IA de 67 % offre une cote de marché de 1.50.",
             "marketLabel": "Les deux équipes marquent"
           }
@@ -13572,8 +12808,8 @@
             "consensus": 1.45,
             "probability": 67,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.553Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.855Z",
+            "observedTime": "18:35",
             "explanation": "Oui retenu car la probabilité IA de 67 % offre une cote de marché de 1.50.",
             "marketLabel": "Les deux équipes marquent"
           }
@@ -13586,65 +12822,13 @@
       "label": "MyCombi 5",
       "styleKey": "mycombi",
       "tagline": "Profil : value betting pure",
-      "confidence": 10,
-      "totalOdds": 884.75,
+      "confidence": 12,
+      "totalOdds": 662.29,
       "status": "pending",
       "stake": 1000,
       "generated": true,
       "fallback": false,
       "picks": [
-        {
-          "matchId": "espn-football-401901986",
-          "market": "Over/Under 2.5",
-          "selection": "Moins de 2,5 buts",
-          "odds": 10.07,
-          "confidence": 10,
-          "status": "pending",
-          "probability": 0.09933132431645708,
-          "home": "Richards Bay FC",
-          "away": "Orlando Pirates",
-          "kickoff": "13:30",
-          "leagueId": "espn-football-soccer-rsa-1",
-          "leagueName": "South African Premier Division",
-          "oddsComparison": {
-            "oneXBet": 9.61,
-            "betclic": 9.31,
-            "market": 10.07,
-            "consensus": 9.66,
-            "probability": 10,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.555Z",
-            "observedTime": "15:25",
-            "explanation": "Moins de 2,5 buts retenu car la probabilité IA de 10 % offre une cote de marché de 10.07.",
-            "marketLabel": "Over/Under 2.5"
-          }
-        },
-        {
-          "matchId": "tsdb-2490216",
-          "market": "1X2",
-          "selection": "Pogoń Szczecin",
-          "odds": 9.55,
-          "confidence": 10,
-          "status": "pending",
-          "probability": 0.1046628075722495,
-          "home": "Jagiellonia Białystok",
-          "away": "Pogoń Szczecin",
-          "kickoff": "17:00",
-          "leagueId": "thesportsdb-football-4422",
-          "leagueName": "Polish Ekstraklasa",
-          "oddsComparison": {
-            "oneXBet": 9.12,
-            "betclic": 8.84,
-            "market": 9.55,
-            "consensus": 9.17,
-            "probability": 10,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.555Z",
-            "observedTime": "15:25",
-            "explanation": "Pogoń Szczecin retenu car la probabilité IA de 10 % offre une cote de marché de 9.55.",
-            "marketLabel": "1X2"
-          }
-        },
         {
           "matchId": "espn-football-401915729",
           "market": "1X2",
@@ -13665,10 +12849,62 @@
             "consensus": 8.83,
             "probability": 11,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.555Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.857Z",
+            "observedTime": "18:35",
             "explanation": "FC Nordsjælland retenu car la probabilité IA de 11 % offre une cote de marché de 9.20.",
             "marketLabel": "1X2"
+          }
+        },
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "market": "1X2",
+          "selection": "Match nul",
+          "odds": 8.57,
+          "confidence": 12,
+          "status": "pending",
+          "probability": 0.11673729469067098,
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "00:00",
+          "leagueId": "liga",
+          "leagueName": "La Liga",
+          "oddsComparison": {
+            "oneXBet": 8.18,
+            "betclic": 7.92,
+            "market": 8.57,
+            "consensus": 8.22,
+            "probability": 12,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.857Z",
+            "observedTime": "18:35",
+            "explanation": "Match nul retenu car la probabilité IA de 12 % offre une cote de marché de 8.57.",
+            "marketLabel": "1X2"
+          }
+        },
+        {
+          "matchId": "espn-football-401915624",
+          "market": "Les deux équipes marquent",
+          "selection": "Non",
+          "odds": 8.4,
+          "confidence": 12,
+          "status": "pending",
+          "probability": 0.11904436127662799,
+          "home": "FC Twente",
+          "away": "Kairat Almaty",
+          "kickoff": "20:00",
+          "leagueId": "espn-football-soccer-uefa-europa-conf",
+          "leagueName": "Ligue Europa Conference",
+          "oddsComparison": {
+            "oneXBet": 8.02,
+            "betclic": 7.77,
+            "market": 8.4,
+            "consensus": 8.06,
+            "probability": 12,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.857Z",
+            "observedTime": "18:35",
+            "explanation": "Non retenu car la probabilité IA de 12 % offre une cote de marché de 8.40.",
+            "marketLabel": "Les deux équipes marquent"
           }
         }
       ]
@@ -13706,62 +12942,62 @@
             "consensus": 1.21,
             "probability": 88,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.560Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.861Z",
+            "observedTime": "18:35",
             "explanation": "Oui retenu car la probabilité IA de 88 % offre une cote de marché de 1.14.",
             "marketLabel": "Les deux équipes marquent"
           }
         },
         {
-          "matchId": "espn-football-401900848",
-          "market": "Over/Under 2.5",
-          "selection": "Plus de 2,5 buts",
-          "odds": 1.14,
-          "confidence": 88,
+          "matchId": "tsdb-2490219",
+          "market": "Double chance",
+          "selection": "Wisła Płock ou nul",
+          "odds": 1.16,
+          "confidence": 87,
           "status": "pending",
-          "probability": 0.8773539919416224,
-          "home": "Al Riyadh",
-          "away": "Al Ittihad",
-          "kickoff": "14:45",
-          "leagueId": "espn-football-soccer-ksa-1",
-          "leagueName": "Saudi Pro League",
+          "probability": 0.8653767140744386,
+          "home": "Wisła Płock",
+          "away": "Lech Poznań",
+          "kickoff": "17:00",
+          "leagueId": "thesportsdb-football-4422",
+          "leagueName": "Polish Ekstraklasa",
           "oddsComparison": {
             "oneXBet": 1.45,
-            "betclic": 1.05,
-            "market": 1.14,
-            "consensus": 1.21,
-            "probability": 88,
+            "betclic": 1.07,
+            "market": 1.16,
+            "consensus": 1.23,
+            "probability": 87,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.560Z",
-            "observedTime": "15:25",
-            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 88 % offre une cote de marché de 1.14.",
-            "marketLabel": "Over/Under 2.5"
+            "observedAt": "2026-12-16T18:35:29.861Z",
+            "observedTime": "18:35",
+            "explanation": "Wisła Płock ou nul retenu car la probabilité IA de 87 % offre une cote de marché de 1.16.",
+            "marketLabel": "Double chance"
           }
         },
         {
-          "matchId": "espn-football-401901986",
-          "market": "Les deux équipes marquent",
-          "selection": "Oui",
-          "odds": 1.15,
-          "confidence": 87,
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "market": "Double chance",
+          "selection": "Pas de match nul",
+          "odds": 1.13,
+          "confidence": 88,
           "status": "pending",
-          "probability": 0.8687858188791207,
-          "home": "Richards Bay FC",
-          "away": "Orlando Pirates",
-          "kickoff": "13:30",
-          "leagueId": "espn-football-soccer-rsa-1",
-          "leagueName": "South African Premier Division",
+          "probability": 0.8832627053093288,
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoff": "00:00",
+          "leagueId": "liga",
+          "leagueName": "La Liga",
           "oddsComparison": {
             "oneXBet": 1.45,
-            "betclic": 1.06,
-            "market": 1.15,
-            "consensus": 1.22,
-            "probability": 87,
+            "betclic": 1.05,
+            "market": 1.13,
+            "consensus": 1.21,
+            "probability": 88,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.560Z",
-            "observedTime": "15:25",
-            "explanation": "Oui retenu car la probabilité IA de 87 % offre une cote de marché de 1.15.",
-            "marketLabel": "Les deux équipes marquent"
+            "observedAt": "2026-12-16T18:35:29.861Z",
+            "observedTime": "18:35",
+            "explanation": "Pas de match nul retenu car la probabilité IA de 88 % offre une cote de marché de 1.13.",
+            "marketLabel": "Double chance"
           }
         }
       ]
@@ -13773,88 +13009,88 @@
       "styleKey": "ia",
       "tagline": "Le fun coupon : petit prix, grosse cote",
       "confidence": 12,
-      "totalOdds": 647.17,
+      "totalOdds": 491.1,
       "status": "pending",
       "stake": 500,
       "generated": true,
       "fallback": false,
       "picks": [
         {
-          "matchId": "espn-football-401900853",
+          "matchId": "espn-football-401900848",
           "market": "Over/Under 2.5",
           "selection": "Moins de 2,5 buts",
-          "odds": 8.99,
-          "confidence": 11,
+          "odds": 8.15,
+          "confidence": 12,
           "status": "pending",
-          "probability": 0.11127008967843144,
-          "home": "Al Fateh",
-          "away": "Al Kholood",
-          "kickoff": "14:30",
+          "probability": 0.12264600805837755,
+          "home": "Al Riyadh",
+          "away": "Al Ittihad",
+          "kickoff": "14:45",
           "leagueId": "espn-football-soccer-ksa-1",
           "leagueName": "Saudi Pro League",
           "oddsComparison": {
-            "oneXBet": 8.58,
-            "betclic": 8.31,
-            "market": 8.99,
-            "consensus": 8.63,
-            "probability": 11,
+            "oneXBet": 7.79,
+            "betclic": 7.54,
+            "market": 8.15,
+            "consensus": 7.83,
+            "probability": 12,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.562Z",
-            "observedTime": "15:25",
-            "explanation": "Moins de 2,5 buts retenu car la probabilité IA de 11 % offre une cote de marché de 8.99.",
+            "observedAt": "2026-12-16T18:35:29.862Z",
+            "observedTime": "18:35",
+            "explanation": "Moins de 2,5 buts retenu car la probabilité IA de 12 % offre une cote de marché de 8.15.",
             "marketLabel": "Over/Under 2.5"
           }
         },
         {
-          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "matchId": "espn-football-401915627",
           "market": "1X2",
-          "selection": "Match nul",
-          "odds": 8.57,
+          "selection": "Lincoln Red Imps",
+          "odds": 8.11,
           "confidence": 12,
           "status": "pending",
-          "probability": 0.11673729469067098,
-          "home": "FC Barcelona",
-          "away": "Real Sociedad de Fútbol",
-          "kickoff": "00:00",
-          "leagueId": "liga",
-          "leagueName": "La Liga",
-          "oddsComparison": {
-            "oneXBet": 8.18,
-            "betclic": 7.92,
-            "market": 8.57,
-            "consensus": 8.22,
-            "probability": 12,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.562Z",
-            "observedTime": "15:25",
-            "explanation": "Match nul retenu car la probabilité IA de 12 % offre une cote de marché de 8.57.",
-            "marketLabel": "1X2"
-          }
-        },
-        {
-          "matchId": "espn-football-401915624",
-          "market": "Les deux équipes marquent",
-          "selection": "Non",
-          "odds": 8.4,
-          "confidence": 12,
-          "status": "pending",
-          "probability": 0.11904436127662799,
-          "home": "FC Twente",
-          "away": "Kairat Almaty",
+          "probability": 0.12332505342147963,
+          "home": "AS Monaco",
+          "away": "Lincoln Red Imps",
           "kickoff": "20:00",
           "leagueId": "espn-football-soccer-uefa-europa-conf",
           "leagueName": "Ligue Europa Conference",
           "oddsComparison": {
-            "oneXBet": 8.02,
-            "betclic": 7.77,
-            "market": 8.4,
-            "consensus": 8.06,
+            "oneXBet": 7.74,
+            "betclic": 7.5,
+            "market": 8.11,
+            "consensus": 7.78,
             "probability": 12,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.562Z",
-            "observedTime": "15:25",
-            "explanation": "Non retenu car la probabilité IA de 12 % offre une cote de marché de 8.40.",
-            "marketLabel": "Les deux équipes marquent"
+            "observedAt": "2026-12-16T18:35:29.862Z",
+            "observedTime": "18:35",
+            "explanation": "Lincoln Red Imps retenu car la probabilité IA de 12 % offre une cote de marché de 8.11.",
+            "marketLabel": "1X2"
+          }
+        },
+        {
+          "matchId": "tsdb-2490219",
+          "market": "1X2",
+          "selection": "Lech Poznań",
+          "odds": 7.43,
+          "confidence": 13,
+          "status": "pending",
+          "probability": 0.1346232859255616,
+          "home": "Wisła Płock",
+          "away": "Lech Poznań",
+          "kickoff": "17:00",
+          "leagueId": "thesportsdb-football-4422",
+          "leagueName": "Polish Ekstraklasa",
+          "oddsComparison": {
+            "oneXBet": 7.09,
+            "betclic": 6.87,
+            "market": 7.43,
+            "consensus": 7.13,
+            "probability": 13,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.863Z",
+            "observedTime": "18:35",
+            "explanation": "Lech Poznań retenu car la probabilité IA de 13 % offre une cote de marché de 7.43.",
+            "marketLabel": "1X2"
           }
         }
       ]
@@ -13865,62 +13101,62 @@
       "label": "BUTS MATCH",
       "styleKey": "ia",
       "tagline": "Le marché du total, sur mesure",
-      "confidence": 84,
-      "totalOdds": 1.4,
+      "confidence": 80,
+      "totalOdds": 1.56,
       "status": "pending",
       "stake": 3000,
       "generated": true,
       "fallback": false,
       "picks": [
         {
-          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "matchId": "espn-football-401915626",
           "market": "Over/Under 2.5",
           "selection": "Plus de 2,5 buts",
-          "odds": 1.17,
-          "confidence": 85,
+          "odds": 1.23,
+          "confidence": 81,
           "status": "pending",
-          "probability": 0.8536457493308741,
-          "home": "FC Barcelona",
-          "away": "Real Sociedad de Fútbol",
-          "kickoff": "00:00",
-          "leagueId": "liga",
-          "leagueName": "La Liga",
+          "probability": 0.8132276348919266,
+          "home": "Atalanta",
+          "away": "Mjällby AIF",
+          "kickoff": "20:00",
+          "leagueId": "espn-football-soccer-uefa-europa-conf",
+          "leagueName": "Ligue Europa Conference",
           "oddsComparison": {
             "oneXBet": 1.45,
-            "betclic": 1.08,
-            "market": 1.17,
-            "consensus": 1.23,
-            "probability": 85,
+            "betclic": 1.14,
+            "market": 1.23,
+            "consensus": 1.27,
+            "probability": 81,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.562Z",
-            "observedTime": "15:25",
-            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 85 % offre une cote de marché de 1.17.",
+            "observedAt": "2026-12-16T18:35:29.864Z",
+            "observedTime": "18:35",
+            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 81 % offre une cote de marché de 1.23.",
             "marketLabel": "Over/Under 2.5"
           }
         },
         {
-          "matchId": "espn-football-401901985",
+          "matchId": "tsdb-2483948",
           "market": "Over/Under 2.5",
-          "selection": "Plus de 2,5 buts",
-          "odds": 1.2,
-          "confidence": 83,
+          "selection": "Moins de 2,5 buts",
+          "odds": 1.27,
+          "confidence": 79,
           "status": "pending",
-          "probability": 0.8342945042042625,
-          "home": "Polokwane City FC",
-          "away": "Golden Arrows",
-          "kickoff": "16:00",
-          "leagueId": "espn-football-soccer-rsa-1",
-          "leagueName": "South African Premier Division",
+          "probability": 0.7877873241959121,
+          "home": "Svay Rieng",
+          "away": "Lion City Sailors",
+          "kickoff": "12:00",
+          "leagueId": "thesportsdb-football-5674",
+          "leagueName": "ASEAN Club Championship",
           "oddsComparison": {
             "oneXBet": 1.45,
-            "betclic": 1.11,
-            "market": 1.2,
-            "consensus": 1.25,
-            "probability": 83,
+            "betclic": 1.17,
+            "market": 1.27,
+            "consensus": 1.3,
+            "probability": 79,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.563Z",
-            "observedTime": "15:25",
-            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 83 % offre une cote de marché de 1.20.",
+            "observedAt": "2026-12-16T18:35:29.864Z",
+            "observedTime": "18:35",
+            "explanation": "Moins de 2,5 buts retenu car la probabilité IA de 79 % offre une cote de marché de 1.27.",
             "marketLabel": "Over/Under 2.5"
           }
         }
@@ -13959,8 +13195,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.567Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.869Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -14000,8 +13236,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.569Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.871Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -14026,8 +13262,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.569Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.871Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -14067,8 +13303,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.571Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.872Z",
+            "observedTime": "18:35",
             "explanation": "Tennessee Volunteers gagne (1) retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "Vainqueur"
           }
@@ -14093,8 +13329,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.571Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.872Z",
+            "observedTime": "18:35",
             "explanation": "Texas Longhorns gagne (1) retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "Vainqueur"
           }
@@ -14119,8 +13355,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.571Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.872Z",
+            "observedTime": "18:35",
             "explanation": "Duke Blue Devils gagne (1) retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "Vainqueur"
           }
@@ -14160,8 +13396,8 @@
             "consensus": 1.77,
             "probability": 54,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.572Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.873Z",
+            "observedTime": "18:35",
             "explanation": "Écart de 0 à 4 pts retenu car la probabilité IA de 54 % offre une cote de marché de 1.84.",
             "marketLabel": "Écart"
           }
@@ -14186,8 +13422,8 @@
             "consensus": 1.77,
             "probability": 54,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.572Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.873Z",
+            "observedTime": "18:35",
             "explanation": "Écart de 0 à 4 pts retenu car la probabilité IA de 54 % offre une cote de marché de 1.84.",
             "marketLabel": "Écart"
           }
@@ -14212,8 +13448,8 @@
             "consensus": 1.77,
             "probability": 54,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.572Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.873Z",
+            "observedTime": "18:35",
             "explanation": "Écart de 0 à 4 pts retenu car la probabilité IA de 54 % offre une cote de marché de 1.84.",
             "marketLabel": "Écart"
           }
@@ -14253,8 +13489,8 @@
             "consensus": 7.18,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.574Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.875Z",
+            "observedTime": "18:35",
             "explanation": "Tennessee Volunteers par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -14279,8 +13515,8 @@
             "consensus": 7.18,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.574Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.875Z",
+            "observedTime": "18:35",
             "explanation": "Texas Longhorns par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -14305,8 +13541,8 @@
             "consensus": 7.18,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.574Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.875Z",
+            "observedTime": "18:35",
             "explanation": "Duke Blue Devils par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -14331,8 +13567,8 @@
             "consensus": 7.18,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.574Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.875Z",
+            "observedTime": "18:35",
             "explanation": "Boston Celtics par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -14372,8 +13608,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.575Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.876Z",
+            "observedTime": "18:35",
             "explanation": "Tennessee Volunteers retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "1X2"
           }
@@ -14398,8 +13634,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.576Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.876Z",
+            "observedTime": "18:35",
             "explanation": "Texas Longhorns retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "1X2"
           }
@@ -14439,8 +13675,8 @@
             "consensus": 1.63,
             "probability": 58,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.576Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.877Z",
+            "observedTime": "18:35",
             "explanation": "Tennessee Volunteers mène à la mi-temps (MT) retenu car la probabilité IA de 58 % offre une cote de marché de 1.71.",
             "marketLabel": "Mi-temps"
           }
@@ -14465,8 +13701,8 @@
             "consensus": 1.63,
             "probability": 58,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.576Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.877Z",
+            "observedTime": "18:35",
             "explanation": "Texas Longhorns mène à la mi-temps (MT) retenu car la probabilité IA de 58 % offre une cote de marché de 1.71.",
             "marketLabel": "Mi-temps"
           }
@@ -14506,8 +13742,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.577Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.877Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -14532,8 +13768,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.577Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.877Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -14558,8 +13794,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.577Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.878Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -14599,8 +13835,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.578Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.878Z",
+            "observedTime": "18:35",
             "explanation": "Duke Blue Devils retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "1X2"
           }
@@ -14625,8 +13861,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.578Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.879Z",
+            "observedTime": "18:35",
             "explanation": "Boston Celtics gagne (1) retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "Vainqueur"
           }
@@ -14651,8 +13887,8 @@
             "consensus": 1.55,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.578Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.879Z",
+            "observedTime": "18:35",
             "explanation": "Charlotte Hornets gagne (1) retenu car la probabilité IA de 62 % offre une cote de marché de 1.61.",
             "marketLabel": "Vainqueur"
           }
@@ -14692,8 +13928,8 @@
             "consensus": 7.18,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.580Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.880Z",
+            "observedTime": "18:35",
             "explanation": "Charlotte Hornets par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -14718,8 +13954,8 @@
             "consensus": 7.18,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.580Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.880Z",
+            "observedTime": "18:35",
             "explanation": "Detroit Pistons par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -14744,8 +13980,8 @@
             "consensus": 7.18,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.580Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.880Z",
+            "observedTime": "18:35",
             "explanation": "Indiana Pacers par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -14785,8 +14021,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.582Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.882Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -14811,8 +14047,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.582Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.883Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -14837,8 +14073,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.583Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.883Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -14878,8 +14114,8 @@
             "consensus": 7.18,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.583Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.883Z",
+            "observedTime": "18:35",
             "explanation": "Orlando Magic par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -14904,8 +14140,8 @@
             "consensus": 7.18,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.583Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.883Z",
+            "observedTime": "18:35",
             "explanation": "Brooklyn Nets par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -14930,8 +14166,8 @@
             "consensus": 7.18,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.583Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.883Z",
+            "observedTime": "18:35",
             "explanation": "Toronto Raptors par 10 à 14 pts retenu car la probabilité IA de 13 % offre une cote de marché de 7.48.",
             "marketLabel": "Écart"
           }
@@ -14971,8 +14207,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.584Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.884Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -14997,8 +14233,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.584Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.884Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -15038,8 +14274,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.585Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.885Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total points"
           }
@@ -15079,23 +14315,23 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.585Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.885Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total points"
           }
         },
         {
-          "matchId": "tsdb-2557737",
+          "matchId": "tsdb-2557738",
           "market": "Total points",
           "selection": "Plus de 173.5 pts",
           "odds": 1.21,
           "confidence": 83,
           "status": "pending",
           "probability": 0.8276283261448004,
-          "home": "Dynamo-Ural Ufa",
-          "away": "Enisey Krasnoyarsk",
-          "kickoff": "14:00",
+          "home": "Zenit St Petersburg",
+          "away": "Kuzbass Kemerovo",
+          "kickoff": "16:00",
           "leagueId": "thesportsdb-volleyball-4545",
           "leagueName": "Russian Volleyball Super League",
           "oddsComparison": {
@@ -15105,8 +14341,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.585Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.885Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total points"
           }
@@ -15146,8 +14382,8 @@
             "consensus": 1.54,
             "probability": 63,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.585Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.885Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 4.5 sets retenu car la probabilité IA de 63 % offre une cote de marché de 1.60.",
             "marketLabel": "Total sets"
           }
@@ -15172,23 +14408,23 @@
             "consensus": 1.54,
             "probability": 63,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.585Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.885Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 4.5 sets retenu car la probabilité IA de 63 % offre une cote de marché de 1.60.",
             "marketLabel": "Total sets"
           }
         },
         {
-          "matchId": "tsdb-2557737",
+          "matchId": "tsdb-2557738",
           "market": "Total sets",
           "selection": "Moins de 4.5 sets",
           "odds": 1.6,
           "confidence": 63,
           "status": "pending",
           "probability": 0.625,
-          "home": "Dynamo-Ural Ufa",
-          "away": "Enisey Krasnoyarsk",
-          "kickoff": "14:00",
+          "home": "Zenit St Petersburg",
+          "away": "Kuzbass Kemerovo",
+          "kickoff": "16:00",
           "leagueId": "thesportsdb-volleyball-4545",
           "leagueName": "Russian Volleyball Super League",
           "oddsComparison": {
@@ -15198,8 +14434,8 @@
             "consensus": 1.54,
             "probability": 63,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.585Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.885Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 4.5 sets retenu car la probabilité IA de 63 % offre une cote de marché de 1.60.",
             "marketLabel": "Total sets"
           }
@@ -15239,8 +14475,8 @@
             "consensus": 1.87,
             "probability": 51,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.586Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.886Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 181.5 pts retenu car la probabilité IA de 51 % offre une cote de marché de 1.95.",
             "marketLabel": "Total points"
           }
@@ -15265,23 +14501,23 @@
             "consensus": 1.87,
             "probability": 51,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.586Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.886Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 181.5 pts retenu car la probabilité IA de 51 % offre une cote de marché de 1.95.",
             "marketLabel": "Total points"
           }
         },
         {
-          "matchId": "tsdb-2557737",
+          "matchId": "tsdb-2557738",
           "market": "Total points",
           "selection": "Plus de 181.5 pts",
           "odds": 1.95,
           "confidence": 51,
           "status": "pending",
           "probability": 0.5140312029100329,
-          "home": "Dynamo-Ural Ufa",
-          "away": "Enisey Krasnoyarsk",
-          "kickoff": "14:00",
+          "home": "Zenit St Petersburg",
+          "away": "Kuzbass Kemerovo",
+          "kickoff": "16:00",
           "leagueId": "thesportsdb-volleyball-4545",
           "leagueName": "Russian Volleyball Super League",
           "oddsComparison": {
@@ -15291,8 +14527,8 @@
             "consensus": 1.87,
             "probability": 51,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.586Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.886Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 181.5 pts retenu car la probabilité IA de 51 % offre une cote de marché de 1.95.",
             "marketLabel": "Total points"
           }
@@ -15332,8 +14568,8 @@
             "consensus": 7.68,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.586Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.886Z",
+            "observedTime": "18:35",
             "explanation": "AZS Olsztyn 3-0 (3-0) retenu car la probabilité IA de 13 % offre une cote de marché de 8.00.",
             "marketLabel": "Vainqueur"
           }
@@ -15358,35 +14594,9 @@
             "consensus": 7.68,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.586Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.886Z",
+            "observedTime": "18:35",
             "explanation": "Dynamo Moscow 3-0 (3-0) retenu car la probabilité IA de 13 % offre une cote de marché de 8.00.",
-            "marketLabel": "Vainqueur"
-          }
-        },
-        {
-          "matchId": "tsdb-2557737",
-          "market": "Vainqueur",
-          "selection": "Dynamo-Ural Ufa 3-0 (3-0)",
-          "odds": 8,
-          "confidence": 13,
-          "status": "pending",
-          "probability": 0.125,
-          "home": "Dynamo-Ural Ufa",
-          "away": "Enisey Krasnoyarsk",
-          "kickoff": "14:00",
-          "leagueId": "thesportsdb-volleyball-4545",
-          "leagueName": "Russian Volleyball Super League",
-          "oddsComparison": {
-            "oneXBet": 7.64,
-            "betclic": 7.4,
-            "market": 8,
-            "consensus": 7.68,
-            "probability": 13,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.586Z",
-            "observedTime": "15:25",
-            "explanation": "Dynamo-Ural Ufa 3-0 (3-0) retenu car la probabilité IA de 13 % offre une cote de marché de 8.00.",
             "marketLabel": "Vainqueur"
           }
         },
@@ -15410,9 +14620,35 @@
             "consensus": 7.68,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.586Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.886Z",
+            "observedTime": "18:35",
             "explanation": "Zenit St Petersburg 3-0 (3-0) retenu car la probabilité IA de 13 % offre une cote de marché de 8.00.",
+            "marketLabel": "Vainqueur"
+          }
+        },
+        {
+          "matchId": "tsdb-2557739",
+          "market": "Vainqueur",
+          "selection": "MGTU 3-0 (3-0)",
+          "odds": 8,
+          "confidence": 13,
+          "status": "pending",
+          "probability": 0.125,
+          "home": "MGTU",
+          "away": "Gazprom-Yugra",
+          "kickoff": "15:00",
+          "leagueId": "thesportsdb-volleyball-4545",
+          "leagueName": "Russian Volleyball Super League",
+          "oddsComparison": {
+            "oneXBet": 7.64,
+            "betclic": 7.4,
+            "market": 8,
+            "consensus": 7.68,
+            "probability": 13,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.886Z",
+            "observedTime": "18:35",
+            "explanation": "MGTU 3-0 (3-0) retenu car la probabilité IA de 13 % offre une cote de marché de 8.00.",
             "marketLabel": "Vainqueur"
           }
         }
@@ -15451,8 +14687,8 @@
             "consensus": 1.92,
             "probability": 50,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.586Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.886Z",
+            "observedTime": "18:35",
             "explanation": "AZS Olsztyn remporte le match (1) retenu car la probabilité IA de 50 % offre une cote de marché de 2.00.",
             "marketLabel": "Vainqueur"
           }
@@ -15477,8 +14713,8 @@
             "consensus": 1.92,
             "probability": 50,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.586Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.886Z",
+            "observedTime": "18:35",
             "explanation": "Dynamo Moscow remporte le match (1) retenu car la probabilité IA de 50 % offre une cote de marché de 2.00.",
             "marketLabel": "Vainqueur"
           }
@@ -15518,8 +14754,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.587Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.887Z",
+            "observedTime": "18:35",
             "explanation": "ChKS Chełm remporte au moins 2 sets (+1.5) retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -15544,8 +14780,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.587Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.887Z",
+            "observedTime": "18:35",
             "explanation": "Nova remporte au moins 2 sets (+1.5) retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -15558,39 +14794,13 @@
       "label": "MyCombi 3",
       "styleKey": "mycombi",
       "tagline": "Profil : rythme et total",
-      "confidence": 83,
-      "totalOdds": 1.77,
+      "confidence": 82,
+      "totalOdds": 1.82,
       "status": "pending",
       "stake": 1500,
       "generated": true,
       "fallback": false,
       "picks": [
-        {
-          "matchId": "tsdb-2557738",
-          "market": "Total points",
-          "selection": "Plus de 173.5 pts",
-          "odds": 1.21,
-          "confidence": 83,
-          "status": "pending",
-          "probability": 0.8276283261448004,
-          "home": "Zenit St Petersburg",
-          "away": "Kuzbass Kemerovo",
-          "kickoff": "16:00",
-          "leagueId": "thesportsdb-volleyball-4545",
-          "leagueName": "Russian Volleyball Super League",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.12,
-            "market": 1.21,
-            "consensus": 1.26,
-            "probability": 83,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.587Z",
-            "observedTime": "15:25",
-            "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
-            "marketLabel": "Total points"
-          }
-        },
         {
           "matchId": "tsdb-2557739",
           "market": "Total points",
@@ -15611,8 +14821,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.587Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.887Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total points"
           }
@@ -15637,9 +14847,35 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.587Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.887Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
+            "marketLabel": "Total points"
+          }
+        },
+        {
+          "matchId": "tsdb-2553990",
+          "market": "Total points",
+          "selection": "Moins de 189.5 pts",
+          "odds": 1.24,
+          "confidence": 81,
+          "status": "pending",
+          "probability": 0.8090711143601841,
+          "home": "AZS Olsztyn",
+          "away": "ChKS Chełm",
+          "kickoff": "19:30",
+          "leagueId": "thesportsdb-volleyball-5619",
+          "leagueName": "Polish PlusLiga",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.14,
+            "market": 1.24,
+            "consensus": 1.28,
+            "probability": 81,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.887Z",
+            "observedTime": "18:35",
+            "explanation": "Moins de 189.5 pts retenu car la probabilité IA de 81 % offre une cote de marché de 1.24.",
             "marketLabel": "Total points"
           }
         }
@@ -15651,39 +14887,13 @@
       "label": "MyCombi 4",
       "styleKey": "mycombi",
       "tagline": "Profil : outsider solide",
-      "confidence": 63,
-      "totalOdds": 4.1,
+      "confidence": 59,
+      "totalOdds": 5.12,
       "status": "pending",
       "stake": 1500,
       "generated": true,
       "fallback": false,
       "picks": [
-        {
-          "matchId": "tsdb-2557738",
-          "market": "Total sets",
-          "selection": "Moins de 4.5 sets",
-          "odds": 1.6,
-          "confidence": 63,
-          "status": "pending",
-          "probability": 0.625,
-          "home": "Zenit St Petersburg",
-          "away": "Kuzbass Kemerovo",
-          "kickoff": "16:00",
-          "leagueId": "thesportsdb-volleyball-4545",
-          "leagueName": "Russian Volleyball Super League",
-          "oddsComparison": {
-            "oneXBet": 1.53,
-            "betclic": 1.48,
-            "market": 1.6,
-            "consensus": 1.54,
-            "probability": 63,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.587Z",
-            "observedTime": "15:25",
-            "explanation": "Moins de 4.5 sets retenu car la probabilité IA de 63 % offre une cote de marché de 1.60.",
-            "marketLabel": "Total sets"
-          }
-        },
         {
           "matchId": "tsdb-2557739",
           "market": "Total sets",
@@ -15704,8 +14914,8 @@
             "consensus": 1.54,
             "probability": 63,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.587Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.887Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 4.5 sets retenu car la probabilité IA de 63 % offre une cote de marché de 1.60.",
             "marketLabel": "Total sets"
           }
@@ -15730,10 +14940,36 @@
             "consensus": 1.54,
             "probability": 63,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.587Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.887Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 4.5 sets retenu car la probabilité IA de 63 % offre une cote de marché de 1.60.",
             "marketLabel": "Total sets"
+          }
+        },
+        {
+          "matchId": "tsdb-2553990",
+          "market": "Vainqueur",
+          "selection": "ChKS Chełm remporte le match (2)",
+          "odds": 2,
+          "confidence": 50,
+          "status": "pending",
+          "probability": 0.5,
+          "home": "AZS Olsztyn",
+          "away": "ChKS Chełm",
+          "kickoff": "19:30",
+          "leagueId": "thesportsdb-volleyball-5619",
+          "leagueName": "Polish PlusLiga",
+          "oddsComparison": {
+            "oneXBet": 1.91,
+            "betclic": 1.85,
+            "market": 2,
+            "consensus": 1.92,
+            "probability": 50,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.887Z",
+            "observedTime": "18:35",
+            "explanation": "ChKS Chełm remporte le match (2) retenu car la probabilité IA de 50 % offre une cote de marché de 2.00.",
+            "marketLabel": "Vainqueur"
           }
         }
       ]
@@ -15771,8 +15007,8 @@
             "consensus": 7.68,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.587Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.887Z",
+            "observedTime": "18:35",
             "explanation": "ChKS Chełm 3-0 (0-3) retenu car la probabilité IA de 13 % offre une cote de marché de 8.00.",
             "marketLabel": "Vainqueur"
           }
@@ -15797,146 +15033,12 @@
             "consensus": 7.68,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.587Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.887Z",
+            "observedTime": "18:35",
             "explanation": "Nova 3-0 (0-3) retenu car la probabilité IA de 13 % offre une cote de marché de 8.00.",
             "marketLabel": "Vainqueur"
           }
         },
-        {
-          "matchId": "tsdb-2557737",
-          "market": "Vainqueur",
-          "selection": "Enisey Krasnoyarsk 3-0 (0-3)",
-          "odds": 8,
-          "confidence": 13,
-          "status": "pending",
-          "probability": 0.125,
-          "home": "Dynamo-Ural Ufa",
-          "away": "Enisey Krasnoyarsk",
-          "kickoff": "14:00",
-          "leagueId": "thesportsdb-volleyball-4545",
-          "leagueName": "Russian Volleyball Super League",
-          "oddsComparison": {
-            "oneXBet": 7.64,
-            "betclic": 7.4,
-            "market": 8,
-            "consensus": 7.68,
-            "probability": 13,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.587Z",
-            "observedTime": "15:25",
-            "explanation": "Enisey Krasnoyarsk 3-0 (0-3) retenu car la probabilité IA de 13 % offre une cote de marché de 8.00.",
-            "marketLabel": "Vainqueur"
-          }
-        }
-      ]
-    },
-    {
-      "id": "volleyball-combine-ia",
-      "sport": "volleyball",
-      "label": "COMBINE IA",
-      "styleKey": "ia",
-      "tagline": "Sélection algorithmique premium",
-      "confidence": 81,
-      "totalOdds": 1.91,
-      "status": "pending",
-      "stake": 4000,
-      "generated": true,
-      "fallback": false,
-      "picks": [
-        {
-          "matchId": "tsdb-2553990",
-          "market": "Total points",
-          "selection": "Moins de 189.5 pts",
-          "odds": 1.24,
-          "confidence": 81,
-          "status": "pending",
-          "probability": 0.8090711143601841,
-          "home": "AZS Olsztyn",
-          "away": "ChKS Chełm",
-          "kickoff": "19:30",
-          "leagueId": "thesportsdb-volleyball-5619",
-          "leagueName": "Polish PlusLiga",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.14,
-            "market": 1.24,
-            "consensus": 1.28,
-            "probability": 81,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.588Z",
-            "observedTime": "15:25",
-            "explanation": "Moins de 189.5 pts retenu car la probabilité IA de 81 % offre une cote de marché de 1.24.",
-            "marketLabel": "Total points"
-          }
-        },
-        {
-          "matchId": "tsdb-2557736",
-          "market": "Total points",
-          "selection": "Moins de 189.5 pts",
-          "odds": 1.24,
-          "confidence": 81,
-          "status": "pending",
-          "probability": 0.8090711143601841,
-          "home": "Dynamo Moscow",
-          "away": "Nova",
-          "kickoff": "16:00",
-          "leagueId": "thesportsdb-volleyball-4545",
-          "leagueName": "Russian Volleyball Super League",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.14,
-            "market": 1.24,
-            "consensus": 1.28,
-            "probability": 81,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.588Z",
-            "observedTime": "15:25",
-            "explanation": "Moins de 189.5 pts retenu car la probabilité IA de 81 % offre une cote de marché de 1.24.",
-            "marketLabel": "Total points"
-          }
-        },
-        {
-          "matchId": "tsdb-2557737",
-          "market": "Total points",
-          "selection": "Moins de 189.5 pts",
-          "odds": 1.24,
-          "confidence": 81,
-          "status": "pending",
-          "probability": 0.8090711143601841,
-          "home": "Dynamo-Ural Ufa",
-          "away": "Enisey Krasnoyarsk",
-          "kickoff": "14:00",
-          "leagueId": "thesportsdb-volleyball-4545",
-          "leagueName": "Russian Volleyball Super League",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.14,
-            "market": 1.24,
-            "consensus": 1.28,
-            "probability": 81,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.588Z",
-            "observedTime": "15:25",
-            "explanation": "Moins de 189.5 pts retenu car la probabilité IA de 81 % offre une cote de marché de 1.24.",
-            "marketLabel": "Total points"
-          }
-        }
-      ]
-    },
-    {
-      "id": "volleyball-coupon-fun",
-      "sport": "volleyball",
-      "label": "COUPON FUN",
-      "styleKey": "ia",
-      "tagline": "Le fun coupon : petit prix, grosse cote",
-      "confidence": 13,
-      "totalOdds": 512,
-      "status": "pending",
-      "stake": 500,
-      "generated": true,
-      "fallback": false,
-      "picks": [
         {
           "matchId": "tsdb-2557738",
           "market": "Vainqueur",
@@ -15957,16 +15059,124 @@
             "consensus": 7.68,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.588Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.887Z",
+            "observedTime": "18:35",
             "explanation": "Kuzbass Kemerovo 3-0 (0-3) retenu car la probabilité IA de 13 % offre une cote de marché de 8.00.",
             "marketLabel": "Vainqueur"
+          }
+        }
+      ]
+    },
+    {
+      "id": "volleyball-combine-ia",
+      "sport": "volleyball",
+      "label": "COMBINE IA",
+      "styleKey": "ia",
+      "tagline": "Sélection algorithmique premium",
+      "confidence": 81,
+      "totalOdds": 1.91,
+      "status": "pending",
+      "stake": 4000,
+      "generated": true,
+      "fallback": false,
+      "picks": [
+        {
+          "matchId": "tsdb-2557736",
+          "market": "Total points",
+          "selection": "Moins de 189.5 pts",
+          "odds": 1.24,
+          "confidence": 81,
+          "status": "pending",
+          "probability": 0.8090711143601841,
+          "home": "Dynamo Moscow",
+          "away": "Nova",
+          "kickoff": "16:00",
+          "leagueId": "thesportsdb-volleyball-4545",
+          "leagueName": "Russian Volleyball Super League",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.14,
+            "market": 1.24,
+            "consensus": 1.28,
+            "probability": 81,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.888Z",
+            "observedTime": "18:35",
+            "explanation": "Moins de 189.5 pts retenu car la probabilité IA de 81 % offre une cote de marché de 1.24.",
+            "marketLabel": "Total points"
+          }
+        },
+        {
+          "matchId": "tsdb-2557738",
+          "market": "Total points",
+          "selection": "Moins de 189.5 pts",
+          "odds": 1.24,
+          "confidence": 81,
+          "status": "pending",
+          "probability": 0.8090711143601841,
+          "home": "Zenit St Petersburg",
+          "away": "Kuzbass Kemerovo",
+          "kickoff": "16:00",
+          "leagueId": "thesportsdb-volleyball-4545",
+          "leagueName": "Russian Volleyball Super League",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.14,
+            "market": 1.24,
+            "consensus": 1.28,
+            "probability": 81,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.888Z",
+            "observedTime": "18:35",
+            "explanation": "Moins de 189.5 pts retenu car la probabilité IA de 81 % offre une cote de marché de 1.24.",
+            "marketLabel": "Total points"
           }
         },
         {
           "matchId": "tsdb-2557739",
+          "market": "Total points",
+          "selection": "Moins de 189.5 pts",
+          "odds": 1.24,
+          "confidence": 81,
+          "status": "pending",
+          "probability": 0.8090711143601841,
+          "home": "MGTU",
+          "away": "Gazprom-Yugra",
+          "kickoff": "15:00",
+          "leagueId": "thesportsdb-volleyball-4545",
+          "leagueName": "Russian Volleyball Super League",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.14,
+            "market": 1.24,
+            "consensus": 1.28,
+            "probability": 81,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.888Z",
+            "observedTime": "18:35",
+            "explanation": "Moins de 189.5 pts retenu car la probabilité IA de 81 % offre une cote de marché de 1.24.",
+            "marketLabel": "Total points"
+          }
+        }
+      ]
+    },
+    {
+      "id": "volleyball-coupon-fun",
+      "sport": "volleyball",
+      "label": "COUPON FUN",
+      "styleKey": "ia",
+      "tagline": "Le fun coupon : petit prix, grosse cote",
+      "confidence": 15,
+      "totalOdds": 341.12,
+      "status": "pending",
+      "stake": 500,
+      "generated": true,
+      "fallback": false,
+      "picks": [
+        {
+          "matchId": "tsdb-2557739",
           "market": "Vainqueur",
-          "selection": "MGTU 3-0 (3-0)",
+          "selection": "Gazprom-Yugra 3-0 (0-3)",
           "odds": 8,
           "confidence": 13,
           "status": "pending",
@@ -15983,9 +15193,9 @@
             "consensus": 7.68,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.588Z",
-            "observedTime": "15:25",
-            "explanation": "MGTU 3-0 (3-0) retenu car la probabilité IA de 13 % offre une cote de marché de 8.00.",
+            "observedAt": "2026-12-16T18:35:29.888Z",
+            "observedTime": "18:35",
+            "explanation": "Gazprom-Yugra 3-0 (0-3) retenu car la probabilité IA de 13 % offre une cote de marché de 8.00.",
             "marketLabel": "Vainqueur"
           }
         },
@@ -16009,9 +15219,35 @@
             "consensus": 7.68,
             "probability": 13,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.588Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.888Z",
+            "observedTime": "18:35",
             "explanation": "Zenit Kazan 3-0 (3-0) retenu car la probabilité IA de 13 % offre une cote de marché de 8.00.",
+            "marketLabel": "Vainqueur"
+          }
+        },
+        {
+          "matchId": "tsdb-2553990",
+          "market": "Vainqueur",
+          "selection": "AZS Olsztyn 3-1 (3-1)",
+          "odds": 5.33,
+          "confidence": 19,
+          "status": "pending",
+          "probability": 0.1875,
+          "home": "AZS Olsztyn",
+          "away": "ChKS Chełm",
+          "kickoff": "19:30",
+          "leagueId": "thesportsdb-volleyball-5619",
+          "leagueName": "Polish PlusLiga",
+          "oddsComparison": {
+            "oneXBet": 5.09,
+            "betclic": 4.93,
+            "market": 5.33,
+            "consensus": 5.12,
+            "probability": 19,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-16T18:35:29.888Z",
+            "observedTime": "18:35",
+            "explanation": "AZS Olsztyn 3-1 (3-1) retenu car la probabilité IA de 19 % offre une cote de marché de 5.33.",
             "marketLabel": "Vainqueur"
           }
         }
@@ -16023,23 +15259,23 @@
       "label": "SETS MATCH",
       "styleKey": "ia",
       "tagline": "Le marché du total, sur mesure",
-      "confidence": 81,
-      "totalOdds": 1.54,
+      "confidence": 78,
+      "totalOdds": 1.65,
       "status": "pending",
       "stake": 3000,
       "generated": true,
       "fallback": false,
       "picks": [
         {
-          "matchId": "tsdb-2557738",
+          "matchId": "tsdb-2557740",
           "market": "Total points",
           "selection": "Moins de 189.5 pts",
           "odds": 1.24,
           "confidence": 81,
           "status": "pending",
           "probability": 0.8090711143601841,
-          "home": "Zenit St Petersburg",
-          "away": "Kuzbass Kemerovo",
+          "home": "Zenit Kazan",
+          "away": "Fakel Novy Urengoy",
           "kickoff": "16:00",
           "leagueId": "thesportsdb-volleyball-4545",
           "leagueName": "Russian Volleyball Super League",
@@ -16050,36 +15286,36 @@
             "consensus": 1.28,
             "probability": 81,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.588Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.888Z",
+            "observedTime": "18:35",
             "explanation": "Moins de 189.5 pts retenu car la probabilité IA de 81 % offre une cote de marché de 1.24.",
             "marketLabel": "Total points"
           }
         },
         {
-          "matchId": "tsdb-2557739",
-          "market": "Total points",
-          "selection": "Moins de 189.5 pts",
-          "odds": 1.24,
-          "confidence": 81,
+          "matchId": "tsdb-2553990",
+          "market": "Total sets",
+          "selection": "Plus de 3.5 sets",
+          "odds": 1.33,
+          "confidence": 75,
           "status": "pending",
-          "probability": 0.8090711143601841,
-          "home": "MGTU",
-          "away": "Gazprom-Yugra",
-          "kickoff": "15:00",
-          "leagueId": "thesportsdb-volleyball-4545",
-          "leagueName": "Russian Volleyball Super League",
+          "probability": 0.75,
+          "home": "AZS Olsztyn",
+          "away": "ChKS Chełm",
+          "kickoff": "19:30",
+          "leagueId": "thesportsdb-volleyball-5619",
+          "leagueName": "Polish PlusLiga",
           "oddsComparison": {
             "oneXBet": 1.45,
-            "betclic": 1.14,
-            "market": 1.24,
-            "consensus": 1.28,
-            "probability": 81,
+            "betclic": 1.23,
+            "market": 1.33,
+            "consensus": 1.34,
+            "probability": 75,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.588Z",
-            "observedTime": "15:25",
-            "explanation": "Moins de 189.5 pts retenu car la probabilité IA de 81 % offre une cote de marché de 1.24.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-16T18:35:29.888Z",
+            "observedTime": "18:35",
+            "explanation": "Plus de 3.5 sets retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
+            "marketLabel": "Total sets"
           }
         }
       ]
@@ -16584,8 +15820,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.592Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.892Z",
+            "observedTime": "18:35",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -16625,8 +15861,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.595Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.894Z",
+            "observedTime": "18:35",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -16651,8 +15887,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.595Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.894Z",
+            "observedTime": "18:35",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -16692,8 +15928,8 @@
             "consensus": 1.56,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.595Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.895Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 1.5 buts retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Période"
           }
@@ -16718,8 +15954,8 @@
             "consensus": 1.56,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.595Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.895Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 1.5 buts retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Période"
           }
@@ -16744,8 +15980,8 @@
             "consensus": 1.56,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.596Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.895Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 1.5 buts retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Période"
           }
@@ -16785,8 +16021,8 @@
             "consensus": 1.73,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.597Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.896Z",
+            "observedTime": "18:35",
             "explanation": "Philadelphia Flyers gagne (prolongation incluse) (1) retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "Vainqueur"
           }
@@ -16811,8 +16047,8 @@
             "consensus": 1.73,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.597Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.896Z",
+            "observedTime": "18:35",
             "explanation": "Colorado Avalanche gagne (prolongation incluse) (1) retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "Vainqueur"
           }
@@ -16837,8 +16073,8 @@
             "consensus": 1.73,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.597Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.897Z",
+            "observedTime": "18:35",
             "explanation": "Anaheim Ducks gagne (prolongation incluse) (1) retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "Vainqueur"
           }
@@ -16878,8 +16114,8 @@
             "consensus": 23.13,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.599Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.898Z",
+            "observedTime": "18:35",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -16904,8 +16140,8 @@
             "consensus": 23.13,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.599Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.898Z",
+            "observedTime": "18:35",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -16930,8 +16166,8 @@
             "consensus": 23.13,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.599Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.898Z",
+            "observedTime": "18:35",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -16956,8 +16192,8 @@
             "consensus": 23.13,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.599Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.898Z",
+            "observedTime": "18:35",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -16997,8 +16233,8 @@
             "consensus": 1.73,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.599Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.899Z",
+            "observedTime": "18:35",
             "explanation": "Philadelphia Flyers retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "1X2"
           }
@@ -17023,8 +16259,8 @@
             "consensus": 1.73,
             "probability": 56,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.599Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.899Z",
+            "observedTime": "18:35",
             "explanation": "Colorado Avalanche retenu car la probabilité IA de 56 % offre une cote de marché de 1.80.",
             "marketLabel": "1X2"
           }
@@ -17064,8 +16300,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.601Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.901Z",
+            "observedTime": "18:35",
             "explanation": "New York Rangers +1.5 (+1.5) retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -17090,8 +16326,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.601Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.901Z",
+            "observedTime": "18:35",
             "explanation": "New York Islanders +1.5 (+1.5) retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -17131,8 +16367,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.601Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.901Z",
+            "observedTime": "18:35",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -17157,8 +16393,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.601Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.901Z",
+            "observedTime": "18:35",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -17183,8 +16419,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.601Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.901Z",
+            "observedTime": "18:35",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -17224,8 +16460,8 @@
             "consensus": 1.56,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.601Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.901Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 1.5 buts retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Période"
           }
@@ -17250,8 +16486,8 @@
             "consensus": 1.56,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.601Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.902Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 1.5 buts retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Période"
           }
@@ -17276,8 +16512,8 @@
             "consensus": 1.56,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.601Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.902Z",
+            "observedTime": "18:35",
             "explanation": "Plus de 1.5 buts retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Période"
           }
@@ -17317,8 +16553,8 @@
             "consensus": 23.13,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.603Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.903Z",
+            "observedTime": "18:35",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -17343,8 +16579,8 @@
             "consensus": 23.13,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.603Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.903Z",
+            "observedTime": "18:35",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -17369,8 +16605,8 @@
             "consensus": 23.13,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.603Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.903Z",
+            "observedTime": "18:35",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -17410,8 +16646,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.605Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.905Z",
+            "observedTime": "18:35",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -17436,8 +16672,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.605Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.905Z",
+            "observedTime": "18:35",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -17462,8 +16698,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.605Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.905Z",
+            "observedTime": "18:35",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -17503,8 +16739,8 @@
             "consensus": 23.13,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.606Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.906Z",
+            "observedTime": "18:35",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -17529,8 +16765,8 @@
             "consensus": 23.13,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.606Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.906Z",
+            "observedTime": "18:35",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -17555,8 +16791,8 @@
             "consensus": 23.13,
             "probability": 4,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.606Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.906Z",
+            "observedTime": "18:35",
             "explanation": "Score exact 4-2 (EX) retenu car la probabilité IA de 4 % offre une cote de marché de 24.09.",
             "marketLabel": "Handicap"
           }
@@ -17596,8 +16832,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.607Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.907Z",
+            "observedTime": "18:35",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -17622,8 +16858,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-16T15:25:51.607Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.907Z",
+            "observedTime": "18:35",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -17636,8 +16872,8 @@
       "label": "STRATÉGIE SAFE 5",
       "styleKey": "safe",
       "tagline": "13 règles actives · réussite ≥ 72 % · cote ≥ 1,25",
-      "confidence": 94,
-      "averageSuccessRate": 94,
+      "confidence": 93,
+      "averageSuccessRate": 93,
       "totalOdds": 6.41,
       "status": "pending",
       "stake": 5000,
@@ -17670,72 +16906,10 @@
             "consensus": 1.3,
             "probability": 98,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-16T15:25:51.645Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.944Z",
+            "observedTime": "18:35",
             "explanation": "+1,5 buts TR retenu car la probabilité IA de 98 % offre une cote de marché de 1.45.",
             "marketLabel": "Stratégie R5"
-          },
-          "status": "pending"
-        },
-        {
-          "matchId": "espn-football-401901986",
-          "home": "Richards Bay FC",
-          "away": "Orlando Pirates",
-          "kickoffISO": "2026-12-16T13:30:00.000Z",
-          "kickoff": "13:30",
-          "leagueId": "espn-football-soccer-rsa-1",
-          "leagueName": "South African Premier Division",
-          "market": "Stratégie 1xBet · R5",
-          "selection": "+1,5 buts TR",
-          "tip": "+1,5 buts TR",
-          "odds": 1.45,
-          "confidence": 97,
-          "successRate": 97,
-          "level": "ultra-safe",
-          "rule": 5,
-          "ruleLabel": "+1,5 buts temps réglementaire",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.01,
-            "market": 1.45,
-            "consensus": 1.3,
-            "probability": 97,
-            "source": "Calibration 1xBet",
-            "observedAt": "2026-12-16T15:25:51.645Z",
-            "observedTime": "15:25",
-            "explanation": "+1,5 buts TR retenu car la probabilité IA de 97 % offre une cote de marché de 1.45.",
-            "marketLabel": "Stratégie R5"
-          },
-          "status": "pending"
-        },
-        {
-          "matchId": "espn-football-401900853",
-          "home": "Al Fateh",
-          "away": "Al Kholood",
-          "kickoffISO": "2026-12-16T14:30:00.000Z",
-          "kickoff": "14:30",
-          "leagueId": "espn-football-soccer-ksa-1",
-          "leagueName": "Saudi Pro League",
-          "market": "Stratégie 1xBet · R13",
-          "selection": "Au moins une équipe +1,5 but (TR)",
-          "tip": "Au moins une équipe +1,5 but (TR)",
-          "odds": 1.45,
-          "confidence": 92,
-          "successRate": 92,
-          "level": "ultra-safe",
-          "rule": 13,
-          "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.01,
-            "market": 1.45,
-            "consensus": 1.3,
-            "probability": 92,
-            "source": "Calibration 1xBet",
-            "observedAt": "2026-12-16T15:25:51.645Z",
-            "observedTime": "15:25",
-            "explanation": "Au moins une équipe +1,5 but (TR) retenu car la probabilité IA de 92 % offre une cote de marché de 1.45.",
-            "marketLabel": "Stratégie R13"
           },
           "status": "pending"
         },
@@ -17747,26 +16921,26 @@
           "kickoff": "14:45",
           "leagueId": "espn-football-soccer-ksa-1",
           "leagueName": "Saudi Pro League",
-          "market": "Stratégie 1xBet · R13",
-          "selection": "Au moins une équipe +1,5 but (TR)",
-          "tip": "Au moins une équipe +1,5 but (TR)",
+          "market": "Stratégie 1xBet · R5",
+          "selection": "+1,5 buts TR",
+          "tip": "+1,5 buts TR",
           "odds": 1.45,
-          "confidence": 92,
-          "successRate": 92,
+          "confidence": 96,
+          "successRate": 96,
           "level": "ultra-safe",
-          "rule": 13,
-          "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
+          "rule": 5,
+          "ruleLabel": "+1,5 buts temps réglementaire",
           "oddsComparison": {
             "oneXBet": 1.45,
             "betclic": 1.01,
             "market": 1.45,
             "consensus": 1.3,
-            "probability": 92,
+            "probability": 96,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-16T15:25:51.645Z",
-            "observedTime": "15:25",
-            "explanation": "Au moins une équipe +1,5 but (TR) retenu car la probabilité IA de 92 % offre une cote de marché de 1.45.",
-            "marketLabel": "Stratégie R13"
+            "observedAt": "2026-12-16T18:35:29.945Z",
+            "observedTime": "18:35",
+            "explanation": "+1,5 buts TR retenu car la probabilité IA de 96 % offre une cote de marché de 1.45.",
+            "marketLabel": "Stratégie R5"
           },
           "status": "pending"
         },
@@ -17794,10 +16968,72 @@
             "consensus": 1.3,
             "probability": 92,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-16T15:25:51.645Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.945Z",
+            "observedTime": "18:35",
             "explanation": "-3,5 buts TR retenu car la probabilité IA de 92 % offre une cote de marché de 1.45.",
             "marketLabel": "Stratégie R6"
+          },
+          "status": "pending"
+        },
+        {
+          "matchId": "espn-football-401915621",
+          "home": "Jablonec",
+          "away": "Iberia 1999",
+          "kickoffISO": "2026-12-17T20:00:00.000Z",
+          "kickoff": "20:00",
+          "leagueId": "espn-football-soccer-uefa-europa-conf",
+          "leagueName": "Ligue Europa Conference",
+          "market": "Stratégie 1xBet · R6",
+          "selection": "-3,5 buts TR",
+          "tip": "-3,5 buts TR",
+          "odds": 1.45,
+          "confidence": 91,
+          "successRate": 91,
+          "level": "ultra-safe",
+          "rule": 6,
+          "ruleLabel": "-3,5 buts temps réglementaire",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.02,
+            "market": 1.45,
+            "consensus": 1.31,
+            "probability": 91,
+            "source": "Calibration 1xBet",
+            "observedAt": "2026-12-16T18:35:29.945Z",
+            "observedTime": "18:35",
+            "explanation": "-3,5 buts TR retenu car la probabilité IA de 91 % offre une cote de marché de 1.45.",
+            "marketLabel": "Stratégie R6"
+          },
+          "status": "pending"
+        },
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoffISO": "2026-12-20T00:00:00",
+          "kickoff": "00:00",
+          "leagueId": "liga",
+          "leagueName": "La Liga",
+          "market": "Stratégie 1xBet · R13",
+          "selection": "Au moins une équipe +1,5 but (TR)",
+          "tip": "Au moins une équipe +1,5 but (TR)",
+          "odds": 1.45,
+          "confidence": 90,
+          "successRate": 90,
+          "level": "ultra-safe",
+          "rule": 13,
+          "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.03,
+            "market": 1.45,
+            "consensus": 1.31,
+            "probability": 90,
+            "source": "Calibration 1xBet",
+            "observedAt": "2026-12-16T18:35:29.945Z",
+            "observedTime": "18:35",
+            "explanation": "Au moins une équipe +1,5 but (TR) retenu car la probabilité IA de 90 % offre une cote de marché de 1.45.",
+            "marketLabel": "Stratégie R13"
           },
           "status": "pending"
         }
@@ -17809,8 +17045,8 @@
       "label": "STRATÉGIE FUN 5",
       "styleKey": "daily-combo",
       "tagline": "13 règles actives · réussite ≥ 60 % · cote > 1,35",
-      "confidence": 94,
-      "averageSuccessRate": 94,
+      "confidence": 93,
+      "averageSuccessRate": 93,
       "totalOdds": 6.41,
       "status": "pending",
       "stake": 3000,
@@ -17843,72 +17079,10 @@
             "consensus": 1.3,
             "probability": 98,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-16T15:25:51.670Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.971Z",
+            "observedTime": "18:35",
             "explanation": "+1,5 buts TR retenu car la probabilité IA de 98 % offre une cote de marché de 1.45.",
             "marketLabel": "Stratégie R5"
-          },
-          "status": "pending"
-        },
-        {
-          "matchId": "espn-football-401901986",
-          "home": "Richards Bay FC",
-          "away": "Orlando Pirates",
-          "kickoffISO": "2026-12-16T13:30:00.000Z",
-          "kickoff": "13:30",
-          "leagueId": "espn-football-soccer-rsa-1",
-          "leagueName": "South African Premier Division",
-          "market": "Stratégie 1xBet · R5",
-          "selection": "+1,5 buts TR",
-          "tip": "+1,5 buts TR",
-          "odds": 1.45,
-          "confidence": 97,
-          "successRate": 97,
-          "level": "ultra-safe",
-          "rule": 5,
-          "ruleLabel": "+1,5 buts temps réglementaire",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.01,
-            "market": 1.45,
-            "consensus": 1.3,
-            "probability": 97,
-            "source": "Calibration 1xBet",
-            "observedAt": "2026-12-16T15:25:51.670Z",
-            "observedTime": "15:25",
-            "explanation": "+1,5 buts TR retenu car la probabilité IA de 97 % offre une cote de marché de 1.45.",
-            "marketLabel": "Stratégie R5"
-          },
-          "status": "pending"
-        },
-        {
-          "matchId": "espn-football-401900853",
-          "home": "Al Fateh",
-          "away": "Al Kholood",
-          "kickoffISO": "2026-12-16T14:30:00.000Z",
-          "kickoff": "14:30",
-          "leagueId": "espn-football-soccer-ksa-1",
-          "leagueName": "Saudi Pro League",
-          "market": "Stratégie 1xBet · R13",
-          "selection": "Au moins une équipe +1,5 but (TR)",
-          "tip": "Au moins une équipe +1,5 but (TR)",
-          "odds": 1.45,
-          "confidence": 92,
-          "successRate": 92,
-          "level": "ultra-safe",
-          "rule": 13,
-          "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.01,
-            "market": 1.45,
-            "consensus": 1.3,
-            "probability": 92,
-            "source": "Calibration 1xBet",
-            "observedAt": "2026-12-16T15:25:51.670Z",
-            "observedTime": "15:25",
-            "explanation": "Au moins une équipe +1,5 but (TR) retenu car la probabilité IA de 92 % offre une cote de marché de 1.45.",
-            "marketLabel": "Stratégie R13"
           },
           "status": "pending"
         },
@@ -17920,26 +17094,26 @@
           "kickoff": "14:45",
           "leagueId": "espn-football-soccer-ksa-1",
           "leagueName": "Saudi Pro League",
-          "market": "Stratégie 1xBet · R13",
-          "selection": "Au moins une équipe +1,5 but (TR)",
-          "tip": "Au moins une équipe +1,5 but (TR)",
+          "market": "Stratégie 1xBet · R5",
+          "selection": "+1,5 buts TR",
+          "tip": "+1,5 buts TR",
           "odds": 1.45,
-          "confidence": 92,
-          "successRate": 92,
+          "confidence": 96,
+          "successRate": 96,
           "level": "ultra-safe",
-          "rule": 13,
-          "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
+          "rule": 5,
+          "ruleLabel": "+1,5 buts temps réglementaire",
           "oddsComparison": {
             "oneXBet": 1.45,
             "betclic": 1.01,
             "market": 1.45,
             "consensus": 1.3,
-            "probability": 92,
+            "probability": 96,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-16T15:25:51.670Z",
-            "observedTime": "15:25",
-            "explanation": "Au moins une équipe +1,5 but (TR) retenu car la probabilité IA de 92 % offre une cote de marché de 1.45.",
-            "marketLabel": "Stratégie R13"
+            "observedAt": "2026-12-16T18:35:29.971Z",
+            "observedTime": "18:35",
+            "explanation": "+1,5 buts TR retenu car la probabilité IA de 96 % offre une cote de marché de 1.45.",
+            "marketLabel": "Stratégie R5"
           },
           "status": "pending"
         },
@@ -17967,17 +17141,79 @@
             "consensus": 1.3,
             "probability": 92,
             "source": "Calibration 1xBet",
-            "observedAt": "2026-12-16T15:25:51.670Z",
-            "observedTime": "15:25",
+            "observedAt": "2026-12-16T18:35:29.971Z",
+            "observedTime": "18:35",
             "explanation": "-3,5 buts TR retenu car la probabilité IA de 92 % offre une cote de marché de 1.45.",
             "marketLabel": "Stratégie R6"
+          },
+          "status": "pending"
+        },
+        {
+          "matchId": "espn-football-401915621",
+          "home": "Jablonec",
+          "away": "Iberia 1999",
+          "kickoffISO": "2026-12-17T20:00:00.000Z",
+          "kickoff": "20:00",
+          "leagueId": "espn-football-soccer-uefa-europa-conf",
+          "leagueName": "Ligue Europa Conference",
+          "market": "Stratégie 1xBet · R6",
+          "selection": "-3,5 buts TR",
+          "tip": "-3,5 buts TR",
+          "odds": 1.45,
+          "confidence": 91,
+          "successRate": 91,
+          "level": "ultra-safe",
+          "rule": 6,
+          "ruleLabel": "-3,5 buts temps réglementaire",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.02,
+            "market": 1.45,
+            "consensus": 1.31,
+            "probability": 91,
+            "source": "Calibration 1xBet",
+            "observedAt": "2026-12-16T18:35:29.971Z",
+            "observedTime": "18:35",
+            "explanation": "-3,5 buts TR retenu car la probabilité IA de 91 % offre une cote de marché de 1.45.",
+            "marketLabel": "Stratégie R6"
+          },
+          "status": "pending"
+        },
+        {
+          "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
+          "home": "FC Barcelona",
+          "away": "Real Sociedad de Fútbol",
+          "kickoffISO": "2026-12-20T00:00:00",
+          "kickoff": "00:00",
+          "leagueId": "liga",
+          "leagueName": "La Liga",
+          "market": "Stratégie 1xBet · R13",
+          "selection": "Au moins une équipe +1,5 but (TR)",
+          "tip": "Au moins une équipe +1,5 but (TR)",
+          "odds": 1.45,
+          "confidence": 90,
+          "successRate": 90,
+          "level": "ultra-safe",
+          "rule": 13,
+          "ruleLabel": "Au moins une équipe marque +1,5 but (TR)",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.03,
+            "market": 1.45,
+            "consensus": 1.31,
+            "probability": 90,
+            "source": "Calibration 1xBet",
+            "observedAt": "2026-12-16T18:35:29.972Z",
+            "observedTime": "18:35",
+            "explanation": "Au moins une équipe +1,5 but (TR) retenu car la probabilité IA de 90 % offre une cote de marché de 1.45.",
+            "marketLabel": "Stratégie R13"
           },
           "status": "pending"
         }
       ]
     }
   ],
-  "combosGeneratedAt": "2026-12-16T15:25:49.922Z",
+  "combosGeneratedAt": "2026-12-16T18:35:28.948Z",
   "teamStats": {
     "leeds united": {
       "team": "Leeds United FC",
@@ -19765,196 +19001,6 @@
       "form": 50,
       "source": "previsions"
     },
-    "richards bay": {
-      "team": "Richards Bay FC",
-      "played": 8,
-      "goalsFor": 1.98,
-      "goalsAgainst": 2.04,
-      "xg": 1.94,
-      "xga": 2,
-      "shots": 13.97,
-      "shotsOnTarget": 5.31,
-      "corners": 6.6,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.87,
-      "secondHalfGoals": 1.11,
-      "form": 50,
-      "source": "estimate"
-    },
-    "orlando pirates": {
-      "team": "Orlando Pirates",
-      "played": 8,
-      "goalsFor": 2.05,
-      "goalsAgainst": 1.97,
-      "xg": 2.01,
-      "xga": 1.93,
-      "shots": 14.46,
-      "shotsOnTarget": 5.5,
-      "corners": 6.83,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.9,
-      "secondHalfGoals": 1.15,
-      "form": 50,
-      "source": "estimate"
-    },
-    "polokwane city": {
-      "team": "Polokwane City FC",
-      "played": 8,
-      "goalsFor": 1.96,
-      "goalsAgainst": 1.67,
-      "xg": 1.92,
-      "xga": 1.64,
-      "shots": 13.83,
-      "shotsOnTarget": 5.26,
-      "corners": 6.53,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.86,
-      "secondHalfGoals": 1.1,
-      "form": 50,
-      "source": "estimate"
-    },
-    "golden arrows": {
-      "team": "Golden Arrows",
-      "played": 8,
-      "goalsFor": 1.68,
-      "goalsAgainst": 1.95,
-      "xg": 1.65,
-      "xga": 1.91,
-      "shots": 11.85,
-      "shotsOnTarget": 4.5,
-      "corners": 5.6,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.74,
-      "secondHalfGoals": 0.94,
-      "form": 50,
-      "source": "estimate"
-    },
-    "al fateh": {
-      "team": "Al Fateh",
-      "played": 8,
-      "goalsFor": 1.93,
-      "goalsAgainst": 2.02,
-      "xg": 1.89,
-      "xga": 1.98,
-      "shots": 13.62,
-      "shotsOnTarget": 5.17,
-      "corners": 6.43,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.85,
-      "secondHalfGoals": 1.08,
-      "form": 50,
-      "source": "estimate"
-    },
-    "al kholood": {
-      "team": "Al Kholood",
-      "played": 8,
-      "goalsFor": 2.11,
-      "goalsAgainst": 1.84,
-      "xg": 2.07,
-      "xga": 1.8,
-      "shots": 14.89,
-      "shotsOnTarget": 5.66,
-      "corners": 7.03,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.93,
-      "secondHalfGoals": 1.18,
-      "form": 50,
-      "source": "estimate"
-    },
-    "al shabab": {
-      "team": "Al Shabab",
-      "played": 8,
-      "goalsFor": 1.36,
-      "goalsAgainst": 1.08,
-      "xg": 1.33,
-      "xga": 1.06,
-      "shots": 9.6,
-      "shotsOnTarget": 3.65,
-      "corners": 4.53,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.6,
-      "secondHalfGoals": 0.76,
-      "form": 50,
-      "source": "estimate"
-    },
-    "neom": {
-      "team": "Neom SC",
-      "played": 8,
-      "goalsFor": 1.14,
-      "goalsAgainst": 1.29,
-      "xg": 1.12,
-      "xga": 1.26,
-      "shots": 8.04,
-      "shotsOnTarget": 3.06,
-      "corners": 3.8,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.5,
-      "secondHalfGoals": 0.64,
-      "form": 50,
-      "source": "estimate"
-    },
-    "al fayha": {
-      "team": "Al Fayha",
-      "played": 8,
-      "goalsFor": 1.71,
-      "goalsAgainst": 0.82,
-      "xg": 1.68,
-      "xga": 0.8,
-      "shots": 12.07,
-      "shotsOnTarget": 4.58,
-      "corners": 5.7,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.75,
-      "secondHalfGoals": 0.96,
-      "form": 50,
-      "source": "estimate"
-    },
-    "al nassr": {
-      "team": "Al Nassr",
-      "played": 8,
-      "goalsFor": 0.87,
-      "goalsAgainst": 1.63,
-      "xg": 0.85,
-      "xga": 1.6,
-      "shots": 6.14,
-      "shotsOnTarget": 2.33,
-      "corners": 2.9,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.38,
-      "secondHalfGoals": 0.49,
-      "form": 50,
-      "source": "estimate"
-    },
     "al riyadh": {
       "team": "Al Riyadh",
       "played": 8,
@@ -20792,5 +19838,5 @@
       "source": "estimate"
     }
   },
-  "durationMs": 1751
+  "durationMs": 1026
 }
