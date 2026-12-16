@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
-import { normalizeUserCombo } from '../src/lib/comboStorage.js'
+import { autoVerifyPendingCombos, normalizeUserCombo } from '../src/lib/comboStorage.js'
 
 test('normalizeUserCombo formate un ticket pour HistoryCombo', () => {
   const combo = normalizeUserCombo({
@@ -38,6 +38,7 @@ test('save/lookup et actions rapides sont câblés dans les pages', async () => 
   assert.match(storage, /fetchUserCombos/)
   assert.match(storage, /updateUserComboStatus/)
   assert.match(storage, /deleteUserCombo/)
+  assert.match(storage, /autoVerifyPendingCombos/)
   assert.match(storage, /sportbot:guest_id/)
   assert.match(storage, /user_combos/)
 
@@ -58,6 +59,61 @@ test('save/lookup et actions rapides sont câblés dans les pages', async () => 
   assert.match(history, /Mon ticket IA/)
   assert.match(history, /updateUserComboStatus/)
   assert.match(history, /deleteUserCombo/)
+  assert.match(history, /autoVerifyPendingCombos/)
+  assert.match(history, /Vérification des scores en direct/)
+})
+
+test('autoVerifyPendingCombos évalue les tickets personnels avec les scores finaux', async () => {
+  const finishedMatches = [
+    { id: 'm1', status: 'finished', home: 'Arsenal', away: 'Chelsea', score: { home: 2, away: 0 } },
+    { id: 'm2', status: 'finished', home: 'Real Madrid', away: 'Barcelone', score: { home: 1, away: 1 } },
+    { id: 'm3', status: 'finished', home: 'Lyon', away: 'Nice', score: { home: 0, away: 0 } },
+  ]
+
+  const combos = [
+    {
+      historyId: 'user-1',
+      id: '1',
+      isUserCombo: true,
+      status: 'pending',
+      picks: [
+        { matchId: 'm1', home: 'Arsenal', away: 'Chelsea', market: '1X2', selection: 'Victoire domicile' },
+        { matchId: 'm2', home: 'Real Madrid', away: 'Barcelone', market: 'Buts', selection: 'Plus de 2,5 buts' },
+      ],
+    },
+    {
+      historyId: 'user-2',
+      id: '2',
+      isUserCombo: true,
+      status: 'pending',
+      picks: [
+        { home: 'Lyon', away: 'Nice', market: 'Double chance', selection: '1X' },
+        { home: 'Real Madrid', away: 'Barcelone', market: 'BTTS', selection: 'Oui' },
+      ],
+    },
+    {
+      historyId: 'user-3',
+      id: '3',
+      isUserCombo: true,
+      status: 'pending',
+      picks: [{ home: 'Inconnu', away: 'Absent', market: '1X2', selection: 'Victoire domicile' }],
+    },
+  ]
+
+  const verified = await autoVerifyPendingCombos(combos, finishedMatches)
+
+  assert.equal(verified[0].status, 'lost')
+  assert.equal(verified[0].picks[0].evaluation.status, 'won')
+  assert.equal(verified[0].picks[0].evaluation.actual, '2-0')
+  assert.equal(verified[0].picks[1].evaluation.status, 'lost')
+  assert.equal(verified[0].picks[1].evaluation.actual, '1-1')
+
+  assert.equal(verified[1].status, 'won')
+  assert.equal(verified[1].picks[0].evaluation.status, 'won')
+  assert.equal(verified[1].picks[1].evaluation.status, 'won')
+
+  assert.equal(verified[2].status, 'pending')
+  assert.equal(verified[2].picks[0].evaluation.status, 'pending')
 })
 
 test('la migration user_combos est idempotente, indexée et protégée par RLS', async () => {

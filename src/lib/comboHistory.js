@@ -40,8 +40,9 @@ function selectionSide(selection, home, away) {
   if (/nul|draw/.test(text) && !/au moins|mi-temps/.test(text)) return 'draw'
   if (home && text.includes(String(home).toLowerCase())) return 'home'
   if (away && text.includes(String(away).toLowerCase())) return 'away'
-  if (/équipe 1|equipe 1/.test(text)) return 'home'
-  if (/équipe 2|equipe 2/.test(text)) return 'away'
+  if (/équipe 1|equipe 1|victoire domicile|domicile gagne|^1$/.test(text)) return 'home'
+  if (/équipe 2|equipe 2|victoire extérieur|victoire exterieur|extérieur gagne|exterieur gagne|^2$/.test(text)) return 'away'
+  if (/^x$/.test(text)) return 'draw'
   return null
 }
 
@@ -87,7 +88,8 @@ export function evaluateSelection(pick, rawResult) {
 
   // Total buts / points.
   if (/total|plus de|moins de|over\/under/.test(market.toLowerCase()) || /^plus de|^moins de/.test(lower)) {
-    const line = Number(selection.match(/(\d+[.,]\d+)/)?.[1]?.replace(',', '.') ?? 2.5)
+    const lineMatch = selection.match(/(\d+(?:[.,]\d+)?)/)
+    const line = Number(lineMatch?.[1]?.replace(',', '.') ?? 2.5)
     if (!Number.isFinite(line)) return { status: 'pending', reason: 'Ligne totale illisible.' }
     const isOver = /plus|over|\+/.test(lower)
     const won = isOver ? total > line : total < line
@@ -125,8 +127,9 @@ export function evaluateSelection(pick, rawResult) {
   }
 
   // 1N2.
-  if (/1x2|résultat|resultat|vainqueur/.test(market.toLowerCase())) {
+  if (/1x2|1n2|résultat|resultat|vainqueur|issue|victoire/.test(market.toLowerCase())) {
     const actual = home > away ? 'home' : away > home ? 'away' : 'draw'
+    if (!side) return { status: 'pending', reason: 'Issue 1N2 illisible.' }
     return { status: actual === side ? 'won' : 'lost', actual, expected: side }
   }
 

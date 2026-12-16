@@ -4,7 +4,9 @@ import { Check, ChevronDown, Clock, Filter, Sparkles, Trash2, Trophy, X } from '
 import { useAuth } from '../lib/auth'
 import { summarizeHistory } from '../lib/comboHistory'
 import { auditHistoryWithAI } from '../lib/aiAdvisor'
+import { fetchWorldMatches } from '../lib/api'
 import {
+  autoVerifyPendingCombos,
   deleteUserCombo,
   fetchUserCombos,
   updateUserComboStatus,
@@ -28,6 +30,7 @@ export default function History({ embedded = false }) {
   const [date, setDate] = useState('all')
   const [audit, setAudit] = useState({ open: false, loading: false, data: null, error: null })
   const [actionError, setActionError] = useState(null)
+  const [verification, setVerification] = useState({ checking: false, updated: 0, error: null })
 
   useEffect(() => {
     let alive = true
@@ -36,13 +39,49 @@ export default function History({ embedded = false }) {
       .catch(() => ({ combos: [] }))
     const userRequest = fetchUserCombos(user?.id).catch(() => [])
 
-    Promise.all([staticRequest, userRequest]).then(([data, userCombos]) => {
+    Promise.all([staticRequest, userRequest]).then(async ([data, userCombos]) => {
       if (!alive) return
       setHistory({
         combos: [...userCombos, ...(data.combos || [])],
         generatedAt: data.generatedAt || null,
         loading: false,
       })
+
+      const pending = userCombos.filter(
+        (combo) => combo.isUserCombo === true && combo.status === 'pending',
+      )
+      if (pending.length === 0) return
+
+      setVerification({ checking: true, updated: 0, error: null })
+      try {
+        const world = await fetchWorldMatches()
+        if (!alive) return
+        const finished = (world.matches || []).filter((match) => match.status === 'finished')
+        const verified = await autoVerifyPendingCombos(userCombos, finished)
+        if (!alive) return
+        const updatedCount = verified.filter((combo, index) => {
+          const before = userCombos[index]
+          return (
+            before &&
+            (combo.status !== before.status ||
+              JSON.stringify(combo.picks) !== JSON.stringify(before.picks))
+          )
+        }).length
+        const byHistoryId = new Map(verified.map((combo) => [combo.historyId, combo]))
+        setHistory((current) => ({
+          ...current,
+          combos: current.combos.map((combo) => byHistoryId.get(combo.historyId) || combo),
+        }))
+        setVerification({ checking: false, updated: updatedCount, error: null })
+      } catch (error) {
+        if (alive) {
+          setVerification({
+            checking: false,
+            updated: 0,
+            error: error?.message || 'Vérification automatique indisponible.',
+          })
+        }
+      }
     })
     return () => {
       alive = false
@@ -92,7 +131,7 @@ export default function History({ embedded = false }) {
   const changeUserComboStatus = async (combo, nextStatus) => {
     setActionError(null)
     try {
-      const updated = await updateUserComboStatus(combo.id, nextStatus)
+      const updated = await updateUserComboStatus(combo.id, { status: nextStatus })
       setHistory((current) => ({
         ...current,
         combos: current.combos.map((item) =>
@@ -287,6 +326,24 @@ export default function History({ embedded = false }) {
 
       {actionError && (
         <p className="mt-3 text-[0.68rem] text-accent-gold">{actionError}</p>
+      )}
+
+      {verification.checking && (
+        <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.08em] text-accent-gold">
+          <Sparkles className="h-3 w-3 animate-pulse" />
+          Vérification des scores en direct…
+        </p>
+      )}
+      {!verification.checking && verification.updated > 0 && (
+        <p className="mt-3 font-mono text-[0.55rem] uppercase tracking-[0.08em] text-accent-green">
+          {verification.updated} ticket{verification.updated > 1 ? 's' : ''} mis à jour
+          automatiquement
+        </p>
+      )}
+      {!verification.checking && verification.error && (
+        <p className="mt-3 text-[0.62rem] text-gray-500">
+          Vérification automatique indisponible — les boutons manuels restent disponibles.
+        </p>
       )}
 
       {history.loading ? (

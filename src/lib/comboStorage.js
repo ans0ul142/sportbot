@@ -1,4 +1,5 @@
 import { supabase } from './supabase.js'
+import { evaluateSelection } from './comboHistory.js'
 
 const GUEST_KEY = 'sportbot:guest_id'
 
@@ -117,20 +118,136 @@ export async function fetchUserCombos(userId) {
   return (data || []).map(normalizeUserCombo)
 }
 
-/** Met à jour le statut d'un ticket personnel (Gagné / Perdu). */
-export async function updateUserComboStatus(id, status) {
+/** Met à jour le statut et/ou les évaluations de picks d'un ticket personnel. */
+export async function updateUserComboStatus(comboId, update = {}) {
   if (!supabase) throw new Error('Historique cloud indisponible.')
-  if (!['pending', 'won', 'lost'].includes(status)) {
-    throw new Error('Statut de ticket invalide.')
+  const options = typeof update === 'string' ? { status: update } : update || {}
+  const patch = {}
+  if (options.status !== undefined) {
+    if (!['pending', 'won', 'lost'].includes(options.status)) {
+      throw new Error('Statut de ticket invalide.')
+    }
+    patch.status = options.status
+  }
+  if (Array.isArray(options.picks)) {
+    patch.picks = options.picks.map(normalizePick)
+  }
+  if (!Object.keys(patch).length) {
+    throw new Error('Aucune mise à jour de ticket fournie.')
   }
   const { data, error } = await supabase
     .from('user_combos')
-    .update({ status })
-    .eq('id', id)
+    .update(patch)
+    .eq('id', comboId)
     .select()
     .single()
   if (error) throw error
   return normalizeUserCombo(data)
+}
+
+const teamKey = (value) =>
+  String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+
+const pairKey = (home, away) => `${teamKey(home)}|${teamKey(away)}`
+
+/**
+ * Vérifie automatiquement les tickets personnels en attente à partir des
+ * matchs terminés (ESPN / TheSportsDB via fetchWorldMatches).
+ * Persiste les évaluations et statuts qui ont évolué, puis renvoie la liste.
+ */
+export async function autoVerifyPendingCombos(userCombos = [], finishedMatches = []) {
+  const matches = Array.isArray(finishedMatches)
+    ? finishedMatches
+    : finishedMatches?.matches || []
+  const finished = matches.filter(
+    (match) =>
+      match?.status === 'finished' &&
+      match.score &&
+      Number.isFinite(Number(match.score.home)) &&
+      Number.isFinite(Number(match.score.away)),
+  )
+
+  const byId = new Map()
+  const byNames = new Map()
+  for (const match of finished) {
+    if (match.id) byId.set(String(match.id), match)
+    byNames.set(pairKey(match.home, match.away), match)
+    byNames.set(pairKey(match.away, match.home), match)
+  }
+
+  const findMatch = (pick) => {
+    if (pick.matchId && byId.has(String(pick.matchId))) return byId.get(String(pick.matchId))
+    return byNames.get(pairKey(pick.home, pick.away)) || null
+  }
+
+  const result = []
+  for (const combo of userCombos || []) {
+    if (!combo?.isUserCombo || combo.status !== 'pending') {
+      result.push(combo)
+      continue
+    }
+
+    const nextPicks = (combo.picks || []).map((pick) => {
+      const match = findMatch(pick)
+      if (!match) {
+        return {
+          ...pick,
+          evaluation: {
+            status: 'pending',
+            actual: pick.evaluation?.actual || null,
+          },
+        }
+      }
+      const evaluation = evaluateSelection(
+        { ...pick, home: pick.home || match.home, away: pick.away || match.away },
+        { status: 'finished', score: match.score, halfScore: match.halfScore || null },
+      )
+      return {
+        ...pick,
+        evaluation: {
+          status: evaluation.status,
+          actual: `${match.score.home}-${match.score.away}`,
+        },
+      }
+    })
+
+    const anyLost = nextPicks.some((pick) => pick.evaluation.status === 'lost')
+    const allWon =
+      nextPicks.length > 0 && nextPicks.every((pick) => pick.evaluation.status === 'won')
+    const nextStatus = anyLost ? 'lost' : allWon ? 'won' : 'pending'
+
+    const changed =
+      nextStatus !== combo.status ||
+      nextPicks.some((pick, index) => {
+        const previous = combo.picks?.[index]?.evaluation
+        return (
+          pick.evaluation.status !== previous?.status ||
+          pick.evaluation.actual !== previous?.actual
+        )
+      })
+
+    if (!changed) {
+      result.push(combo)
+      continue
+    }
+
+    try {
+      const saved = await updateUserComboStatus(combo.id, {
+        status: nextStatus,
+        picks: nextPicks,
+      })
+      result.push(saved)
+    } catch {
+      // On conserve l'évaluation locale même si la persistance échoue.
+      result.push({ ...combo, status: nextStatus, picks: nextPicks })
+    }
+  }
+  return result
 }
 
 /** Supprime un ticket personnel. */
