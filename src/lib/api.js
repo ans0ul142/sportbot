@@ -1128,7 +1128,17 @@ export async function fetchWorldFixtures({
   }
   await Promise.all(requests)
 
-  const matches = sortWorldFixtures(dedupeWorldMatches(rawMatches)).slice(0, limit)
+  const allowedDates = new Set(dayList)
+  const inWindow = (match) => {
+    if (!match?.kickoffISO) return true
+    const kickoff = new Date(match.kickoffISO)
+    if (Number.isNaN(kickoff.getTime())) return true
+    const allowed = match.sport === 'football' ? footballDates : allowedDates
+    return allowed.has(dateKey(kickoff))
+  }
+  const matches = sortWorldFixtures(dedupeWorldMatches(rawMatches))
+    .filter(inWindow)
+    .slice(0, limit)
   const bySport = Object.fromEntries(
     SPORT_IDS.map((sport) => [sport, matches.filter((match) => match.sport === sport)]),
   )
