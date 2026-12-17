@@ -20,6 +20,7 @@ import {
 import { SPORTS, sportById } from '../data/sports'
 import { Badge } from '../components/ui'
 import { frNumber } from '../lib/format'
+import { competitionOf } from '../lib/pickCompetition.js'
 
 const STATUS_TABS = [
   { id: 'all', label: 'Tous' },
@@ -545,6 +546,9 @@ function HistoryCombo({ combo, onStatus, onDelete }) {
               </span>
               <span className="min-w-0 flex-1 truncate text-[0.74rem] text-gray-300">
                 {pick.home} – {pick.away}
+                <span className="ml-1 font-mono text-[0.48rem] uppercase text-gray-600">
+                  · {competitionOf(pick) || '—'}
+                </span>
                 <span className="text-gray-600"> · {pick.selection}</span>
               </span>
               <span className="font-mono text-[0.6rem] text-gray-500">

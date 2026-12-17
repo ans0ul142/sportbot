@@ -5,6 +5,7 @@
  */
 import { matchById } from '../data/matches.js'
 import { leagueById } from '../data/leagues.js'
+import { competitionOf } from './pickCompetition.js'
 
 export const SHARE_BASE_URL = 'https://sportbot-nine.vercel.app'
 export const BET_WARNING =
@@ -31,6 +32,12 @@ function pickNames(pick) {
     away: match?.away || pick.away || 'Équipe 2',
     league: (match && leagueById(match.leagueId)?.name) || pick.leagueName || '',
   }
+}
+
+function matchDisplay(pick) {
+  const { home, away } = pickNames(pick)
+  const competition = competitionOf(pick)
+  return competition ? `${home} – ${away} (${competition})` : `${home} – ${away}`
 }
 
 function sideOf(pick, selection) {
@@ -101,7 +108,7 @@ export function formatTicketFor1xBet(combo) {
       const triple = selection.match(/1\s*[<>=]\s*2/)
       term = `Score dans chaque mi-temps : ${triple?.[0] || selection.replace(/.*:\s*/, '')}`
     }
-    lines.push(`• ${home} – ${away} | ${term} | cote ${pick.odds ?? '—'}`)
+    lines.push(`• ${matchDisplay(pick)} | ${term} | cote ${pick.odds ?? '—'}`)
   }
   lines.push('', `Cote totale : ${combo.totalOdds ?? '—'}`)
   return [lines.join('\n'), footer(combo)].join('\n')
@@ -140,7 +147,7 @@ export function formatTicketForBetclic(combo) {
       special = true
       term = `${selection} (marché spécial 1xBet)`
     }
-    lines.push(`• ${home} – ${away} | ${term} | cote ${pick.odds ?? '—'}`)
+    lines.push(`• ${matchDisplay(pick)} | ${term} | cote ${pick.odds ?? '—'}`)
   }
 
   lines.push('', `Cote totale : ${combo.totalOdds ?? '—'}`)
@@ -163,8 +170,9 @@ export function buildComboShareText(combo, { ref = null, origin = SHARE_BASE_URL
   } else {
     for (const pick of combo.picks || []) {
       const { home, away, league } = pickNames(pick)
+      const competition = competitionOf(pick) || league
       lines.push(
-        `• ${home} – ${away}${league ? ` (${league})` : ''} : ${pick.selection || '—'} @ ${pick.odds || '—'}`,
+        `• ${home} – ${away}${competition ? ` (${competition})` : ''} : ${pick.selection || '—'} @ ${pick.odds || '—'}`,
       )
     }
     lines.push('', `Cote totale : ${combo.totalOdds || '—'}`)

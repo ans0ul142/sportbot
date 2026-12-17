@@ -33,6 +33,7 @@ import {
 import { summarizeHistory } from '../lib/comboHistory'
 import { useAuth } from '../lib/auth'
 import { frNumber } from '../lib/format'
+import { competitionOf } from '../lib/pickCompetition.js'
 import { Badge } from '../components/ui'
 
 const CATEGORY_TITLES = {
@@ -55,7 +56,9 @@ const signalToPick = (signal) => {
     away: match.away,
     kickoff: match.kickoff || '',
     kickoffISO: match.kickoffISO,
+    leagueId: match.leagueId || null,
     leagueName: match.leagueName || '',
+    competition: match.leagueName || match.competition || '',
     market: `Stratégie 1xBet · R${signal.code || signal.rule}`,
     marketLabel: signal.marketLabel || signal.label,
     selection: signal.selection || signal.tip || signal.label,
@@ -264,7 +267,9 @@ export default function Strategie({ embedded = false }) {
       away: match.away,
       kickoff: match.kickoff || '',
       kickoffISO: match.kickoffISO,
+      leagueId: match.leagueId || null,
       leagueName: match.leagueName || '',
+      competition: match.leagueName || match.competition || '',
       market: manualForm.market,
       marketLabel: manualForm.market,
       selection,
@@ -497,7 +502,7 @@ export default function Strategie({ embedded = false }) {
                                           <div className="mt-0.5 font-mono text-[0.5rem] text-gray-500">
                                             {pick.selection} · cote {frNumber(pick.odds)} ·{' '}
                                             {pick.successRate}%
-                                            {pick.leagueName ? ` · ${pick.leagueName}` : ''}
+                                            {pick.competition || pick.leagueName ? ` · ${pick.competition || pick.leagueName}` : ''}
                                           </div>
                                         </div>
                                         <button
@@ -566,6 +571,9 @@ export default function Strategie({ embedded = false }) {
                         <div className="min-w-0">
                           <div className="truncate text-[0.72rem] font-semibold text-white">
                             {pick.home} — {pick.away}
+                          </div>
+                          <div className="truncate font-mono text-[0.48rem] uppercase tracking-wide text-gray-500">
+                            · {competitionOf(pick) || '—'}
                           </div>
                           <div className="mt-0.5 text-[0.6rem] text-gray-400">
                             {pick.selection}
@@ -867,6 +875,9 @@ function StrategyComboCard({ combo, onSaved }) {
               <div className="truncate text-[0.66rem] text-gray-200">
                 {pick.home} — {pick.away}
               </div>
+              <div className="truncate font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
+                · {pick.competition || pick.leagueName || '—'}
+              </div>
               <div className="truncate font-mono text-[0.48rem] text-gray-500">
                 {pick.selection}
               </div>
@@ -1002,6 +1013,9 @@ function StrategyHistoryCard({ combo, onStatus, onDelete }) {
               >
                 <span className="min-w-0 truncate text-gray-300">
                   {pick.home} — {pick.away}
+                  <span className="ml-1 font-mono text-[0.48rem] uppercase text-gray-600">
+                    · {pick.competition || pick.leagueName || '—'}
+                  </span>
                   <span className="ml-1 text-gray-500">· {pick.selection}</span>
                 </span>
                 <span

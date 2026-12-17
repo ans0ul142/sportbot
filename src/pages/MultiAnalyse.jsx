@@ -71,7 +71,7 @@ export default function MultiAnalyse() {
       '',
       ...coupon.picks.map(
         (pick) =>
-          `• ${pick.home} – ${pick.away} : ${pick.selection} (${pick.market}) @ ${frNumber(pick.odds)}`,
+          `• ${pick.home} – ${pick.away}${pick.competition || pick.leagueName ? ` (${pick.competition || pick.leagueName})` : ''} : ${pick.selection} (${pick.market}) @ ${frNumber(pick.odds)}`,
       ),
       '',
       `Cote totale : ${frNumber(coupon.totalOdds)} · ${coupon.count}/${MAX_MULTI_MATCHES} matchs`,
@@ -190,6 +190,9 @@ export default function MultiAnalyse() {
                     <div className="min-w-0 flex-1">
                       <span className="block truncate text-gray-300">
                         {pick.home} – {pick.away}
+                        <span className="ml-1 font-mono text-[0.48rem] uppercase text-gray-600">
+                          · {pick.competition || pick.leagueName || '—'}
+                        </span>
                       </span>
                       <span className="block truncate text-[0.58rem] text-gray-500">
                         {pick.selection} · {pick.market}

@@ -108,6 +108,7 @@ function buildFootballCombo(profile = 'equilibre', seed = 0) {
     away: entry.match.away,
     kickoff: entry.match.kickoff || '',
     leagueName: leagueById(entry.match.leagueId)?.name || '',
+    competition: leagueById(entry.match.leagueId)?.name || '',
     market: entry.pick.market,
     selection: entry.pick.selection,
     odds: Number((1 / entry.pick.prob).toFixed(2)),
@@ -154,6 +155,7 @@ function buildMarketCombo(sportId, profile = 'equilibre', seed = 0) {
     away: entry.match.away,
     kickoff: entry.match.kickoff || '',
     leagueName: leagueById(entry.match.leagueId)?.name || '',
+    competition: leagueById(entry.match.leagueId)?.name || '',
     market: entry.market,
     selection: entry.selection,
     odds: Number((1 / entry.probability).toFixed(2)),
@@ -648,6 +650,9 @@ export default function Pronos() {
                         <Badge color="muted">
                           {pickSport?.emoji} {pickSport?.name || pick.sport}
                         </Badge>
+                        <span className="truncate font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
+                          · {pick.competition || pick.leagueName || '—'}
+                        </span>
                       </div>
                       <div className="mt-0.5 font-mono text-[0.52rem] text-gray-400">
                         {pick.market} · {pick.selection}

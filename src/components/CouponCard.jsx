@@ -88,7 +88,11 @@ export default function CouponCard({
           const home = m?.home || pick.home || '—'
           const away = m?.away || pick.away || '—'
           const kickoff = m?.kickoff || pick.kickoff || '—'
-          const leagueName = (m && leagueById(m.leagueId)?.name) || pick.leagueName || '—'
+          const competition =
+            pick.competition ||
+            (m && leagueById(m.leagueId)?.name) ||
+            pick.leagueName ||
+            '—'
 
           return (
             <div key={`${pick.matchId}-${pick.market}-${i}`} className="relative">
@@ -98,8 +102,11 @@ export default function CouponCard({
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <div className="mb-1 truncate font-mono text-[0.54rem] uppercase tracking-[0.1em] text-gray-600">
-                    {leagueName}
+                  <div
+                    className="mb-1 truncate font-mono text-[0.54rem] uppercase tracking-[0.1em] text-gray-600"
+                    title={competition}
+                  >
+                    · {competition}
                   </div>
                   <div className="flex items-center gap-1.5">
                     <TeamCrest name={home} size={14} />

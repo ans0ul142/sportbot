@@ -181,13 +181,17 @@ export default function ComboDetail() {
             const home = m?.home || pick.home || '—'
             const away = m?.away || pick.away || '—'
             const kickoff = m?.kickoff || pick.kickoff || '—'
-            const leagueName = (m && leagueById(m.leagueId)?.name) || pick.leagueName || '—'
+            const competition =
+              pick.competition ||
+              (m && leagueById(m.leagueId)?.name) ||
+              pick.leagueName ||
+              '—'
             const inBasket = has(`${pick.matchId}-${pick.market}`)
             return (
               <div key={`${pick.matchId}-${pick.market}-${i}`} className="card p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-gray-500">
-                    <span>{leagueName}</span>
+                    <span>{competition}</span>
                     <span className="text-gray-700">·</span>
                     <Clock className="h-3 w-3" />
                     <span>{kickoff}</span>

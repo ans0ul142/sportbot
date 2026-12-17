@@ -15,6 +15,7 @@
  */
 import { SPORT_IDS, totalComboLabel } from './sports.js'
 import { matches } from './matches.js'
+import { withCompetition } from '../lib/pickCompetition.js'
 
 /** Apparence par famille de combiné (utilisée par les badges et les cartes). */
 export const comboStyles = {
@@ -475,10 +476,16 @@ function buildCombo(sportId, family) {
 }
 
 /** Les 13 combinés d'un sport donné. */
+const enrichCombo = (combo) => ({
+  ...combo,
+  picks: (combo.picks || []).map(withCompetition),
+})
+
 export const combosForSport = (sportId) =>
-  sportId === 'football'
+  (sportId === 'football'
     ? FOOTBALL_COMBOS
     : GENERATED_FAMILIES.map((family) => buildCombo(sportId, family))
+  ).map(enrichCombo)
 
 export const combos = SPORT_IDS.flatMap((sportId) => combosForSport(sportId))
 

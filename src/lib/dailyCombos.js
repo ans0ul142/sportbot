@@ -15,6 +15,7 @@
  *  Fonction pure : mêmes entrées → mêmes sorties (aucun réseau, aucun DOM).
  * ============================================================================
  */
+import { withCompetition } from './pickCompetition.js'
 import { SPORT_IDS, totalComboLabel } from '../data/sports.js'
 import {
   analyzeMatchForStrategy,
@@ -335,6 +336,7 @@ function makeCombo(sport, family, picks) {
     kickoff: pick.kickoff,
     leagueId: pick.leagueId,
     leagueName: pick.leagueName,
+    competition: pick.competition || pick.leagueName || '',
     oddsComparison: buildOddsComparison({
       probability: pick.p,
       marketOdd: pick.odds,
@@ -407,7 +409,9 @@ function makeFallbackCombo(sport, family, fallbackCombos) {
     }
   }
 
-  const picks = (template.picks || []).map((pick) => ({ ...pick, status: 'pending' }))
+  const picks = (template.picks || []).map((pick) =>
+    withCompetition({ ...pick, status: 'pending' }),
+  )
   const totalOdds = round2(
     picks.reduce((acc, pick) => acc * (Number(pick.odds) || 1), 1),
   )
@@ -483,6 +487,7 @@ function strategyPick(prediction, signal) {
     kickoff: kickoffLabel(prediction.kickoffISO),
     leagueId: prediction.leagueId || null,
     leagueName: prediction.leagueName || '',
+    competition: prediction.leagueName || '',
     market: `Stratégie 1xBet · R${signal.code || signal.id}`,
     selection: signal.tip,
     tip: signal.tip,
