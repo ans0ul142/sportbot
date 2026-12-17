@@ -491,7 +491,12 @@ function strategyPick(prediction, signal) {
     successRate: signal.successRate,
     level: signal.level,
     rule: signal.id,
+    code: signal.code || String(signal.id),
+    category: signal.category || null,
+    ruleName: signal.ruleName || null,
+    marketLabel: signal.marketLabel || signal.label,
     ruleLabel: signal.label,
+    triggerInfo: signal.triggerInfo || null,
     oddsComparison: buildOddsComparison({
       probability: signal.successRate / 100,
       marketOdd: odds,

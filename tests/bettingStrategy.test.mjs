@@ -1,12 +1,16 @@
 /**
- * Tests de la stratégie football (cotes calibrées 1xBet + 12 règles) et du
- * partage WhatsApp/Telegram. Aucun réseau.
+ * Tests du moteur 1xBet : 4 catégories / 14 règles actives, cotes calibrées
+ * et partage. Aucun réseau.
  */
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
 import {
+  ACTIVE_STRATEGY_RULES,
   BOOKMAKER_MARGIN,
+  SAFE_THRESHOLD,
+  STRATEGY_RULE_CATALOG,
+  STRATEGY_RULES,
   analyzeMatchForStrategy,
   buildBettingStrategy,
   calibrateOdd,
@@ -27,11 +31,22 @@ const PREDICTION = {
   home: 'Arsenal',
   away: 'Chelsea',
   leagueName: 'Premier League',
-  kickoffISO: '2026-12-10T20:00:00Z',
+  kickoffISO: '2026-12-20T20:00:00Z',
   expectedGoals: { homeGoals: 1.55, awayGoals: 1.05, totalGoals: 2.6 },
+  expected: {
+    homeFouls: 11,
+    awayFouls: 11,
+    homeCorners: 5,
+    awayCorners: 5,
+    homeShotsOnTarget: 5,
+    awayShotsOnTarget: 3,
+  },
   doubleChance: { '1X': 0.72, '12': 0.72, X2: 0.55 },
   probs: { home: 0.48, draw: 0.27, away: 0.25 },
 }
+
+const byCode = (strategy, code) =>
+  strategy.signals.find((signal) => signal.code === code)
 
 test('calibration des cotes : marge 1xBet ~4,5 % et plancher réaliste', () => {
   assert.equal(BOOKMAKER_MARGIN, 0.045)
@@ -41,141 +56,202 @@ test('calibration des cotes : marge 1xBet ~4,5 % et plancher réaliste', () => {
   assert.ok(calibrateOdd(0.00001) >= 1.45)
 })
 
-test('matrice des scores exacts TR / 1re MT / 2e MT', () => {
-  const tr = exactScoreOdds(1.5, 1.1)
-  assert.ok(tr['0-0'] > 1)
-  assert.ok(tr['3-2'] > 1)
-  assert.ok(tr['2-2'] > 1)
+test('catalogue : 4 catégories, 14 règles actives, 1 tableau 0-0 informatif', () => {
+  assert.equal(ACTIVE_STRATEGY_RULES, 14)
+  assert.equal(STRATEGY_RULES, 15)
+  assert.equal(STRATEGY_RULE_CATALOG.length, 14)
+  assert.deepEqual(
+    STRATEGY_RULE_CATALOG.map((rule) => rule.code),
+    ['1.1', '1.2', '1.3', '1.4', '1.5', '2.1', '2.2', '2.3', '3.1', '3.2', '3.3', '4.1', '4.2', '4.3'],
+  )
+  assert.deepEqual(
+    [...new Set(STRATEGY_RULE_CATALOG.map((rule) => rule.category))],
+    [1, 2, 3, 4],
+  )
 
   const strategy = buildBettingStrategy(PREDICTION)
-  assert.ok(strategy.exactScores.ht1['0-0'] > 1)
-  assert.ok(strategy.exactScores.ht2['2-2'] > 1)
-  assert.equal(strategy.signals.length, 14)
+  assert.equal(strategy.signals.length, 15)
+  for (const signal of strategy.signals) {
+    assert.ok(signal.code)
+    if (signal.code === '0-0') continue
+    assert.ok([1, 2, 3, 4].includes(signal.category))
+    assert.equal(typeof signal.ruleName, 'string')
+    assert.equal(typeof signal.marketLabel, 'string')
+    assert.equal(typeof signal.selection, 'string')
+    assert.ok(signal.odds > 1)
+    assert.ok(signal.successRate >= 0 && signal.successRate <= 100)
+    assert.ok(signal.triggerInfo && typeof signal.triggerInfo === 'object')
+    assert.equal(signal.comboEligible, true)
+    assert.ok(['ultra-safe', 'safe', 'low'].includes(signal.level))
+  }
+  assert.equal(strategy.exactScores.ht1['0-0'] > 1, true)
+  assert.equal(strategy.exactScores.ht2['2-2'] > 1, true)
   assert.equal(strategy.tableZeroZero.length, 5)
 })
 
-test('les règles 1 à 12 utilisent le bon couple condition → pari', () => {
+test('catégorie 1 : les 5 déclencheurs de scores exacts TR', () => {
   const strategy = buildBettingStrategy(PREDICTION, {
     overrides: {
-      'tr:0-0': 20,
-      'tr:3-2': 18,
       'tr:2-2': 9,
+      'tr:0-0': 20,
       'tr:1-0': 12,
       'tr:0-1': 12,
-      'ht1:0-0': 5,
-      'ht2:2-2': 20,
-      dc12: 1.6,
-      ht1Under25: 1.2,
+      'tr:3-2': 18,
     },
   })
-
-  const byId = Object.fromEntries(strategy.signals.map((signal) => [signal.id, signal]))
-  assert.equal(byId[1].label, '+1,5 but en 2e mi-temps')
-  assert.equal(byId[1].triggered, true) // 3-2 favori = 18
-  assert.equal(byId[2].label, '+0,5 but en 1re mi-temps')
-  assert.equal(byId[2].triggered, true) // 0-0 TR = 20
-  assert.equal(byId[3].triggered, true) // 2-2 = 9
-  assert.equal(byId[4].triggered, true) // 2-2 = 9
-  assert.equal(byId[5].triggered, true) // 1-0/0-0/0-1 >= 10
-  assert.equal(byId[7].triggered, true) // 0-0 MT1 = 5
-  assert.equal(byId[8].triggered, false, 'nuls non identiques')
-  assert.equal(byId[9].code, '9A')
-  assert.equal(byId[9].triggered, true)
-  assert.equal(byId[10].code, '9B')
-  assert.equal(byId[10].triggered, true)
-  assert.equal(byId[11].code, '9C')
-  assert.equal(byId[11].triggered, true)
-  assert.match(byId[12].tip, /^Score dans chaque mi-temps : 1 [<=>] 2$/)
-  assert.equal(byId[13].triggered, true)
-  assert.equal(byId[14].tip, '+2,5 buts') // 0-0 TR = 20
-  for (const signal of strategy.signals) {
-    assert.ok(signal.successRate >= 0 && signal.successRate <= 100)
-    assert.ok(['ultra-safe', 'safe', 'low'].includes(signal.level))
-  }
+  assert.equal(byCode(strategy, '1.1').triggered, true) // 2-2 <= 10
+  assert.equal(byCode(strategy, '1.2').triggered, true) // 2-2 <= 13
+  assert.equal(byCode(strategy, '1.3').triggered, true) // 0-0, 1-0, 0-1 >= 10
+  assert.equal(byCode(strategy, '1.5').triggered, true) // 3-2 favori = 18
+  assert.equal(
+    byCode(strategy, '1.1').marketLabel,
+    'Total -> Total Plus de (2.5) [Temps réglementaire]',
+  )
+  assert.equal(
+    byCode(strategy, '1.2').marketLabel,
+    'Les deux équipes vont marquer -> Oui [Temps réglementaire]',
+  )
+  assert.equal(byCode(strategy, '1.5').triggerInfo.favoriteScore, '3-2')
 })
 
-test('règle 6 : plus petite cote des scores ≤ 5', () => {
-  const strategy = buildBettingStrategy(PREDICTION, {
+test('catégorie 1 : 1.4 MIN des scores ≤ 5 et 1.5 favori extérieur 2:3', () => {
+  const minLow = buildBettingStrategy(PREDICTION, {
     overrides: { 'tr:1-0': 4, 'tr:0-0': 12, 'tr:0-1': 12, 'tr:2-2': 12, 'tr:3-2': 12 },
   })
-  assert.equal(strategy.signals.find((signal) => signal.id === 6).triggered, true)
-})
+  assert.equal(byCode(minLow, '1.4').triggered, true)
 
-test('règle 8 : nul identique en 1re MT et TR', () => {
-  const overrides = {
-    'tr:0-0': 9,
-    'tr:1-1': 12,
-    'tr:2-2': 15,
-    'ht1:0-0': 9,
-    'ht1:1-1': 12,
-    'ht1:2-2': 15,
+  const awayFavorite = {
+    ...PREDICTION,
+    home: 'Chelsea',
+    away: 'Arsenal',
+    expectedGoals: { homeGoals: 0.95, awayGoals: 1.65, totalGoals: 2.6 },
+    probs: { home: 0.25, draw: 0.27, away: 0.48 },
   }
-  const strategy = buildBettingStrategy(PREDICTION, { overrides })
-  assert.equal(strategy.signals.find((signal) => signal.id === 8).triggered, true)
+  const away = buildBettingStrategy(awayFavorite, { overrides: { 'tr:2-3': 18 } })
+  assert.equal(byCode(away, '1.5').triggerInfo.favoriteScore, '2-3')
+  assert.equal(byCode(away, '1.5').triggered, true)
 })
 
-test('9A / 9B / 9C : trois marchés indépendants avec cote et taux propres', () => {
-  const strategy = buildBettingStrategy(PREDICTION)
-  const touches = strategy.signals.find((signal) => signal.id === 9)
-  const tirs = strategy.signals.find((signal) => signal.id === 10)
-  const degagements = strategy.signals.find((signal) => signal.id === 11)
-
-  assert.equal(touches.code, '9A')
-  assert.equal(tirs.code, '9B')
-  assert.equal(degagements.code, '9C')
-  assert.match(touches.label, /Touches/)
-  assert.match(tirs.label, /Tirs/)
-  assert.match(degagements.label, /Dégagements/)
-  assert.match(touches.tip, /Victoire/)
-  assert.match(tirs.tip, /Victoire/)
-  assert.match(degagements.tip, /Victoire/)
-  assert.equal(touches.triggered, true)
-  assert.equal(tirs.triggered, true)
-  assert.equal(degagements.triggered, true)
-  for (const signal of [touches, tirs, degagements]) {
-    assert.ok(signal.odds > 1)
-    assert.ok(signal.successRate >= 0 && signal.successRate <= 100)
-    assert.ok(signal.comboEligible)
-  }
-})
-
-test('Règle 12 : évalue les 3 issues et retient la plus probable', () => {
-  const rule = buildBettingStrategy(PREDICTION).signals.find((signal) => signal.id === 12)
-  assert.equal(rule.options.length, 3)
-  assert.deepEqual(
-    rule.options.map((option) => option.label),
-    ['1 < 2', '1 = 2', '1 > 2'],
+test('catégorie 2 : mi-temps, but dans chaque mi-temps et nul dans une mi-temps', () => {
+  const strategy = buildBettingStrategy(PREDICTION, {
+    overrides: {
+      'ht1:0-0': 5,
+      'tr:0-0': 9,
+      'tr:1-1': 2,
+      'tr:2-2': 15,
+      'tr:1-0': 20,
+      'tr:0-1': 20,
+      'tr:3-2': 20,
+      'tr:2-3': 20,
+      'tr:3-0': 20,
+      'tr:0-3': 20,
+      'ht1:1-0': 20,
+      'ht1:0-1': 20,
+      'ht1:1-1': 2,
+      'ht1:2-2': 15,
+    },
+  })
+  assert.equal(byCode(strategy, '2.1').triggered, true) // 0-0 MT1 = 5 >= 3
+  assert.equal(byCode(strategy, '2.2').triggered, true) // 0-0 MT1 = 5 >= 4
+  assert.equal(byCode(strategy, '2.3').triggered, true) // min TR = 0-0, min MT1 = 0-0
+  assert.equal(
+    byCode(strategy, '2.1').marketLabel,
+    '1ère Mi-temps -> Total Plus de (0.5)',
   )
-  for (const option of rule.options) {
-    assert.ok(option.probability > 0 && option.probability <= 1)
-    assert.ok(option.odds >= 1.45, `cote 1xBet irréaliste : ${option.odds}`)
-    assert.ok(option.successRate >= 0 && option.successRate <= 100)
-  }
-  const sum = rule.options.reduce((acc, option) => acc + option.probability, 0)
-  assert.ok(Math.abs(sum - 1) < 0.001)
-  const best = [...rule.options].sort((a, b) => b.probability - a.probability)[0]
-  assert.equal(rule.bestOutcome, best.label)
-  assert.equal(rule.successRate, best.successRate)
-  assert.equal(rule.odds, best.odds)
-  assert.match(rule.tip, new RegExp(`: ${best.label}$`))
+  assert.equal(byCode(strategy, '2.2').marketLabel, 'But dans chaque mi-temps -> Oui')
+  assert.equal(
+    byCode(strategy, '2.3').marketLabel,
+    'Match nul dans au moins une mi-temps -> Oui',
+  )
+
+  const notDraw = buildBettingStrategy(PREDICTION, {
+    overrides: {
+      'ht1:1-0': 2,
+      'tr:1-0': 2,
+      'ht1:0-0': 12,
+      'tr:0-0': 12,
+    },
+  })
+  assert.equal(byCode(notDraw, '2.3').triggered, false)
 })
 
-test('analyzeMatchForStrategy classe les signaux par taux et niveau', () => {
+test('catégorie 3 : décalage de 2 paliers selon a/b sur la ligne pivot', () => {
+  const over = buildBettingStrategy(PREDICTION, {
+    overrides: {
+      'stat:touches:over': 1.85,
+      'stat:touches:under': 1.9,
+      'stat:touches:pivot': 10.5,
+    },
+  })
+  const touchesOver = byCode(over, '3.1')
+  assert.equal(touchesOver.triggered, true) // |1.85 - 1.90| = 0.05
+  assert.equal(touchesOver.selection, 'Total Plus de (8.5)') // pivot 10.5 - 2
+  assert.equal(touchesOver.triggerInfo.pivot, 10.5)
+  assert.equal(touchesOver.triggerInfo.difference <= 0.1, true)
+  assert.match(touchesOver.marketLabel, /^Touches -> Total \(Temps réglementaire\)$/)
+
+  const under = buildBettingStrategy(PREDICTION, {
+    overrides: {
+      'stat:touches:over': 1.95,
+      'stat:touches:under': 1.9,
+      'stat:touches:pivot': 10.5,
+    },
+  })
+  const touchesUnder = byCode(under, '3.1')
+  assert.equal(touchesUnder.triggered, true) // |1.95 - 1.90| = 0.05
+  assert.equal(touchesUnder.selection, 'Total Moins de (12.5)') // pivot 10.5 + 2
+
+  const tooFar = buildBettingStrategy(PREDICTION, {
+    overrides: {
+      'stat:touches:over': 1.7,
+      'stat:touches:under': 2.1,
+      'stat:touches:pivot': 10.5,
+    },
+  })
+  assert.equal(byCode(tooFar, '3.1').triggered, false)
+  assert.equal(byCode(over, '3.2').marketLabel, 'Fautes -> Total (Temps réglementaire)')
+  assert.equal(byCode(over, '3.3').marketLabel, 'Corners -> Total (Temps réglementaire)')
+})
+
+test('catégorie 4 : 1X2 touches/tirs et 4.3 dégagements inversé', () => {
+  const home = buildBettingStrategy(PREDICTION)
+  assert.equal(byCode(home, '4.1').marketLabel, 'Touches -> 1X2')
+  assert.equal(byCode(home, '4.2').marketLabel, 'Tirs cadrés -> 1X2')
+  assert.equal(byCode(home, '4.3').marketLabel, 'Dégagements de but -> 1X2')
+  assert.equal(byCode(home, '4.1').selection, 'V1')
+  assert.equal(byCode(home, '4.2').selection, 'V1')
+  assert.equal(byCode(home, '4.3').selection, 'V2') // logique inversée
+  assert.equal(byCode(home, '4.3').triggerInfo.inverted, true)
+  assert.equal(byCode(home, '4.3').triggerInfo.selectionSide, 'away')
+
+  const awayFavorite = {
+    ...PREDICTION,
+    home: 'Chelsea',
+    away: 'Arsenal',
+    expectedGoals: { homeGoals: 0.95, awayGoals: 1.65, totalGoals: 2.6 },
+    probs: { home: 0.25, draw: 0.27, away: 0.48 },
+  }
+  const away = buildBettingStrategy(awayFavorite)
+  assert.equal(byCode(away, '4.1').selection, 'V2')
+  assert.equal(byCode(away, '4.2').selection, 'V2')
+  assert.equal(byCode(away, '4.3').selection, 'V1') // inversé : extérieur offensif -> V1
+  assert.equal(byCode(away, '4.3').triggerInfo.offenseSide, 'away')
+  assert.equal(byCode(away, '4.3').triggerInfo.selectionSide, 'home')
+})
+
+test('analyzeMatchForStrategy : 15 signaux dont 14 éligibles, tableau exclu', () => {
   const analysis = analyzeMatchForStrategy(PREDICTION)
-  assert.equal(analysis.signals.length, 14)
+  assert.equal(analysis.signals.length, 15)
+  assert.equal(analysis.signals.filter((signal) => signal.comboEligible).length, 14)
   assert.ok(Array.isArray(analysis.ultraSafeSignals))
   assert.ok(Array.isArray(analysis.safeSignals))
-  for (const signal of analysis.ultraSafeSignals) {
-    assert.ok(signal.successRate >= 80)
-    assert.equal(signal.level, 'ultra-safe')
-  }
-  for (const signal of analysis.safeSignals) {
-    assert.ok(signal.successRate >= 60 && signal.successRate < 80)
-    assert.equal(signal.level, 'safe')
+  for (const signal of analysis.qualifiedSignals) {
+    assert.equal(signal.comboEligible, true)
+    assert.ok(signal.successRate >= SAFE_THRESHOLD)
   }
 })
 
-test('tableau 0-0 : les 5 paliers', () => {
+test('tableau 0-0 : 5 paliers, exclus des combinés et des picks', () => {
   const tips = {}
   for (const [odd, tip] of [
     [3, '-2,5 buts'],
@@ -185,7 +261,7 @@ test('tableau 0-0 : les 5 paliers', () => {
     [30, '+2,5 buts et plus'],
   ]) {
     tips[tip] = buildBettingStrategy(PREDICTION, { overrides: { 'tr:0-0': odd } })
-      .signals.find((signal) => signal.id === 14).tip
+      .signals.find((signal) => signal.id === 15).tip
   }
   assert.deepEqual(Object.keys(tips), [
     '-2,5 buts',
@@ -194,35 +270,25 @@ test('tableau 0-0 : les 5 paliers', () => {
     '+2,5 buts',
     '+2,5 buts et plus',
   ])
-  assert.ok(Object.values(tips).every((tip) => tip))
-})
 
-test('tableau 0-0 : totalement exclu des combinés, informatif seulement', () => {
   for (const odd of [2, 6, 10, 12, 17, 18, 20, 25, 30]) {
     const analysis = analyzeMatchForStrategy(PREDICTION, { overrides: { 'tr:0-0': odd } })
-    const rule = analysis.signals.find((signal) => signal.id === 14)
-    assert.equal(rule.comboEligible, false, `cote 0-0 ${odd} doit rester exclue`)
-    assert.ok(
-      !analysis.qualifiedSignals.some((signal) => signal.id === 14),
-      'le tableau 0-0 ne doit jamais être qualifié pour un combiné',
-    )
-    assert.ok(!analysis.ultraSafeSignals.some((signal) => signal.id === 14))
-    assert.ok(!analysis.safeSignals.some((signal) => signal.id === 14))
+    const table = analysis.signals.find((signal) => signal.code === '0-0')
+    assert.equal(table.comboEligible, false)
+    assert.ok(!analysis.qualifiedSignals.some((signal) => signal.code === '0-0'))
+    assert.ok(!analysis.ultraSafeSignals.some((signal) => signal.code === '0-0'))
+    assert.ok(!analysis.safeSignals.some((signal) => signal.code === '0-0'))
   }
-})
 
-test('strategyPicksFor ne retourne jamais le tableau 0-0', () => {
   const picks = strategyPicksFor(PREDICTION, { threshold: 0 })
   assert.ok(picks.length >= 1)
-  assert.ok(!picks.some((pick) => pick.rule === 14))
-  assert.ok(picks.some((pick) => pick.rule === 9))
-  assert.ok(picks.some((pick) => pick.rule === 10))
-  assert.ok(picks.some((pick) => pick.rule === 11))
+  assert.ok(!picks.some((pick) => pick.code === '0-0'))
+  assert.ok(picks.some((pick) => pick.code === '4.1'))
   for (const pick of picks) {
-    assert.ok(pick.rule >= 1 && pick.rule <= 13)
+    assert.ok(pick.rule >= 1 && pick.rule <= 14)
+    assert.ok(pick.code)
     assert.ok(pick.tip && pick.selection)
     assert.ok(pick.odds > 1)
-    assert.ok(pick.successRate >= 0 && pick.successRate <= 100)
   }
 })
 

@@ -92,7 +92,7 @@ test('estimation des champs pour les autres sports', () => {
   assert.ok(hockey.away.savePct > 80)
 })
 
-test('analyzeWorldMatch produit une analyse des 13 règles actives', () => {
+test('analyzeWorldMatch produit une analyse des 14 règles actives', () => {
   const entry = analyzeWorldMatch({
     id: 'world-1',
     home: 'Arsenal',
@@ -103,8 +103,8 @@ test('analyzeWorldMatch produit une analyse des 13 règles actives', () => {
   })
 
   assert.ok(entry)
-  assert.equal(entry.analysis.signals.length, 14)
-  assert.ok(entry.analysis.signals.filter((signal) => signal.comboEligible).length === 13)
+  assert.equal(entry.analysis.signals.length, 15)
+  assert.ok(entry.analysis.signals.filter((signal) => signal.comboEligible).length === 14)
   assert.ok(entry.prediction.result.home > 0)
   assert.ok(entry.prediction.goals.over25 > 0)
 })

@@ -65,7 +65,23 @@ export function formatTicketFor1xBet(combo) {
     const side = sideOf(pick, selection)
     let term = selection
 
-    if (/1x2|résultat|resultat|vainqueur/.test(market)) {
+    if (/touches\s*->\s*1x2/.test(market)) {
+      term = `Touches : ${selection}`
+    } else if (/tirs cadr[ée]s\s*->\s*1x2/.test(market)) {
+      term = `Tirs cadrés : ${selection}`
+    } else if (/d[ée]gagements? de but\s*->\s*1x2/.test(market)) {
+      term = `Dégagements de but : ${selection}`
+    } else if (/touches\s*->\s*total/.test(market)) {
+      term = `Touches : ${selection}`
+    } else if (/fautes\s*->\s*total/.test(market)) {
+      term = `Fautes : ${selection}`
+    } else if (/corners\s*->\s*total/.test(market)) {
+      term = `Corners : ${selection}`
+    } else if (/but dans chaque mi-temps/.test(market)) {
+      term = `But dans chaque mi-temps : ${/oui/i.test(selection) ? 'Oui' : 'Non'}`
+    } else if (/match nul dans au moins une mi-temps/.test(market)) {
+      term = `Match nul dans au moins une mi-temps : ${/oui/i.test(selection) ? 'Oui' : 'Non'}`
+    } else if (/1x2|1n2|résultat|resultat|vainqueur/.test(market)) {
       term = side === 'home' ? 'V1' : side === 'away' ? 'V2' : 'X'
     } else if (/double chance/.test(market)) {
       if (/1x|domicile ou nul/i.test(selection)) term = '1X'
@@ -105,7 +121,7 @@ export function formatTicketForBetclic(combo) {
     const side = sideOf(pick, selection)
     let term = selection
 
-    if (/1x2|résultat|resultat|vainqueur/.test(market)) {
+    if (/1x2|1n2|résultat|resultat|vainqueur/.test(market)) {
       term = side === 'home' ? 'Équipe 1' : side === 'away' ? 'Équipe 2' : 'Nul'
       term = `Résultat du match : ${term}`
     } else if (/double chance/.test(market)) {

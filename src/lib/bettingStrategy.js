@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  STRATÉGIE PARI FOOTBALL — cotes calibrées 1xBet + 13 règles actives
+ *  STRATÉGIE PARI FOOTBALL — cotes calibrées 1xBet + 4 catégories (14 règles actives)
  * ============================================================================
  *  Module pur : probabilités Poisson/Dixon-Coles → cotes avec marge bookmaker
  *  (~5,5 %) → scores exacts TR / 1re MT / 2e MT → signaux de la stratégie,
@@ -29,10 +29,28 @@ export const BOOKMAKER_MARGIN = 0.045
 export const STATS_MARGIN = 0.065
 export const EXACT_SCORE_MARGIN = 0.085
 export const MIN_ONE_XBET_ODDS = 1.45
-export const ACTIVE_STRATEGY_RULES = 13
-export const STRATEGY_RULES = 14 // 13 règles actives + le Tableau 0-0 informatif
+export const ACTIVE_STRATEGY_RULES = 14
+export const STRATEGY_RULES = 15 // 14 règles actives + le Tableau 0-0 informatif
 export const ULTRA_SAFE_THRESHOLD = 80
 export const SAFE_THRESHOLD = 60
+
+/** Catalogue exact des 4 catégories et des 14 règles actives 1xBet. */
+export const STRATEGY_RULE_CATALOG = [
+  { code: '1.1', category: 1, marketLabel: 'Total -> Total Plus de (2.5) [Temps réglementaire]', selection: 'Total Plus de (2.5)' },
+  { code: '1.2', category: 1, marketLabel: 'Les deux équipes vont marquer -> Oui [Temps réglementaire]', selection: 'Oui' },
+  { code: '1.3', category: 1, marketLabel: 'Total -> Total Plus de (1.5) [Temps réglementaire]', selection: 'Total Plus de (1.5)' },
+  { code: '1.4', category: 1, marketLabel: 'Total -> Total Moins de (3.5) [Temps réglementaire]', selection: 'Total Moins de (3.5)' },
+  { code: '1.5', category: 1, marketLabel: '2ème Mi-temps -> Total Plus de (1.5)', selection: 'Total Plus de (1.5)' },
+  { code: '2.1', category: 2, marketLabel: '1ère Mi-temps -> Total Plus de (0.5)', selection: 'Total Plus de (0.5)' },
+  { code: '2.2', category: 2, marketLabel: 'But dans chaque mi-temps -> Oui', selection: 'Oui' },
+  { code: '2.3', category: 2, marketLabel: 'Match nul dans au moins une mi-temps -> Oui', selection: 'Oui' },
+  { code: '3.1', category: 3, marketLabel: 'Touches -> Total (Temps réglementaire)', selection: 'Total Plus ou Moins de (L ± 2)' },
+  { code: '3.2', category: 3, marketLabel: 'Fautes -> Total (Temps réglementaire)', selection: 'Total Plus ou Moins de (L ± 2)' },
+  { code: '3.3', category: 3, marketLabel: 'Corners -> Total (Temps réglementaire)', selection: 'Total Plus ou Moins de (L ± 2)' },
+  { code: '4.1', category: 4, marketLabel: 'Touches -> 1X2', selection: 'V1 ou V2' },
+  { code: '4.2', category: 4, marketLabel: 'Tirs cadrés -> 1X2', selection: 'V1 ou V2' },
+  { code: '4.3', category: 4, marketLabel: 'Dégagements de but -> 1X2', selection: 'V1 ou V2 (inversé)' },
+]
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 const round2 = (value) => Math.round(value * 100) / 100
@@ -117,7 +135,7 @@ function halvesOutcomeProbabilities(firstMarkets, secondMarkets) {
   }
 }
 
-/** Construit toutes les cotes et les 12 signaux pour un match. */
+/** Construit toutes les cotes et les 14 règles actives + tableau 0-0 pour un match. */
 export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, overrides = {} } = {}) {
   const expected = prediction?.expectedGoals || prediction?.expected || {}
   const lambdaHome =
@@ -247,179 +265,290 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       })
     : 0
 
-  const firstLower = ht2TwoTwo >= 19
-  const halvesOutcomes = halvesOutcomeProbabilities(ht1Markets, ht2Markets)
-  const halfChoices = [
-    { key: 'less', label: '1 < 2', probability: halvesOutcomes.less },
-    { key: 'equal', label: '1 = 2', probability: halvesOutcomes.equal },
-    { key: 'greater', label: '1 > 2', probability: halvesOutcomes.greater },
-  ].map((choice) => ({
-    ...choice,
-    successRate: percentage(choice.probability),
-    odds: calibrateOdd(choice.probability, statsMargin),
-  }))
-  const bestHalfChoice = [...halfChoices].sort(
-    (a, b) => b.probability - a.probability || a.key.localeCompare(b.key),
-  )[0]
-  const halfDirectionHint = firstLower
-    ? '2-2 2e MT ≥ 19 → 1 < 2 favorisé'
-    : '2-2 2e MT < 19 → 1 > 2 favorisé'
-  const lowScoringHint =
-    trMarkets.goals.over25 < 0.42 ? ' · match fermé → 1 = 2 favorisé' : ''
-  const offenseFavoriteWinProbability = offenseFavoriteHome
+  const CATEGORY_NAMES = {
+    1: 'Scores exacts 1xBet (Temps réglementaire)',
+    2: 'Scores exacts 1xBet (1ère mi-temps & Hybrides)',
+    3: 'Marchés statistiques 1xBet en Totaux (Résistance la plus faible)',
+    4: 'Marchés statistiques 1xBet en 1X2',
+  }
+
+  const minEntry = (map) =>
+    Object.entries(map || {})
+      .filter(([, value]) => Number.isFinite(Number(value)))
+      .sort((a, b) => Number(a[1]) - Number(b[1]))[0] || ['0-0', 1000]
+
+  const [minTrKey, minTrValue] = minEntry(trResolved)
+  const [minHt1Key] = minEntry(ht1Resolved)
+  const favoriteExactOdd = odd(`tr:${favoriteScore}`, tr[favoriteScore])
+
+  const normalCdf = (z) => 1 / (1 + Math.exp(-1.702 * z))
+  const formatLine = (value) => String(Math.round(Number(value) * 10) / 10)
+  const probabilityOver = (mu, line, sigma) => 1 - normalCdf((line - mu) / sigma)
+
+  const homePossession = Number(
+    prediction?.stats?.homePossession ??
+      prediction?.inputStats?.home?.possession ??
+      prediction?.homePossession,
+  )
+  const homeTouches =
+    Number(expected.homeTouches ?? prediction?.stats?.homeTouches) ||
+    (Number.isFinite(homePossession)
+      ? homePossession * 10
+      : 400 + (lambdaHome - lambdaAway) * 25)
+  const awayTouches =
+    Number(expected.awayTouches ?? prediction?.stats?.awayTouches) ||
+    (Number.isFinite(homePossession)
+      ? (100 - homePossession) * 10
+      : 400 - (lambdaHome - lambdaAway) * 25)
+  const homeFouls = Number(expected.homeFouls ?? prediction?.fouls?.home) || 11.5
+  const awayFouls = Number(expected.awayFouls ?? prediction?.fouls?.away) || 11.5
+  const homeCorners = Number(expected.homeCorners ?? prediction?.corners?.home) || 5
+  const awayCorners = Number(expected.awayCorners ?? prediction?.corners?.away) || 5
+
+  const statRule = ({ code, key, label, homeValue, awayValue, sigma }) => {
+    const total = homeValue + awayValue
+    const pivotOverride = Number(
+      overridesMap[`stat:${key}:pivot`] ??
+        overridesMap[`${key}:pivot`] ??
+        overridesMap[`${key}:line`],
+    )
+    const pivot = Number.isFinite(pivotOverride) && pivotOverride > 0
+      ? pivotOverride
+      : Math.floor(total) + 0.5
+    const overProbability = probabilityOver(total, pivot, sigma)
+    const overOverride = overridesMap[`stat:${key}:over`] ?? overridesMap[`${key}:over`] ?? overridesMap[`stat:${key}:a`]
+    const underOverride = overridesMap[`stat:${key}:under`] ?? overridesMap[`${key}:under`] ?? overridesMap[`stat:${key}:b`]
+    const a = odd(`stat:${key}:over`, Number.isFinite(Number(overOverride)) ? Number(overOverride) : calibrateOdd(overProbability, statsMargin))
+    const b = odd(`stat:${key}:under`, Number.isFinite(Number(underOverride)) ? Number(underOverride) : calibrateOdd(1 - overProbability, statsMargin))
+    const difference = Math.abs(a - b)
+    const overSelected = a < b
+    const line = overSelected ? pivot - 2 : pivot + 2
+    const selectedProbability = overSelected
+      ? probabilityOver(total, line, sigma)
+      : 1 - probabilityOver(total, line, sigma)
+    const selection = `${overSelected ? 'Total Plus de' : 'Total Moins de'} (${formatLine(line)})`
+    return {
+      category: 3,
+      code,
+      marketLabel: `${label} -> Total (Temps réglementaire)`,
+      selection,
+      odds: odd(`stat:${key}:total`, calibrateOdd(selectedProbability, statsMargin)),
+      successRate: percentage(selectedProbability),
+      triggered: difference <= 0.1 + 1e-9,
+      triggerInfo: {
+        pivot,
+        a,
+        b,
+        difference,
+        threshold: 0.1,
+        shift: 2,
+        projection: Math.round(total * 100) / 100,
+      },
+      stat: label,
+    }
+  }
+
+  const offenseSide = offenseFavoriteHome ? 'home' : 'away'
+  const offenseSelection = offenseSide === 'home' ? 'V1' : 'V2'
+  const offenseProbability = offenseFavoriteHome
     ? trMarkets.result.home
     : trMarkets.result.away
-  const shotsFavoriteWinProbability = shotsFavoriteHome
-    ? trMarkets.result.home
-    : trMarkets.result.away
-  const outsiderWinProbability = favoriteHome
+  const invertedSelection = offenseFavoriteHome ? 'V2' : 'V1'
+  const invertedProbability = offenseFavoriteHome
     ? trMarkets.result.away
     : trMarkets.result.home
 
-  const signals = [
-    {
-      id: 1,
-      label: '+1,5 but en 2e mi-temps',
-      rule: 'Score exact 3-2 (favori) ≤ 18',
-      triggered: favorite32 <= 18,
-      tip: '+1,5 but 2e mi-temps',
-      odds: over15Second,
-      successRate: percentage(ht2Markets.goals.over15),
+  const statOneX2 = ({ code, key, label, selection, probability, inverted }) => ({
+    category: 4,
+    code,
+    marketLabel: `${label} -> 1X2`,
+    selection,
+    odds: odd(`stat:${key}:1x2`, calibrateOdd(probability, mainMargin)),
+    successRate: percentage(probability),
+    triggered: true,
+    triggerInfo: {
+      offenseSide,
+      offenseTeam: offenseFavoriteName,
+      selectionSide: selection === 'V1' ? 'home' : 'away',
+      inverted: Boolean(inverted),
     },
+    stat: label,
+  })
+
+  const activeSignals = [
     {
-      id: 2,
-      label: '+0,5 but en 1re mi-temps',
-      rule: 'Score exact 0-0 (TR) ≥ 3',
-      triggered: trZeroZero >= 3,
-      tip: '+0,5 but 1re mi-temps',
-      odds: over05First,
-      successRate: percentage(over05FirstProbability),
-    },
-    {
-      id: 3,
-      label: '+2,5 buts temps réglementaire',
-      rule: 'Score exact 2-2 ≤ 10',
-      triggered: trTwoTwo <= 10,
-      tip: '+2,5 buts TR',
+      category: 1,
+      code: '1.1',
+      marketLabel: 'Total -> Total Plus de (2.5) [Temps réglementaire]',
+      selection: 'Total Plus de (2.5)',
       odds: over25Tr,
       successRate: percentage(trMarkets.goals.over25),
+      triggered: trTwoTwo <= 10,
+      triggerInfo: { score: '2:2', odd: trTwoTwo, threshold: 10 },
     },
     {
-      id: 4,
-      label: 'Les 2 équipes marquent (BTTS)',
-      rule: 'Score exact 2-2 ≤ 13',
-      triggered: trTwoTwo <= 13,
-      tip: 'Les 2 équipes marquent',
+      category: 1,
+      code: '1.2',
+      marketLabel: 'Les deux équipes vont marquer -> Oui [Temps réglementaire]',
+      selection: 'Oui',
       odds: bttsOdd,
       successRate: percentage(trMarkets.goals.bttsYes),
+      triggered: trTwoTwo <= 13,
+      triggerInfo: { score: '2:2', odd: trTwoTwo, threshold: 13 },
     },
     {
-      id: 5,
-      label: '+1,5 buts temps réglementaire',
-      rule: 'Cotes 1-0, 0-0 et 0-1 toutes ≥ 10',
-      triggered: trOneZero >= 10 && trZeroZero >= 10 && trZeroOne >= 10,
-      tip: '+1,5 buts TR',
+      category: 1,
+      code: '1.3',
+      marketLabel: 'Total -> Total Plus de (1.5) [Temps réglementaire]',
+      selection: 'Total Plus de (1.5)',
       odds: over15Tr,
       successRate: percentage(trMarkets.goals.over15),
+      triggered: trZeroZero >= 10 && trOneZero >= 10 && trZeroOne >= 10,
+      triggerInfo: { zeroZero: trZeroZero, oneZero: trOneZero, zeroOne: trZeroOne, threshold: 10 },
     },
     {
-      id: 6,
-      label: '-3,5 buts temps réglementaire',
-      rule: 'Plus petite cote de tous les scores exacts ≤ 5',
-      triggered: minTr <= 5,
-      tip: '-3,5 buts TR',
+      category: 1,
+      code: '1.4',
+      marketLabel: 'Total -> Total Moins de (3.5) [Temps réglementaire]',
+      selection: 'Total Moins de (3.5)',
       odds: under35Tr,
       successRate: percentage(1 - trMarkets.goals.over35),
+      triggered: minTrValue <= 5,
+      triggerInfo: { minScore: minTrKey, minOdd: minTrValue, threshold: 5 },
     },
     {
-      id: 7,
-      label: 'But dans chaque mi-temps',
-      rule: 'Score exact 0-0 en 1re mi-temps ≥ 4',
-      triggered: ht1ZeroZero >= 4,
-      tip: 'But dans chaque mi-temps',
+      category: 1,
+      code: '1.5',
+      marketLabel: '2ème Mi-temps -> Total Plus de (1.5)',
+      selection: 'Total Plus de (1.5)',
+      odds: over15Second,
+      successRate: percentage(ht2Markets.goals.over15),
+      triggered: favoriteExactOdd <= 18,
+      triggerInfo: { favoriteScore, odd: favoriteExactOdd, threshold: 18 },
+    },
+    {
+      category: 2,
+      code: '2.1',
+      marketLabel: '1ère Mi-temps -> Total Plus de (0.5)',
+      selection: 'Total Plus de (0.5)',
+      odds: over05First,
+      successRate: percentage(over05FirstProbability),
+      triggered: ht1ZeroZero >= 3,
+      triggerInfo: { score: '0:0', odd: ht1ZeroZero, threshold: 3 },
+    },
+    {
+      category: 2,
+      code: '2.2',
+      marketLabel: 'But dans chaque mi-temps -> Oui',
+      selection: 'Oui',
       odds: goalEachHalf,
       successRate: percentage(goalEachHalfProbability),
+      triggered: ht1ZeroZero >= 4,
+      triggerInfo: { score: '0:0', odd: ht1ZeroZero, threshold: 4 },
     },
     {
-      id: 8,
-      label: 'Nul au moins dans une mi-temps',
-      rule: 'Plus petite cote d’un score nul identique en 1re MT et TR',
-      triggered:
-        Math.abs(minDrawOdd(ht1Resolved) - minDrawOdd(trResolved)) < 0.01,
-      tip: 'Nul au moins dans une mi-temps',
+      category: 2,
+      code: '2.3',
+      marketLabel: 'Match nul dans au moins une mi-temps -> Oui',
+      selection: 'Oui',
       odds: drawAtLeastOneHalf,
       successRate: percentage(drawAtLeastOneHalfProbability),
+      triggered:
+        ['0-0', '1-1', '2-2'].includes(minHt1Key) &&
+        ['0-0', '1-1', '2-2'].includes(minTrKey),
+      triggerInfo: {
+        minHt1Score: minHt1Key,
+        minTrScore: minTrKey,
+        allowed: ['0-0', '1-1', '2-2'],
+      },
     },
-    {
-      id: 9,
-      code: '9A',
-      label: 'Touches — Victoire du favori offensif',
-      rule: 'Attaque/possession projetée : V1 si domicile offensif, V2 si extérieur offensif',
-      triggered: true,
-      tip: `Victoire ${offenseFavoriteName}`,
-      odds: odd('tr:touches', calibrateOdd(offenseFavoriteWinProbability, mainMargin)),
-      successRate: percentage(offenseFavoriteWinProbability),
-      stat: 'attaque / possession projetée',
-    },
-    {
-      id: 10,
-      code: '9B',
-      label: 'Tirs au but (tirs cadrés) — Victoire du favori',
-      rule: 'Tirs cadrés projetés : V1 ou V2 selon le favori du match',
-      triggered: true,
-      tip: `Victoire ${shotsFavoriteName}`,
-      odds: odd('tr:shots', calibrateOdd(shotsFavoriteWinProbability, mainMargin)),
-      successRate: percentage(shotsFavoriteWinProbability),
-      stat: 'tirs cadrés projetés',
-    },
-    {
-      id: 11,
-      code: '9C',
-      label: 'Dégagements de but (6 mètres) — Victoire de l’outsider',
-      rule: 'Pression offensive subie : V2 si domicile favori, V1 si extérieur favori',
-      triggered: true,
-      tip: `Victoire ${outsiderName}`,
-      odds: odd('tr:outsider', calibrateOdd(outsiderWinProbability, mainMargin)),
-      successRate: percentage(outsiderWinProbability),
-      stat: 'pression offensive subie',
-    },
-    {
-      id: 12,
-      label: 'Score dans chaque mi-temps',
-      rule: `Double chance 12 ≥ 1,5 et 2-2 2e MT ≥ 19 → 1 < 2 ; 2-2 2e MT < 19 → 1 > 2 ; équilibre faible en buts → 1 = 2 (${halfDirectionHint}${lowScoringHint})`,
-      triggered: dc12Odd >= 1.5 || ht2TwoTwo >= 19,
-      tip: `Score dans chaque mi-temps : ${bestHalfChoice.label}`,
-      odds: bestHalfChoice.odds,
-      successRate: bestHalfChoice.successRate,
-      bestOutcome: bestHalfChoice.label,
-      options: halfChoices,
-    },
-    {
-      id: 13,
-      label: 'Au moins une équipe marque +1,5 but (TR)',
-      rule: 'Cote Total -2,5 buts (1re MT) ≥ 1,15',
-      triggered: ht1Under25 >= 1.15,
-      tip: 'Au moins une équipe +1,5 but (TR)',
-      odds: teamOver15,
-      successRate: percentage(teamOver15Probability),
-    },
-    {
-      id: 14,
-      code: '0-0',
-      label: 'Tableau Score 0-0 (TR)',
-      rule: 'Cote 0-0 : 2–5 → -2,5 | 6–9 → -3,5 | 10–17 → +1,5 | 18–25 → +2,5 | 26+ → +2,5+',
-      triggered: Boolean(tableTip),
-      tip: tableTip,
-      odds: trZeroZero,
-      successRate: percentage(tableProbability),
-    },
-  ].map((signal) => ({
+    statRule({
+      code: '3.1',
+      key: 'touches',
+      label: 'Touches',
+      homeValue: homeTouches,
+      awayValue: awayTouches,
+      sigma: 55,
+    }),
+    statRule({
+      code: '3.2',
+      key: 'fouls',
+      label: 'Fautes',
+      homeValue: homeFouls,
+      awayValue: awayFouls,
+      sigma: 4,
+    }),
+    statRule({
+      code: '3.3',
+      key: 'corners',
+      label: 'Corners',
+      homeValue: homeCorners,
+      awayValue: awayCorners,
+      sigma: 2.6,
+    }),
+    statOneX2({
+      code: '4.1',
+      key: 'touches',
+      label: 'Touches',
+      selection: offenseSelection,
+      probability: offenseProbability,
+      inverted: false,
+    }),
+    statOneX2({
+      code: '4.2',
+      key: 'shots',
+      label: 'Tirs cadrés',
+      selection: offenseSelection,
+      probability: offenseProbability,
+      inverted: false,
+    }),
+    statOneX2({
+      code: '4.3',
+      key: 'clearances',
+      label: 'Dégagements de but',
+      selection: invertedSelection,
+      probability: invertedProbability,
+      inverted: true,
+    }),
+  ].map((signal, index) => ({
     ...signal,
-    successRate: clamp(Math.round(signal.successRate), 0, 100),
-    level: levelFor(signal.successRate),
-    // Le tableau complet (id 14) reste affiché à titre informatif, mais est
-    // totalement exclu des combinés Stratégie, quelle que soit la cote.
-    comboEligible: signal.id !== 14,
+    id: index + 1,
+    rule: index + 1,
+    ruleName: CATEGORY_NAMES[signal.category],
+    tip: signal.selection,
+    label: signal.marketLabel,
+    stat: signal.stat || '',
+    comboEligible: true,
+  }))
+
+  const tableSignal = {
+    id: 15,
+    rule: 15,
+    category: 0,
+    code: '0-0',
+    ruleName: 'Tableau 0-0 informatif',
+    marketLabel: 'Tableau Score 0-0 (TR)',
+    selection: tableTip,
+    tip: tableTip,
+    label: 'Tableau Score 0-0 (TR)',
+    odds: trZeroZero,
+    successRate: percentage(tableProbability),
+    triggered: Boolean(tableTip),
+    triggerInfo: { zeroZeroOdd: trZeroZero },
+    stat: '',
+    comboEligible: false,
+  }
+
+  const signals = [...activeSignals, tableSignal].map((signal) => ({
+    ...signal,
+    level:
+      signal.successRate >= ULTRA_SAFE_THRESHOLD
+        ? 'ultra-safe'
+        : signal.successRate >= SAFE_THRESHOLD
+          ? 'safe'
+          : 'low',
+    successRate: Math.round(clamp(Number(signal.successRate) || 0, 0, 100)),
+    comboEligible: signal.comboEligible !== false,
   }))
 
   return {
@@ -475,7 +604,7 @@ export function analyzeMatchForStrategy(fixture, options = {}) {
   }
 }
 
-/** Sélections issues uniquement des 13 règles actives, pour un seuil donné. */
+/** Sélections issues uniquement des 14 règles actives, pour un seuil donné. */
 export function strategyPicksFor(fixture, { threshold = SAFE_THRESHOLD } = {}) {
   const analysis = analyzeMatchForStrategy(fixture)
   return analysis.signals
@@ -493,13 +622,17 @@ export function strategyPicksFor(fixture, { threshold = SAFE_THRESHOLD } = {}) {
       away: fixture.away,
       kickoffISO: fixture.kickoffISO,
       leagueName: fixture.leagueName,
-      market: `Stratégie 1xBet · R${signal.id}`,
-      selection: signal.tip,
+      market: `Stratégie 1xBet · R${signal.code}`,
+      selection: signal.selection || signal.tip,
       odds: signal.odds || 1.01,
       confidence: signal.successRate,
       successRate: signal.successRate,
       level: signal.level,
       rule: signal.id,
+      code: signal.code,
+      category: signal.category || null,
+      ruleName: signal.ruleName || null,
+      marketLabel: signal.marketLabel || signal.label,
       ruleLabel: signal.label,
       tip: signal.tip,
       status: 'pending',

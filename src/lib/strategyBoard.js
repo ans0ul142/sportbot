@@ -61,19 +61,24 @@ export function collectStrategySignals(analyses) {
   const signals = []
   for (const entry of analyses || []) {
     for (const signal of entry?.analysis?.signals || []) {
-      if (!signal.triggered || !signal.comboEligible || signal.id > 13) continue
+      if (!signal.triggered || !signal.comboEligible) continue
       signals.push({
         match: entry.match,
         analysis: entry.analysis,
         signal,
         rule: signal.id,
         code: signal.code || String(signal.id),
-        label: signal.label,
-        tip: signal.tip,
+        category: signal.category || null,
+        ruleName: signal.ruleName || null,
+        marketLabel: signal.marketLabel || signal.label,
+        label: signal.label || signal.marketLabel,
+        tip: signal.tip || signal.selection,
+        selection: signal.selection || signal.tip,
         odds: signal.odds,
         successRate: signal.successRate,
         level: signal.level,
         condition: signal.rule,
+        triggerInfo: signal.triggerInfo || null,
         options: signal.options || null,
         bestOutcome: signal.bestOutcome || null,
       })
@@ -89,6 +94,9 @@ export function groupSignalsByRule(signals) {
     const current = groups.get(signal.rule) || {
       rule: signal.rule,
       code: signal.code,
+      category: signal.category || null,
+      ruleName: signal.ruleName || null,
+      marketLabel: signal.marketLabel || signal.label,
       label: signal.label,
       signals: [],
     }
@@ -100,17 +108,11 @@ export function groupSignalsByRule(signals) {
 
 function toPick(signal) {
   const liveOdds = signal.match?.odds
-  const selectionText = String(signal.tip || '').toLowerCase()
   let realOdd = null
-  if (liveOdds && [9, 10, 11].includes(signal.rule)) {
-    if (signal.match?.home && selectionText.includes(String(signal.match.home).toLowerCase())) {
-      realOdd = liveOdds.home
-    } else if (
-      signal.match?.away &&
-      selectionText.includes(String(signal.match.away).toLowerCase())
-    ) {
-      realOdd = liveOdds.away
-    }
+  if (liveOdds && /^4\./.test(String(signal.code || ''))) {
+    const side = signal.triggerInfo?.selectionSide
+    if (side === 'home') realOdd = liveOdds.home
+    else if (side === 'away') realOdd = liveOdds.away
   }
   return {
     matchId: signal.match?.id || `${signal.match?.home}-${signal.match?.away}`,
@@ -126,7 +128,12 @@ function toPick(signal) {
     successRate: signal.successRate,
     level: signal.level,
     rule: signal.rule,
+    code: signal.code,
+    category: signal.category || null,
+    ruleName: signal.ruleName || null,
+    marketLabel: signal.marketLabel || signal.label,
     ruleLabel: signal.label,
+    triggerInfo: signal.triggerInfo || null,
     oddsComparison: buildOddsComparison({
       probability: signal.successRate / 100,
       marketOdd: realOdd || signal.odds,

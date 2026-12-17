@@ -631,8 +631,11 @@ export function dateKey(date = new Date()) {
 }
 
 /** Aujourd'hui + demain, au format demandé par les API. */
-export function worldDates(now = new Date()) {
-  return [dateKey(now), dateKey(new Date(now.getTime() + 864e5))]
+export function worldDates(now = new Date(), days = 2) {
+  const count = Math.max(1, Math.min(3, Number(days) || 2))
+  return Array.from({ length: count }, (_, index) =>
+    dateKey(new Date(now.getTime() + index * 864e5)),
+  )
 }
 
 /** Identifiant stable pour une compétition non listée dans src/data/leagues.js. */
@@ -795,15 +798,21 @@ function dedupeWorldMatches(matches) {
  * Plan de requêtes (pur, testable) : ESPN (6 sources) + TheSportsDB (5 sports)
  * pour chaque date, dans la limite du budget mondial.
  */
-export function buildWorldRequestPlan({ dates = worldDates() } = {}) {
-  const dayList = (Array.isArray(dates) && dates.length ? dates : worldDates()).slice(0, 2)
+export function buildWorldRequestPlan({ dates = worldDates(), footballDays = 2, otherDays = 3 } = {}) {
+  const dayList = (Array.isArray(dates) && dates.length ? dates : worldDates()).slice(
+    0,
+    Math.max(1, Math.min(3, Number(otherDays) || 3)),
+  )
+  const footballDates = new Set(dayList.slice(0, Math.max(1, Number(footballDays) || 2)))
   const primary = []
 
   for (const date of dayList) {
     for (const source of ESPN_SOURCES) {
+      if (source.sport === 'football' && !footballDates.has(date)) continue
       primary.push({ provider: 'espn', sport: source.sport, date, path: source.path })
     }
     for (const sport of SPORT_IDS) {
+      if (sport === 'football' && !footballDates.has(date)) continue
       primary.push({ provider: 'thesportsdb', sport, date })
     }
   }
@@ -1026,8 +1035,18 @@ async function fetchWorldSportsDb(date, sport) {
  * Récupère les matchs mondiaux d'aujourd'hui et demain, tous sports confondus.
  * Résultat mis en cache 6 h (mémoire + localStorage), budget de 30 requêtes.
  */
-export async function fetchWorldFixtures({ dates = worldDates(), force = false, limit = WORLD_MAX_MATCHES } = {}) {
-  const dayList = (Array.isArray(dates) && dates.length ? dates : worldDates()).slice(0, 2)
+export async function fetchWorldFixtures({
+  dates = worldDates(),
+  force = false,
+  limit = WORLD_MAX_MATCHES,
+  footballDays = 2,
+  otherDays = 3,
+} = {}) {
+  const dayList = (Array.isArray(dates) && dates.length ? dates : worldDates()).slice(
+    0,
+    Math.max(1, Math.min(3, Number(otherDays) || 3)),
+  )
+  const footballDates = new Set(dayList.slice(0, Math.max(1, Number(footballDays) || 2)))
   const cacheKey = `world:${dayList.join('_')}`
   const stale = worldMemoryCache.get(cacheKey)?.payload || readCache(cacheKey)?.payload || null
 
@@ -1076,27 +1095,38 @@ export async function fetchWorldFixtures({ dates = worldDates(), force = false, 
   }
 
   // 1 + 2. ESPN Scoreboard et TheSportsDB, en parallèle pour rester sous le
-  // délai d'exécution Vercel (chaque date = 11 requêtes simultanées).
+  // délai d'exécution Vercel. Le football reste limité aux 2 premiers jours ;
+  // les autres sports peuvent aller jusqu'à J+2.
+  const requests = []
   for (const date of dayList) {
-    await Promise.all([
-      ...ESPN_SOURCES.map(async (source) => {
-        if (!tracker.take('ESPN', source.sport, date)) return
-        try {
-          addMatches(await fetchWorldEspn(date, source), source.sport)
-        } catch (error) {
-          attempts.push(`ESPN ${source.path} ${date} : ${error.message}`)
-        }
-      }),
-      ...SPORT_IDS.map(async (sport) => {
-        if (!tracker.take('TheSportsDB', sport, date)) return
-        try {
-          addMatches(await fetchWorldSportsDb(date, sport), sport)
-        } catch (error) {
-          attempts.push(`TheSportsDB ${sport} ${date} : ${error.message}`)
-        }
-      }),
-    ])
+    for (const source of ESPN_SOURCES) {
+      if (source.sport === 'football' && !footballDates.has(date)) continue
+      requests.push(
+        (async () => {
+          if (!tracker.take('ESPN', source.sport, date)) return
+          try {
+            addMatches(await fetchWorldEspn(date, source), source.sport)
+          } catch (error) {
+            attempts.push(`ESPN ${source.path} ${date} : ${error.message}`)
+          }
+        })(),
+      )
+    }
+    for (const sport of SPORT_IDS) {
+      if (sport === 'football' && !footballDates.has(date)) continue
+      requests.push(
+        (async () => {
+          if (!tracker.take('TheSportsDB', sport, date)) return
+          try {
+            addMatches(await fetchWorldSportsDb(date, sport), sport)
+          } catch (error) {
+            attempts.push(`TheSportsDB ${sport} ${date} : ${error.message}`)
+          }
+        })(),
+      )
+    }
   }
+  await Promise.all(requests)
 
   const matches = sortWorldFixtures(dedupeWorldMatches(rawMatches)).slice(0, limit)
   const bySport = Object.fromEntries(
@@ -1181,9 +1211,14 @@ export async function fetchWorldResultsForDates(dates = []) {
   }
 }
 
-export async function fetchWorldMatches({ force = false } = {}) {  try {
-    const query = force ? `?refresh=${Date.now()}` : ''
-    const response = await fetch(`/api/world-fixtures${query}`, {
+export async function fetchWorldMatches({ force = false, days = 2 } = {}) {
+  const safeDays = Math.max(2, Math.min(3, Number(days) || 2))
+  try {
+    const query = new URLSearchParams()
+    if (force) query.set('refresh', String(Date.now()))
+    if (safeDays > 2) query.set('days', String(safeDays))
+    const suffix = query.toString()
+    const response = await fetch(`/api/world-fixtures${suffix ? `?${suffix}` : ''}`, {
       headers: { Accept: 'application/json' },
     })
     const contentType = response.headers.get('content-type') || ''
@@ -1197,7 +1232,10 @@ export async function fetchWorldMatches({ force = false } = {}) {  try {
     /* proxy absent (dev/preview) : repli client */
   }
 
-  const fallback = await fetchWorldFixtures({ force })
+  const fallback = await fetchWorldFixtures({
+    force,
+    dates: worldDates(new Date(), safeDays),
+  })
   return { ...fallback, via: 'client' }
 }
 

@@ -19,9 +19,9 @@ La barre mobile et la sidebar desktop ont **5 onglets** dans l’ordre : Combin�
 | Tunnel d'inscription | `/` | Les 10 étapes du funnel réel (sport, équipe, passion, profil, compétitions, match cible, analyse, révélation, compte, abonnement) |
 | Connexion | `/login` | Connexion / inscription locale |
 | Dashboard | `/dashboard` | Les 13 combinés du jour par sport + 2 stratégies football (**67 au total**), rafraîchissement dynamique + diversité des sélections, cotes 1xBet/Betclic, filtre par sport, recherche, paywall |
-| Historique | `/historique` · `/dashboard/historique` | **Résultats vérifiés** des combinés (30 jours), bilan, filtres, tickets IA/personnels (Supabase `user_combos` pour les connectés, `localStorage` pour les visiteurs), **Stratégie 1xBet** avec sous-filtre par règle (`Safe 5`, `Fun 5`, règles 1–13), auto-vérification des scores via ESPN/TheSportsDB et actions Gagné/Perdu/Supprimer |
+| Historique | `/historique` · `/dashboard/historique` | **Résultats vérifiés** des combinés (30 jours), bilan, filtres, tickets IA/personnels (Supabase `user_combos` pour les connectés, `localStorage` pour les visiteurs), **Stratégie 1xBet** avec sous-filtre par règle (`Safe 5`, `Fun 5`, règles 1.1–4.3), auto-vérification des scores via ESPN/TheSportsDB et actions Gagné/Perdu/Supprimer |
 | **Analyse de match** | `/dashboard/analyse` | **Hub 3 sous-onglets : Analyse Match, Analyse Pro (Max 15), Direct (Live)** |
-| **Stratégie Pro 1xBet** | `/dashboard/strategie` | **Tableau 0-0, signaux des 13 règles actives sur les matchs du jour, combinés de 5 avec partage** |
+| **Stratégie Pro 1xBet** | `/dashboard/strategie` | **4 catégories / 14 règles actives 1xBet**, sélections en accordéons par règle (`1.1`–`4.3`), constructeur **Combiné Stratégie (5 max)** + **Générateur Mega Safe 50** (cotes 1.10–1.30, fenêtre 2 j foot / 3 j autres sports), combinés automatiques SAFE/FUN/par règle et historique Stratégie en bas de page |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
 | Matchs | `/dashboard/matchs` | **Calendriers réels + probabilités calculées** (1N2, +2,5, confiance) ; mode démo avec cotes |
 | Live | `/dashboard/live` | Scores, stats, opportunités IA temps réel |
@@ -279,7 +279,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**206 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**214 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
@@ -445,11 +445,17 @@ différenciée selon l’équipe et le niveau de compétition est appliquée.
 ### Page « Stratégie Pro 1xBet »
 
 `/dashboard/strategie` est accessible depuis l’onglet principal **Stratégie**.
-La page contient, dans l’ordre : le tableau 0-0
-informatif avec calculateur manuel, les signaux des 13 règles actives trouvés
-sur les matchs mondiaux football du jour (filtrables par règle), puis les
-combinés de 5 — un par règle suffisamment représentée, plus STRATÉGIE SAFE 5 et
-STRATÉGIE FUN 5 — avec partage WhatsApp/Telegram.
+La page est organisée en **2 colonnes desktop** : à gauche, les sélections
+détectées en listes déroulantes par règle (`1.1` à `4.3`), classées par
+catégorie, avec le nombre de matchs qualifiés et le bouton `+ Choisir` /
+`✓ Sélectionné` ; à droite, le **Constructeur de Combiné Personnalisé** avec
+deux modes : **Combiné Stratégie (5 max)** alimenté par les clics + ajout manuel
+optionnel, et **Combiné Sécurisé 50 (cotes 1.10–1.30)** généré à la demande
+(`buildSafe50Combo`, fenêtre 48 h football / 72 h autres sports). Cote totale
+cumulée, gain potentiel, copie du ticket 1xBet et enregistrement dans
+l’historique. Les combinés automatiques (SAFE 5, FUN 5, combinés par règle)
+s’affichent sous le constructeur, puis l’**Historique Stratégie** fusionne les
+tickets personnalisés et les archives vérifiées, avec actions rapides.
 
 ### Prévisions des matchs à venir (5 sports)
 
@@ -490,22 +496,25 @@ Le dashboard et la fiche combiné lisent `previsions.combos` **en priorité**, p
 retombent instantanément sur `src/data/combos.js` si le fichier est absent ou
 ancien.
 
-### Stratégie 1xBet (13 règles actives + tableau 0-0)
+### Stratégie 1xBet (4 catégories, 14 règles actives + tableau 0-0)
 
 [`src/lib/bettingStrategy.js`](src/lib/bettingStrategy.js) calcule les cotes
 calibrées 1xBet selon le type de marché (≈4,5 % sur 1N2/totaux, ≈6,5 % sur les
 marchés statistiques et mi-temps, ≈8,5 % sur les scores exacts, plancher
 réaliste 1,45), les scores exacts TR / 1re MT / 2e MT et
-`analyzeMatchForStrategy(fixture)` qui renvoie **14 signaux** : 13 règles
-actives avec un **taux de réussite estimé** et un niveau (`ultra-safe` ≥ 80 %,
-`safe` ≥ 60 %), plus le Tableau 0-0 informatif. La Règle 9 est découpée en
-**9A Touches** (favori offensif), **9B Tirs au but** (favori aux tirs cadrés) et
-**9C Dégagements de but** (outsider sous pression), chacune avec sa propre cote
-et son propre taux. Le Tableau 0-0 reste affiché dans l’analyseur mais est
-**totalement exclu des combinés**.
+`analyzeMatchForStrategy(fixture)` qui renvoie **15 signaux** : 14 règles
+actives réparties en **4 catégories exactes 1xBet** — Catégorie 1 scores exacts
+TR (`1.1`–`1.5`), Catégorie 2 mi-temps et hybrides (`2.1`–`2.3`), Catégorie 3
+marchés statistiques en Totaux (`3.1`–`3.3`, décalage de 2 paliers selon
+`a`/`b` sur la ligne pivot), Catégorie 4 marchés statistiques en 1X2
+(`4.1`–`4.3`, `4.3` Dégagements de but volontairement inversé) — avec
+`category`, `code`, `ruleName`, `marketLabel`, `selection`, `triggerInfo`,
+`odds` et `successRate`, plus le Tableau 0-0 informatif (id 15, jamais éligible).
+Le Tableau 0-0 reste affiché dans l’analyseur mais est **totalement exclu des
+combinés**.
 Les deux combinés `football-strategie-safe` (réussite ≥ 72 %, cote ≥ 1,25) et
 `football-strategie-fun` (réussite ≥ 60 %, cote > 1,35) ne retiennent **que**
-les signaux des 13 règles actives, avec au maximum 2 sélections d’une même
+les signaux des 14 règles actives, avec au maximum 2 sélections d’une même
 règle et sans aucun repli 1X2/statique ; si moins de 5 matchs qualifient, seuls
 les qualifiés sont affichés avec leur taux et le taux moyen du ticket.
 

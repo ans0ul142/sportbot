@@ -394,7 +394,7 @@ async function main() {
   const strategyRuleHistory = strategyRuleCombos.map((combo) => ({
     ...combo,
     sport: 'strategie-1xbet',
-    ruleId: `rule-${combo.rule}`,
+    ruleId: `rule-${combo.ruleCode || combo.rule}`,
     ruleLabel: combo.ruleLabel || combo.label,
     strategy: true,
   }))
@@ -435,7 +435,9 @@ async function main() {
         return {
           ...combo,
           sport: 'strategie-1xbet',
-          ruleId: combo.ruleId || `rule-${combo.picks?.[0]?.rule ?? combo.rule}`,
+          ruleId: combo.ruleCode
+            ? `rule-${combo.ruleCode}`
+            : combo.ruleId || `rule-${combo.picks?.[0]?.rule ?? combo.rule}`,
           ruleLabel: combo.ruleLabel || combo.label,
           strategy: true,
         }

@@ -9,7 +9,7 @@
  *
  * Exemple : /api/world-fixtures?sport=football&status=upcoming
  */
-import { fetchWorldFixtures } from '../src/lib/api.js'
+import { fetchWorldFixtures, worldDates } from '../src/lib/api.js'
 
 export default async function handler(req, res) {
   const sport = typeof req.query?.sport === 'string' ? req.query.sport : null
@@ -18,9 +18,14 @@ export default async function handler(req, res) {
   const limit = Number(req.query?.limit)
   const allowedSports = ['football', 'basketball', 'volleyball', 'tennis', 'hockey']
   const allowedStatuses = ['live', 'upcoming', 'finished']
+  const requestedDays = Number(req.query?.days)
+  const days = requestedDays === 3 ? 3 : 2
 
   try {
-    const world = await fetchWorldFixtures({ force })
+    const world = await fetchWorldFixtures({
+      force,
+      dates: worldDates(new Date(), days),
+    })
     let matches = world.matches
 
     if (sport && allowedSports.includes(sport)) {

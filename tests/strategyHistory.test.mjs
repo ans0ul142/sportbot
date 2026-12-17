@@ -174,7 +174,7 @@ test('script et pages : archivage stratégie et filtre URL câblés', async () =
   assert.match(script, /strategie-1xbet/)
   assert.match(script, /safe-5/)
   assert.match(script, /fun-5/)
-  assert.match(script, /rule-\$\{combo\.rule\}/)
+  assert.match(script, /rule-\$\{combo\.ruleCode|rule-\$\{combo\.rule\}/)
 
   const strategie = await readFile(new URL('../src/pages/Strategie.jsx', import.meta.url), 'utf8')
   assert.match(strategie, /sport: 'strategie-1xbet'/)

@@ -48,6 +48,19 @@ test('dateKey / worldDates : aujourd’hui et demain', () => {
   const now = new Date(2026, 11, 9, 12, 0, 0)
   assert.equal(dateKey(now), '2026-12-09')
   assert.deepEqual(worldDates(now), ['2026-12-09', '2026-12-10'])
+  assert.deepEqual(worldDates(now, 3), ['2026-12-09', '2026-12-10', '2026-12-11'])
+})
+
+test('plan multi-jours : football limité à 2 jours, autres sports à 3 jours', () => {
+  const dates = ['2026-12-10', '2026-12-11', '2026-12-12']
+  const plan = buildWorldRequestPlan({ dates })
+  const third = dates[2]
+  assert.equal(plan.primary.filter((item) => item.date === third && item.sport === 'football').length, 0)
+  assert.ok(plan.primary.some((item) => item.date === third && item.sport === 'basketball'))
+  assert.ok(plan.primary.some((item) => item.date === third && item.sport === 'hockey'))
+  assert.equal(plan.primary.filter((item) => item.sport === 'football').length, 27 * 2 + 2)
+  assert.equal(plan.primary.filter((item) => item.provider === 'thesportsdb').length, 14)
+  assert.ok(plan.primary.length + plan.fallbackBudget <= WORLD_REQUEST_BUDGET)
 })
 
 test('normalisation d’un match API-Sports football', () => {

@@ -1,8 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Filter, MessageCircle, Send, Sparkles } from 'lucide-react'
+import {
+  ArrowLeft,
+  ChevronDown,
+  ChevronUp,
+  MessageCircle,
+  Send,
+  Sparkles,
+  Trash2,
+  Trophy,
+} from 'lucide-react'
 import { useWorldMatches } from '../hooks/useWorldMatches'
-import { buildBettingStrategy } from '../lib/bettingStrategy'
+import { STRATEGY_RULE_CATALOG } from '../lib/bettingStrategy'
 import { buildStrategyBoard } from '../lib/strategyBoard'
 import {
   BOOKMAKER_LINKS,
@@ -15,37 +24,79 @@ import {
 } from '../lib/share'
 import { buildOddsComparison } from '../lib/odds'
 import OddsComparisonNote from '../components/OddsComparisonNote'
-import { saveGeneratedCombo, fetchUserCombos } from '../lib/comboStorage'
+import {
+  deleteUserCombo,
+  fetchUserCombos,
+  saveGeneratedCombo,
+  updateUserComboStatus,
+} from '../lib/comboStorage'
 import { summarizeHistory } from '../lib/comboHistory'
+import { buildSafe50Combo, loadSafe50Matches } from '../lib/safe50Builder'
 import { useAuth } from '../lib/auth'
 import { frNumber } from '../lib/format'
 import { Badge } from '../components/ui'
 
-const MANUAL_ODDS = [
-  { key: 'tr:0-0', label: '0-0 TR' },
-  { key: 'tr:3-2', label: '3-2 favori' },
-  { key: 'tr:2-2', label: '2-2 TR' },
-  { key: 'tr:1-0', label: '1-0 TR' },
-  { key: 'tr:0-1', label: '0-1 TR' },
-  { key: 'ht1:0-0', label: '0-0 1re MT' },
-  { key: 'ht1:1-1', label: '1-1 1re MT' },
-  { key: 'ht1:2-2', label: '2-2 1re MT' },
-  { key: 'ht2:2-2', label: '2-2 2e MT' },
-  { key: 'dc12', label: 'Double chance 12' },
-  { key: 'ht1Under25', label: 'Total -2,5 1re MT' },
-]
+const CATEGORY_TITLES = {
+  1: 'Catégorie 1 — Scores exacts 1xBet (Temps réglementaire)',
+  2: 'Catégorie 2 — Scores exacts 1xBet (1ère Mi-temps & Hybrides)',
+  3: 'Catégorie 3 — Marchés statistiques 1xBet en Totaux (Résistance la plus faible)',
+  4: 'Catégorie 4 — Marchés statistiques 1xBet en 1X2',
+}
 
-const TABLE = [
-  { range: '2 – 5', tip: '-2,5 buts' },
-  { range: '6 – 9', tip: '-3,5 buts' },
-  { range: '10 – 17', tip: '+1,5 buts' },
-  { range: '18 – 25', tip: '+2,5 buts' },
-  { range: '26+', tip: '+2,5 buts et plus' },
-]
+const matchKey = (match) =>
+  match?.id || match?.fixtureId || `${match?.home || 'home'}-${match?.away || 'away'}`
+
+const round2 = (value) => Math.round(Number(value) * 100) / 100
+
+const signalToPick = (signal) => {
+  const match = signal.match || {}
+  return {
+    matchId: matchKey(match),
+    home: match.home,
+    away: match.away,
+    kickoff: match.kickoff || '',
+    kickoffISO: match.kickoffISO,
+    leagueName: match.leagueName || '',
+    market: `Stratégie 1xBet · R${signal.code || signal.rule}`,
+    marketLabel: signal.marketLabel || signal.label,
+    selection: signal.selection || signal.tip || signal.label,
+    tip: signal.selection || signal.tip || signal.label,
+    odds: Number(signal.odds) || 1.01,
+    successRate: Number(signal.successRate) || 0,
+    confidence: Number(signal.successRate) || 0,
+    level: signal.level || 'low',
+    rule: signal.rule,
+    code: signal.code,
+    category: signal.category || null,
+    ruleName: signal.ruleName || null,
+    ruleLabel: signal.label || signal.marketLabel,
+    triggerInfo: signal.triggerInfo || null,
+    oddsComparison: buildOddsComparison({
+      probability: (Number(signal.successRate) || 0) / 100,
+      marketOdd: Number(signal.odds) || 1.01,
+      market: `R${signal.code || signal.rule}`,
+      selection: signal.selection || signal.tip || signal.label,
+      source: 'Calibration 1xBet',
+      observedAt: new Date(),
+    }),
+    status: 'pending',
+  }
+}
+
+const calcTotalOdds = (picks) =>
+  picks.length ? round2(picks.reduce((acc, pick) => acc * (Number(pick.odds) || 1), 1)) : 0
+
+const calcAverage = (picks) =>
+  picks.length
+    ? Math.round(
+        picks.reduce((acc, pick) => acc + (Number(pick.successRate) || 0), 0) / picks.length,
+      )
+    : 0
 
 export default function Strategie({ embedded = false }) {
   const { user } = useAuth()
   const { matches: worldMatches, loading: worldLoading } = useWorldMatches()
+  const [strategyHistory, setStrategyHistory] = useState([])
   const [strategyStats, setStrategyStats] = useState({
     total: 0,
     won: 0,
@@ -55,31 +106,51 @@ export default function Strategie({ embedded = false }) {
     avgWinningOdds: 0,
     loaded: false,
   })
-  const [manual, setManual] = useState({})
-  const [ruleFilter, setRuleFilter] = useState('all')
-  const [calcMatchId, setCalcMatchId] = useState('')
-  const [customPicks, setCustomPicks] = useState([])
+  const [mode, setMode] = useState('strategy')
+  const [selectedPicks, setSelectedPicks] = useState([])
+  const [openRules, setOpenRules] = useState({})
+  const [safe50Combo, setSafe50Combo] = useState(null)
+  const [safe50State, setSafe50State] = useState({ loading: false, error: null })
+  const [builderError, setBuilderError] = useState(null)
   const [customCopied, setCustomCopied] = useState(false)
-  const [customSave, setCustomSave] = useState({ saving: false, saved: false, error: null })
+  const [saveState, setSaveState] = useState({ saving: false, saved: false, error: null })
+  const [actionError, setActionError] = useState(null)
+  const [manualForm, setManualForm] = useState({
+    matchId: '',
+    market: '1N2',
+    selection: '',
+    odds: '',
+  })
 
-  useEffect(() => {
-    let alive = true
-    const staticRequest = fetch('/data/history.json', { cache: 'no-cache' })
-      .then((response) => (response.ok ? response.json() : { combos: [] }))
-      .catch(() => ({ combos: [] }))
-    const userRequest = fetchUserCombos(user?.id).catch(() => [])
-    Promise.all([staticRequest, userRequest]).then(([data, userCombos]) => {
-      if (!alive) return
-      const strategyCombos = [...userCombos, ...(data.combos || [])].filter(
+  const loadStrategyHistory = async () => {
+    try {
+      const staticRequest = fetch('/data/history.json', { cache: 'no-cache' })
+        .then((response) => (response.ok ? response.json() : { combos: [] }))
+        .catch(() => ({ combos: [] }))
+      const userRequest = fetchUserCombos(user?.id).catch(() => [])
+      const [data, userCombos] = await Promise.all([staticRequest, userRequest])
+      const combos = [...userCombos, ...(data.combos || [])].filter(
         (combo) => combo.sport === 'strategie-1xbet',
       )
-      const stats = summarizeHistory(strategyCombos)
-      setStrategyStats({ ...stats, loaded: true })
-    })
-    return () => {
-      alive = false
+      setStrategyHistory(combos)
+      setStrategyStats({ ...summarizeHistory(combos), loaded: true })
+    } catch {
+      setStrategyStats((current) => ({ ...current, loaded: true }))
     }
+  }
+
+  useEffect(() => {
+    loadStrategyHistory()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id])
+
+  useEffect(() => {
+    setSaveState({ saving: false, saved: false, error: null })
+  }, [mode, selectedPicks, safe50Combo])
+
+  useEffect(() => {
+    setCustomCopied(false)
+  }, [mode, selectedPicks, safe50Combo])
 
   const board = useMemo(
     () =>
@@ -90,80 +161,206 @@ export default function Strategie({ embedded = false }) {
       ),
     [worldMatches],
   )
-  const calcEntry =
-    board.analyses.find((entry) => entry.match.id === calcMatchId) || board.analyses[0] || null
-  const referencePrediction =
-    calcEntry?.prediction || {
-      home: 'Favori',
-      away: 'Outsider',
-      expectedGoals: { homeGoals: 1.45, awayGoals: 1.1, totalGoals: 2.55 },
-      probs: { home: 0.45, draw: 0.27, away: 0.28 },
-    }
-  const calculator = useMemo(
+
+  const boardGroups = useMemo(() => {
+    const byCode = new Map((board.groups || []).map((group) => [group.code, group]))
+    return STRATEGY_RULE_CATALOG.map((spec) => {
+      const group = byCode.get(spec.code)
+      return {
+        ...spec,
+        rule: group?.rule,
+        ruleName: CATEGORY_TITLES[spec.category],
+        label: spec.marketLabel,
+        signals: group?.signals || [],
+      }
+    })
+  }, [board.groups])
+
+  const categories = useMemo(
     () =>
-      referencePrediction
-        ? buildBettingStrategy(referencePrediction, { overrides: manual })
-        : null,
-    [referencePrediction, manual],
+      [1, 2, 3, 4]
+        .map((category) => ({
+          category,
+          title: CATEGORY_TITLES[category],
+          groups: boardGroups.filter((group) => group.category === category),
+        }))
+        .filter((category) => category.groups.length > 0),
+    [boardGroups],
   )
 
-  const customCombo = useMemo(() => {
-    const totalOdds = customPicks.length
-      ? Math.round(customPicks.reduce((acc, pick) => acc * pick.odds, 1) * 100) / 100
-      : 0
-    return {
-      id: 'custom-1xbet',
-      label: 'TICKET 1xBet PERSONNALISÉ',
-      totalOdds,
-      picks: customPicks,
-    }
-  }, [customPicks])
+  const analysisMatches = useMemo(
+    () => (board.analyses || []).map((entry) => entry.match).filter(Boolean),
+    [board.analyses],
+  )
 
-  const addCustomPick = (signal) => {
-    if (!calcEntry || !signal?.triggered || !signal.tip || signal.comboEligible === false) return
-    const match = calcEntry.match
+  const safe50Picks = safe50Combo?.picks || []
+  const activePicks = mode === 'safe50' ? safe50Picks : selectedPicks
+  const activeTotalOdds = calcTotalOdds(activePicks)
+  const activeAverage = calcAverage(activePicks)
+  const potentialGain = Math.round(activeTotalOdds * 1000)
+
+  const builtCombo = useMemo(() => {
+    if (mode === 'safe50' && safe50Combo) {
+      return { ...safe50Combo, totalOdds: activeTotalOdds, averageSuccessRate: activeAverage }
+    }
+    return {
+      id: 'custom-strategie-1xbet',
+      sport: 'strategie-1xbet',
+      label: 'Ticket 1xBet personnalisé',
+      ruleId: 'custom-5',
+      ruleLabel: 'Combiné Stratégie (5 max)',
+      strategy: true,
+      totalOdds: activeTotalOdds,
+      averageSuccessRate: activeAverage,
+      stake: 1000,
+      picks: selectedPicks,
+    }
+  }, [mode, safe50Combo, activeTotalOdds, activeAverage, selectedPicks])
+
+  const toggleRule = (code) =>
+    setOpenRules((current) => ({ ...current, [code]: !current[code] }))
+
+  const toggleSignal = (signal) => {
+    const pick = signalToPick(signal)
+    setBuilderError(null)
+    if (selectedPicks.some((item) => item.matchId === pick.matchId)) {
+      setSelectedPicks((current) =>
+        current.filter((item) => item.matchId !== pick.matchId),
+      )
+      return
+    }
+    if (selectedPicks.length >= 5) {
+      setBuilderError('5 matchs maximum dans un combiné Stratégie (1 sélection par match).')
+      return
+    }
+    setSelectedPicks((current) => [
+      ...current.filter((item) => item.matchId !== pick.matchId),
+      pick,
+    ])
+    setMode('strategy')
+  }
+
+  const removeSelectedPick = (matchId) =>
+    setSelectedPicks((current) => current.filter((item) => item.matchId !== matchId))
+
+  const addManualPick = () => {
+    const match = analysisMatches.find((item) => matchKey(item) === manualForm.matchId)
+    const selection = manualForm.selection.trim()
+    const odds = Number(manualForm.odds.replace(',', '.'))
+    if (!match) {
+      setBuilderError('Choisissez un match pour l’ajout manuel.')
+      return
+    }
+    if (!selection) {
+      setBuilderError('Renseignez la sélection manuelle.')
+      return
+    }
+    if (!Number.isFinite(odds) || odds <= 1) {
+      setBuilderError('La cote manuelle doit être supérieure à 1.')
+      return
+    }
+    if (
+      selectedPicks.length >= 5 &&
+      !selectedPicks.some((item) => item.matchId === matchKey(match))
+    ) {
+      setBuilderError('5 matchs maximum dans un combiné Stratégie.')
+      return
+    }
     const pick = {
-      matchId: match.id || `${match.home}-${match.away}`,
+      matchId: matchKey(match),
       home: match.home,
       away: match.away,
       kickoff: match.kickoff || '',
+      kickoffISO: match.kickoffISO,
       leagueName: match.leagueName || '',
-      market: `Stratégie 1xBet · R${signal.code || signal.id}`,
-      ruleLabel: signal.label,
-      selection: signal.tip,
-      odds: signal.odds,
-      successRate: signal.successRate,
-      rule: signal.id,
+      market: manualForm.market,
+      marketLabel: manualForm.market,
+      selection,
+      tip: selection,
+      odds: round2(odds),
+      successRate: 0,
+      confidence: 0,
+      rule: 'manual',
+      code: null,
+      ruleLabel: `Ajout manuel · ${manualForm.market}`,
+      oddsComparison: buildOddsComparison({
+        probability: 0.5,
+        marketOdd: round2(odds),
+        market: manualForm.market,
+        selection,
+        source: 'Cote saisie manuellement',
+        observedAt: new Date(),
+      }),
       status: 'pending',
     }
-    setCustomPicks((current) => {
-      const withoutMatch = current.filter((item) => item.matchId !== pick.matchId)
-      const next = [...withoutMatch, pick]
-      return next.slice(-5)
-    })
+    setSelectedPicks((current) => [
+      ...current.filter((item) => item.matchId !== pick.matchId),
+      pick,
+    ])
+    setBuilderError(null)
+    setMode('strategy')
   }
 
-  const copyCustomTicket = async () => {
-    if (!customPicks.length) return
-    await copyText(formatTicketFor1xBet(customCombo))
+  const generateSafe50 = async () => {
+    if (safe50State.loading) return
+    setSafe50State({ loading: true, error: null })
+    setMode('safe50')
+    try {
+      const matches = await loadSafe50Matches()
+      const combo = buildSafe50Combo(matches)
+      setSafe50Combo(combo)
+      setSafe50State({
+        loading: false,
+        error: combo.picks.length
+          ? null
+          : 'Aucune sélection 1.10–1.30 trouvée sur la fenêtre 2 j / 3 j.',
+      })
+    } catch (error) {
+      setSafe50State({
+        loading: false,
+        error: error?.message || 'Génération du combiné 50 impossible pour le moment.',
+      })
+    }
+  }
+
+  const removeSafe50Pick = (matchId) =>
+    setSafe50Combo((current) => {
+      if (!current) return current
+      const picks = current.picks.filter((pick) => pick.matchId !== matchId)
+      return {
+        ...current,
+        picks,
+        count: picks.length,
+        totalOdds: calcTotalOdds(picks),
+        averageSuccessRate: calcAverage(picks),
+      }
+    })
+
+  const copyBuilder = async () => {
+    if (!activePicks.length) return
+    await copyText(formatTicketFor1xBet(builtCombo))
     setCustomCopied(true)
     setTimeout(() => setCustomCopied(false), 1800)
   }
 
-  const saveCustomCombo = async () => {
-    if (!customPicks.length || customSave.saving || customSave.saved) return
-    setCustomSave({ saving: true, saved: false, error: null })
+  const saveBuilder = async () => {
+    if (!activePicks.length || saveState.saving || saveState.saved) return
+    setSaveState({ saving: true, saved: false, error: null })
     try {
       await saveGeneratedCombo({
-        combo: customCombo,
+        combo: builtCombo,
         sport: 'strategie-1xbet',
-        aiAdvice: 'Ticket 1xBet personnalisé à partir des cotes relevées manuellement.',
-        providerUsed: 'Cotes 1xBet relevées manuellement',
+        aiAdvice:
+          mode === 'safe50'
+            ? 'Combiné Sécurisé 50 généré à partir du moteur 1xBet (cotes 1.10–1.30).'
+            : `Combiné ${builtCombo.label} — ${activeAverage}% de réussite moyenne, cotes calibrées 1xBet.`,
+        providerUsed: mode === 'safe50' ? 'Moteur Mega Safe 50' : 'Calibration 1xBet',
         userId: user?.id,
       })
-      setCustomSave({ saving: false, saved: true, error: null })
+      setSaveState({ saving: false, saved: true, error: null })
+      await loadStrategyHistory()
     } catch (error) {
-      setCustomSave({
+      setSaveState({
         saving: false,
         saved: false,
         error: error?.message || 'Sauvegarde impossible pour le moment.',
@@ -171,13 +368,34 @@ export default function Strategie({ embedded = false }) {
     }
   }
 
-  const filteredGroups = useMemo(
-    () =>
-      ruleFilter === 'all'
-        ? board.groups
-        : board.groups.filter((group) => String(group.rule) === ruleFilter),
-    [board.groups, ruleFilter],
-  )
+  const changeStatus = async (combo, nextStatus) => {
+    setActionError(null)
+    try {
+      const updated = await updateUserComboStatus(combo.id, { status: nextStatus })
+      const next = strategyHistory.map((item) =>
+        item.historyId === combo.historyId ? { ...item, ...updated } : item,
+      )
+      setStrategyHistory(next)
+      setStrategyStats({ ...summarizeHistory(next), loaded: true })
+    } catch (error) {
+      setActionError(error?.message || 'Mise à jour du ticket impossible.')
+    }
+  }
+
+  const removeUserCombo = async (combo) => {
+    if (typeof window !== 'undefined' && !window.confirm('Supprimer ce ticket de l’historique ?')) {
+      return
+    }
+    setActionError(null)
+    try {
+      await deleteUserCombo(combo.id)
+      const next = strategyHistory.filter((item) => item.historyId !== combo.historyId)
+      setStrategyHistory(next)
+      setStrategyStats({ ...summarizeHistory(next), loaded: true })
+    } catch (error) {
+      setActionError(error?.message || 'Suppression du ticket impossible.')
+    }
+  }
 
   const combos = [...board.safeFunCombos, ...board.ruleCombos]
 
@@ -202,9 +420,11 @@ export default function Strategie({ embedded = false }) {
               }
             >
               {strategyStats.loaded
-                ? `Réussite vérifiée : ${strategyStats.winRate}%${strategyStats.won + strategyStats.lost > 0
-                    ? ` (${strategyStats.won}/${strategyStats.won + strategyStats.lost})`
-                    : ''}`
+                ? `Réussite vérifiée : ${strategyStats.winRate}%${
+                    strategyStats.won + strategyStats.lost > 0
+                      ? ` (${strategyStats.won}/${strategyStats.won + strategyStats.lost})`
+                      : ''
+                  }`
                 : 'Réussite vérifiée : …'}
             </Badge>
             <Link
@@ -231,352 +451,472 @@ export default function Strategie({ embedded = false }) {
           </span>
         </div>
         <h1 className="mt-2 font-archivo text-2xl font-black tracking-tight text-white sm:text-3xl">
-          13 règles, les matchs du jour, les combinés
+          4 catégories, 14 règles, combinés 1xBet
         </h1>
         <p className="mt-1 max-w-2xl text-[0.8rem] leading-relaxed text-gray-500">
-          Tableau 0-0 informatif, signaux des 13 règles actives sur les matchs mondiaux
-          football du jour, puis combinés de 5 matchs — sans repli 1X2 ni tableau 0-0.
+          Scores exacts, mi-temps, marchés statistiques en Totaux et en 1X2 : sélectionnez
+          vos matchs à gauche ou laissez le générateur construire un combiné sécurisé.
         </p>
       </div>
 
-      {/* Bloc 1 — tableau 0-0 + calculateur */}
-      <section className="card mt-5 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-500">
-              Bloc 1 · Tableau informatif
-            </div>
-            <h2 className="mt-1 font-archivo text-lg font-bold text-white">
-              Score 0-0 — Temps réglementaire
-            </h2>
-          </div>
-          <Badge color="gold">Indicatif · hors combinés</Badge>
-        </div>
-
-        <div className="mt-4 grid gap-5 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-xl border border-white/8">
-            <table className="w-full text-left text-[0.78rem]">
-              <thead className="bg-white/[0.03] font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-500">
-                <tr>
-                  <th className="px-3 py-2">Cote 0-0</th>
-                  <th className="px-3 py-2">Buts</th>
-                  <th className="px-3 py-2">Tip</th>
-                </tr>
-              </thead>
-              <tbody>
-                {TABLE.map((row) => (
-                  <tr key={row.range} className="border-t border-white/[0.05]">
-                    <td className="px-3 py-2 font-mono text-gray-400">{row.range}</td>
-                    <td className="px-3 py-2 text-gray-400">{row.tip.replace(' buts', '')}</td>
-                    <td className="px-3 py-2 font-semibold text-white">{row.tip}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div>
-            <div className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-gray-500">
-              Calculateur manuel 1xBet
-            </div>
-            <label className="mt-2 block">
-              <span className="mb-1 block font-mono text-[0.48rem] uppercase tracking-wide text-gray-600">
-                Match à analyser (cotes relevées sur 1xBet)
-              </span>
-              <select
-                value={calcEntry?.match.id || ''}
-                onChange={(event) => {
-                  setCalcMatchId(event.target.value)
-                  setManual({})
-                }}
-                disabled={!board.analyses.length}
-                className="field !py-1.5 !text-[0.7rem]"
-              >
-                {board.analyses.map((entry) => (
-                  <option key={entry.match.id} value={entry.match.id}>
-                    {entry.match.home} – {entry.match.away} · {entry.match.leagueName}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {MANUAL_ODDS.map((item) => (
-                <label key={item.key} className="block">
-                  <span className="mb-0.5 block font-mono text-[0.48rem] uppercase tracking-wide text-gray-600">
-                    {item.label}
-                  </span>
-                  <input
-                    type="number"
-                    min="1.01"
-                    step="0.01"
-                    value={manual[item.key] ?? ''}
-                    onChange={(event) => {
-                      const value = event.target.value
-                      setManual((current) => {
-                        const next = { ...current }
-                        if (!value) delete next[item.key]
-                        else next[item.key] = Number(value)
-                        return next
-                      })
-                    }}
-                    placeholder="—"
-                    className="field !px-2 !py-1.5 !text-[0.72rem]"
-                  />
-                </label>
-              ))}
-            </div>
-            {calculator && (
-              <div className="mt-2 grid grid-cols-3 gap-2 font-mono text-[0.6rem]">
-                <Mini label="0-0" value={calculator.exactScores.tr['0-0']} />
-                <Mini label="2-2" value={calculator.exactScores.tr['2-2']} />
-                <Mini
-                  label="3-2 favori"
-                  value={calculator.exactScores.tr[calculator.favoriteHome ? '3-2' : '2-3']}
-                />
+      <div className="mt-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+        {/* Colonne gauche — accordéons par règle */}
+        <section className="card p-4 lg:col-span-7 lg:sticky lg:top-20">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-accent-gold">
+                Sélections détectées
               </div>
-            )}
-            <p className="mt-2 text-[0.6rem] leading-relaxed text-gray-500">
-              Saisissez les cotes relevées sur 1xBet : le tableau et les cotes de référence se
-              recalculent. Le tableau 0-0 reste purement informatif. Ajoutez les signaux validés
-              au ticket ci-dessous (1 match par sélection, 5 matchs maximum).
+              <h2 className="mt-1 font-archivo text-lg font-black text-white">
+                Listes déroulantes par stratégie
+              </h2>
+            </div>
+            <Badge color="muted">{board.signals.length} signaux</Badge>
+          </div>
+
+          {worldLoading ? (
+            <p className="mt-6 text-center text-[0.76rem] text-gray-500">
+              Analyse des matchs du jour…
             </p>
-
-            {calculator && (
-              <div className="mt-3 max-h-48 space-y-1 overflow-y-auto pr-1">
-                {calculator.signals
-                  .filter(
-                    (signal) =>
-                      signal.triggered && signal.tip && signal.comboEligible !== false,
-                  )
-                  .map((signal) => (
-                    <div
-                      key={signal.id}
-                      className="flex items-center gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-2 py-1.5 text-[0.62rem]"
-                    >
-                      <span className="min-w-0 flex-1 truncate text-gray-300">
-                        R{signal.code || signal.id} · {signal.tip}
-                      </span>
-                      <span className="font-mono text-accent-green">{frNumber(signal.odds)}</span>
-                      <button
-                        onClick={() => addCustomPick(signal)}
-                        className="rounded border border-accent-gold/30 px-1.5 py-0.5 font-mono text-[0.5rem] text-accent-gold"
-                      >
-                        + Ajouter
-                      </button>
-                    </div>
-                  ))}
-              </div>
-            )}
-
-            {customPicks.length > 0 && (
-              <div className="mt-3 rounded-xl border border-accent-gold/25 bg-accent-gold/[0.04] p-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[0.52rem] uppercase tracking-[0.12em] text-accent-gold">
-                    Ticket 1xBet personnalisé · {customPicks.length}/5
-                  </span>
-                  <button
-                    onClick={() => setCustomPicks([])}
-                    className="font-mono text-[0.5rem] uppercase text-gray-500 hover:text-white"
-                  >
-                    Vider
-                  </button>
-                </div>
-                <div className="mt-2 space-y-1">
-                  {customPicks.map((pick) => (
-                    <div key={pick.matchId} className="flex items-center gap-2 text-[0.62rem]">
-                      <span className="min-w-0 flex-1 truncate text-gray-300">
-                        {pick.home} – {pick.away}
-                      </span>
-                      <span className="truncate text-gray-400">{pick.selection}</span>
-                      <span className="font-mono text-accent-green">{frNumber(pick.odds)}</span>
-                      <button
-                        onClick={() =>
-                          setCustomPicks((current) =>
-                            current.filter((item) => item.matchId !== pick.matchId),
-                          )
-                        }
-                        aria-label="Retirer du ticket"
-                        className="text-gray-500 hover:text-accent-red"
-                      >
-                        ×
-                      </button>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-2 flex items-center justify-between border-t border-white/8 pt-2">
-                  <span className="font-mono text-[0.55rem] text-gray-500">
-                    Cote totale {frNumber(customCombo.totalOdds)}
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      onClick={saveCustomCombo}
-                      disabled={customSave.saving || customSave.saved}
-                      className="rounded-md border border-accent-green/30 bg-accent-green/[0.06] px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-green disabled:opacity-50"
-                    >
-                      {customSave.saving
-                        ? 'Sauvegarde…'
-                        : customSave.saved
-                          ? 'Sauvegardé ✓'
-                          : 'Sauvegarder dans l’historique'}
-                    </button>
-                    <button
-                      onClick={copyCustomTicket}
-                      className="rounded-md border border-accent-gold/30 bg-accent-gold/[0.08] px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-gold"
-                    >
-                      {customCopied ? 'Copié ✓' : 'Copier le ticket 1xBet'}
-                    </button>
-                  </div>
-                </div>
-                <p className="mt-1 font-mono text-[0.46rem] text-gray-600">
-                  Cotes calibrées 1xBet (à vérifier sur votre coupon 1xBet avant validation)
-                </p>
-                {customSave.saved && (
-                  <p className="mt-1 font-mono text-[0.48rem] text-accent-green">
-                    Sauvegardé dans votre historique
-                  </p>
-                )}
-                {customSave.error && (
-                  <p className="mt-1 text-[0.58rem] text-accent-gold">{customSave.error}</p>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* Bloc 2 — règles trouvées */}
-      <section className="card mt-5 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-500">
-              Bloc 2 · Analyse des matchs du jour
-            </div>
-            <h2 className="mt-1 font-archivo text-lg font-bold text-white">
-              Règles trouvées / validées
-            </h2>
-          </div>
-          <div className="flex items-center gap-2">
-            <Filter className="h-3.5 w-3.5 text-gray-500" />
-            <select
-              value={ruleFilter}
-              onChange={(event) => setRuleFilter(event.target.value)}
-              className="field !py-1.5 !text-[0.7rem]"
-            >
-              <option value="all">Toutes les règles ({board.groups.length})</option>
-              {board.groups.map((group) => (
-                <option key={group.rule} value={String(group.rule)}>
-                  R{group.code} · {group.label} ({group.signals.length})
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {worldLoading ? (
-          <p className="mt-4 text-[0.78rem] text-gray-500">Chargement des matchs mondiaux…</p>
-        ) : board.groups.length === 0 ? (
-          <p className="mt-4 text-[0.78rem] text-gray-500">
-            Aucune règle validée sur les matchs disponibles pour le moment.
-          </p>
-        ) : (
-          <div className="mt-4 space-y-3">
-            {filteredGroups.map((group) => (
-              <div key={group.rule} className="rounded-xl border border-white/8">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-3 py-2">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded bg-accent-gold/10 px-1.5 py-0.5 font-mono text-[0.55rem] text-accent-gold">
-                      R{group.code}
+          ) : categories.length === 0 ? (
+            <p className="mt-6 text-center text-[0.76rem] text-gray-500">
+              Aucun signal détecté pour le moment. Les règles s’activent dès que les cotes
+              exactes remplies par les matchs du jour le permettent.
+            </p>
+          ) : (
+            <div className="mt-4 space-y-5">
+              {categories.map((category) => (
+                <div key={category.category}>
+                  <div className="mb-2 flex items-center gap-2">
+                    <span className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-accent-gold">
+                      {category.title}
                     </span>
-                    <span className="text-[0.78rem] font-semibold text-white">{group.label}</span>
                   </div>
-                  <span className="font-mono text-[0.55rem] text-gray-500">
-                    {group.signals.length} match(s)
-                  </span>
-                </div>
-                <div className="divide-y divide-white/[0.04]">
-                  {group.signals.slice(0, 12).map((signal, index) => (
-                    <div
-                      key={`${signal.match?.id}-${index}`}
-                      className="flex flex-wrap items-center gap-2 px-3 py-2 text-[0.7rem]"
-                    >
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate text-gray-300">
-                          {signal.match?.home} – {signal.match?.away}
-                          <span className="text-gray-600"> · {signal.match?.leagueName}</span>
-                        </div>
-                        <div className="truncate text-[0.55rem] text-gray-600">
-                          Condition b) : {signal.condition}
-                        </div>
-                      </div>
-                      <span className="text-gray-400">{signal.tip}</span>
-                      <span className="font-mono text-accent-green">{frNumber(signal.odds)}</span>
-                      <span className="font-mono text-gray-500">{signal.successRate}%</span>
-                      {(() => {
-                        const comparison = buildOddsComparison({
-                          probability: signal.successRate / 100,
-                          marketOdd: signal.odds,
-                          market: `R${signal.code}`,
-                          selection: signal.tip,
-                        })
-                        return (
-                          <OddsComparisonNote
-                            comparison={comparison}
-                            oneXBetOnly
-                            className="w-full text-[0.5rem]"
-                          />
-                        )
-                      })()}
-                      {Array.isArray(signal.options) && (
-                        <div className="grid w-full grid-cols-3 gap-1">
-                          {signal.options.map((option) => (
-                            <span
-                              key={option.label}
-                              className={`rounded border px-1 py-0.5 font-mono text-[0.48rem] ${
-                                option.label === signal.bestOutcome
-                                  ? 'border-accent-green/40 bg-accent-green/10 text-accent-green'
-                                  : 'border-white/8 text-gray-500'
-                              }`}
-                            >
-                              {option.label} · {frNumber(option.odds)} · {option.successRate}%
+                  <div className="space-y-2">
+                    {category.groups.map((group) => {
+                      const open = Boolean(openRules[group.code])
+                      return (
+                        <div
+                          key={group.code}
+                          className="overflow-hidden rounded-xl border border-white/8 bg-white/[0.015]"
+                        >
+                          <button
+                            onClick={() => toggleRule(group.code)}
+                            className="flex w-full flex-wrap items-center gap-2 px-3 py-2.5 text-left"
+                          >
+                            <span className="rounded bg-accent-gold/10 px-1.5 py-0.5 font-mono text-[0.55rem] font-bold text-accent-gold">
+                              {group.code}
                             </span>
-                          ))}
+                            <span className="min-w-0 flex-1 text-[0.74rem] leading-snug text-gray-200">
+                              {group.marketLabel}
+                            </span>
+                            <Badge color={group.signals.length ? 'green' : 'muted'}>
+                              {group.signals.length} match{group.signals.length > 1 ? 's' : ''}
+                            </Badge>
+                            {open ? (
+                              <ChevronUp className="h-3.5 w-3.5 text-gray-500" />
+                            ) : (
+                              <ChevronDown className="h-3.5 w-3.5 text-gray-500" />
+                            )}
+                          </button>
+                          {open && (
+                            <div className="border-t border-white/[0.06] px-3 py-2">
+                              {group.signals.length === 0 ? (
+                                <p className="py-1 text-[0.66rem] text-gray-600">
+                                  Aucun match qualifié pour cette règle actuellement.
+                                </p>
+                              ) : (
+                                <div className="space-y-2">
+                                  {group.signals.map((signal) => {
+                                    const pick = signalToPick(signal)
+                                    const selected = selectedPicks.some(
+                                      (item) => item.matchId === pick.matchId,
+                                    )
+                                    return (
+                                      <div
+                                        key={`${group.code}-${pick.matchId}`}
+                                        className="flex flex-wrap items-center gap-2 rounded-lg border border-white/[0.05] px-2 py-1.5"
+                                      >
+                                        <div className="min-w-0 flex-1">
+                                          <div className="truncate text-[0.72rem] font-semibold text-white">
+                                            {pick.home} — {pick.away}
+                                          </div>
+                                          <div className="mt-0.5 font-mono text-[0.5rem] text-gray-500">
+                                            {pick.selection} · cote {frNumber(pick.odds)} ·{' '}
+                                            {pick.successRate}%
+                                            {pick.leagueName ? ` · ${pick.leagueName}` : ''}
+                                          </div>
+                                        </div>
+                                        <button
+                                          onClick={() => toggleSignal(signal)}
+                                          className={`rounded-lg border px-2 py-1 font-mono text-[0.52rem] uppercase tracking-wide transition ${
+                                            selected
+                                              ? 'border-accent-green/40 bg-accent-green/10 text-accent-green'
+                                              : 'border-accent-gold/30 bg-accent-gold/[0.06] text-accent-gold hover:bg-accent-gold/10'
+                                          }`}
+                                        >
+                                          {selected ? '✓ Sélectionné' : '+ Choisir'}
+                                        </button>
+                                      </div>
+                                    )
+                                  })}
+                                </div>
+                              )}
+                            </div>
+                          )}
                         </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Colonne droite — constructeur */}
+        <section className="card p-4 lg:col-span-5 lg:sticky lg:top-20">
+          <div className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-accent-gold">
+            Constructeur
+          </div>
+          <h2 className="mt-1 font-archivo text-lg font-black text-white">
+            Constructeur de Combiné Personnalisé
+          </h2>
+
+          <div className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+            <button
+              onClick={() => setMode('strategy')}
+              className={`rounded-lg border px-2.5 py-2 text-left font-mono text-[0.55rem] uppercase tracking-wide transition ${
+                mode === 'strategy'
+                  ? 'border-accent-gold/50 bg-accent-gold/10 text-white'
+                  : 'border-white/10 text-gray-500 hover:text-white'
+              }`}
+            >
+              Combiné Stratégie (5 max)
+              <span className="mt-0.5 block text-[0.5rem] text-gray-500">
+                {selectedPicks.length}/5 matchs
+              </span>
+            </button>
+            <button
+              onClick={() => setMode('safe50')}
+              title="Combiné Sécurisé 50 (Cotes 1.10–1.30)"
+              className={`rounded-lg border px-2.5 py-2 text-left font-mono text-[0.55rem] uppercase tracking-wide transition ${
+                mode === 'safe50'
+                  ? 'border-accent-gold/50 bg-accent-gold/10 text-white'
+                  : 'border-white/10 text-gray-500 hover:text-white'
+              }`}
+            >
+              Combiné Sécurisé 50
+              <span className="mt-0.5 block text-[0.5rem] text-gray-500">
+                Cotes 1.10–1.30
+              </span>
+            </button>
+          </div>
+
+          {builderError && (
+            <p className="mt-3 rounded-lg border border-accent-gold/20 bg-accent-gold/[0.04] p-2 text-[0.66rem] text-accent-gold">
+              {builderError}
+            </p>
+          )}
+
+          {mode === 'strategy' ? (
+            <div className="mt-3">
+              {selectedPicks.length === 0 ? (
+                <p className="rounded-lg border border-white/8 p-3 text-[0.7rem] text-gray-500">
+                  Cliquez sur « + Choisir » dans une liste à gauche pour ajouter un match
+                  (5 maximum, 1 sélection par match).
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {selectedPicks.map((pick) => (
+                    <div
+                      key={pick.matchId}
+                      className="rounded-lg border border-white/8 bg-white/[0.02] p-2"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="truncate text-[0.72rem] font-semibold text-white">
+                            {pick.home} — {pick.away}
+                          </div>
+                          <div className="mt-0.5 text-[0.6rem] text-gray-400">
+                            {pick.selection}
+                          </div>
+                        </div>
+                        <button
+                          onClick={() => removeSelectedPick(pick.matchId)}
+                          className="text-gray-500 hover:text-accent-red"
+                          title="Retirer"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                      <div className="mt-1 flex items-center gap-2 font-mono text-[0.52rem] text-gray-500">
+                        <Badge color="muted">cote {frNumber(pick.odds)}</Badge>
+                        <span>
+                          {pick.successRate
+                            ? `${pick.successRate}% de réussite`
+                            : pick.ruleLabel}
+                        </span>
+                      </div>
+                      {pick.oddsComparison && (
+                        <OddsComparisonNote
+                          comparison={pick.oddsComparison}
+                          oneXBetOnly
+                          className="mt-1 text-[0.48rem]"
+                        />
                       )}
                     </div>
                   ))}
                 </div>
+              )}
+
+              <details className="mt-3 rounded-lg border border-white/8 p-2">
+                <summary className="cursor-pointer font-mono text-[0.55rem] uppercase tracking-wide text-gray-400">
+                  Ajout manuel optionnel
+                </summary>
+                <div className="mt-2 space-y-2">
+                  <select
+                    value={manualForm.matchId}
+                    onChange={(event) =>
+                      setManualForm((current) => ({ ...current, matchId: event.target.value }))
+                    }
+                    className="field !py-1.5 !text-[0.68rem]"
+                  >
+                    <option value="">Choisir un match…</option>
+                    {analysisMatches.map((match) => (
+                      <option key={matchKey(match)} value={matchKey(match)}>
+                        {match.home} — {match.away}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    value={manualForm.market}
+                    onChange={(event) =>
+                      setManualForm((current) => ({ ...current, market: event.target.value }))
+                    }
+                    className="field !py-1.5 !text-[0.68rem]"
+                  >
+                    <option value="1N2">1N2</option>
+                    <option value="Double chance">Double chance</option>
+                    <option value="Total buts">Total buts</option>
+                  </select>
+                  <input
+                    value={manualForm.selection}
+                    onChange={(event) =>
+                      setManualForm((current) => ({ ...current, selection: event.target.value }))
+                    }
+                    placeholder="Sélection (ex. 1X, Plus de (2.5) buts)"
+                    className="field !py-1.5 !text-[0.68rem]"
+                  />
+                  <input
+                    value={manualForm.odds}
+                    onChange={(event) =>
+                      setManualForm((current) => ({ ...current, odds: event.target.value }))
+                    }
+                    placeholder="Cote 1xBet (ex. 1.55)"
+                    inputMode="decimal"
+                    className="field !py-1.5 !text-[0.68rem]"
+                  />
+                  <button
+                    onClick={addManualPick}
+                    className="rounded-lg border border-white/15 px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-wide text-gray-300 hover:text-white"
+                  >
+                    + Ajouter au combiné
+                  </button>
+                </div>
+              </details>
+            </div>
+          ) : (
+            <div className="mt-3">
+              <button
+                onClick={generateSafe50}
+                disabled={safe50State.loading}
+                className="w-full rounded-xl border border-accent-gold/40 bg-accent-gold/10 px-3 py-2.5 font-mono text-[0.58rem] uppercase tracking-[0.08em] text-accent-gold transition hover:bg-accent-gold/15 disabled:opacity-50"
+              >
+                {safe50State.loading
+                  ? 'Chargement des matchs 2 j / 3 j…'
+                  : 'Générer Combiné 50 (1.10–1.30)'}
+              </button>
+              <p className="mt-2 text-[0.6rem] leading-relaxed text-gray-500">
+                Football : fenêtre 48 h (J et J+1). Basketball, tennis, volleyball et hockey :
+                fenêtre 72 h (J, J+1, J+2). Une sélection par match, cote 1xBet 1.10–1.30.
+              </p>
+              {safe50State.error && (
+                <p className="mt-2 text-[0.66rem] text-accent-gold">{safe50State.error}</p>
+              )}
+              {safe50Picks.length > 0 && (
+                <div className="mt-3 space-y-2">
+                  {safe50Picks.map((pick) => (
+                    <div
+                      key={pick.matchId}
+                      className="flex items-start gap-2 rounded-lg border border-white/8 bg-white/[0.02] p-2"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-[0.7rem] font-semibold text-white">
+                          {pick.home} — {pick.away}
+                        </div>
+                        <div className="mt-0.5 font-mono text-[0.52rem] text-gray-500">
+                          {pick.market} · {pick.selection}
+                        </div>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
+                          <Badge color="green">cote {frNumber(pick.odds)}</Badge>
+                          <Badge color="muted">
+                            {Math.round((Number(pick.probability) || 0) * 100)}% prob.
+                          </Badge>
+                          <span className="font-mono text-[0.48rem] uppercase text-gray-600">
+                            {pick.sport}
+                          </span>
+                        </div>
+                      </div>
+                      <button
+                        onClick={() => removeSafe50Pick(pick.matchId)}
+                        className="text-gray-500 hover:text-accent-red"
+                        title="Retirer ce match"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="mt-4 rounded-xl border border-white/8 bg-white/[0.02] p-3">
+            <div className="flex items-end justify-between gap-2">
+              <div>
+                <div className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-500">
+                  Cote totale cumulée 1xBet
+                </div>
+                <div className="font-archivo text-2xl font-black text-accent-green">
+                  {activeTotalOdds ? frNumber(activeTotalOdds) : '—'}
+                </div>
               </div>
+              <div className="text-right">
+                <div className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-500">
+                  Gain potentiel (mise 1 000 F)
+                </div>
+                <div className="font-archivo text-lg font-black text-white">
+                  {potentialGain ? `${frNumber(potentialGain)} F` : '—'}
+                </div>
+              </div>
+            </div>
+            <div className="mt-1 font-mono text-[0.5rem] text-gray-500">
+              {activePicks.length} sélection{activePicks.length > 1 ? 's' : ''}
+              {activeAverage ? ` · réussite moyenne ${activeAverage}%` : ''}
+            </div>
+
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                onClick={copyBuilder}
+                disabled={activePicks.length === 0}
+                aria-label="Copier 1xBet"
+                title="Copier ticket 1xBet"
+                className="rounded-lg border border-accent-gold/35 bg-accent-gold/[0.07] px-3 py-2 font-mono text-[0.55rem] uppercase tracking-[0.08em] text-accent-gold transition hover:bg-accent-gold/10 disabled:opacity-40"
+              >
+                {customCopied ? 'Copié ✓' : 'Copier ticket 1xBet'}
+              </button>
+              <button
+                onClick={saveBuilder}
+                disabled={
+                  activePicks.length === 0 || saveState.saving || saveState.saved
+                }
+                title="Sauvegarder dans l’historique"
+                className="rounded-lg border border-accent-green/35 bg-accent-green/[0.07] px-3 py-2 font-mono text-[0.55rem] uppercase tracking-[0.08em] text-accent-green transition hover:bg-accent-green/10 disabled:opacity-40"
+              >
+                {saveState.saving
+                  ? 'Sauvegarde…'
+                  : saveState.saved
+                    ? 'Sauvegardé ✓'
+                    : "Enregistrer dans l'historique"}
+              </button>
+            </div>
+            {saveState.saved && (
+              <p className="mt-2 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-accent-green">
+                Sauvegardé dans votre historique
+              </p>
+            )}
+            {saveState.error && (
+              <p className="mt-2 text-[0.64rem] text-accent-gold">{saveState.error}</p>
+            )}
+            <p className="mt-2 text-[0.56rem] leading-relaxed text-gray-600">
+              Cotes calibrées 1xBet (à vérifier sur votre coupon 1xBet avant validation)
+            </p>
+          </div>
+        </section>
+      </div>
+
+      {/* Combinés automatiques */}
+      <section className="card mt-5 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-accent-gold">
+              Automatique
+            </div>
+            <h2 className="mt-1 font-archivo text-lg font-black text-white">
+              Combinés Stratégie 1xBet
+            </h2>
+            <p className="mt-0.5 text-[0.66rem] text-gray-500">
+              STRATÉGIE SAFE 5, STRATÉGIE FUN 5 et combinés par règle active.
+            </p>
+          </div>
+          <Badge color="muted">{combos.length} combinés</Badge>
+        </div>
+        {combos.length === 0 ? (
+          <p className="mt-4 text-[0.72rem] text-gray-500">
+            Aucun combiné automatique disponible sur les matchs analysés.
+          </p>
+        ) : (
+          <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
+            {combos.map((combo) => (
+              <StrategyComboCard key={combo.id} combo={combo} onSaved={loadStrategyHistory} />
             ))}
           </div>
         )}
       </section>
 
-      {/* Bloc 3 — combinés */}
-      <section className="card mt-5 p-5">
-        <div>
-          <div className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-500">
-            Bloc 3 · Combinés générés
+      {/* Historique en bas */}
+      <section className="card mt-5 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="flex items-center gap-2">
+              <Trophy className="h-3.5 w-3.5 text-accent-gold" />
+              <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-accent-gold">
+                Historique Stratégie
+              </span>
+            </div>
+            <h2 className="mt-1 font-archivo text-lg font-black text-white">
+              Combinés personnalisés et archives vérifiées
+            </h2>
+            <p className="mt-0.5 text-[0.66rem] text-gray-500">
+              Vos tickets enregistrés et les combinés SAFE/FUN et par règle évalués avec les
+              scores finaux.
+            </p>
           </div>
-          <h2 className="mt-1 font-archivo text-lg font-bold text-white">
-            Combinés de 5 matchs issus des règles trouvées
-          </h2>
-          <p className="mt-1 text-[0.7rem] text-gray-500">
-            SAFE 5 ≥ 72 % · cote ≥ 1,25 — FUN 5 ≥ 60 % · cote &gt; 1,35. Un combiné par règle
-            lorsqu’au moins 5 matchs la valident. Aucun repli 1X2/tableau 0-0.
-          </p>
-          <p className="mt-1 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-gray-600">
-            Cotes calibrées 1xBet (à vérifier sur votre coupon 1xBet avant validation)
-          </p>
+          <Link
+            to="/dashboard/historique?sport=strategie-1xbet"
+            className="font-mono text-[0.52rem] uppercase tracking-[0.08em] text-accent-gold underline decoration-accent-gold/30"
+          >
+            Tout l’historique Stratégie
+          </Link>
         </div>
-
-        {combos.length === 0 ? (
-          <p className="mt-4 text-[0.78rem] text-gray-500">
-            Aucun combiné qualifié pour le moment.
+        {actionError && (
+          <p className="mt-3 text-[0.66rem] text-accent-gold">{actionError}</p>
+        )}
+        {strategyHistory.length === 0 ? (
+          <p className="mt-4 text-[0.72rem] text-gray-500">
+            Aucun combiné Stratégie archivé pour le moment. Enregistrez un ticket pour le
+            voir apparaître ici.
           </p>
         ) : (
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            {combos.map((combo) => (
-              <StrategyComboCard key={combo.id} combo={combo} />
+          <div className="mt-4 space-y-2">
+            {strategyHistory.map((combo) => (
+              <StrategyHistoryCard
+                key={combo.historyId || `${combo.date}-${combo.id}`}
+                combo={combo}
+                onStatus={changeStatus}
+                onDelete={removeUserCombo}
+              />
             ))}
           </div>
         )}
@@ -587,20 +927,24 @@ export default function Strategie({ embedded = false }) {
 
 function Mini({ label, value }) {
   return (
-    <div className="rounded-lg border border-white/8 bg-white/[0.02] px-2 py-1.5 text-center">
-      <div className="text-[0.45rem] uppercase tracking-wide text-gray-600">{label}</div>
-      <div className="font-mono text-[0.68rem] font-bold text-white">{frNumber(value)}</div>
+    <div className="rounded-lg border border-white/8 bg-white/[0.02] px-2 py-1.5">
+      <div className="font-mono text-[0.46rem] uppercase tracking-[0.08em] text-gray-600">
+        {label}
+      </div>
+      <div className="mt-0.5 text-[0.7rem] font-semibold text-gray-200">{value}</div>
     </div>
   )
 }
 
-function StrategyComboCard({ combo }) {
+function StrategyComboCard({ combo, onSaved }) {
   const { user } = useAuth()
   const [saveState, setSaveState] = useState({ saving: false, saved: false, error: null })
+  const [copied, setCopied] = useState(false)
   const share = () => buildComboShareText(combo, { origin: window.location.origin })
   const copyBookmaker = async () => {
     await copyText(formatTicketFor1xBet(combo))
-    openShare(BOOKMAKER_LINKS.oneXBet)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1800)
   }
   const saveCombo = async () => {
     if (saveState.saving || saveState.saved) return
@@ -614,6 +958,7 @@ function StrategyComboCard({ combo }) {
         userId: user?.id,
       })
       setSaveState({ saving: false, saved: true, error: null })
+      onSaved?.()
     } catch (error) {
       setSaveState({
         saving: false,
@@ -626,93 +971,186 @@ function StrategyComboCard({ combo }) {
     <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <div className="font-archivo text-[0.85rem] font-black text-white">{combo.label}</div>
-          <div className="mt-0.5 text-[0.62rem] text-gray-500">{combo.tagline}</div>
+          <div className="font-archivo text-[0.82rem] font-bold text-white">{combo.label}</div>
+          <div className="mt-0.5 font-mono text-[0.48rem] uppercase tracking-wide text-gray-500">
+            {combo.picks.length} matchs · {combo.averageSuccessRate}% réussite moyenne
+            {combo.ruleCode ? ` · R${combo.ruleCode}` : ''}
+          </div>
         </div>
         <div className="text-right">
-          <div className="font-mono text-[0.5rem] uppercase tracking-wide text-gray-600">
-            Cote totale
-          </div>
+          <div className="font-mono text-[0.46rem] uppercase text-gray-600">Cote</div>
           <div className="font-archivo text-lg font-black text-accent-green">
             {frNumber(combo.totalOdds)}
           </div>
         </div>
       </div>
-
-      <div className="mt-2 space-y-1.5">
-        {combo.picks.map((pick, index) => (
-          <div key={`${pick.matchId}-${index}`} className="text-[0.68rem]">
-            <div className="flex items-center gap-2">
-              <span className="min-w-0 flex-1 truncate text-gray-300">
-                {pick.home} – {pick.away}
-              </span>
-              <span className="text-gray-400">{pick.selection}</span>
-              <span className="font-mono text-accent-green">{frNumber(pick.odds)}</span>
-              <span className="font-mono text-gray-500">{pick.successRate}%</span>
+      <div className="mt-2 space-y-1">
+        {combo.picks.slice(0, 5).map((pick, index) => (
+          <div
+            key={`${pick.matchId}-${index}`}
+            className="flex flex-wrap items-center justify-between gap-1 rounded-md border border-white/[0.05] px-2 py-1"
+          >
+            <div className="min-w-0">
+              <div className="truncate text-[0.66rem] text-gray-200">
+                {pick.home} — {pick.away}
+              </div>
+              <div className="truncate font-mono text-[0.48rem] text-gray-500">
+                {pick.selection}
+              </div>
             </div>
-            {(() => {
-              const comparison =
-                pick.oddsComparison ||
-                buildOddsComparison({
-                  probability: pick.successRate / 100,
-                  marketOdd: pick.odds,
-                  market: pick.market,
-                  selection: pick.selection,
-                })
-              return (
-                <OddsComparisonNote
-                  comparison={comparison}
-                  oneXBetOnly
-                  className="text-[0.48rem]"
-                />
-              )
-            })()}
+            <span className="font-mono text-[0.55rem] text-gray-400">
+              {frNumber(pick.odds)}
+            </span>
           </div>
         ))}
       </div>
-
-      <div className="mt-3 flex items-center justify-between border-t border-white/[0.06] pt-2">
-        <span className="font-mono text-[0.55rem] text-gray-500">
-          {combo.averageSuccessRate}% réussite moyenne
-        </span>
-        <div className="flex flex-wrap gap-1.5">
-          <button
-            onClick={() => openShare(whatsappShareUrl(share()))}
-            className="inline-flex items-center gap-1 rounded-md border border-accent-green/25 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-green"
-          >
-            <MessageCircle className="h-3 w-3" /> WhatsApp
-          </button>
-          <button
-            onClick={() => openShare(telegramShareUrl(share(), ''))}
-            className="inline-flex items-center gap-1 rounded-md border border-white/10 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-gray-300"
-          >
-            <Send className="h-3 w-3" /> Telegram
-          </button>
-          <button
-            onClick={() => copyBookmaker()}
-            className="rounded-md border border-accent-gold/25 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-gold"
-          >
-            Copier 1xBet
-          </button>
-          <button
-            onClick={saveCombo}
-            disabled={saveState.saving || saveState.saved}
-            className="rounded-md border border-accent-green/25 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-green disabled:opacity-50"
-          >
-            {saveState.saving
-              ? 'Sauvegarde…'
-              : saveState.saved
-                ? 'Sauvegardé ✓'
-                : 'Sauvegarder dans l’historique'}
-          </button>
-        </div>
-      </div>
-      <p className="mt-2 font-mono text-[0.44rem] leading-relaxed text-gray-600">
-        Cotes calibrées 1xBet (à vérifier sur votre coupon 1xBet avant validation)
-      </p>
-      {saveState.error && (
-        <p className="mt-1 text-[0.58rem] text-accent-gold">{saveState.error}</p>
+      {combo.picks?.[0]?.oddsComparison && (
+        <OddsComparisonNote
+          comparison={combo.picks[0].oddsComparison}
+          oneXBetOnly
+          className="mt-2 text-[0.46rem]"
+        />
       )}
+      {combo.ruleLabel && (
+        <p className="mt-1.5 text-[0.55rem] leading-relaxed text-gray-600">
+          {combo.ruleLabel}
+        </p>
+      )}
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        <button
+          onClick={copyBookmaker}
+          aria-label="Copier 1xBet"
+          title="Copier ticket 1xBet"
+          className="rounded-lg border border-accent-gold/35 bg-accent-gold/[0.07] px-2.5 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-accent-gold"
+        >
+          {copied ? 'Copié ✓' : 'Copier ticket 1xBet'}
+        </button>
+        <button
+          onClick={saveCombo}
+          disabled={saveState.saving || saveState.saved}
+          title="Sauvegarder dans l’historique"
+          className="rounded-lg border border-accent-green/35 bg-accent-green/[0.07] px-2.5 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-accent-green disabled:opacity-40"
+        >
+          {saveState.saving
+            ? 'Sauvegarde…'
+            : saveState.saved
+              ? 'Sauvegardé ✓'
+              : "Enregistrer dans l'historique"}
+        </button>
+        <button
+          onClick={() => openShare(BOOKMAKER_LINKS.oneXBet)}
+          className="rounded-lg border border-white/10 px-2.5 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-gray-400"
+        >
+          Ouvrir 1xBet
+        </button>
+        <a
+          href={whatsappShareUrl(share())}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2.5 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-gray-400"
+        >
+          <MessageCircle className="h-2.5 w-2.5" /> WhatsApp
+        </a>
+        <a
+          href={telegramShareUrl(share())}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2.5 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-gray-400"
+        >
+          <Send className="h-2.5 w-2.5" /> Telegram
+        </a>
+      </div>
+      {saveState.error && (
+        <p className="mt-2 text-[0.62rem] text-accent-gold">{saveState.error}</p>
+      )}
+    </div>
+  )
+}
+
+function StrategyHistoryCard({ combo, onStatus, onDelete }) {
+  const isUserCombo = combo.isUserCombo === true
+  const status =
+    combo.status === 'won'
+      ? { color: 'green', label: 'Gagné' }
+      : combo.status === 'lost'
+        ? { color: 'red', label: 'Perdu' }
+        : { color: 'gold', label: 'En cours' }
+  return (
+    <div className="rounded-xl border border-white/8 bg-white/[0.015] p-3">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="font-archivo text-[0.8rem] font-bold text-white">
+              {combo.label}
+            </span>
+            <Badge color={status.color}>{status.label}</Badge>
+            {isUserCombo && <Badge color="muted">Combiné personnalisé</Badge>}
+            {combo.ruleId && !isUserCombo && <Badge color="muted">{combo.ruleId}</Badge>}
+          </div>
+          <div className="mt-0.5 font-mono text-[0.48rem] uppercase tracking-wide text-gray-500">
+            {combo.date || '—'} · {combo.picks?.length || 0} sélection(s) · cote{' '}
+            {frNumber(combo.totalOdds)}
+          </div>
+        </div>
+        {isUserCombo && (
+          <div className="flex flex-wrap gap-1">
+            <button
+              onClick={() => onStatus?.(combo, 'won')}
+              className="rounded border border-accent-green/25 px-1.5 py-0.5 font-mono text-[0.46rem] uppercase text-accent-green hover:bg-accent-green/10"
+            >
+              Gagné
+            </button>
+            <button
+              onClick={() => onStatus?.(combo, 'lost')}
+              className="rounded border border-accent-red/25 px-1.5 py-0.5 font-mono text-[0.46rem] uppercase text-accent-red hover:bg-accent-red/10"
+            >
+              Perdu
+            </button>
+            <button
+              onClick={() => onDelete?.(combo)}
+              className="inline-flex items-center gap-0.5 rounded border border-white/10 px-1.5 py-0.5 font-mono text-[0.46rem] uppercase text-gray-400 hover:text-accent-red"
+            >
+              <Trash2 className="h-2.5 w-2.5" /> Supprimer
+            </button>
+          </div>
+        )}
+      </div>
+      <details className="mt-2">
+        <summary className="cursor-pointer font-mono text-[0.5rem] uppercase tracking-wide text-gray-500">
+          Voir les {combo.picks?.length || 0} sélections
+        </summary>
+        <div className="mt-1.5 space-y-1">
+          {(combo.picks || []).map((pick, index) => {
+            const evaluation = pick.evaluation || {}
+            return (
+              <div
+                key={`${pick.matchId}-${index}`}
+                className="flex flex-wrap items-center justify-between gap-1 rounded-md border border-white/[0.05] px-2 py-1 text-[0.62rem]"
+              >
+                <span className="min-w-0 truncate text-gray-300">
+                  {pick.home} — {pick.away}
+                  <span className="ml-1 text-gray-500">· {pick.selection}</span>
+                </span>
+                <span
+                  className={`font-mono text-[0.46rem] uppercase ${
+                    evaluation.status === 'won'
+                      ? 'text-accent-green'
+                      : evaluation.status === 'lost'
+                        ? 'text-accent-red'
+                        : 'text-accent-gold'
+                  }`}
+                >
+                  {evaluation.status === 'won'
+                    ? 'Gagné'
+                    : evaluation.status === 'lost'
+                      ? 'Perdu'
+                      : 'En cours'}
+                </span>
+              </div>
+            )
+          })}
+        </div>
+      </details>
     </div>
   )
 }

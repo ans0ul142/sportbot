@@ -57,8 +57,32 @@ function halfBreakdown(result) {
   }
 }
 
+/** Code de la nouvelle nomenclature 1xBet (1.1 … 4.3), avec repli sur les intitulés. */
+function newStrategyCode(pick) {
+  const explicit = String(pick?.code || '').trim()
+  if (/^[1-4]\.[1-5]$/.test(explicit)) return explicit
+  const text = `${pick?.market || ''} ${pick?.ruleLabel || ''} ${pick?.selection || ''}`.toLowerCase()
+  if (/touches\s*->\s*1x2|touches\s*->\s*1x2/.test(text)) return '4.1'
+  if (/tirs cadr[ée]s\s*->\s*1x2/.test(text)) return '4.2'
+  if (/d[ée]gagements? de but\s*->\s*1x2/.test(text)) return '4.3'
+  if (/touches\s*->\s*total/.test(text)) return '3.1'
+  if (/fautes\s*->\s*total/.test(text)) return '3.2'
+  if (/corners\s*->\s*total/.test(text)) return '3.3'
+  if (/match nul dans au moins une mi-temps/.test(text)) return '2.3'
+  if (/but dans chaque mi-temps/.test(text)) return '2.2'
+  if (/1[èe]re mi-temps.*0[,.]5|total plus de \(0[,.]5\)/.test(text)) return '2.1'
+  if (/2[èe]me mi-temps|2e mi-temps/.test(text) && /1[,.]5/.test(text)) return '1.5'
+  if (/total moins de \(3[,.]5\)/.test(text)) return '1.4'
+  if (/total plus de \(1[,.]5\)/.test(text)) return '1.3'
+  if (/les deux équipes vont marquer/.test(text)) return '1.2'
+  if (/total plus de \(2[,.]5\)/.test(text)) return '1.1'
+  return null
+}
+
 /** Identifie la règle 1xBet d'un pick (champ `rule` ou libellé historique). */
 function strategyRuleFor(pick) {
+  const newCode = newStrategyCode(pick)
+  if (newCode) return newCode
   const numeric = Number(pick?.rule)
   if (Number.isInteger(numeric) && numeric >= 1 && numeric <= 13) return numeric
   const code = String(pick?.rule ?? '').trim().toUpperCase()
@@ -102,6 +126,53 @@ function evaluateStrategyRule(pick, result) {
   const half = halfBreakdown(result)
   const actual = `${home}-${away}`
   const pending = (reason) => ({ status: 'pending', actual, reason })
+
+  if (typeof rule === 'string' && /^[1-4]\./.test(rule)) {
+    if (rule.startsWith('3.') || rule.startsWith('4.')) {
+      return pending('Statistiques post-match indisponibles.')
+    }
+    if (['1.5', '2.1', '2.2', '2.3'].includes(rule) && !half) {
+      return pending('Score à la mi-temps indisponible.')
+    }
+    switch (rule) {
+      case '1.1':
+        return { status: total > 2.5 ? 'won' : 'lost', actual, expected: 'TR > 2,5 buts' }
+      case '1.2':
+        return { status: home > 0 && away > 0 ? 'won' : 'lost', actual, expected: 'BTTS' }
+      case '1.3':
+        return { status: total > 1.5 ? 'won' : 'lost', actual, expected: 'TR > 1,5 buts' }
+      case '1.4':
+        return { status: total < 3.5 ? 'won' : 'lost', actual, expected: 'TR < 3,5 buts' }
+      case '1.5': {
+        const second = half.secondHome + half.secondAway
+        return { status: second > 1.5 ? 'won' : 'lost', actual, expected: '2e MT > 1,5 but' }
+      }
+      case '2.1': {
+        const first = half.firstHome + half.firstAway
+        return { status: first > 0.5 ? 'won' : 'lost', actual, expected: '1re MT > 0,5 but' }
+      }
+      case '2.2': {
+        const first = half.firstHome + half.firstAway
+        const second = half.secondHome + half.secondAway
+        return {
+          status: first > 0 && second > 0 ? 'won' : 'lost',
+          actual,
+          expected: 'but dans chaque mi-temps',
+        }
+      }
+      case '2.3': {
+        const firstDraw = half.firstHome === half.firstAway
+        const secondDraw = half.secondHome === half.secondAway
+        return {
+          status: firstDraw || secondDraw ? 'won' : 'lost',
+          actual,
+          expected: 'nul dans au moins une mi-temps',
+        }
+      }
+      default:
+        return null
+    }
+  }
 
   if (rule === 9 || rule === 10 || rule === 11) {
     return pending('Statistiques post-match indisponibles.')
@@ -341,6 +412,11 @@ export function archiveCombos(combos, { date = new Date().toISOString().slice(0,
       rule: pick.rule ?? null,
       ruleId: pick.ruleId || null,
       ruleLabel: pick.ruleLabel || '',
+      code: pick.code || null,
+      category: pick.category ?? null,
+      ruleName: pick.ruleName || null,
+      marketLabel: pick.marketLabel || '',
+      triggerInfo: pick.triggerInfo || null,
       status: 'pending',
       evaluation: { status: 'pending' },
     })),
