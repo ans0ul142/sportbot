@@ -157,7 +157,14 @@ test('pages : Safe 50 déplacé dans Pronos, Stratégie dédiée aux 14 règles'
 
   // Mega Safe 50 vit désormais dans « Mes pronos sur mesure ».
   assert.match(pronos, /import \{ buildSafe50Combo, loadSafe50Matches \} from '\.\.\/lib\/safe50Builder'/)
-  assert.match(pronos, /import \{ copyText, formatTicketFor1xBet \} from '\.\.\/lib\/share'/)
+  assert.match(pronos, /from '\.\.\/lib\/share'/)
+  assert.match(pronos, /copyText/)
+  assert.match(pronos, /formatTicketFor1xBet/)
+  assert.match(pronos, /buildSafe50ShareLinks/)
+  assert.match(pronos, /openShare\(safe50Share\.whatsapp\)/)
+  assert.match(pronos, /openShare\(safe50Share\.telegram\)/)
+  assert.match(pronos, /Partager WhatsApp/)
+  assert.match(pronos, /Partager Telegram/)
   assert.match(pronos, /saveGeneratedCombo/)
   assert.match(pronos, /buildSafe50Combo\(/)
   assert.match(pronos, /loadSafe50Matches\(/)

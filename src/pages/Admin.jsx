@@ -8,17 +8,17 @@ import {
   Users,
   Wallet,
 } from 'lucide-react'
-import { combos } from '../data/combos'
 import site from '../config/site'
 import { formatDateFR, formatMoney, frNumber } from '../lib/format'
 import { useAuth } from '../lib/auth'
+import { aggregateAdminStats } from '../lib/adminStats'
 import { isSupabaseEnabled, sumCommissions, supabase } from '../lib/supabase'
 
 const TABS = [
   { id: 'overview', label: 'Vue d’ensemble' },
   { id: 'payments', label: 'Paiements' },
   { id: 'users', label: 'Abonnés' },
-  { id: 'combos', label: 'Combinés' },
+  { id: 'stats', label: 'Statistiques' },
 ]
 
 const MOCK_USERS = [
@@ -33,7 +33,7 @@ const MOCK_KPIS = [
   { icon: Users, label: 'Abonnés actifs', value: '1 284', delta: '+8,4 %' },
   { icon: CreditCard, label: 'Revenu du mois', value: '9,4 M FCFA', delta: '+12,1 %' },
   { icon: TrendingUp, label: 'Taux de réussite', value: '67 %', delta: '+2,3 pts' },
-  { icon: Bell, label: 'Combinés publiés', value: '390', delta: '13 / jour' },
+  { icon: Bell, label: 'Tickets personnalisés', value: '—', delta: 'démo' },
 ]
 
 const PLAN_FALLBACK = [
@@ -51,15 +51,36 @@ export default function Admin() {
   const [live, setLive] = useState({
     status: 'idle',
     profiles: [],
+    statsProfiles: [],
     activeSubscriptions: [],
     commissions: [],
     pendingPayments: [],
+    allPayments: [],
+    aiAnalyses: [],
+    userCombos: [],
     totalProfiles: 0,
     error: '',
     paymentsError: '',
+    statsError: '',
   })
+  const [history, setHistory] = useState({ combos: [], loading: true, error: '' })
 
   const canReadLive = isSupabaseEnabled && Boolean(user?.isAdmin)
+
+  useEffect(() => {
+    let alive = true
+    fetch('/data/history.json', { cache: 'no-cache' })
+      .then((response) => (response.ok ? response.json() : { combos: [] }))
+      .then((data) => {
+        if (alive) setHistory({ combos: data?.combos || [], loading: false, error: '' })
+      })
+      .catch(() => {
+        if (alive) setHistory({ combos: [], loading: false, error: 'Historique indisponible.' })
+      })
+    return () => {
+      alive = false
+    }
+  }, [])
 
   useEffect(() => {
     if (!canReadLive || !supabase) {
@@ -75,10 +96,14 @@ export default function Admin() {
 
       const [
         profilesResult,
+        statsProfilesResult,
         subscriptionsResult,
         commissionsResult,
         countResult,
         paymentsResult,
+        allPaymentsResult,
+        aiAnalysesResult,
+        userCombosResult,
       ] = await Promise.all([
         supabase
           .from('profiles')
@@ -86,12 +111,16 @@ export default function Admin() {
           .order('created_at', { ascending: false })
           .limit(50),
         supabase
+          .from('profiles')
+          .select('id, full_name, email, referral_code, referred_by, created_at')
+          .limit(2000),
+        supabase
           .from('subscriptions')
           .select('user_id, plan_id, plan_label, expires_at, status, amount, currency')
           .gt('expires_at', nowIso)
           .order('expires_at', { ascending: false })
           .limit(500),
-        supabase.from('affiliate_commissions').select('amount, status, created_at').limit(2000),
+        supabase.from('affiliate_commissions').select('amount, status, created_at, partner_id, referred_user_id').limit(2000),
         supabase.from('profiles').select('id', { count: 'exact', head: true }),
         supabase
           .from('payment_transactions')
@@ -101,6 +130,18 @@ export default function Admin() {
           .eq('status', 'pending')
           .order('created_at', { ascending: true })
           .limit(200),
+        supabase
+          .from('payment_transactions')
+          .select('amount_fcfa, payment_method, status, created_at, user_id')
+          .limit(5000),
+        supabase
+          .from('ai_analyses')
+          .select('provider_used, strategy_name, discipline, created_at')
+          .limit(5000),
+        supabase
+          .from('user_combos')
+          .select('sport, label, provider_used, status, total_odds, picks, created_at, combo_date')
+          .limit(5000),
       ])
 
       if (!alive) return
@@ -141,15 +182,32 @@ export default function Admin() {
         }))
       }
 
+      const statsErrorParts = [
+        statsProfilesResult.error,
+        allPaymentsResult.error,
+        aiAnalysesResult.error,
+        userCombosResult.error,
+      ]
+        .filter(Boolean)
+        .map((error) => error.message)
+      const statsError = statsErrorParts.length
+        ? `${[...new Set(statsErrorParts)].join(' · ')} — vérifiez les policies RLS admin (dont user_combos).`
+        : ''
+
       setLive({
         status: 'ready',
         profiles: profilesResult.data || [],
+        statsProfiles: statsProfilesResult.data || [],
         activeSubscriptions: subscriptionsResult.data || [],
         commissions: commissionsResult.data || [],
         pendingPayments,
+        allPayments: allPaymentsResult.data || [],
+        aiAnalyses: aiAnalysesResult.data || [],
+        userCombos: userCombosResult.data || [],
         totalProfiles: countResult.count || 0,
         error: '',
         paymentsError,
+        statsError,
       })
     }
 
@@ -192,6 +250,31 @@ export default function Admin() {
   }
 
   const isLive = live.status === 'ready'
+  const stats = useMemo(
+    () =>
+      aggregateAdminStats({
+        history: history.combos,
+        userCombos: isLive ? live.userCombos : [],
+        aiAnalyses: isLive ? live.aiAnalyses : [],
+        profiles: isLive ? live.statsProfiles : [],
+        subscriptions: isLive ? live.activeSubscriptions : [],
+        payments: isLive ? live.allPayments : [],
+        commissions: isLive ? live.commissions : [],
+        totalProfiles: isLive ? live.totalProfiles : 0,
+      }),
+    [
+      history.combos,
+      isLive,
+      live.userCombos,
+      live.aiAnalyses,
+      live.statsProfiles,
+      live.activeSubscriptions,
+      live.allPayments,
+      live.commissions,
+      live.totalProfiles,
+    ],
+  )
+
   const totals = useMemo(() => sumCommissions(live.commissions), [live.commissions])
 
   const users = useMemo(() => {
@@ -236,11 +319,11 @@ export default function Admin() {
       {
         icon: TrendingUp,
         label: 'Taux de réussite',
-        value: '67 %',
-        delta: 'combinés 30 j',
+        value: `${stats.performance.global.winRate}%`,
+        delta: `${stats.performance.global.total} combinés vérifiés`,
       },
     ]
-  }, [isLive, live.activeSubscriptions, live.profiles.length, live.totalProfiles, totals])
+  }, [isLive, live.activeSubscriptions, live.profiles.length, live.totalProfiles, totals, stats])
 
   const planDistribution = useMemo(() => {
     if (!isLive) return PLAN_FALLBACK
@@ -366,19 +449,42 @@ export default function Admin() {
 
             <div className="card p-5">
               <div className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-500">
-                Performance des combinés
+                Performance vérifiée
               </div>
-              <div className="mt-3 space-y-1.5">
-                {combos.slice(0, 6).map((c) => (
-                  <div key={c.id} className="flex items-center justify-between text-[0.7rem]">
-                    <span className="text-gray-400">{c.label}</span>
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-gray-500">{c.confidence}%</span>
-                      <span className="font-mono text-accent-green">{frNumber(c.totalOdds)}</span>
-                    </div>
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                <div>
+                  <div className="font-archivo text-xl font-black text-accent-gold">
+                    {stats.performance.global.winRate}%
                   </div>
-                ))}
+                  <div className="font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
+                    Réussite globale
+                  </div>
+                </div>
+                <div>
+                  <div className="font-archivo text-xl font-black text-accent-green">
+                    {stats.performance.global.won}
+                  </div>
+                  <div className="font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
+                    Gagnés
+                  </div>
+                </div>
+                <div>
+                  <div className="font-archivo text-xl font-black text-accent-red">
+                    {stats.performance.global.lost}
+                  </div>
+                  <div className="font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
+                    Perdus
+                  </div>
+                </div>
               </div>
+              <p className="mt-3 border-t border-white/8 pt-3 text-[0.68rem] leading-relaxed text-gray-400">
+                Stratégie 1xBet : {stats.performance.strategy.summary.won} gagné(s) /{' '}
+                {stats.performance.strategy.summary.lost} perdu(s) ·{' '}
+                {stats.performance.strategy.summary.winRate}% de réussite vérifiée.
+              </p>
+              <p className="mt-1 text-[0.62rem] text-gray-600">
+                {stats.performance.global.total} combinés suivis (historique + tickets personnels).
+              </p>
             </div>
           </div>
         </>
@@ -530,33 +636,13 @@ export default function Admin() {
         </div>
       )}
 
-      {tab === 'combos' && (
-        <div className="mt-5 space-y-2">
-          {combos.map((c) => (
-            <div key={c.id} className="card flex items-center justify-between gap-3 p-3.5">
-              <div>
-                <div className="text-[0.8rem] font-semibold text-white">{c.label}</div>
-                <div className="font-mono text-[0.55rem] uppercase tracking-wide text-gray-500">
-                  {c.picks.length} sélection(s) · confiance {c.confidence}%
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-[0.8rem] font-bold text-accent-green">
-                  {frNumber(c.totalOdds)}
-                </span>
-                <span
-                  className={`rounded-md px-2 py-1 font-mono text-[0.52rem] uppercase ${
-                    c.status === 'won'
-                      ? 'bg-accent-green/10 text-accent-green'
-                      : 'bg-white/5 text-gray-500'
-                  }`}
-                >
-                  {c.status}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+      {tab === 'stats' && (
+        <AdminStats
+          stats={stats}
+          history={history}
+          isLive={isLive}
+          statsError={live.statsError}
+        />
       )}
 
       {isLive && live.commissions.length > 0 && tab === 'overview' && (
@@ -565,6 +651,333 @@ export default function Admin() {
           {formatDateFR(new Date().toISOString())}
         </p>
       )}
+    </div>
+  )
+}
+
+function AdminStats({ stats, history, isLive, statsError }) {
+  const performance = stats.performance
+  const strategy = performance.strategy
+  const ai = stats.ai
+  const revenue = stats.revenue
+  const global = performance.global
+  const providerTotal = Math.max(1, ai.analysesTotal)
+  const maxProvider = Math.max(1, ...ai.providers.map((provider) => provider.count))
+
+  return (
+    <div className="mt-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-accent-gold">
+            Statistiques globales
+          </div>
+          <p className="mt-0.5 text-[0.68rem] leading-relaxed text-gray-500">
+            Performance vérifiée, activité IA et revenus réels — historique public, tickets
+            personnels et tables Supabase.
+          </p>
+        </div>
+        <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-gray-500">
+          {isLive ? 'Supabase · live' : 'Historique public + démo'}
+        </span>
+      </div>
+
+      {!isLive && (
+        <div className="rounded-xl border border-accent-gold/20 bg-accent-gold/[0.04] p-3 text-[0.68rem] leading-relaxed text-gray-400">
+          Les métriques Pronostics et Stratégie proviennent de l’historique public. Les
+          statistiques IA, tickets personnels et revenus nécessitent une session administrateur
+          avec Supabase.
+        </div>
+      )}
+      {isLive && statsError && (
+        <div className="flex items-start gap-2 rounded-xl border border-accent-gold/25 bg-accent-gold/[0.05] p-3 text-[0.68rem] leading-relaxed text-accent-gold">
+          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
+          <span>{statsError}</span>
+        </div>
+      )}
+      {history.error && (
+        <p className="text-[0.66rem] text-accent-gold">{history.error}</p>
+      )}
+      {history.loading && (
+        <p className="font-mono text-[0.52rem] uppercase tracking-wide text-gray-500">
+          Chargement de l’historique vérifié…
+        </p>
+      )}
+
+      {/* 1. Performance Pronostics & Stratégie */}
+      <section className="card p-4">
+        <div className="flex items-center gap-2">
+          <TrendingUp className="h-3.5 w-3.5 text-accent-green" />
+          <h2 className="font-archivo text-[0.9rem] font-bold text-white">
+            Performance Pronostics &amp; Stratégie 1xBet
+          </h2>
+        </div>
+        <p className="mt-0.5 text-[0.62rem] text-gray-500">
+          Données vérifiées : /data/history.json + public.user_combos.
+        </p>
+
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <StatBox label="Taux de réussite global" value={`${global.winRate}%`} accent="text-accent-gold" hint={`${global.total} combinés suivis`} />
+          <StatBox label="Taux Stratégie 1xBet" value={`${strategy.summary.winRate}%`} accent="text-accent-green" hint={`${strategy.summary.total} combinés Stratégie`} />
+          <StatBox label="Cote moyenne gagnante" value={global.avgWinningOdds || '—'} accent="text-white" hint="sur les combinés gagnés" />
+          <StatBox label="Répartition" value={`${global.won} / ${global.lost} / ${global.pending}`} accent="text-white" hint="Gagné / Perdu / En attente" />
+        </div>
+
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          <StatBox label="Gagnés" value={global.won} accent="text-accent-green" />
+          <StatBox label="Perdus" value={global.lost} accent="text-accent-red" />
+          <StatBox label="En attente" value={global.pending} accent="text-accent-gold" />
+        </div>
+
+        <div className="mt-4">
+          <div className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-500">
+            Stratégie 1xBet · SAFE 5 / FUN 5 / Safes 50
+          </div>
+          <div className="mt-2 grid gap-2 sm:grid-cols-3">
+            <StrategyBox label="Safe 5" summary={strategy.safe5} />
+            <StrategyBox label="Fun 5" summary={strategy.fun5} />
+            <StrategyBox label="Combiné Sécurisé 50" summary={strategy.safe50} />
+          </div>
+        </div>
+
+        <div className="mt-4 overflow-x-auto">
+          <div className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-500">
+            Règles 1.1 à 4.3 — classement de réussite
+          </div>
+          <table className="mt-2 w-full min-w-[620px] text-left text-[0.7rem]">
+            <thead>
+              <tr className="border-b border-white/8 font-mono text-[0.46rem] uppercase tracking-[0.1em] text-gray-600">
+                <th className="px-2 py-2">Code</th>
+                <th className="px-2 py-2">Marché 1xBet</th>
+                <th className="px-2 py-2 text-right">Gagnés</th>
+                <th className="px-2 py-2 text-right">Perdus</th>
+                <th className="px-2 py-2 text-right">En attente</th>
+                <th className="px-2 py-2 text-right">Taux</th>
+              </tr>
+            </thead>
+            <tbody>
+              {strategy.rules.map((rule) => (
+                <tr key={rule.code} className="border-b border-white/[0.04] last:border-0">
+                  <td className="px-2 py-2 font-mono text-accent-gold">{rule.code}</td>
+                  <td className="max-w-[290px] px-2 py-2 text-gray-300">{rule.marketLabel}</td>
+                  <td className="px-2 py-2 text-right font-mono text-accent-green">{rule.won}</td>
+                  <td className="px-2 py-2 text-right font-mono text-accent-red">{rule.lost}</td>
+                  <td className="px-2 py-2 text-right font-mono text-accent-gold">{rule.pending}</td>
+                  <td className="px-2 py-2 text-right font-mono text-white">{rule.winRate}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {strategy.summary.total === 0 && (
+            <p className="mt-2 text-[0.64rem] text-gray-500">
+              Aucun combiné Stratégie archivé pour le moment.
+            </p>
+          )}
+        </div>
+
+        <div className="mt-4 overflow-x-auto">
+          <div className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-500">
+            Classement de réussite par discipline
+          </div>
+          <table className="mt-2 w-full min-w-[560px] text-left text-[0.7rem]">
+            <thead>
+              <tr className="border-b border-white/8 font-mono text-[0.46rem] uppercase tracking-[0.1em] text-gray-600">
+                <th className="px-2 py-2">Discipline</th>
+                <th className="px-2 py-2 text-right">Suivis</th>
+                <th className="px-2 py-2 text-right">Gagnés</th>
+                <th className="px-2 py-2 text-right">Perdus</th>
+                <th className="px-2 py-2 text-right">En attente</th>
+                <th className="px-2 py-2 text-right">Taux</th>
+                <th className="px-2 py-2 text-right">Cote moy. gagnante</th>
+              </tr>
+            </thead>
+            <tbody>
+              {performance.byDiscipline.map((discipline) => (
+                <tr key={discipline.sport} className="border-b border-white/[0.04] last:border-0">
+                  <td className="px-2 py-2 text-gray-200">{discipline.name}</td>
+                  <td className="px-2 py-2 text-right font-mono text-gray-400">{discipline.total}</td>
+                  <td className="px-2 py-2 text-right font-mono text-accent-green">{discipline.won}</td>
+                  <td className="px-2 py-2 text-right font-mono text-accent-red">{discipline.lost}</td>
+                  <td className="px-2 py-2 text-right font-mono text-accent-gold">{discipline.pending}</td>
+                  <td className="px-2 py-2 text-right font-mono text-white">{discipline.winRate}%</td>
+                  <td className="px-2 py-2 text-right font-mono text-gray-400">
+                    {discipline.avgWinningOdds || '—'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 2. Activité IA & Cache */}
+      <section className="card p-4">
+        <div className="flex items-center gap-2">
+          <Users className="h-3.5 w-3.5 text-accent-gold" />
+          <h2 className="font-archivo text-[0.9rem] font-bold text-white">
+            Activité IA &amp; Cache
+          </h2>
+        </div>
+        <p className="mt-0.5 text-[0.62rem] text-gray-500">
+          public.ai_analyses et public.user_combos.
+        </p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <StatBox label="Analyses IA générées" value={ai.analysesTotal} accent="text-accent-gold" hint={`${ai.providers.length} fournisseurs suivis`} />
+          <StatBox label="Tickets personnalisés" value={ai.personalizedTotal} accent="text-white" hint={`${ai.ticketsTotal} tickets au total`} />
+          <StatBox label="Mega Safe 50" value={ai.safe50Total} accent="text-accent-green" hint="tickets 1.10–1.30 enregistrés" />
+          <StatBox label="Fournisseur dominant" value={[...ai.providers].sort((a, b) => b.count - a.count)[0]?.count ? [...ai.providers].sort((a, b) => b.count - a.count)[0].name : '—'} accent="text-white" hint="répartition ci-dessous" />
+        </div>
+
+        <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {ai.providers.map((provider) => (
+            <div key={provider.name} className="rounded-lg border border-white/8 bg-white/[0.02] p-2.5">
+              <div className="flex items-center justify-between text-[0.68rem]">
+                <span className="text-gray-300">{provider.name}</span>
+                <span className="font-mono text-white">{provider.count}</span>
+              </div>
+              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/5">
+                <div
+                  className="h-full rounded-full bg-accent-gold/70"
+                  style={{ width: `${Math.round((provider.count / maxProvider) * 100)}%` }}
+                />
+              </div>
+              <div className="mt-1 font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
+                {Math.round((provider.count / providerTotal) * 100)}% des analyses
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
+          Fournisseurs suivis : DeepSeek · Groq · OpenRouter · Autre
+        </p>
+        {!isLive && (
+          <p className="mt-3 text-[0.64rem] text-gray-500">
+            Activité IA et tickets personnels disponibles en session administrateur.
+          </p>
+        )}
+      </section>
+
+      {/* 3. Revenus, abonnements et affiliation */}
+      <section className="card p-4">
+        <div className="flex items-center gap-2">
+          <Wallet className="h-3.5 w-3.5 text-accent-green" />
+          <h2 className="font-archivo text-[0.9rem] font-bold text-white">
+            Revenus, Abonnements &amp; Affiliation
+          </h2>
+        </div>
+        <p className="mt-0.5 text-[0.62rem] text-gray-500">
+          profiles, subscriptions, payment_transactions et affiliate_commissions.
+        </p>
+
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <StatBox label="Volume total encaissé" value={formatMoney(Math.round(revenue.collectedTotal), 'FCFA')} accent="text-accent-green" hint={`${revenue.paidPaymentsCount} paiement(s) confirmé(s)`} />
+          <StatBox label="Abonnés actifs" value={revenue.activeSubscribers} accent="text-white" hint={`${revenue.activeSubscriptionsCount} abonnement(s) actif(s)`} />
+          <StatBox label="Conversion inscrits → abonnés" value={`${revenue.conversionRate}%`} accent="text-accent-gold" hint={`${revenue.activeSubscribers} / ${revenue.registeredTotal} inscrits`} />
+          <StatBox label="Commissions parrainage" value={formatMoney(Math.round(revenue.commissionsTotal), 'FCFA')} accent="text-accent-gold" hint={`${revenue.commissionsCount} commission(s) générée(s)`} />
+        </div>
+
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <div>
+            <div className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-500">
+              Répartition par moyen de paiement encaissé
+            </div>
+            <div className="mt-2 space-y-1.5">
+              {revenue.paymentMethods.map((method) => (
+                <div
+                  key={method.name}
+                  className="flex items-center justify-between rounded-lg border border-white/8 bg-white/[0.02] px-2.5 py-2 text-[0.68rem]"
+                >
+                  <span className="text-gray-300">{method.name}</span>
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-gray-500">{method.count} paiement(s)</span>
+                    <span className="font-mono font-semibold text-white">
+                      {formatMoney(Math.round(method.amount), 'FCFA')}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-1 font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
+              Opérateurs : Wave · Orange Money · MTN · Moov
+            </p>
+            <p className="mt-2 font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
+              En attente de validation : {formatMoney(Math.round(revenue.pendingPaymentsTotal), 'FCFA')} ·{' '}
+              {formatMoney(Math.round(revenue.activeSubscriptionRevenue), 'FCFA')} de revenus
+              d’abonnements actifs
+            </p>
+          </div>
+
+          <div>
+            <div className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-500">
+              Top parrains · commissions générées
+            </div>
+            <div className="mt-2 overflow-x-auto">
+              <table className="w-full min-w-[360px] text-left text-[0.68rem]">
+                <thead>
+                  <tr className="border-b border-white/8 font-mono text-[0.46rem] uppercase tracking-[0.1em] text-gray-600">
+                    <th className="px-2 py-2">Parrain</th>
+                    <th className="px-2 py-2 text-right">Filleuls</th>
+                    <th className="px-2 py-2 text-right">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {revenue.topReferrers.map((referrer) => (
+                    <tr key={referrer.partnerId} className="border-b border-white/[0.04] last:border-0">
+                      <td className="px-2 py-2">
+                        <div className="text-gray-200">{referrer.name}</div>
+                        {referrer.email && (
+                          <div className="truncate text-[0.56rem] text-gray-600">{referrer.email}</div>
+                        )}
+                      </td>
+                      <td className="px-2 py-2 text-right font-mono text-gray-400">{referrer.referred}</td>
+                      <td className="px-2 py-2 text-right font-mono text-accent-green">
+                        {formatMoney(Math.round(referrer.total), 'FCFA')}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {revenue.topReferrers.length === 0 && (
+                <p className="mt-2 text-[0.64rem] text-gray-500">
+                  Aucune commission de parrainage enregistrée.
+                </p>
+              )}
+            </div>
+            <p className="mt-2 font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
+              Payées : {formatMoney(Math.round(revenue.commissionsPaid), 'FCFA')} · En attente :{' '}
+              {formatMoney(Math.round(revenue.commissionsPending), 'FCFA')} · Annulées :{' '}
+              {formatMoney(Math.round(revenue.commissionsCancelled), 'FCFA')}
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function StatBox({ label, value, hint, accent = 'text-white' }) {
+  return (
+    <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3">
+      <div className="font-mono text-[0.46rem] uppercase tracking-[0.1em] text-gray-500">
+        {label}
+      </div>
+      <div className={`mt-1 font-archivo text-xl font-black ${accent}`}>{value}</div>
+      {hint && <div className="mt-0.5 text-[0.56rem] leading-relaxed text-gray-600">{hint}</div>}
+    </div>
+  )
+}
+
+function StrategyBox({ label, summary }) {
+  return (
+    <div className="rounded-lg border border-white/8 bg-white/[0.02] p-2.5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[0.7rem] font-semibold text-gray-200">{label}</span>
+        <span className="font-mono text-[0.72rem] font-bold text-accent-gold">
+          {summary.winRate}%
+        </span>
+      </div>
+      <div className="mt-0.5 font-mono text-[0.48rem] uppercase tracking-wide text-gray-600">
+        {summary.won} gagné(s) · {summary.lost} perdu(s) · {summary.pending} en attente
+      </div>
     </div>
   )
 }

@@ -1,8 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
-import { Copy, RefreshCw, ShieldCheck, Sparkles, Trash2, Wand2, Zap } from 'lucide-react'
+import {
+  Copy,
+  MessageCircle,
+  RefreshCw,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  Trash2,
+  Wand2,
+  Zap,
+} from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { saveGeneratedCombo } from '../lib/comboStorage'
-import { copyText, formatTicketFor1xBet } from '../lib/share'
+import {
+  buildSafe50ShareLinks,
+  copyText,
+  formatTicketFor1xBet,
+  openShare,
+} from '../lib/share'
 import { buildSafe50Combo, loadSafe50Matches } from '../lib/safe50Builder'
 import { matches } from '../data/matches'
 import { leagueById } from '../data/leagues'
@@ -357,6 +372,12 @@ export default function Pronos() {
   const style = comboStyles[combo.styleKey] || comboStyles.equilibre
   const sport = sportById(sportId)
   const rule = PROFILES[profile] || PROFILES.equilibre
+  const safe50Share =
+    safe50?.picks?.length
+      ? buildSafe50ShareLinks(safe50, {
+          origin: typeof window !== 'undefined' ? window.location.origin : undefined,
+        })
+      : null
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -593,6 +614,22 @@ export default function Pronos() {
                     ? 'Sauvegardé ✓'
                     : "Enregistrer dans l'historique"}
               </button>
+              {safe50Share && (
+                <>
+                  <button
+                    onClick={() => openShare(safe50Share.whatsapp)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-accent-green/30 bg-accent-green/[0.05] px-3 py-2 font-mono text-[0.54rem] uppercase tracking-[0.08em] text-accent-green transition hover:bg-accent-green/10"
+                  >
+                    <MessageCircle className="h-3 w-3" /> Partager WhatsApp
+                  </button>
+                  <button
+                    onClick={() => openShare(safe50Share.telegram)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/30 bg-accent-gold/[0.05] px-3 py-2 font-mono text-[0.54rem] uppercase tracking-[0.08em] text-accent-gold transition hover:bg-accent-gold/10"
+                  >
+                    <Send className="h-3 w-3" /> Partager Telegram
+                  </button>
+                </>
+              )}
             </div>
 
             <div className="mt-3 grid gap-1.5 sm:grid-cols-2">

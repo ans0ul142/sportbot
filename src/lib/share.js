@@ -216,3 +216,46 @@ export function openShare(url) {
   if (typeof window === 'undefined') return
   window.open(url, '_blank', 'noopener,noreferrer')
 }
+
+/**
+ * Résumé partageable d'un Combiné Sécurisé 50.
+ * Le ticket 1xBet est tronqué aux 15 premiers matchs pour garder des URLs
+ * WhatsApp/Telegram raisonnables ; la cote totale reste toujours exacte.
+ */
+export function buildSafe50ShareText(
+  combo,
+  { maxMatches = 15, origin = SHARE_BASE_URL } = {},
+) {
+  const picks = Array.isArray(combo?.picks) ? combo.picks : []
+  const shown = picks.slice(0, Math.max(1, Number(maxMatches) || 15))
+  const remaining = Math.max(0, picks.length - shown.length)
+  const base = String(origin || SHARE_BASE_URL).replace(/\/+$/, '')
+  const appUrl = `${base}/dashboard/pronos`
+  const ticket = formatTicketFor1xBet({ ...combo, id: null, picks: shown })
+    .replace(/👉 [^\n]+/, `👉 ${appUrl}`)
+    .replace(
+      /Cote totale : ([^\n]+)/,
+      (match, total) =>
+        `${remaining > 0 ? `… et ${remaining} autres sélections\n\n` : ''}Cote totale : ${total}`,
+    )
+  const countLine = `${picks.length} match${picks.length > 1 ? 's' : ''} · cote totale cumulée : ${
+    combo?.totalOdds ?? '—'
+  }`
+  return [countLine, '', ticket].join('\n')
+}
+
+/** Liens WhatsApp / Telegram prêts à ouvrir, avec résumé 1xBet tronqué. */
+export function buildSafe50ShareLinks(
+  combo,
+  { maxMatches = 15, origin = SHARE_BASE_URL } = {},
+) {
+  const base = String(origin || SHARE_BASE_URL).replace(/\/+$/, '')
+  const url = `${base}/dashboard/pronos`
+  const text = buildSafe50ShareText(combo, { maxMatches, origin: base })
+  return {
+    text,
+    url,
+    whatsapp: whatsappShareUrl(text),
+    telegram: telegramShareUrl(text, url),
+  }
+}

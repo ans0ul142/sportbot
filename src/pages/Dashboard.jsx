@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Calculator, Flame, Lock, RefreshCw, Search, Sparkles, TrendingUp } from 'lucide-react'
+import { ArrowUpRight, Calculator, Lock, RefreshCw, Search, TrendingUp } from 'lucide-react'
 import { combos as staticCombos } from '../data/combos'
 import { matchById } from '../data/matches'
 import { DEFAULT_SPORT, SPORTS, sportById } from '../data/sports'
@@ -278,26 +278,6 @@ export default function Dashboard() {
             className="field !py-2 !pl-9 !text-[0.78rem]"
           />
         </div>
-      </div>
-
-      {/* Bloc IA */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/8 bg-gradient-to-r from-accent-red/[0.08] to-transparent p-5">
-        <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-red/12">
-            <Sparkles className="h-5 w-5 text-accent-red" />
-          </div>
-          <div>
-            <div className="font-archivo text-[0.95rem] font-bold text-white">
-              Combiné personnalisé
-            </div>
-            <p className="mt-0.5 max-w-md text-[0.72rem] text-gray-400">
-              Génère un combiné sur mesure à partir de tes ligues et de ton profil de parieur.
-            </p>
-          </div>
-        </div>
-        <Button to="/dashboard/pronos" variant="ghost" className="!px-4 !py-2 !text-[0.75rem]">
-          <Flame className="h-3.5 w-3.5 text-accent-red" /> Générer
-        </Button>
       </div>
 
       {/* Grille de combinés (colonnes masonry : pas de trous) */}

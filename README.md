@@ -20,7 +20,7 @@ La barre mobile et la sidebar desktop ont **5 onglets** dans l’ordre : Combin�
 | Connexion | `/login` | Connexion / inscription locale |
 | Dashboard | `/dashboard` | Les 13 combinés du jour par sport + 2 stratégies football (**67 au total**), rafraîchissement dynamique + diversité des sélections, cotes 1xBet/Betclic, filtre par sport, recherche, paywall |
 | Historique | `/historique` · `/dashboard/historique` | **Résultats vérifiés** des combinés (30 jours), bilan, filtres, tickets IA/personnels (Supabase `user_combos` pour les connectés, `localStorage` pour les visiteurs), **Stratégie 1xBet** avec sous-filtre par règle (`Safe 5`, `Fun 5`, règles 1.1–4.3), auto-vérification des scores via ESPN/TheSportsDB et actions Gagné/Perdu/Supprimer |
-| **Analyse de match** | `/dashboard/analyse` | **Hub 3 sous-onglets : Analyse Match, Analyse Pro (Max 15), Direct (Live)** |
+| **Analyse de match** | `/dashboard/analyse` | **Hub 3 sous-onglets : Analyse Match, Analyse Pro (Max 15), Direct (Live)** · bandeau « Combiné personnalisé » après le résultat |
 | **Stratégie Pro 1xBet** | `/dashboard/strategie` | **4 catégories / 14 règles actives 1xBet**, sélections en accordéons par règle (`1.1`–`4.3`), constructeur **Combiné Stratégie personnalisé (5 max)** avec ajout manuel, combinés automatiques SAFE/FUN/par règle et historique Stratégie en bas de page |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
 | Matchs | `/dashboard/matchs` | **Calendriers réels + probabilités calculées** (1N2, +2,5, confiance) ; mode démo avec cotes |
@@ -33,7 +33,7 @@ La barre mobile et la sidebar desktop ont **5 onglets** dans l’ordre : Combin�
 | Légal | `/cgu` … | CGU, confidentialité, mentions, remboursement, partenaires |
 | Vitrine | `/presentation` | Page marketing (features, tarifs, FAQ) |
 | Installation | `/install` | Instructions PWA Android / iOS |
-| Admin | `/admin` | Console : KPI, abonnés, combinés |
+| Admin | `/admin` | Console : KPI, abonnés, **Statistiques globales** (performance vérifiée historique + `user_combos`, activité IA, revenus, conversion et affiliation) |
 
 Pour tester la console admin : se connecter avec un e-mail commençant par `admin@`.
 
@@ -279,7 +279,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**214 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**218 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
@@ -453,7 +453,8 @@ catégorie, avec le nombre de matchs qualifiés et le bouton `+ Choisir` /
 cumulée, gain potentiel, copie 1xBet et enregistrement dans l’historique. Le
 générateur **Mega Safe 50** a été déplacé dans `/dashboard/pronos` (périmètre
 multi-sport ou discipline sélectionnée, cotes 1.10–1.30, fenêtre 2 j foot / 3 j
-autres sports, sauvegarde automatique). Les combinés automatiques (SAFE 5,
+autres sports, sauvegarde automatique, partage WhatsApp/Telegram avec ticket
+1xBet tronqué aux 15 premiers matchs). Les combinés automatiques (SAFE 5,
 FUN 5, combinés par règle) s’affichent sous le constructeur, puis
 l’**Historique Stratégie** fusionne les tickets personnalisés et les archives
 vérifiées, avec actions rapides.
