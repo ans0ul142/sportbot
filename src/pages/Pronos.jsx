@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { RefreshCw, Sparkles, Wand2, Zap } from 'lucide-react'
+import { Copy, RefreshCw, ShieldCheck, Sparkles, Trash2, Wand2, Zap } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { saveGeneratedCombo } from '../lib/comboStorage'
+import { copyText, formatTicketFor1xBet } from '../lib/share'
+import { buildSafe50Combo, loadSafe50Matches } from '../lib/safe50Builder'
 import { matches } from '../data/matches'
 import { leagueById } from '../data/leagues'
 import { DEFAULT_SPORT, sportById } from '../data/sports'
@@ -184,6 +186,12 @@ export default function Pronos() {
   const [combo, setCombo] = useState(() => buildCombo(onboarding.sport || DEFAULT_SPORT, profile, 0))
   const [saveState, setSaveState] = useState({ saving: false, saved: false, error: null })
   const savedKeys = useRef(new Set())
+  const [safe50Scope, setSafe50Scope] = useState('multi')
+  const [safe50, setSafe50] = useState(null)
+  const [safe50State, setSafe50State] = useState({ loading: false, error: null })
+  const [safe50Save, setSafe50Save] = useState({ saving: false, saved: false, error: null })
+  const [safe50Copied, setSafe50Copied] = useState(false)
+  const safe50SavedKeys = useRef(new Set())
 
   /** Sauvegarde automatique du combiné généré dans user_combos. */
   const persistCombo = async (nextCombo, nextSportId, nextSeed) => {
@@ -212,6 +220,117 @@ export default function Pronos() {
   }
 
   /** Génère un combiné puis le sauvegarde automatiquement. */
+  /** Clé de déduplication de la sauvegarde automatique Safe 50. */
+  const safe50Key = (target) =>
+    `${target.scope || 'multi'}|${target.picks.map((pick) => pick.matchId).join(',')}|${target.totalOdds}`
+
+  /** Sauvegarde automatique du Combiné Sécurisé 50 dans l'historique. */
+  const persistSafe50 = async (target) => {
+    if (!target?.picks?.length) return
+    const key = safe50Key(target)
+    if (safe50SavedKeys.current.has(key)) {
+      setSafe50Save({ saving: false, saved: true, error: null })
+      return
+    }
+    safe50SavedKeys.current.add(key)
+    setSafe50Save({ saving: true, saved: false, error: null })
+    try {
+      await saveGeneratedCombo({
+        combo: target,
+        sport: 'strategie-1xbet',
+        aiAdvice: `Combiné Sécurisé 50 généré sur mesure (cotes 1.10–1.30) — ${target.scopeLabel || 'Multi-sport'}.`,
+        providerUsed: 'Moteur Mega Safe 50',
+        userId: user?.id,
+      })
+      setSafe50Save({ saving: false, saved: true, error: null })
+    } catch (error) {
+      safe50SavedKeys.current.delete(key)
+      setSafe50Save({
+        saving: false,
+        saved: false,
+        error: error?.message || 'Sauvegarde du Combiné 50 indisponible.',
+      })
+    }
+  }
+
+  /** Charge les matchs 2 j Foot / 3 j autres sports, construit et archive le ticket. */
+  const generateSafe50 = async () => {
+    if (safe50State.loading) return
+    setSafe50State({ loading: true, error: null })
+    setSafe50Save({ saving: false, saved: false, error: null })
+    setSafe50Copied(false)
+    try {
+      const pool = await loadSafe50Matches()
+      const scoped = safe50Scope === 'sport' ? pool.filter((match) => match.sport === sportId) : pool
+      const combo = buildSafe50Combo(scoped)
+      const next = {
+        ...combo,
+        scope: safe50Scope,
+        scopeLabel:
+          safe50Scope === 'sport'
+            ? `Discipline sélectionnée : ${sport?.name || sportId}`
+            : 'Multi-sport (5 disciplines)',
+        label:
+          safe50Scope === 'sport'
+            ? `COMBINÉ SÉCURISÉ 50 · ${sport?.name || sportId}`
+            : combo.label,
+      }
+      setSafe50(next)
+      if (!next.picks.length) {
+        setSafe50State({
+          loading: false,
+          error:
+            safe50Scope === 'sport'
+              ? `Aucune sélection 1.10–1.30 pour ${sport?.name || sportId} sur la fenêtre 2 j / 3 j.`
+              : 'Aucune sélection 1.10–1.30 trouvée sur la fenêtre 2 j / 3 j.',
+        })
+        return
+      }
+      setSafe50State({ loading: false, error: null })
+      await persistSafe50(next)
+    } catch (error) {
+      setSafe50State({
+        loading: false,
+        error: error?.message || 'Génération du Combiné 50 impossible pour le moment.',
+      })
+    }
+  }
+
+  const removeSafe50Pick = (matchId) => {
+    setSafe50((current) => {
+      if (!current) return current
+      const picks = current.picks.filter((pick) => pick.matchId !== matchId)
+      const totalOdds = picks.length
+        ? Math.round(picks.reduce((acc, pick) => acc * pick.odds, 1) * 100) / 100
+        : 0
+      return {
+        ...current,
+        picks,
+        count: picks.length,
+        totalOdds,
+        averageSuccessRate: picks.length
+          ? Math.round(
+              picks.reduce((acc, pick) => acc + (Number(pick.successRate) || 0), 0) / picks.length,
+            )
+          : 0,
+      }
+    })
+    setSafe50Save({ saving: false, saved: false, error: null })
+    setSafe50Copied(false)
+  }
+
+  const copySafe50 = async () => {
+    if (!safe50?.picks?.length) return
+    await copyText(formatTicketFor1xBet(safe50))
+    setSafe50Copied(true)
+    setTimeout(() => setSafe50Copied(false), 1800)
+  }
+
+  const saveSafe50Now = async () => {
+    if (!safe50?.picks?.length || safe50Save.saving || safe50Save.saved) return
+    await persistSafe50(safe50)
+  }
+
   const generateAICombo = async (nextSportId = sportId, nextSeed = seed) => {
     const nextCombo = buildCombo(nextSportId, profile, nextSeed)
     setSportId(nextSportId)
@@ -341,6 +460,182 @@ export default function Pronos() {
           </div>
         </div>
       </div>
+      {/* Combiné Sécurisé 50 — déplacé depuis Stratégie */}
+      <section className="card mt-6 p-4">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-3.5 w-3.5 text-accent-gold" />
+              <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-accent-gold">
+                Mega Safe 50
+              </span>
+            </div>
+            <h2 className="mt-1 font-archivo text-lg font-black text-white">
+              Combiné Sécurisé 50 (1.10–1.30)
+            </h2>
+            <p className="mt-0.5 max-w-2xl text-[0.68rem] leading-relaxed text-gray-500">
+              Une sélection par match, parmi 1N2, Total de buts / points et Double chance :
+              l’issue la plus probable dont la cote 1xBet reste entre 1.10 et 1.30.
+              Fenêtre 2 jours pour le football (J, J+1) et 3 jours pour les autres sports
+              (J, J+1, J+2).
+            </p>
+          </div>
+          <Badge color="gold">1.10–1.30</Badge>
+        </div>
+
+        <div className="mt-3 grid gap-1.5 sm:grid-cols-2">
+          <button
+            onClick={() => setSafe50Scope('multi')}
+            className={`rounded-lg border px-2.5 py-2 text-left font-mono text-[0.54rem] uppercase tracking-wide transition ${
+              safe50Scope === 'multi'
+                ? 'border-accent-gold/50 bg-accent-gold/10 text-white'
+                : 'border-white/10 text-gray-500 hover:text-white'
+            }`}
+          >
+            Multi-sport (5 disciplines, 2j Foot / 3j autres)
+            <span className="mt-0.5 block text-[0.5rem] normal-case tracking-normal text-gray-500">
+              Tous les matchs des 5 disciplines
+            </span>
+          </button>
+          <button
+            onClick={() => setSafe50Scope('sport')}
+            className={`rounded-lg border px-2.5 py-2 text-left font-mono text-[0.54rem] uppercase tracking-wide transition ${
+              safe50Scope === 'sport'
+                ? 'border-accent-gold/50 bg-accent-gold/10 text-white'
+                : 'border-white/10 text-gray-500 hover:text-white'
+            }`}
+          >
+            Discipline sélectionnée uniquement : {sport?.name || sportId}
+            <span className="mt-0.5 block text-[0.5rem] normal-case tracking-normal text-gray-500">
+              Périmètre limité au sport actif ci-dessus
+            </span>
+          </button>
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <button
+            onClick={generateSafe50}
+            disabled={safe50State.loading}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-accent-gold/40 bg-accent-gold/10 px-3.5 py-2.5 font-mono text-[0.58rem] uppercase tracking-[0.08em] text-accent-gold transition hover:bg-accent-gold/15 disabled:opacity-50"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            {safe50State.loading
+              ? 'Chargement des matchs 2 j / 3 j…'
+              : 'Générer Combiné 50 (1.10–1.30)'}
+          </button>
+          {safe50Save.saving && (
+            <span className="font-mono text-[0.52rem] uppercase tracking-[0.08em] text-gray-500">
+              Sauvegarde automatique…
+            </span>
+          )}
+          {safe50Save.saved && (
+            <span className="inline-flex items-center gap-1 font-mono text-[0.52rem] uppercase tracking-[0.08em] text-accent-green">
+              <Sparkles className="h-3 w-3" /> Sauvegardé automatiquement dans votre historique
+            </span>
+          )}
+          {safe50Save.error && (
+            <span className="text-[0.62rem] text-accent-gold">{safe50Save.error}</span>
+          )}
+        </div>
+
+        {safe50State.error && (
+          <p className="mt-2 text-[0.68rem] leading-relaxed text-accent-gold">{safe50State.error}</p>
+        )}
+
+        {safe50 && safe50.picks.length > 0 && (
+          <div className="mt-4 rounded-xl border border-white/8 bg-white/[0.02] p-3">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <div className="font-archivo text-[0.86rem] font-black text-white">
+                  {safe50.label}
+                </div>
+                <div className="mt-0.5 font-mono text-[0.48rem] uppercase tracking-wide text-gray-500">
+                  {safe50.picks.length} match{safe50.picks.length > 1 ? 's' : ''} ·{' '}
+                  {safe50.scopeLabel || 'Multi-sport'}
+                </div>
+              </div>
+              <div className="flex flex-wrap items-end gap-4">
+                <div>
+                  <div className="font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
+                    Cote totale cumulée
+                  </div>
+                  <div className="font-archivo text-xl font-black text-accent-green">
+                    {frNumber(safe50.totalOdds)}
+                  </div>
+                </div>
+                <div>
+                  <div className="font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
+                    Gain potentiel (mise {frNumber(safe50.stake || 1000)} F)
+                  </div>
+                  <div className="font-archivo text-lg font-black text-white">
+                    {Math.round((safe50.stake || 1000) * safe50.totalOdds).toLocaleString('fr-FR')} F
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                onClick={copySafe50}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/35 bg-accent-gold/[0.07] px-3 py-2 font-mono text-[0.54rem] uppercase tracking-[0.08em] text-accent-gold transition hover:bg-accent-gold/10"
+              >
+                <Copy className="h-3 w-3" />
+                {safe50Copied ? 'Copié ✓' : 'Copier ticket 1xBet'}
+              </button>
+              <button
+                onClick={saveSafe50Now}
+                disabled={safe50Save.saving || safe50Save.saved}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-accent-green/35 bg-accent-green/[0.07] px-3 py-2 font-mono text-[0.54rem] uppercase tracking-[0.08em] text-accent-green transition hover:bg-accent-green/10 disabled:opacity-40"
+              >
+                {safe50Save.saving
+                  ? 'Sauvegarde…'
+                  : safe50Save.saved
+                    ? 'Sauvegardé ✓'
+                    : "Enregistrer dans l'historique"}
+              </button>
+            </div>
+
+            <div className="mt-3 grid gap-1.5 sm:grid-cols-2">
+              {safe50.picks.map((pick) => {
+                const pickSport = sportById(pick.sport)
+                return (
+                  <div
+                    key={pick.matchId}
+                    className="flex items-start gap-2 rounded-lg border border-white/[0.06] bg-white/[0.015] p-2"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="truncate text-[0.7rem] font-semibold text-white">
+                          {pick.home} — {pick.away}
+                        </span>
+                        <Badge color="muted">
+                          {pickSport?.emoji} {pickSport?.name || pick.sport}
+                        </Badge>
+                      </div>
+                      <div className="mt-0.5 font-mono text-[0.52rem] text-gray-400">
+                        {pick.market} · {pick.selection}
+                      </div>
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                        <Badge color="green">cote {frNumber(pick.odds)}</Badge>
+                        <Badge color="gold">
+                          {Math.round(Number(pick.probability) * 100)}% probabilité
+                        </Badge>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => removeSafe50Pick(pick.matchId)}
+                      title="Retirer ce match du combiné"
+                      className="text-gray-500 transition hover:text-accent-red"
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )}
+      </section>
     </div>
   )
 }

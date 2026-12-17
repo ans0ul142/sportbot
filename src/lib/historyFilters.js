@@ -12,6 +12,7 @@ export function strategyRuleId(combo) {
   const label = String(combo.label || '')
   if (/SAFE 5/i.test(label)) return 'safe-5'
   if (/FUN 5/i.test(label)) return 'fun-5'
+  if (/S[ÉE]CURIS[ÉE] 50/i.test(label)) return 'safe-50'
   if (/personnalis/i.test(label)) return 'other'
   if (combo.rule !== null && combo.rule !== undefined) return `rule-${combo.rule}`
 
@@ -33,6 +34,7 @@ export function strategyRuleId(combo) {
 export function strategyRuleLabel(combo, id = strategyRuleId(combo)) {
   if (id === 'safe-5') return 'Safe 5'
   if (id === 'fun-5') return 'Fun 5'
+  if (id === 'safe-50') return 'Combiné Sécurisé 50'
   if (id === 'other') return 'Autres'
   const pickLabel = (combo?.picks || []).find((pick) => pick.ruleLabel)?.ruleLabel
   const base = combo?.ruleLabel || pickLabel || `Règle ${String(id).replace('rule-', '')}`

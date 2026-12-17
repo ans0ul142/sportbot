@@ -31,7 +31,6 @@ import {
   updateUserComboStatus,
 } from '../lib/comboStorage'
 import { summarizeHistory } from '../lib/comboHistory'
-import { buildSafe50Combo, loadSafe50Matches } from '../lib/safe50Builder'
 import { useAuth } from '../lib/auth'
 import { frNumber } from '../lib/format'
 import { Badge } from '../components/ui'
@@ -106,11 +105,8 @@ export default function Strategie({ embedded = false }) {
     avgWinningOdds: 0,
     loaded: false,
   })
-  const [mode, setMode] = useState('strategy')
   const [selectedPicks, setSelectedPicks] = useState([])
   const [openRules, setOpenRules] = useState({})
-  const [safe50Combo, setSafe50Combo] = useState(null)
-  const [safe50State, setSafe50State] = useState({ loading: false, error: null })
   const [builderError, setBuilderError] = useState(null)
   const [customCopied, setCustomCopied] = useState(false)
   const [saveState, setSaveState] = useState({ saving: false, saved: false, error: null })
@@ -146,11 +142,11 @@ export default function Strategie({ embedded = false }) {
 
   useEffect(() => {
     setSaveState({ saving: false, saved: false, error: null })
-  }, [mode, selectedPicks, safe50Combo])
+  }, [selectedPicks])
 
   useEffect(() => {
     setCustomCopied(false)
-  }, [mode, selectedPicks, safe50Combo])
+  }, [selectedPicks])
 
   const board = useMemo(
     () =>
@@ -193,17 +189,13 @@ export default function Strategie({ embedded = false }) {
     [board.analyses],
   )
 
-  const safe50Picks = safe50Combo?.picks || []
-  const activePicks = mode === 'safe50' ? safe50Picks : selectedPicks
+  const activePicks = selectedPicks
   const activeTotalOdds = calcTotalOdds(activePicks)
   const activeAverage = calcAverage(activePicks)
   const potentialGain = Math.round(activeTotalOdds * 1000)
 
-  const builtCombo = useMemo(() => {
-    if (mode === 'safe50' && safe50Combo) {
-      return { ...safe50Combo, totalOdds: activeTotalOdds, averageSuccessRate: activeAverage }
-    }
-    return {
+  const builtCombo = useMemo(
+    () => ({
       id: 'custom-strategie-1xbet',
       sport: 'strategie-1xbet',
       label: 'Ticket 1xBet personnalisé',
@@ -214,8 +206,9 @@ export default function Strategie({ embedded = false }) {
       averageSuccessRate: activeAverage,
       stake: 1000,
       picks: selectedPicks,
-    }
-  }, [mode, safe50Combo, activeTotalOdds, activeAverage, selectedPicks])
+    }),
+    [activeTotalOdds, activeAverage, selectedPicks],
+  )
 
   const toggleRule = (code) =>
     setOpenRules((current) => ({ ...current, [code]: !current[code] }))
@@ -237,7 +230,6 @@ export default function Strategie({ embedded = false }) {
       ...current.filter((item) => item.matchId !== pick.matchId),
       pick,
     ])
-    setMode('strategy')
   }
 
   const removeSelectedPick = (matchId) =>
@@ -298,43 +290,7 @@ export default function Strategie({ embedded = false }) {
       pick,
     ])
     setBuilderError(null)
-    setMode('strategy')
   }
-
-  const generateSafe50 = async () => {
-    if (safe50State.loading) return
-    setSafe50State({ loading: true, error: null })
-    setMode('safe50')
-    try {
-      const matches = await loadSafe50Matches()
-      const combo = buildSafe50Combo(matches)
-      setSafe50Combo(combo)
-      setSafe50State({
-        loading: false,
-        error: combo.picks.length
-          ? null
-          : 'Aucune sélection 1.10–1.30 trouvée sur la fenêtre 2 j / 3 j.',
-      })
-    } catch (error) {
-      setSafe50State({
-        loading: false,
-        error: error?.message || 'Génération du combiné 50 impossible pour le moment.',
-      })
-    }
-  }
-
-  const removeSafe50Pick = (matchId) =>
-    setSafe50Combo((current) => {
-      if (!current) return current
-      const picks = current.picks.filter((pick) => pick.matchId !== matchId)
-      return {
-        ...current,
-        picks,
-        count: picks.length,
-        totalOdds: calcTotalOdds(picks),
-        averageSuccessRate: calcAverage(picks),
-      }
-    })
 
   const copyBuilder = async () => {
     if (!activePicks.length) return
@@ -350,11 +306,8 @@ export default function Strategie({ embedded = false }) {
       await saveGeneratedCombo({
         combo: builtCombo,
         sport: 'strategie-1xbet',
-        aiAdvice:
-          mode === 'safe50'
-            ? 'Combiné Sécurisé 50 généré à partir du moteur 1xBet (cotes 1.10–1.30).'
-            : `Combiné ${builtCombo.label} — ${activeAverage}% de réussite moyenne, cotes calibrées 1xBet.`,
-        providerUsed: mode === 'safe50' ? 'Moteur Mega Safe 50' : 'Calibration 1xBet',
+        aiAdvice: `Combiné ${builtCombo.label} — ${activeAverage}% de réussite moyenne, cotes calibrées 1xBet.`,
+        providerUsed: 'Calibration 1xBet',
         userId: user?.id,
       })
       setSaveState({ saving: false, saved: true, error: null })
@@ -455,7 +408,7 @@ export default function Strategie({ embedded = false }) {
         </h1>
         <p className="mt-1 max-w-2xl text-[0.8rem] leading-relaxed text-gray-500">
           Scores exacts, mi-temps, marchés statistiques en Totaux et en 1X2 : sélectionnez
-          vos matchs à gauche ou laissez le générateur construire un combiné sécurisé.
+          vos matchs à gauche, puis construisez votre combiné 1xBet à droite (5 matchs max).
         </p>
       </div>
 
@@ -583,34 +536,11 @@ export default function Strategie({ embedded = false }) {
             Constructeur de Combiné Personnalisé
           </h2>
 
-          <div className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-            <button
-              onClick={() => setMode('strategy')}
-              className={`rounded-lg border px-2.5 py-2 text-left font-mono text-[0.55rem] uppercase tracking-wide transition ${
-                mode === 'strategy'
-                  ? 'border-accent-gold/50 bg-accent-gold/10 text-white'
-                  : 'border-white/10 text-gray-500 hover:text-white'
-              }`}
-            >
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <span className="font-mono text-[0.55rem] uppercase tracking-wide text-gray-400">
               Combiné Stratégie (5 max)
-              <span className="mt-0.5 block text-[0.5rem] text-gray-500">
-                {selectedPicks.length}/5 matchs
-              </span>
-            </button>
-            <button
-              onClick={() => setMode('safe50')}
-              title="Combiné Sécurisé 50 (Cotes 1.10–1.30)"
-              className={`rounded-lg border px-2.5 py-2 text-left font-mono text-[0.55rem] uppercase tracking-wide transition ${
-                mode === 'safe50'
-                  ? 'border-accent-gold/50 bg-accent-gold/10 text-white'
-                  : 'border-white/10 text-gray-500 hover:text-white'
-              }`}
-            >
-              Combiné Sécurisé 50
-              <span className="mt-0.5 block text-[0.5rem] text-gray-500">
-                Cotes 1.10–1.30
-              </span>
-            </button>
+            </span>
+            <Badge color="muted">{selectedPicks.length}/5 matchs</Badge>
           </div>
 
           {builderError && (
@@ -619,8 +549,7 @@ export default function Strategie({ embedded = false }) {
             </p>
           )}
 
-          {mode === 'strategy' ? (
-            <div className="mt-3">
+          <div className="mt-3">
               {selectedPicks.length === 0 ? (
                 <p className="rounded-lg border border-white/8 p-3 text-[0.7rem] text-gray-500">
                   Cliquez sur « + Choisir » dans une liste à gauche pour ajouter un match
@@ -726,62 +655,6 @@ export default function Strategie({ embedded = false }) {
                 </div>
               </details>
             </div>
-          ) : (
-            <div className="mt-3">
-              <button
-                onClick={generateSafe50}
-                disabled={safe50State.loading}
-                className="w-full rounded-xl border border-accent-gold/40 bg-accent-gold/10 px-3 py-2.5 font-mono text-[0.58rem] uppercase tracking-[0.08em] text-accent-gold transition hover:bg-accent-gold/15 disabled:opacity-50"
-              >
-                {safe50State.loading
-                  ? 'Chargement des matchs 2 j / 3 j…'
-                  : 'Générer Combiné 50 (1.10–1.30)'}
-              </button>
-              <p className="mt-2 text-[0.6rem] leading-relaxed text-gray-500">
-                Football : fenêtre 48 h (J et J+1). Basketball, tennis, volleyball et hockey :
-                fenêtre 72 h (J, J+1, J+2). Une sélection par match, cote 1xBet 1.10–1.30.
-              </p>
-              {safe50State.error && (
-                <p className="mt-2 text-[0.66rem] text-accent-gold">{safe50State.error}</p>
-              )}
-              {safe50Picks.length > 0 && (
-                <div className="mt-3 space-y-2">
-                  {safe50Picks.map((pick) => (
-                    <div
-                      key={pick.matchId}
-                      className="flex items-start gap-2 rounded-lg border border-white/8 bg-white/[0.02] p-2"
-                    >
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate text-[0.7rem] font-semibold text-white">
-                          {pick.home} — {pick.away}
-                        </div>
-                        <div className="mt-0.5 font-mono text-[0.52rem] text-gray-500">
-                          {pick.market} · {pick.selection}
-                        </div>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
-                          <Badge color="green">cote {frNumber(pick.odds)}</Badge>
-                          <Badge color="muted">
-                            {Math.round((Number(pick.probability) || 0) * 100)}% prob.
-                          </Badge>
-                          <span className="font-mono text-[0.48rem] uppercase text-gray-600">
-                            {pick.sport}
-                          </span>
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => removeSafe50Pick(pick.matchId)}
-                        className="text-gray-500 hover:text-accent-red"
-                        title="Retirer ce match"
-                      >
-                        <Trash2 className="h-3 w-3" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
           <div className="mt-4 rounded-xl border border-white/8 bg-white/[0.02] p-3">
             <div className="flex items-end justify-between gap-2">
               <div>

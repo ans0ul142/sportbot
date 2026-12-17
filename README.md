@@ -21,11 +21,11 @@ La barre mobile et la sidebar desktop ont **5 onglets** dans l’ordre : Combin�
 | Dashboard | `/dashboard` | Les 13 combinés du jour par sport + 2 stratégies football (**67 au total**), rafraîchissement dynamique + diversité des sélections, cotes 1xBet/Betclic, filtre par sport, recherche, paywall |
 | Historique | `/historique` · `/dashboard/historique` | **Résultats vérifiés** des combinés (30 jours), bilan, filtres, tickets IA/personnels (Supabase `user_combos` pour les connectés, `localStorage` pour les visiteurs), **Stratégie 1xBet** avec sous-filtre par règle (`Safe 5`, `Fun 5`, règles 1.1–4.3), auto-vérification des scores via ESPN/TheSportsDB et actions Gagné/Perdu/Supprimer |
 | **Analyse de match** | `/dashboard/analyse` | **Hub 3 sous-onglets : Analyse Match, Analyse Pro (Max 15), Direct (Live)** |
-| **Stratégie Pro 1xBet** | `/dashboard/strategie` | **4 catégories / 14 règles actives 1xBet**, sélections en accordéons par règle (`1.1`–`4.3`), constructeur **Combiné Stratégie (5 max)** + **Générateur Mega Safe 50** (cotes 1.10–1.30, fenêtre 2 j foot / 3 j autres sports), combinés automatiques SAFE/FUN/par règle et historique Stratégie en bas de page |
+| **Stratégie Pro 1xBet** | `/dashboard/strategie` | **4 catégories / 14 règles actives 1xBet**, sélections en accordéons par règle (`1.1`–`4.3`), constructeur **Combiné Stratégie personnalisé (5 max)** avec ajout manuel, combinés automatiques SAFE/FUN/par règle et historique Stratégie en bas de page |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
 | Matchs | `/dashboard/matchs` | **Calendriers réels + probabilités calculées** (1N2, +2,5, confiance) ; mode démo avec cotes |
 | Live | `/dashboard/live` | Scores, stats, opportunités IA temps réel |
-| Pronos | `/dashboard/pronos` | Générateur de combiné personnalisé |
+| Pronos | `/dashboard/pronos` | Générateur de combiné personnalisé + **Combiné Sécurisé 50 (1.10–1.30)** multi-sport ou par discipline (fenêtre 2 j foot / 3 j autres sports), sauvegarde automatique et copie 1xBet |
 | Panier | `/basket` | Composition du coupon, mise, gain potentiel |
 | Profil | `/dashboard/profil` | Compte, abonnement, préférences |
 | Abonnement | `/abonnement` | Formules + Mobile Money (simulé) |
@@ -448,14 +448,15 @@ différenciée selon l’équipe et le niveau de compétition est appliquée.
 La page est organisée en **2 colonnes desktop** : à gauche, les sélections
 détectées en listes déroulantes par règle (`1.1` à `4.3`), classées par
 catégorie, avec le nombre de matchs qualifiés et le bouton `+ Choisir` /
-`✓ Sélectionné` ; à droite, le **Constructeur de Combiné Personnalisé** avec
-deux modes : **Combiné Stratégie (5 max)** alimenté par les clics + ajout manuel
-optionnel, et **Combiné Sécurisé 50 (cotes 1.10–1.30)** généré à la demande
-(`buildSafe50Combo`, fenêtre 48 h football / 72 h autres sports). Cote totale
-cumulée, gain potentiel, copie du ticket 1xBet et enregistrement dans
-l’historique. Les combinés automatiques (SAFE 5, FUN 5, combinés par règle)
-s’affichent sous le constructeur, puis l’**Historique Stratégie** fusionne les
-tickets personnalisés et les archives vérifiées, avec actions rapides.
+`✓ Sélectionné` ; à droite, le **Constructeur de Combiné Stratégie personnalisé
+(5 max)** alimenté par les clics + ajout manuel optionnel, avec cote totale
+cumulée, gain potentiel, copie 1xBet et enregistrement dans l’historique. Le
+générateur **Mega Safe 50** a été déplacé dans `/dashboard/pronos` (périmètre
+multi-sport ou discipline sélectionnée, cotes 1.10–1.30, fenêtre 2 j foot / 3 j
+autres sports, sauvegarde automatique). Les combinés automatiques (SAFE 5,
+FUN 5, combinés par règle) s’affichent sous le constructeur, puis
+l’**Historique Stratégie** fusionne les tickets personnalisés et les archives
+vérifiées, avec actions rapides.
 
 ### Prévisions des matchs à venir (5 sports)
 
