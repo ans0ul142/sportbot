@@ -47,10 +47,16 @@ function resolveAllowedOrigin(req: Request) {
 
 const PROVIDERS = [
   {
-    name: "DeepSeek",
-    url: "https://api.deepseek.com/chat/completions",
-    apiKey: Deno.env.get("DEEPSEEK_API_KEY"),
-    model: "deepseek-chat",
+    name: "Mistral Small (Direct Free)",
+    url: "https://api.mistral.ai/v1/chat/completions",
+    apiKey: Deno.env.get("MISTRAL_API_KEY"),
+    model: "mistral-small-latest",
+  },
+  {
+    name: "OpenAI OSS Free (OpenRouter)",
+    url: "https://openrouter.ai/api/v1/chat/completions",
+    apiKey: Deno.env.get("OPENROUTER_API_KEY"),
+    model: "openai/gpt-oss-120b:free",
   },
   {
     name: "Groq (Llama 3.3)",
@@ -59,12 +65,25 @@ const PROVIDERS = [
     model: "llama-3.3-70b-versatile",
   },
   {
-    name: "OpenRouter Free",
+    name: "Gemini Flash Free",
+    url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    apiKey: Deno.env.get("GEMINI_API_KEY"),
+    model: "gemini-2.5-flash",
+  },
+  {
+    name: "Mistral / Qwen Free (OpenRouter)",
     url: "https://openrouter.ai/api/v1/chat/completions",
     apiKey: Deno.env.get("OPENROUTER_API_KEY"),
-    model: "meta-llama/llama-3.3-70b-instruct:free",
+    model: "mistralai/mistral-small-3.1-24b-instruct:free",
+  },
+  {
+    name: "DeepSeek",
+    url: "https://api.deepseek.com/chat/completions",
+    apiKey: Deno.env.get("DEEPSEEK_API_KEY"),
+    model: "deepseek-chat",
   },
 ];
+
 
 async function callLLMWithFallback(systemPrompt: string, userPayload: unknown) {
   let lastError = "";

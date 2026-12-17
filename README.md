@@ -58,6 +58,7 @@ les marchés affichés changent avec le sport choisi.
   probabilités en %, barres de progression, badges de niveau et indice de confiance.
 - **Commentaire** : rédigé localement à partir des facteurs calculés ; une clé
   OpenAI ou Gemini permet de le remplacer par une synthèse LLM (facultatif).
+- **Cascade LLM serveur** (`sports-ai-advisor`) : Mistral Small direct → OpenAI OSS Free (OpenRouter) → Groq Llama 3.3 → Gemini Flash Free → Mistral/Qwen Free (OpenRouter) → DeepSeek en dernier recours.
 - **Sélections les plus lisibles** : les 3 meilleures opportunités, avec cote
   équitable (`1 / probabilité`) et ajout direct au panier.
 - **Analyses récentes** : les 6 dernières analyses sont conservées (`localStorage`)
@@ -279,7 +280,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**222 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**224 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par

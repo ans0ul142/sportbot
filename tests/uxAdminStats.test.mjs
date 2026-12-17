@@ -98,6 +98,10 @@ test('agrégats Admin : performance vérifiée, règles, disciplines, IA et reve
     { provider_used: 'Groq' },
     { provider_used: 'openrouter' },
     { provider_used: 'mistral' },
+    { provider_used: 'Mistral Small (Direct Free)' },
+    { provider_used: 'Mistral / Qwen Free (OpenRouter)' },
+    { provider_used: 'Gemini Flash Free' },
+    { provider_used: 'OpenAI OSS Free (OpenRouter)' },
   ]
   const profiles = [
     { id: 'p1', full_name: 'Awa Parrain', email: 'awa@example.com' },
@@ -164,10 +168,10 @@ test('agrégats Admin : performance vérifiée, règles, disciplines, IA et reve
   assert.equal(stats.performance.byDiscipline.length, 5)
 
   // IA & tickets.
-  assert.equal(stats.ai.analysesTotal, 7)
+  assert.equal(stats.ai.analysesTotal, 11)
   assert.deepEqual(
     Object.fromEntries(stats.ai.providers.map((p) => [p.name, p.count])),
-    { DeepSeek: 3, Groq: 2, OpenRouter: 1, Autre: 1 },
+    { Mistral: 2, Qwen: 1, OpenRouter: 2, Groq: 2, Gemini: 1, DeepSeek: 3, Autre: 0 },
   )
   assert.equal(stats.ai.ticketsTotal, 2)
   assert.equal(stats.ai.safe50Total, 1)
@@ -213,9 +217,12 @@ test('Admin : onglet Combinés supprimé, Statistiques complètes et migration R
   assert.match(admin, /Fun 5/)
   assert.match(admin, /Classement de réussite par discipline/)
   assert.match(admin, /Activité IA/)
+  assert.match(admin, /Mistral/)
+  assert.match(admin, /Qwen/)
   assert.match(admin, /DeepSeek/)
   assert.match(admin, /Groq/)
   assert.match(admin, /OpenRouter/)
+  assert.match(admin, /Gemini/)
   assert.match(admin, /Revenus, Abonnements/)
   assert.match(admin, /Wave/)
   assert.match(admin, /Orange Money/)

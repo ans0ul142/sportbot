@@ -11,7 +11,7 @@ import { strategyRuleId } from './historyFilters.js'
 import { STRATEGY_RULE_CATALOG } from './bettingStrategy.js'
 import { SPORTS } from '../data/sports.js'
 
-export const AI_PROVIDERS = ['DeepSeek', 'Groq', 'OpenRouter', 'Autre']
+export const AI_PROVIDERS = ['Mistral', 'Qwen', 'OpenRouter', 'Groq', 'Gemini', 'DeepSeek', 'Autre']
 export const PAYMENT_METHODS = ['Wave', 'Orange Money', 'MTN', 'Moov']
 
 const round1 = (value) => Math.round(Number(value) * 10) / 10
@@ -24,8 +24,13 @@ const number = (value) => {
 export function normalizeAiProvider(value) {
   const raw = String(value || '').toLowerCase()
   if (raw.includes('deepseek')) return 'DeepSeek'
+  if (raw.includes('qwen')) return 'Qwen'
+  if (raw.includes('mistral')) return 'Mistral'
+  if (raw.includes('gemini')) return 'Gemini'
   if (raw.includes('groq')) return 'Groq'
-  if (raw.includes('openrouter') || raw.includes('open router')) return 'OpenRouter'
+  if (raw.includes('openrouter') || raw.includes('open router') || raw.includes('openai')) {
+    return 'OpenRouter'
+  }
   return 'Autre'
 }
 

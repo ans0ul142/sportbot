@@ -847,7 +847,7 @@ function AdminStats({ stats, history, isLive, statsError }) {
           ))}
         </div>
         <p className="mt-2 font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
-          Fournisseurs suivis : DeepSeek · Groq · OpenRouter · Autre
+          Fournisseurs suivis : Mistral · Qwen · OpenRouter · Groq · Gemini · DeepSeek · Autre
         </p>
         {!isLive && (
           <p className="mt-3 text-[0.64rem] text-gray-500">
