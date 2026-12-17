@@ -10,20 +10,27 @@ import {
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8')
 
-test('bandeau « Combiné personnalisé » : retiré du Dashboard, présent après l’analyse', async () => {
+test('bandeau « Combiné personnalisé » : dans Dashboard, juste après Analyse par match', async () => {
   const dashboard = await read('src/pages/Dashboard.jsx')
   const analyse = await read('src/pages/Analyse.jsx')
 
-  assert.doesNotMatch(dashboard, /Combiné personnalisé|Génère un combiné sur mesure|dashboard\/pronos/)
-  assert.match(analyse, /Combiné personnalisé/)
-  assert.match(analyse, /Génère un combiné sur mesure à partir de tes ligues et de ton profil de parieur\./)
-  assert.match(analyse, /to="\/dashboard\/pronos"/)
-  assert.match(analyse, /<\s*Flame[^>]*\/>\s*Générer/)
-  const bannerIndex = analyse.indexOf('Bandeau Combiné personnalisé')
-  const factorsIndex = analyse.indexOf('<Factors result={result} />')
-  assert.ok(bannerIndex > 0, 'bandeau présent dans Analyse.jsx')
-  assert.ok(factorsIndex > 0, 'bloc résultat présent')
-  assert.ok(bannerIndex > factorsIndex, 'bandeau placé après le résultat de l’analyse')
+  assert.doesNotMatch(analyse, /Combiné personnalisé|Génère un combiné sur mesure|dashboard\/pronos|Bandeau Combiné/)
+  assert.match(dashboard, /Analyse par match/)
+  assert.match(dashboard, /Combiné personnalisé/)
+  assert.match(dashboard, /Génère un combiné sur mesure à partir de tes ligues et de ton profil de parieur\./)
+  assert.match(dashboard, /to="\/dashboard\/pronos"/)
+  assert.match(dashboard, /<\s*Flame[^>]*\/>\s*Générer/)
+
+  const analysisIndex = dashboard.indexOf('Analyse par match')
+  const bannerIndex = dashboard.indexOf('Bandeau Combiné personnalisé')
+  const filtersIndex = dashboard.indexOf('{/* Filtres */}')
+  const gridIndex = dashboard.indexOf('{/* Grille de combinés')
+  assert.ok(analysisIndex > 0 && bannerIndex > 0 && filtersIndex > 0 && gridIndex > 0)
+  assert.ok(analysisIndex < bannerIndex, 'bandeau après Analyse par match')
+  assert.ok(bannerIndex < filtersIndex, 'bandeau juste après la carte Analyse par match')
+  assert.ok(bannerIndex < gridIndex, 'bandeau avant la grille des combinés')
+  const between = dashboard.slice(analysisIndex, bannerIndex)
+  assert.doesNotMatch(between, /Filtres|Grille de combinés|Bandeau/)
 })
 
 test('partage Safe 50 : résumé 1xBet tronqué à 15 matchs et liens WhatsApp / Telegram', () => {

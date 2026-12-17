@@ -18,9 +18,9 @@ La barre mobile et la sidebar desktop ont **5 onglets** dans l’ordre : Combin�
 |---|---|---|
 | Tunnel d'inscription | `/` | Les 10 étapes du funnel réel (sport, équipe, passion, profil, compétitions, match cible, analyse, révélation, compte, abonnement) |
 | Connexion | `/login` | Connexion / inscription locale |
-| Dashboard | `/dashboard` | Les 13 combinés du jour par sport + 2 stratégies football (**67 au total**), rafraîchissement dynamique + diversité des sélections, cotes 1xBet/Betclic, filtre par sport, recherche, paywall |
+| Dashboard | `/dashboard` | Les 13 combinés du jour par sport + 2 stratégies football (**67 au total**), rafraîchissement dynamique + diversité des sélections, cotes 1xBet/Betclic, filtre par sport, recherche, paywall, **bandeau « Combiné personnalisé » juste après « Analyse par match »** |
 | Historique | `/historique` · `/dashboard/historique` | **Résultats vérifiés** des combinés (30 jours), bilan, filtres, tickets IA/personnels (Supabase `user_combos` pour les connectés, `localStorage` pour les visiteurs), **Stratégie 1xBet** avec sous-filtre par règle (`Safe 5`, `Fun 5`, règles 1.1–4.3), auto-vérification des scores via ESPN/TheSportsDB et actions Gagné/Perdu/Supprimer |
-| **Analyse de match** | `/dashboard/analyse` | **Hub 3 sous-onglets : Analyse Match, Analyse Pro (Max 15), Direct (Live)** · bandeau « Combiné personnalisé » après le résultat |
+| **Analyse de match** | `/dashboard/analyse` | **Hub 3 sous-onglets : Analyse Match, Analyse Pro (Max 15), Direct (Live)** |
 | **Stratégie Pro 1xBet** | `/dashboard/strategie` | **4 catégories / 14 règles actives 1xBet**, sélections en accordéons par règle (`1.1`–`4.3`), constructeur **Combiné Stratégie personnalisé (5 max)** avec ajout manuel, combinés automatiques SAFE/FUN/par règle et historique Stratégie en bas de page |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
 | Matchs | `/dashboard/matchs` | **Calendriers réels + probabilités calculées** (1N2, +2,5, confiance) ; mode démo avec cotes |
