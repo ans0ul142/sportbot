@@ -4,6 +4,7 @@ import {
   Bell,
   CheckCircle2,
   CreditCard,
+  RefreshCw,
   TrendingUp,
   Users,
   Wallet,
@@ -47,6 +48,7 @@ export default function Admin() {
   const [tab, setTab] = useState('overview')
   const [refreshKey, setRefreshKey] = useState(0)
   const [approvingId, setApprovingId] = useState(null)
+  const [resettingStats, setResettingStats] = useState(false)
   const [notice, setNotice] = useState('')
   const [live, setLive] = useState({
     status: 'idle',
@@ -216,6 +218,39 @@ export default function Admin() {
       alive = false
     }
   }, [canReadLive, refreshKey])
+
+  /** Remise à zéro réservée admin : vide ai_analyses et user_combos via RPC sécurisée. */
+  const resetStats = async () => {
+    if (!supabase || !user?.isAdmin || resettingStats) return
+    const confirmed =
+      typeof window === 'undefined' ||
+      window.confirm(
+        'Réinitialiser les statistiques IA & tickets ?\n\nCette action vide ai_analyses et user_combos en base. Les tickets déjà créés seront supprimés définitivement.',
+      )
+    if (!confirmed) return
+    setResettingStats(true)
+    setNotice('')
+    try {
+      const { data, error } = await supabase.rpc('admin_reset_stats')
+      if (error) throw new Error(error.message)
+      setLive((prev) => ({
+        ...prev,
+        aiAnalyses: [],
+        userCombos: [],
+        statsError: '',
+      }))
+      setNotice(
+        `Statistiques réinitialisées : ${Number(data?.ai_analyses_deleted) || 0} analyse(s) IA et ${Number(data?.user_combos_deleted) || 0} ticket(s) supprimé(s).`,
+      )
+      setRefreshKey((key) => key + 1)
+    } catch (error) {
+      setNotice(
+        `Réinitialisation impossible : ${error?.message || 'RPC admin_reset_stats indisponible.'}`,
+      )
+    } finally {
+      setResettingStats(false)
+    }
+  }
 
   /** Validation admin : active l'abonnement via une fonction SQL SECURITY DEFINER. */
   const approvePayment = async (tx) => {
@@ -642,6 +677,9 @@ export default function Admin() {
           history={history}
           isLive={isLive}
           statsError={live.statsError}
+          onReset={resetStats}
+          resetting={resettingStats}
+          resetNotice={notice}
         />
       )}
 
@@ -655,7 +693,7 @@ export default function Admin() {
   )
 }
 
-function AdminStats({ stats, history, isLive, statsError }) {
+function AdminStats({ stats, history, isLive, statsError, onReset, resetting = false, resetNotice = '' }) {
   const performance = stats.performance
   const strategy = performance.strategy
   const ai = stats.ai
@@ -676,10 +714,27 @@ function AdminStats({ stats, history, isLive, statsError }) {
             personnels et tables Supabase.
           </p>
         </div>
-        <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-gray-500">
-          {isLive ? 'Supabase · live' : 'Historique public + démo'}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-gray-500">
+            {isLive ? 'Supabase · live' : 'Historique public + démo'}
+          </span>
+          <button
+            type="button"
+            onClick={onReset}
+            disabled={!isLive || resetting}
+            title={isLive ? 'Vider ai_analyses et user_combos' : 'Session administrateur Supabase requise'}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-accent-red/30 bg-accent-red/[0.06] px-2.5 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-accent-red transition hover:bg-accent-red/10 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <RefreshCw className={`h-3 w-3 ${resetting ? 'animate-spin' : ''}`} />
+            {resetting ? 'Réinitialisation…' : 'Réinitialiser les statistiques IA & tickets'}
+          </button>
+        </div>
       </div>
+      {resetNotice && (
+        <div className="rounded-xl border border-accent-gold/25 bg-accent-gold/[0.05] p-3 text-[0.68rem] leading-relaxed text-accent-gold">
+          {resetNotice}
+        </div>
+      )}
 
       {!isLive && (
         <div className="rounded-xl border border-accent-gold/20 bg-accent-gold/[0.04] p-3 text-[0.68rem] leading-relaxed text-gray-400">

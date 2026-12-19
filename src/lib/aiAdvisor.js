@@ -523,6 +523,72 @@ export async function generateComboWithSupabaseAI({
   return data
 }
 
+/**
+ * Enregistre un bilan post-match (ou un combiné évalué) via l'Edge Function.
+ * Les leçons sont écrites dans public.ai_learning_notes (service_role).
+ */
+export async function recordPostMatchLesson({
+  review = null,
+  match = null,
+  lessons = null,
+  outcome = null,
+  combo = null,
+  userId = 'local',
+} = {}) {
+  const client = requireAdvisor()
+  const body = {
+    action: 'record_post_match_lesson',
+    review: review || null,
+    match: match || null,
+    lessons: Array.isArray(lessons) ? lessons : null,
+    outcome: outcome || combo?.status || review?.outcome || null,
+    combo: combo
+      ? {
+          id: combo.id || combo.historyId || '',
+          sport: combo.sport || 'football',
+          label: combo.label || '',
+          status: combo.status || outcome || '',
+          totalOdds: Number(combo.totalOdds) || null,
+          picks: (combo.picks || []).map((pick) => ({
+            matchId: pick.matchId,
+            market: pick.market,
+            selection: pick.selection,
+            status: pick.evaluation?.status || pick.status || combo.status || '',
+            odds: Number(pick.odds) || null,
+            leagueName: pick.leagueName || pick.competition || '',
+          })),
+        }
+      : null,
+    user_id: userId || 'local',
+  }
+  const { data, error } = await client.functions.invoke('sports-ai-advisor', { body })
+  throwAdvisorError(error)
+  return data
+}
+
+/** Alias explicite pour les appels issus du bilan post-match. */
+export async function recordPostMatchLessonWithAI(args = {}) {
+  return recordPostMatchLesson(args)
+}
+
+/** Récupère les directives de calibration apprises des évaluations réelles. */
+export async function getLearningContext({ discipline, limit = 200 } = {}) {
+  const client = requireAdvisor()
+  const { data, error } = await client.functions.invoke('sports-ai-advisor', {
+    body: {
+      action: 'get_learning_context',
+      discipline: discipline || null,
+      limit,
+    },
+  })
+  throwAdvisorError(error)
+  return data?.learning_context || data || {}
+}
+
+export async function getLearningContextWithAI(args = {}) {
+  return getLearningContext(args)
+}
+
 /** Alias court de vérification d'un marché Stratégie. */
 export async function verifyStrategyMatch(args = {}) {
   return verifyStrategyMatchWithAI(args)

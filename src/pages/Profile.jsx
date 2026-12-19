@@ -19,6 +19,7 @@ import { hasFullAccess } from '../lib/supabase'
 import { clearApiCache, lastSync, testConnection } from '../lib/api'
 import { Badge, Button } from '../components/ui'
 import { formatDateFR } from '../lib/format'
+import { resetLocalHistoryCounters } from '../lib/comboStorage'
 import {
   COMMON_TIMEZONES,
   formatKickoffInUserTimezone,
@@ -49,6 +50,7 @@ export default function Profile() {
     }
     localStorage.removeItem('sportbot:onboarding')
     localStorage.removeItem('sportbot:basket')
+    resetLocalHistoryCounters()
     window.location.href = '/'
   }
 

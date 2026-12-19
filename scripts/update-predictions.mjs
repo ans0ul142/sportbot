@@ -41,7 +41,11 @@ import {
 import { buildPrevisionsDocument, compactPrediction } from '../src/lib/previsionsBuild.js'
 import { generateDailyCombos } from '../src/lib/dailyCombos.js'
 import { buildStrategyBoard } from '../src/lib/strategyBoard.js'
-import { appendHistory, updateHistory } from '../src/lib/comboHistory.js'
+import {
+  appendHistory,
+  marketWeightsFromHistory,
+  updateHistory,
+} from '../src/lib/comboHistory.js'
 import { combos as staticCombos } from '../src/data/combos.js'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -361,7 +365,10 @@ async function main() {
   await collectWorld(footballLeagues, sportLeagues, fullBySport, globalStatsMap)
 
   // 67 combinés (13 familles × 5 sports + 2 stratégies) à partir des prévisions réelles.
-  const dailyCombos = generateDailyCombos(fullBySport, staticCombos)
+  const historyForWeights = await loadHistory()
+  const dailyCombos = generateDailyCombos(fullBySport, staticCombos, {
+    marketWeights: marketWeightsFromHistory(historyForWeights.combos || []),
+  })
 
   // Stratégie Pro 1xBet : les SAFE/FUN existent dans dailyCombos ; les combinés
   // par règle active sont construits depuis le même tableau que la page.

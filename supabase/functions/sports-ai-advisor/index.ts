@@ -91,6 +91,116 @@ function strategyAiScore(context: Record<string, any> = {}) {
   }
 }
 
+function learningMarketType(note: any): string {
+  const raw = String(note?.market_type || note?.market || "Autre").trim()
+  const text = `${raw} ${note?.selection || ""}`.toLowerCase()
+  if (/^strat|stratégie|strategie/.test(raw.toLowerCase())) return "Stratégie 1xBet"
+  if (/btts|deux équipes|deux equipes|both teams|les deux marquent/.test(text)) return "Les deux équipes marquent"
+  if (/double chance|\b1x\b|\b12\b|\bx2\b|ou nul|pas de nul/.test(text)) return "Double chance"
+  if (/over\/under|plus de|moins de|total|buts|points|sets|jeux/.test(text)) return "Over/Under 2.5"
+  if (/1x2|1n2|résultat|resultat|vainqueur|issue|victoire|moneyline/.test(text)) return "1X2"
+  return raw || "Autre"
+}
+
+function buildLearningContext(notes: any[] = []) {
+  const byDiscipline = new Map<string, any>()
+  const byMarket = new Map<string, any>()
+  let totalNotes = 0
+  for (const note of Array.isArray(notes) ? notes : []) {
+    const outcome = String(note?.outcome || "").toLowerCase()
+    if (!["won", "lost"].includes(outcome)) continue
+    totalNotes += 1
+    const discipline = String(note?.sport || note?.discipline || "football")
+    const market = String(note?.market_type || note?.market || "Autre")
+    for (const [map, key] of [
+      [byDiscipline, discipline],
+      [byMarket, market],
+    ] as const) {
+      const entry = map.get(key) || { key, total: 0, won: 0, lost: 0 }
+      entry.total += 1
+      if (outcome === "won") entry.won += 1
+      else entry.lost += 1
+      map.set(key, entry)
+    }
+  }
+
+  const finalize = (map: Map<string, any>, label: string) =>
+    [...map.values()]
+      .map((entry) => ({
+        [label]: entry.key,
+        total: entry.total,
+        won: entry.won,
+        lost: entry.lost,
+        winRate: entry.total ? Math.round((entry.won / entry.total) * 1000) / 10 : 0,
+      }))
+      .sort((a, b) => b.total - a.total)
+
+  const by_discipline = finalize(byDiscipline, "discipline")
+  const by_market = finalize(byMarket, "market")
+  const reliable_markets = by_market
+    .filter((item) => item.total >= 2 && item.winRate >= 65)
+    .map((item) => item.market)
+  const trap_markets = by_market
+    .filter((item) => item.total >= 2 && item.winRate <= 40)
+    .map((item) => item.market)
+
+  const directives: string[] = []
+  for (const item of by_market) {
+    if (item.winRate >= 65) {
+      directives.push(
+        `- Marché "${item.market}" : ${item.winRate}% de réussite réelle sur ${item.total} évaluation(s) → privilégie ce marché.`,
+      )
+    } else if (item.winRate <= 40) {
+      directives.push(
+        `- Marché "${item.market}" : ${item.winRate}% de réussite réelle sur ${item.total} évaluation(s) → pénalise ce marché piège.`,
+      )
+    }
+  }
+  for (const item of by_discipline) {
+    directives.push(
+      `- Discipline "${item.discipline}" : ${item.winRate}% de réussite réelle (${item.won} gagnés / ${item.lost} perdus).`,
+    )
+  }
+  if (!directives.length) {
+    directives.push("- Aucune leçon récente : conserve une calibration prudente et neutre.")
+  }
+
+  return {
+    total_notes: totalNotes,
+    by_discipline,
+    by_market,
+    reliable_markets,
+    trap_markets,
+    directives,
+  }
+}
+
+function learningPromptBlock(context: any = {}): string {
+  const directives = Array.isArray(context?.directives) ? context.directives : []
+  return `\n\nDirectives de calibration issues de l'expérience réelle (learning_context) :
+${directives.join("\n")}
+Applique-les de façon critique : pénalise les marchés qui sous-performent réellement et privilégie les marchés les plus fiables, sans jamais garantir un gain.`
+}
+
+async function loadLearningContext(
+  supabase: any,
+  { discipline = "", limit = 200 }: { discipline?: string; limit?: number } = {},
+) {
+  try {
+    let query = supabase
+      .from("ai_learning_notes")
+      .select("sport, discipline, market, market_type, outcome, lesson, created_at")
+      .order("created_at", { ascending: false })
+      .limit(Math.min(500, Math.max(1, Number(limit) || 200)))
+    if (discipline) query = query.eq("sport", discipline)
+    const { data, error } = await query
+    if (error) return buildLearningContext([])
+    return buildLearningContext(data || [])
+  } catch {
+    return buildLearningContext([])
+  }
+}
+
 const PROVIDERS = [
   {
     name: "Mistral Small (Direct Free)",
@@ -251,6 +361,140 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
+    // CAS 0 : boucle d'apprentissage post-match.
+    if (action === "get_learning_context") {
+      const context = await loadLearningContext(supabase, {
+        discipline: String(body.discipline || ""),
+        limit: body.limit,
+      })
+      return new Response(JSON.stringify({ action, learning_context: context }), {
+        headers: { ...cors, "Content-Type": "application/json" },
+      })
+    }
+
+    if (action === "record_post_match_lesson") {
+      const review = body.review || {}
+      const match = body.match || {}
+      const sport = String(body.sport || match.sport || review.sport || "football")
+      const matchId = body.match_id || match.id || review.matchId || null
+      const score = body.score || review.score || match.score || null
+      const scoreText =
+        score && typeof score === "object"
+          ? `${score.home ?? ""}-${score.away ?? ""}`
+          : typeof score === "string"
+            ? score
+            : null
+      const competition = String(
+        body.competition || match.competition || match.leagueName || review.competition || "",
+      )
+
+      const rawItems: any[] = Array.isArray(body.lessons)
+        ? body.lessons
+        : Array.isArray(review.items)
+          ? review.items
+          : []
+
+      const rows = rawItems
+        .map((item: any) => {
+          const outcome = ["won", "lost", "pending"].includes(item?.outcome)
+            ? item.outcome
+            : item?.validated === true
+              ? "won"
+              : item?.validated === false
+                ? "lost"
+                : "pending"
+          if (!["won", "lost"].includes(outcome)) return null
+          const market = String(item?.market || item?.key || "Autre")
+          const marketType = learningMarketType({
+            market,
+            market_type: item?.marketType || item?.market_type,
+            selection: item?.selection,
+          })
+          return {
+            match_id: matchId,
+            sport,
+            discipline: sport,
+            competition,
+            market,
+            market_type: marketType,
+            selection: String(item?.selection || item?.label || ""),
+            outcome,
+            probability: Number.isFinite(Number(item?.probability)) ? Number(item.probability) : null,
+            projected_total: Number.isFinite(Number(item?.projected))
+              ? Number(item.projected)
+              : null,
+            actual_total: Number.isFinite(Number(item?.actual)) ? Number(item.actual) : null,
+            score: scoreText,
+            lesson: String(item?.detail || item?.lesson || item?.label || ""),
+            review,
+            source: "post_match_review",
+            dedupe_key:
+              matchId && scoreText
+                ? `${matchId}|${item?.key || market}|${scoreText}`
+                : null,
+          }
+        })
+        .filter(Boolean)
+
+      // Évaluation d'un combiné (won/lost) sans détail par marché : une note globale.
+      if (!rows.length) {
+        const combo = body.combo || null
+        const outcome = String(body.outcome || combo?.status || review.outcome || "").toLowerCase()
+        if (["won", "lost"].includes(outcome)) {
+          const market = "Combiné"
+          rows.push({
+            match_id: matchId || combo?.id || null,
+            sport,
+            discipline: sport,
+            competition,
+            market,
+            market_type: market,
+            selection: String(combo?.label || review.selection || "Combiné"),
+            outcome,
+            probability: null,
+            projected_total: null,
+            actual_total: null,
+            score: scoreText,
+            lesson: `Combiné "${combo?.label || review.selection || "Combiné"}" ${outcome === "won" ? "gagné" : "perdu"}.`,
+            review,
+            source: "combo_evaluation",
+            dedupe_key:
+              matchId || combo?.id
+                ? `${matchId || combo?.id}|combo|${outcome}`
+                : null,
+          })
+        }
+      }
+
+      // Déduplication simple des notes déjà enregistrées.
+      const keys = rows.map((row: any) => row.dedupe_key).filter(Boolean)
+      let existing = new Set<string>()
+      if (keys.length) {
+        const { data: found } = await supabase
+          .from("ai_learning_notes")
+          .select("dedupe_key")
+          .in("dedupe_key", keys)
+        existing = new Set((found || []).map((row: any) => String(row.dedupe_key)))
+      }
+      const fresh = rows.filter(
+        (row: any) => !row.dedupe_key || !existing.has(String(row.dedupe_key)),
+      )
+      if (fresh.length) {
+        const { error } = await supabase.from("ai_learning_notes").insert(fresh)
+        if (error) throw new Error(`Enregistrement des leçons impossible : ${error.message}`)
+      }
+      const learningContext = await loadLearningContext(supabase)
+      return new Response(
+        JSON.stringify({
+          action,
+          recorded: fresh.length,
+          skipped: rows.length - fresh.length,
+          learning_context: learningContext,
+        }),
+        { headers: { ...cors, "Content-Type": "application/json" } },
+      )
+    }
+
     // CAS 3 : vérification IA d'un marché de règle Stratégie 1xBet (3 étapes).
     if (action === "verify_strategy_match") {
       const ruleCode = String(rule.code || rule.rule_code || body.rule_code || "");
@@ -294,6 +538,8 @@ Deno.serve(async (req) => {
         });
       }
 
+      const verifyLearning = await loadLearningContext(supabase)
+      const verifyLearningBlock = learningPromptBlock(verifyLearning)
       const verifyPrompt = `Tu es un vérificateur IA de la Stratégie 1xBet en 3 étapes.
 Étape 1 — Vérification préalable : confirme si le marché cible est bien attribué au match et si les seuils 1xBet sont respectés (2:2 <= 10.00 pour 1.1, <= 13.00 pour 1.2, 0:0/1:0/0:1 >= 10.00 pour 1.3, MIN(TR) <= 5.00 pour 1.4, 3:2 favori <= 18.00 pour 1.5, 0:0 MT1 >= 3.00 pour 2.1 et >= 4.00 pour 2.2, MIN(MT1) et MIN(TR) dans {0:0,1:1,2:2} pour 2.3, |a-b| <= 0.10 pour Catégorie 3). Si le marché n'est pas attribué, réponds market_assigned=false.
 Étape 2 — Score contextuel IA /100 : base 50 + Enjeu +20 (élimination directe, titre, Europe, maintien, derby) + Tactique/Forme +20 + Calendrier/Domicile +10 - Malus Piège -25 (match sans enjeu, rotation avant coupe). Utilise le contexte fourni.
@@ -310,7 +556,7 @@ Réponds strictement en JSON :
   "risk_level": "faible",
   "reasoning": "explication factuelle en 2 phrases",
   "missing_data": ["donnée manquante éventuelle"]
-}`;
+}${verifyLearningBlock}`;
 
       let llmResult: any = null;
       let provider = "Calcul déterministe";
@@ -384,7 +630,9 @@ Réponds strictement en JSON :
           : [],
         ...(tournament_context && typeof tournament_context === "object" ? tournament_context : {}),
       };
-      const systemPrompt = audit
+      const learningContext = !audit ? await loadLearningContext(supabase) : null
+      const learningBlock = learningContext ? learningPromptBlock(learningContext) : ""
+      let systemPrompt = audit
         ? `Tu es un auditeur objectif des performances de pronostics sportifs.
 Analyse les statistiques globales et les 10 derniers combinés fournis.
 Réponds strictement en JSON :
@@ -432,6 +680,8 @@ Réponds strictement en JSON :
   "missing_data": ["..."]
 }`;
 
+      if (learningBlock) systemPrompt += learningBlock
+
       const aiResponse = await callLLMWithFallback(systemPrompt, {
         match,
         available_markets,
@@ -442,6 +692,7 @@ Réponds strictement en JSON :
               bettor_profile: bettorProfile,
               context,
               tournament_context: proTournamentContext,
+              learning_context: learningContext?.directives || [],
             }
           : {}),
       });
@@ -466,7 +717,7 @@ Réponds strictement en JSON :
 
     // CAS 2 : génération d'un combiné ou radar des 3 meilleures opportunités.
     if (["generate_combo", "scan_matches"].includes(action)) {
-      const systemPrompt =
+      let systemPrompt =
         action === "scan_matches"
           ? `Tu es un scout de paris 1xBet. À partir de 'matches_list', retiens exactement les 3 meilleures opportunités individuelles (une sélection par match, cotes calibrées 1xBet).
 Réponds strictement en JSON :
@@ -488,7 +739,16 @@ Réponds strictement en JSON :
         "global_advice": "justification globale du ticket"
       }`;
 
-      const aiResponse = await callLLMWithFallback(systemPrompt, { matches_list });
+      const learningContext = await loadLearningContext(supabase, {
+        discipline: discipline || "",
+      })
+      const learningBlock = learningPromptBlock(learningContext)
+      if (learningBlock) systemPrompt += learningBlock
+
+      const aiResponse = await callLLMWithFallback(systemPrompt, {
+        matches_list,
+        learning_context: learningContext.directives,
+      });
 
       return new Response(JSON.stringify({
         action,

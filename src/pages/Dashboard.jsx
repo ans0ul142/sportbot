@@ -9,6 +9,7 @@ import { hasFullAccess } from '../lib/supabase'
 import { ageInHours, combosFromPrevisions, loadPrevisions } from '../lib/previsions'
 import { fetchWorldMatches } from '../lib/api'
 import { generateDailyCombos } from '../lib/dailyCombos'
+import { marketWeightsFromHistory } from '../lib/comboHistory'
 import { analyzeWorldMatch } from '../lib/strategyBoard'
 import { normalizeTeamName } from '../lib/predictions'
 import CouponCard from '../components/CouponCard'
@@ -79,13 +80,19 @@ export default function Dashboard() {
   const refreshCatalog = async ({ force = false } = {}) => {
     setRefreshing(true)
     try {
-      const [previsionsResult, worldResult] = await Promise.allSettled([
+      const [previsionsResult, worldResult, historyResult] = await Promise.allSettled([
         loadPrevisions({ force }),
         fetchWorldMatches({ force }),
+        fetch('/data/history.json', { cache: 'no-cache' }).then((response) =>
+          response.ok ? response.json() : { combos: [] },
+        ),
       ])
       const previsions = previsionsResult.status === 'fulfilled' ? previsionsResult.value : null
       const worldMatches =
         worldResult.status === 'fulfilled' ? worldResult.value?.matches || [] : []
+      const historyData =
+        historyResult.status === 'fulfilled' ? historyResult.value : { combos: [] }
+      const marketWeights = marketWeightsFromHistory(historyData?.combos || [])
 
       const bySport = previsions ? predictionsFromPrevisions(previsions) : predictionsFromPrevisions(null)
       const merged = mergeWorldFootball(bySport, worldMatches)
@@ -95,7 +102,7 @@ export default function Dashboard() {
         ageInHours(previsions.combosGeneratedAt) > 6
 
       if (previsions && (worldMatches.length || stale)) {
-        const generated = generateDailyCombos(merged, staticCombos)
+        const generated = generateDailyCombos(merged, staticCombos, { marketWeights })
         if (generated.length) setCatalog(generated)
       } else {
         const daily = combosFromPrevisions(previsions)

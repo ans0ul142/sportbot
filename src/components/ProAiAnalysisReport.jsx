@@ -1,6 +1,7 @@
 import { AlertTriangle, BarChart3, Check, Plus, ShieldAlert, Target, TrendingUp } from 'lucide-react'
 import { Badge } from './ui'
 import { frNumber } from '../lib/format'
+import PostMatchReview from './PostMatchReview'
 
 const asList = (value) => {
   if (Array.isArray(value)) return value.filter(Boolean)
@@ -59,7 +60,15 @@ function TeamBlock({ label, team }) {
 }
 
 /** Rapport IA Pro multi-sport : forces/faiblesses, scénarios, value bets, pièges, limites. */
-export default function ProAiAnalysisReport({ report, loading = false, error = '', onAdd = null }) {
+export default function ProAiAnalysisReport({
+  report,
+  loading = false,
+  error = '',
+  onAdd = null,
+  review = null,
+  reviewSaving = false,
+  reviewSaved = false,
+}) {
   const data = report?.analysis_data || report?.report || report || {}
   const teams = data.teams_analysis || {}
   const homeTeam = teams.home || teams.homeTeam || null
@@ -93,6 +102,14 @@ export default function ProAiAnalysisReport({ report, loading = false, error = '
 
   return (
     <div className="space-y-3">
+      {review?.finished && (
+        <PostMatchReview
+          review={review}
+          saving={reviewSaving}
+          saved={reviewSaved}
+          compact
+        />
+      )}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <BarChart3 className="h-4 w-4 text-accent-gold" />

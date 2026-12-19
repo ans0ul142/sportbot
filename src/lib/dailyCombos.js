@@ -23,6 +23,7 @@ import {
   SAFE_THRESHOLD,
 } from './bettingStrategy.js'
 import { buildOddsComparison } from './odds.js'
+import { marketTypeKey } from './comboHistory.js'
 
 /** 13 familles, dans l'ordre d'affichage du dashboard. */
 export const DAILY_FAMILIES = [
@@ -284,18 +285,65 @@ export function candidatesFromPrediction(prediction) {
   return candidates
 }
 
+const scoreOf = (candidate) =>
+  Number.isFinite(candidate.weightedP) ? candidate.weightedP : candidate.p
+
 const SORTERS = {
-  probability: (a, b) => b.p - a.p || b.odds - a.odds || a.matchId.localeCompare(b.matchId),
-  odds: (a, b) => b.odds - a.odds || b.p - a.p || a.matchId.localeCompare(b.matchId),
+  probability: (a, b) =>
+    scoreOf(b) - scoreOf(a) || b.odds - a.odds || a.matchId.localeCompare(b.matchId),
+  odds: (a, b) => b.odds - a.odds || scoreOf(b) - scoreOf(a) || a.matchId.localeCompare(b.matchId),
   balanced: (a, b) =>
-    Math.abs(a.p - 0.62) - Math.abs(b.p - 0.62) || b.p - a.p || a.matchId.localeCompare(b.matchId),
+    Math.abs(scoreOf(a) - 0.62) - Math.abs(scoreOf(b) - 0.62) ||
+    scoreOf(b) - scoreOf(a) ||
+    a.matchId.localeCompare(b.matchId),
   confidence: (a, b) =>
-    b.p * 0.7 +
+    scoreOf(b) * 0.7 +
     (b.predictionConfidence / 100) * 0.3 -
-    (a.p * 0.7 + (a.predictionConfidence / 100) * 0.3) ||
+    (scoreOf(a) * 0.7 + (a.predictionConfidence / 100) * 0.3) ||
     b.odds - a.odds ||
     a.matchId.localeCompare(b.matchId),
 }
+
+const MARKET_WEIGHT_ALIASES = {
+  btts: 'Les deux équipes marquent',
+  'both teams': 'Les deux équipes marquent',
+  over25: 'Over/Under 2.5',
+  'over/under': 'Over/Under 2.5',
+  total: 'Over/Under 2.5',
+  '1n2': '1X2',
+  resultat: '1X2',
+  'double_chance': 'Double chance',
+}
+
+const normalizeWeightKey = (value) =>
+  String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9/]+/g, ' ')
+    .trim()
+
+/** Pondération optionnelle d'un marché (0,5 à 1,5), 1 par défaut. */
+function marketWeightFor(marketWeights, market, selection = '') {
+  if (!marketWeights || typeof marketWeights !== 'object') return 1
+  const keys = [
+    market,
+    marketTypeKey(market, selection),
+    MARKET_WEIGHT_ALIASES[normalizeWeightKey(market)],
+  ]
+    .filter(Boolean)
+    .map(normalizeWeightKey)
+  for (const [rawKey, rawValue] of Object.entries(marketWeights)) {
+    const key = normalizeWeightKey(rawKey)
+    const aliased = normalizeWeightKey(MARKET_WEIGHT_ALIASES[key] || rawKey)
+    if (!keys.includes(key) && !keys.includes(aliased)) continue
+    const value = Number(rawValue)
+    if (!Number.isFinite(value) || value <= 0) continue
+    return Math.min(1.5, Math.max(0.5, value))
+  }
+  return 1
+}
+
 
 /** Suivi global des sélections d'une vague de combinés (diversification stricte). */
 export function createSelectionTracking() {
@@ -332,13 +380,25 @@ export function recordSelection(tracking, pick) {
 }
 
 /** Sélectionne `count` candidats sur des matchs distincts. */
-function pickDistinct(candidates, family, tracking = createSelectionTracking()) {
+function pickDistinct(
+  candidates,
+  family,
+  tracking = createSelectionTracking(),
+  marketWeights = null,
+) {
   const filter = family.filter || (() => true)
   const sorter = SORTERS[family.sort] || SORTERS.probability
   const usedMatches = new Set()
   const picks = []
 
-  const ordered = [...candidates]
+  const weightedCandidates = candidates.map((candidate) => ({
+    ...candidate,
+    weightedP: Math.min(
+      1,
+      Math.max(0, candidate.p * marketWeightFor(marketWeights, candidate.market, candidate.selection)),
+    ),
+  }))
+  const ordered = [...weightedCandidates]
     .filter(filter)
     .sort((a, b) => {
       // Règle 1 : priorité aux matchs encore non utilisés dans la vague.
@@ -801,9 +861,19 @@ export function buildStrategyCombos(
  * @param {Array} fallbackCombos — combinés statiques de src/data/combos.js
  * @returns {Array} 67 combinés, ids uniques
  */
-export function generateDailyCombos(predictionsBySport = {}, fallbackCombos = []) {
+export function generateDailyCombos(
+  predictionsBySport = {},
+  fallbackCombos = [],
+  options = {},
+) {
   const combos = []
   const tracking = createSelectionTracking()
+  const marketWeights =
+    options && typeof options === 'object' && options.marketWeights
+      ? options.marketWeights
+      : options && typeof options === 'object'
+        ? options
+        : {}
 
   for (const sport of SPORT_IDS) {
     const predictions = Array.isArray(predictionsBySport?.[sport])
@@ -812,7 +882,9 @@ export function generateDailyCombos(predictionsBySport = {}, fallbackCombos = []
     const candidates = predictions.flatMap((prediction) => candidatesFromPrediction(prediction))
 
     for (const [familyIndex, family] of DAILY_FAMILIES.entries()) {
-      const picks = candidates.length ? pickDistinct(candidates, family, tracking) : []
+      const picks = candidates.length
+        ? pickDistinct(candidates, family, tracking, marketWeights)
+        : []
       const complete = picks.length === family.count
       const combo = complete
         ? makeCombo(sport, family, picks)

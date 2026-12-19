@@ -42,7 +42,9 @@ test('audit IA : identifiant unique par utilisateur et cache global désactivé'
 
 test('comboStorage : repli localStorage explicite pour les visiteurs', async () => {
   const storage = await read('src/lib/comboStorage.js')
-  assert.match(storage, /LOCAL_COMBOS_KEY = 'sportbot:user_combos_local'/)
+  assert.match(storage, /LOCAL_COMBOS_KEY = 'sportbot:user_combos_local_v2'/)
+  assert.match(storage, /LEGACY_LOCAL_COMBOS_KEY = 'sportbot:user_combos_local'/)
+  assert.match(storage, /resetLocalHistoryCounters/)
   assert.match(storage, /if \(!userId \|\| !supabase\) return saveLocalCombo\(row\)/)
   assert.match(storage, /readLocalCombos\(\)/)
 })

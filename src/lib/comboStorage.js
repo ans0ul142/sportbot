@@ -2,7 +2,8 @@ import { supabase } from './supabase.js'
 import { evaluateSelection } from './comboHistory.js'
 
 const GUEST_KEY = 'sportbot:guest_id'
-const LOCAL_COMBOS_KEY = 'sportbot:user_combos_local'
+export const LEGACY_LOCAL_COMBOS_KEY = 'sportbot:user_combos_local'
+export const LOCAL_COMBOS_KEY = 'sportbot:user_combos_local_v2'
 const LOCAL_COMBOS_MAX = 500
 
 const todayKey = () => new Date().toISOString().slice(0, 10)
@@ -39,6 +40,36 @@ const readLocalCombos = () => {
     return Array.isArray(parsed) ? parsed : []
   } catch {
     return []
+  }
+}
+
+/**
+ * Purge locale des anciens tickets de démonstration.
+ * - supprime l'ancienne clé (v1) et son cache de démonstration ;
+ * - repart sur la clé v2 vide pour les nouveaux tickets visiteurs ;
+ * - ne touche JAMAIS à public.user_combos (base) ni aux nouveaux tickets Supabase.
+ */
+export function resetLocalHistoryCounters() {
+  const result = { key: LOCAL_COMBOS_KEY, removed: 0, legacyRemoved: false }
+  try {
+    if (typeof localStorage === 'undefined') return result
+    const count = (key) => {
+      try {
+        const raw = localStorage.getItem(key)
+        if (!raw) return 0
+        const parsed = JSON.parse(raw)
+        return Array.isArray(parsed) ? parsed.length : 1
+      } catch {
+        return 1
+      }
+    }
+    result.removed += count(LEGACY_LOCAL_COMBOS_KEY)
+    result.legacyRemoved = Boolean(localStorage.getItem(LEGACY_LOCAL_COMBOS_KEY))
+    localStorage.removeItem(LEGACY_LOCAL_COMBOS_KEY)
+    localStorage.setItem(LOCAL_COMBOS_KEY, '[]')
+    return result
+  } catch {
+    return result
   }
 }
 

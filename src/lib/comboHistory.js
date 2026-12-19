@@ -459,6 +459,56 @@ export function appendHistory(history, combos, { date = new Date().toISOString()
   return { ...history, combos: [...additions, ...existing] }
 }
 
+/** Normalise un marché pour les statistiques de réussite réelle. */
+export function marketTypeKey(market = '', selection = '') {
+  const rawMarket = String(market || '').toLowerCase()
+  const text = `${rawMarket} ${String(selection || '').toLowerCase()}`
+  if (/^strat|stratégie|strategie/.test(rawMarket)) return 'Stratégie 1xBet'
+  if (/btts|deux équipes|deux equipes|both teams|les deux marquent/.test(text)) {
+    return 'Les deux équipes marquent'
+  }
+  if (/double chance|\b1x\b|\b12\b|\bx2\b|ou nul|pas de nul/.test(text)) return 'Double chance'
+  if (/over\/under|plus de|moins de|total|buts|points|sets|jeux/.test(text)) {
+    return 'Over/Under 2.5'
+  }
+  if (/1x2|1n2|résultat|resultat|vainqueur|issue|victoire|moneyline/.test(text)) return '1X2'
+  return String(market || 'Autre').trim() || 'Autre'
+}
+
+/** Taux de réussite réel par type de marché (uniquement les picks évalués). */
+export function marketWinRatesFromHistory(combos = []) {
+  const stats = new Map()
+  for (const combo of Array.isArray(combos) ? combos : []) {
+    for (const pick of combo?.picks || []) {
+      const outcome = pick?.evaluation?.status || pick?.status || combo?.status
+      if (!['won', 'lost'].includes(outcome)) continue
+      const key = marketTypeKey(pick.market, pick.selection)
+      const current = stats.get(key) || { market: key, total: 0, won: 0, lost: 0, winRate: 0 }
+      current.total += 1
+      if (outcome === 'won') current.won += 1
+      else current.lost += 1
+      current.winRate = Math.round((current.won / current.total) * 1000) / 10
+      stats.set(key, current)
+    }
+  }
+  return Object.fromEntries(stats)
+}
+
+/**
+ * Pondération légère des marchés pour la génération des combinés.
+ * Un marché à 100 % de réussite réelle pèse 1,15 ; à 0 % il pèse 0,85.
+ */
+export function marketWeightsFromHistory(combos = []) {
+  const rates = marketWinRatesFromHistory(combos)
+  const weights = {}
+  for (const [market, item] of Object.entries(rates)) {
+    if (!item.total) continue
+    const raw = 0.85 + (item.winRate / 100) * 0.3
+    weights[market] = Math.round(Math.min(1.15, Math.max(0.85, raw)) * 100) / 100
+  }
+  return weights
+}
+
 export function summarizeHistory(combos = []) {
   const list = Array.isArray(combos) ? combos : []
   const won = list.filter((combo) => combo.status === 'won')

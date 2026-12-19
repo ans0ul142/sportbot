@@ -9,7 +9,7 @@ import {
   strategyRuleId,
   strategyRuleLabel,
 } from '../lib/historyFilters'
-import { auditHistoryWithAI } from '../lib/aiAdvisor'
+import { auditHistoryWithAI, recordPostMatchLessonWithAI } from '../lib/aiAdvisor'
 import { fetchWorldMatches } from '../lib/api'
 import {
   autoVerifyPendingCombos,
@@ -84,6 +84,21 @@ export default function History({ embedded = false }) {
           ...current,
           combos: current.combos.map((combo) => byHistoryId.get(combo.historyId) || combo),
         }))
+        // Boucle d'apprentissage : les combinés nouvellement évalués alimentent
+        // les directives de calibration (won/lost), sans bloquer l'interface.
+        verified
+          .filter((combo, index) => {
+            const before = userCombos[index]
+            return (
+              ['won', 'lost'].includes(combo.status) &&
+              before &&
+              before.status !== combo.status
+            )
+          })
+          .slice(0, 10)
+          .forEach((combo) => {
+            recordPostMatchLessonWithAI({ combo, outcome: combo.status }).catch(() => {})
+          })
         setVerification({ checking: false, updated: updatedCount, error: null })
       } catch (error) {
         if (alive) {
@@ -171,6 +186,11 @@ export default function History({ embedded = false }) {
           item.historyId === combo.historyId ? { ...item, ...updated } : item,
         ),
       }))
+      if (['won', 'lost'].includes(nextStatus)) {
+        recordPostMatchLessonWithAI({ combo: { ...combo, ...updated }, outcome: nextStatus }).catch(
+          () => {},
+        )
+      }
     } catch (error) {
       setActionError(error?.message || 'Mise à jour du ticket impossible.')
     }

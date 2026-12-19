@@ -66,6 +66,8 @@ les marchés affichés changent avec le sport choisi.
 - **Ticket unifié 1xBet** : toutes les sélections (Dashboard, détail, Stratégie, Pronos, MultiAnalyse, Historique) utilisent `TicketMatchRow` — encoches de coupon, séparateurs pointillés, pilule cote + marché et score IA.
 - **Horaires locaux** : date/heure de chaque sélection adaptée au fuseau de l'abonné (`src/lib/timezone.js`, profil « Fuseau horaire des matchs », repli `Africa/Abidjan`, 8 zones Afrique francophone/international) et reprise dans les partages 1xBet/Betclic.
 - **Diversification stricte** : suivi global `usedMatchCounts` / `usedMatchMarkets` dans la vague des 67 combinés — priorité aux matchs distincts, interdiction des doublons `matchId::marché::sélection` avec bascule vers un marché alternatif du même match, y compris entre `STRATÉGIE SAFE 5` et `STRATÉGIE FUN 5`.
+- **Boucle post-match & auto-amélioration** : bilan comparatif Prédiction vs Réalité sur les matchs terminés (points forts validés en vert, écarts, pari principal IA), leçons enregistrées dans `sportbot:ai_lessons` et `public.ai_learning_notes`, directives `learning_context` injectées dans les prompts IA, et pondération `marketWeights` des combinés issue de l'historique vérifié.
+- **Remise à zéro** : historique public vierge, cache local visiteur v2 purgé via `resetLocalHistoryCounters()`, bouton admin « Réinitialiser les statistiques IA & tickets » relié à la RPC `admin_reset_stats()` (`SECURITY DEFINER`, `public.is_admin()`).
 - **Copier le résumé** : exporte un texte prêt à partager (WhatsApp, Telegram)
   avec projection, marchés principaux et confiance.
 - **Section « Facteurs clés & limites de fiabilité »** et note de jeu responsable.
@@ -283,7 +285,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**243 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**253 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
@@ -503,6 +505,10 @@ retombent instantanément sur `src/data/combos.js` si le fichier est absent ou
 ancien.
 
 ### Stratégie 1xBet (4 catégories, 14 règles actives + tableau 0-0)
+
+### Boucle d'apprentissage IA post-match
+
+Les matchs terminés déclenchent un **Bilan comparatif Prédiction vs Réalité** (`src/lib/postMatchReview.js`) : 1N2, double chance, total, BTTS et pari principal IA sont confrontés au score final. Les points forts validés sont surlignés en vert, les écarts enrichissent `public.ai_learning_notes` (lecture publique, écriture Edge Function). `get_learning_context` agrège les taux réels par discipline/marché et injecte des directives de calibration dans `analyze_match`, `verify_strategy_match`, `generate_combo` et `scan_matches`. `generateDailyCombos` accepte un paramètre optionnel `marketWeights` (0,85–1,15) dérivé de l'historique vérifié.
 
 **Architecture de décision en 3 étapes** : (1) vérification préalable du marché attribué et des seuils 1xBet, (2) score contextuel **IA /100** = base 50 + enjeu 20 + tactique/forme 20 + calendrier/domicile 10 − piège 25, (3) palier **Standard 60–79** ou **Haute Confiance ≥ 80** avec variantes de cotes et décalages Catégorie 3 (`D=2` Corners, `D=3` Fautes, `D=4` Touches, réduits de 1 en Haute Confiance). L’action `verify_strategy_match` audite un marché via `sports-ai-advisor`.
 

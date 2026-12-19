@@ -52,8 +52,13 @@ import {
   profileToFormStats,
 } from '../lib/teamStats'
 import { HUB_TABS } from '../config/navigation'
-import { analyzeMatchWithSupabaseAI } from '../lib/aiAdvisor'
+import {
+  analyzeMatchWithSupabaseAI,
+  recordPostMatchLessonWithAI,
+} from '../lib/aiAdvisor'
 import ProAiAnalysisReport from '../components/ProAiAnalysisReport'
+import PostMatchReview from '../components/PostMatchReview'
+import { buildPostMatchReview, saveAiLessons } from '../lib/postMatchReview'
 import { useWorldMatches } from '../hooks/useWorldMatches'
 import PageLoader from '../components/PageLoader'
 
@@ -478,6 +483,8 @@ export default function Analyse() {
   const [teamStatsIndex, setTeamStatsIndex] = useState({})
   const selectedMatchRef = useRef('')
   const pendingMatchRef = useRef(null)
+  const reviewRecordedRef = useRef('')
+  const [reviewState, setReviewState] = useState({ saving: false, saved: false })
   const { add: addToBasket } = useBasket()
   const worldMatches = useMemo(() => {
     const remote = worldRemote || []
@@ -502,6 +509,61 @@ export default function Analyse() {
       ),
     ]
   }, [worldRemote, worldInjected])
+  /** Match terminé correspondant à l'analyse courante (chargé ou rejoué depuis l'historique). */
+  const finishedMatch = useMemo(() => {
+    if (!result) return null
+    const home = result.meta?.home || ''
+    const away = result.meta?.away || ''
+    const normalize = (value) =>
+      String(value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim()
+    const targetId = selectedMatchRef.current
+    return (
+      (worldMatches || []).find((match) => {
+        if (!match || match.status !== 'finished' || !match.score) return false
+        const sameTeams =
+          normalize(match.home) === normalize(home) && normalize(match.away) === normalize(away)
+        if (targetId && match.id === targetId) return sameTeams
+        return sameTeams
+      }) || null
+    )
+  }, [result, worldMatches])
+
+  const postMatchReview = useMemo(
+    () =>
+      buildPostMatchReview({
+        prediction: result,
+        match: finishedMatch,
+        report: proAi.report,
+      }),
+    [result, finishedMatch, proAi.report],
+  )
+
+  /** Enregistre automatiquement le bilan dans localStorage et via l'Edge Function. */
+  useEffect(() => {
+    if (!postMatchReview?.id) return
+    const signature = `${postMatchReview.id}|${postMatchReview.selectedMarketId || ''}|${postMatchReview.selection || ''}`
+    if (reviewRecordedRef.current === signature) return
+    reviewRecordedRef.current = signature
+    saveAiLessons(postMatchReview)
+    setReviewState({ saving: true, saved: false })
+    let alive = true
+    recordPostMatchLessonWithAI({ review: postMatchReview, match: finishedMatch })
+      .then(() => {
+        if (alive) setReviewState({ saving: false, saved: true })
+      })
+      .catch(() => {
+        if (alive) setReviewState({ saving: false, saved: true })
+      })
+    return () => {
+      alive = false
+    }
+  }, [postMatchReview, finishedMatch])
+
   const sportId = form.sport
   const config = SPORT_FORMS[sportId] || SPORT_FORMS.football
   const sport = sportById(sportId)
@@ -759,6 +821,7 @@ export default function Analyse() {
   }
 
   const reuse = (entry) => {
+    selectedMatchRef.current = ''
     const restored = {
       ...JSON.parse(JSON.stringify(entry.form)),
       sport: entry.sport || entry.form.sport || 'football',
@@ -1325,6 +1388,29 @@ export default function Analyse() {
             </Card>
           ) : (
             <div className="space-y-4">
+              {finishedMatch && (
+                <div
+                  className="rounded-xl border border-accent-gold/30 bg-accent-gold/[0.06] px-4 py-3"
+                  data-match-finished="true"
+                >
+                  <div className="font-archivo text-[0.86rem] font-bold text-accent-gold">
+                    Match terminé · Score final : {finishedMatch.score?.home} -{' '}
+                    {finishedMatch.score?.away}
+                  </div>
+                  {finishedMatch.halfScore && (
+                    <div className="mt-1 font-mono text-[0.54rem] uppercase tracking-wide text-gray-400">
+                      Mi-temps : {finishedMatch.halfScore.home} - {finishedMatch.halfScore.away}
+                    </div>
+                  )}
+                </div>
+              )}
+              {postMatchReview?.finished && !proAi.report && (
+                <PostMatchReview
+                  review={postMatchReview}
+                  saving={reviewState.saving}
+                  saved={reviewState.saved}
+                />
+              )}
               <div aria-live="polite">
                 {result.sport === 'football' ? (
                   <Summary result={result} />
@@ -1392,6 +1478,9 @@ export default function Analyse() {
                     report={proAi.report}
                     loading={proAi.loading}
                     error={proAi.error}
+                    review={postMatchReview}
+                    reviewSaving={reviewState.saving}
+                    reviewSaved={reviewState.saved}
                     onAdd={(bet) => {
                       if (!bet || !result) return
                       addToBasket({
