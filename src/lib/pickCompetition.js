@@ -13,12 +13,32 @@ export function competitionOf(pick) {
   return league?.name || ''
 }
 
+export function kickoffOf(pick) {
+  if (!pick) return ''
+  const match = matchById(pick.matchId)
+  return (
+    pick.date ||
+    pick.kickoffISO ||
+    pick.startTime ||
+    pick.kickoff ||
+    match?.kickoffISO ||
+    match?.date ||
+    match?.kickoff ||
+    ''
+  )
+}
+
 export function withCompetition(pick) {
   if (!pick) return pick
   const competition = competitionOf(pick)
+  const kickoff = kickoffOf(pick)
   return {
     ...pick,
     competition,
     leagueName: pick.leagueName || competition,
+    kickoff: pick.kickoff || kickoff,
+    kickoffISO: pick.kickoffISO || kickoff,
+    date: pick.date || kickoff,
+    startTime: pick.startTime || kickoff,
   }
 }

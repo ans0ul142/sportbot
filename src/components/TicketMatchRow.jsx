@@ -2,6 +2,7 @@ import { matchById } from '../data/matches.js'
 import { sportById } from '../data/sports.js'
 import { competitionOf } from '../lib/pickCompetition.js'
 import { formatOdds } from '../lib/format.js'
+import { formatKickoffInUserTimezone } from '../lib/timezone.js'
 
 const STATUS_LABELS = {
   won: 'Gagné',
@@ -29,6 +30,9 @@ export default function TicketMatchRow({
   const home = pick?.home || match?.home || 'Équipe 1'
   const away = pick?.away || match?.away || 'Équipe 2'
   const competition = competitionOf(pick) || 'Compétition'
+  const kickoffLabel = formatKickoffInUserTimezone(
+    pick?.date || pick?.kickoff || pick?.startTime || pick?.kickoffISO,
+  )
   const market = pick?.marketLabel || pick?.ruleLabel || pick?.market || 'Marché'
   const selection = pick?.selection || pick?.tip || ''
   const rawScore = Number(pick?.aiScore ?? pick?.ai_score ?? pick?.confidenceScore)
@@ -57,8 +61,15 @@ export default function TicketMatchRow({
           <span aria-hidden="true" className="flex-shrink-0 text-sm">
             {sport?.emoji || '🏆'}
           </span>
-          <span className="min-w-0 flex-1 truncate text-xs text-slate-400" title={competition}>
-            {competition}
+          <span className="flex min-w-0 flex-1 items-center gap-1 text-xs text-slate-400">
+            <span className="min-w-0 truncate" title={competition}>
+              {competition}
+            </span>
+            {kickoffLabel && (
+              <span className="flex-shrink-0 whitespace-nowrap text-slate-500" title={kickoffLabel}>
+                · {kickoffLabel}
+              </span>
+            )}
           </span>
           {statusLabel && (
             <span

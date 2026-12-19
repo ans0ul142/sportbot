@@ -3,7 +3,12 @@
  * Module pur : aucun réseau, utilisable par la page et les tests.
  */
 import { analyzeMatchForStrategy } from './bettingStrategy.js'
-import { buildStrategyCombos } from './dailyCombos.js'
+import {
+  buildStrategyCombos,
+  createSelectionTracking,
+  isSelectionBlocked,
+  recordSelection,
+} from './dailyCombos.js'
 import { predictMatch } from './prediction.js'
 import { estimateMatchStats } from './teamStats.js'
 import { buildOddsComparison } from './odds.js'
@@ -125,7 +130,9 @@ function toPick(signal) {
     home: signal.match?.home,
     away: signal.match?.away,
     kickoff: signal.match?.kickoff || '',
-    kickoffISO: signal.match?.kickoffISO,
+    kickoffISO: signal.match?.kickoffISO || '',
+    date: signal.match?.kickoffISO || signal.match?.kickoff || '',
+    startTime: signal.match?.kickoffISO || signal.match?.kickoff || '',
     leagueId: signal.match?.leagueId || null,
     leagueName: signal.match?.leagueName || '',
     competition: signal.match?.leagueName || '',
@@ -161,19 +168,30 @@ function toPick(signal) {
 }
 
 /** Un combiné de 5 matchs pour chaque règle suffisamment représentée. */
-export function buildRuleCombos(signals) {
+export function buildRuleCombos(signals, tracking = createSelectionTracking()) {
   const groups = groupSignalsByRule(signals)
   const combos = []
 
   for (const group of groups) {
     const used = new Set()
     const picks = []
-    for (const signal of [...group.signals].sort((a, b) => b.successRate - a.successRate)) {
+    const ordered = [...group.signals].sort((a, b) => {
+      const aId = a.match?.id || `${a.match?.home}-${a.match?.away}`
+      const bId = b.match?.id || `${b.match?.home}-${b.match?.away}`
+      const aCount = tracking.usedMatchCounts.get(aId) || 0
+      const bCount = tracking.usedMatchCounts.get(bId) || 0
+      if (aCount !== bCount) return aCount - bCount
+      return b.successRate - a.successRate
+    })
+    for (const signal of ordered) {
       if (picks.length >= 5) break
       const matchId = signal.match?.id || `${signal.match?.home}-${signal.match?.away}`
       if (used.has(matchId)) continue
+      const pick = toPick(signal)
+      if (isSelectionBlocked(tracking, { ...pick, matchId })) continue
       used.add(matchId)
-      picks.push(toPick(signal))
+      picks.push(pick)
+      recordSelection(tracking, { ...pick, matchId })
     }
     if (picks.length < 5) continue
 

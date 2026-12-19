@@ -6,6 +6,7 @@
 import { matchById } from '../data/matches.js'
 import { leagueById } from '../data/leagues.js'
 import { competitionOf } from './pickCompetition.js'
+import { formatKickoffInUserTimezone } from './timezone.js'
 
 export const SHARE_BASE_URL = 'https://sportbot-nine.vercel.app'
 export const BET_WARNING =
@@ -37,7 +38,11 @@ function pickNames(pick) {
 function matchDisplay(pick) {
   const { home, away } = pickNames(pick)
   const competition = competitionOf(pick)
-  return competition ? `${home} – ${away} (${competition})` : `${home} – ${away}`
+  const kickoff = formatKickoffInUserTimezone(
+    pick?.date || pick?.kickoff || pick?.startTime || pick?.kickoffISO,
+  )
+  const details = [competition, kickoff].filter(Boolean).join(' · ')
+  return details ? `${home} – ${away} (${details})` : `${home} – ${away}`
 }
 
 function sideOf(pick, selection) {
@@ -169,10 +174,8 @@ export function buildComboShareText(combo, { ref = null, origin = SHARE_BASE_URL
     lines.push(`${combo.picks?.length || 0} sélections · cote ${combo.totalOdds || '—'}`)
   } else {
     for (const pick of combo.picks || []) {
-      const { home, away, league } = pickNames(pick)
-      const competition = competitionOf(pick) || league
       lines.push(
-        `• ${home} – ${away}${competition ? ` (${competition})` : ''} : ${pick.selection || '—'} @ ${pick.odds || '—'}`,
+        `• ${matchDisplay(pick)} : ${pick.selection || '—'} @ ${pick.odds || '—'}`,
       )
     }
     lines.push('', `Cote totale : ${combo.totalOdds || '—'}`)

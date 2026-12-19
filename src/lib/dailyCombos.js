@@ -16,6 +16,7 @@
  * ============================================================================
  */
 import { withCompetition } from './pickCompetition.js'
+import { matchById, matchesBySport } from '../data/matches.js'
 import { SPORT_IDS, totalComboLabel } from '../data/sports.js'
 import {
   analyzeMatchForStrategy,
@@ -208,6 +209,9 @@ export function candidatesFromPrediction(prediction) {
       home: prediction.home,
       away: prediction.away,
       kickoff,
+      kickoffISO: prediction.kickoffISO || '',
+      date: prediction.kickoffISO || '',
+      startTime: prediction.kickoffISO || '',
       leagueId: prediction.leagueId || null,
       leagueName: prediction.leagueName || '',
       market,
@@ -293,27 +297,66 @@ const SORTERS = {
     a.matchId.localeCompare(b.matchId),
 }
 
+/** Suivi global des sélections d'une vague de combinés (diversification stricte). */
+export function createSelectionTracking() {
+  return {
+    usedMatchCounts: new Map(),
+    usedMatchMarkets: new Set(),
+    usedMarketPairs: new Set(),
+  }
+}
+
+const selectionPairKey = (candidate) => `${candidate.matchId}::${candidate.market}`
+const selectionTripleKey = (candidate) =>
+  `${candidate.matchId}::${candidate.market}::${candidate.selection}`
+
+export function isSelectionBlocked(tracking, candidate) {
+  if (!tracking || !candidate) return false
+  return (
+    tracking.usedMarketPairs?.has(selectionPairKey(candidate)) ||
+    tracking.usedMatchMarkets?.has(selectionTripleKey(candidate))
+  )
+}
+
+export function recordSelection(tracking, pick) {
+  if (!tracking || !pick || !pick.matchId) return
+  if (!tracking.usedMatchCounts) tracking.usedMatchCounts = new Map()
+  if (!tracking.usedMatchMarkets) tracking.usedMatchMarkets = new Set()
+  if (!tracking.usedMarketPairs) tracking.usedMarketPairs = new Set()
+  tracking.usedMatchCounts.set(
+    pick.matchId,
+    (tracking.usedMatchCounts.get(pick.matchId) || 0) + 1,
+  )
+  tracking.usedMatchMarkets.add(selectionTripleKey(pick))
+  tracking.usedMarketPairs.add(selectionPairKey(pick))
+}
+
 /** Sélectionne `count` candidats sur des matchs distincts. */
-function pickDistinct(candidates, family, usedSelections = new Set()) {
+function pickDistinct(candidates, family, tracking = createSelectionTracking()) {
   const filter = family.filter || (() => true)
   const sorter = SORTERS[family.sort] || SORTERS.probability
   const usedMatches = new Set()
   const picks = []
 
-  const keyOf = (candidate) =>
-    `${candidate.matchId}|${candidate.market}|${candidate.selection}`
   const ordered = [...candidates]
     .filter(filter)
     .sort((a, b) => {
-      const aUsed = usedSelections.has(keyOf(a))
-      const bUsed = usedSelections.has(keyOf(b))
-      if (aUsed !== bUsed) return aUsed ? 1 : -1
+      // Règle 1 : priorité aux matchs encore non utilisés dans la vague.
+      const aCount = tracking.usedMatchCounts.get(a.matchId) || 0
+      const bCount = tracking.usedMatchCounts.get(b.matchId) || 0
+      if (aCount !== bCount) return aCount - bCount
+      // Règle 2 : un couple déjà attribué passe après les alternatives.
+      const aBlocked = isSelectionBlocked(tracking, a)
+      const bBlocked = isSelectionBlocked(tracking, b)
+      if (aBlocked !== bBlocked) return aBlocked ? 1 : -1
       return sorter(a, b)
     })
 
   for (const candidate of ordered) {
     if (picks.length >= family.count) break
     if (usedMatches.has(candidate.matchId)) continue
+    // Interdiction stricte du doublon match + marché (et match + marché + sélection).
+    if (isSelectionBlocked(tracking, candidate)) continue
     usedMatches.add(candidate.matchId)
     picks.push(candidate)
   }
@@ -334,6 +377,9 @@ function makeCombo(sport, family, picks) {
     home: pick.home,
     away: pick.away,
     kickoff: pick.kickoff,
+    kickoffISO: pick.kickoffISO || pick.date || pick.kickoff || '',
+    date: pick.date || pick.kickoffISO || pick.kickoff || '',
+    startTime: pick.startTime || pick.kickoffISO || pick.kickoff || '',
     leagueId: pick.leagueId,
     leagueName: pick.leagueName,
     competition: pick.competition || pick.leagueName || '',
@@ -389,7 +435,116 @@ function findStaticTemplate(sport, family, fallbackCombos) {
 }
 
 /** Repli : clone d'un combiné statique, ré-identifié pour le jour. */
-function makeFallbackCombo(sport, family, fallbackCombos) {
+/** Marchés alternatifs d'un match statique pour diversifier les replis. */
+function fallbackAlternatives(pick) {
+  const match = matchById(pick?.matchId)
+  if (!match) return []
+  const base = {
+    matchId: match.id,
+    home: match.home,
+    away: match.away,
+    leagueId: match.leagueId || null,
+    competition: pick.competition || pick.leagueName || '',
+    leagueName: pick.leagueName || pick.competition || '',
+    kickoff: pick.kickoff || match.kickoff || '',
+    kickoffISO: pick.kickoffISO || match.kickoffISO || match.kickoff || '',
+    date: pick.date || match.kickoffISO || match.kickoff || '',
+    startTime: pick.startTime || match.kickoffISO || match.kickoff || '',
+    confidence: pick.confidence || 50,
+    status: 'pending',
+  }
+  if (Array.isArray(match.markets) && match.markets.length) {
+    return match.markets
+      .filter((market) => market && market.selection && Number(market.odds) > 1)
+      .map((market) => ({
+        ...base,
+        market: market.market,
+        selection: market.selection,
+        odds: Number(market.odds),
+        probability: Number(market.probability) || 0,
+      }))
+  }
+  const odds = match.odds || {}
+  const alternatives = []
+  if (Number(odds.home) > 1) {
+    alternatives.push({
+      ...base,
+      market: '1X2',
+      selection: `Victoire ${match.home}`,
+      odds: Number(odds.home),
+      probability: Number((1 / odds.home).toFixed(3)),
+    })
+  }
+  if (Number(odds.away) > 1) {
+    alternatives.push({
+      ...base,
+      market: '1X2',
+      selection: `Victoire ${match.away}`,
+      odds: Number(odds.away),
+      probability: Number((1 / odds.away).toFixed(3)),
+    })
+  }
+  if (Number(odds.over25) > 1) {
+    alternatives.push({
+      ...base,
+      market: 'Over/Under 2.5',
+      selection: 'Plus de 2,5 buts',
+      odds: Number(odds.over25),
+      probability: Number((1 / odds.over25).toFixed(3)),
+    })
+  }
+  if (Number(odds.btts) > 1) {
+    alternatives.push({
+      ...base,
+      market: 'Les deux équipes marquent',
+      selection: 'Oui',
+      odds: Number(odds.btts),
+      probability: Number((1 / odds.btts).toFixed(3)),
+    })
+  }
+  return alternatives
+}
+
+function fallbackSportPool(sport) {
+  const pool = []
+  for (const match of matchesBySport(sport)) {
+    const base = {
+      matchId: match.id,
+      home: match.home,
+      away: match.away,
+      leagueId: match.leagueId || null,
+      competition: match.leagueName || match.competition || '',
+      leagueName: match.leagueName || match.competition || '',
+      kickoff: match.kickoff || '',
+      kickoffISO: match.kickoffISO || match.kickoff || '',
+      date: match.kickoffISO || match.kickoff || '',
+      startTime: match.kickoffISO || match.kickoff || '',
+      confidence: 50,
+      status: 'pending',
+    }
+    for (const market of match.markets || []) {
+      if (!market?.selection || !(Number(market.odds) > 1)) continue
+      pool.push(
+        withCompetition({
+          ...base,
+          market: market.market,
+          selection: market.selection,
+          odds: Number(market.odds),
+          probability: Number(market.probability) || 0,
+        }),
+      )
+    }
+  }
+  return pool
+}
+
+function makeFallbackCombo(
+  sport,
+  family,
+  fallbackCombos,
+  tracking = createSelectionTracking(),
+  reserve = 0,
+) {
   const template = findStaticTemplate(sport, family, fallbackCombos)
 
   if (!template) {
@@ -409,9 +564,42 @@ function makeFallbackCombo(sport, family, fallbackCombos) {
     }
   }
 
-  const picks = (template.picks || []).map((pick) =>
+  const templatePicks = (template.picks || []).map((pick) =>
     withCompetition({ ...pick, status: 'pending' }),
   )
+  const picks = []
+  const usedMatches = new Set()
+  const tryAdd = (candidate) => {
+    if (!candidate || !candidate.matchId) return false
+    if (usedMatches.has(candidate.matchId)) return false
+    if (isSelectionBlocked(tracking, candidate)) return false
+    picks.push(candidate)
+    usedMatches.add(candidate.matchId)
+    return true
+  }
+  const target = Math.max(1, templatePicks.length || family.count || 1)
+  const availablePool = fallbackSportPool(sport).filter(
+    (candidate) => !isSelectionBlocked(tracking, candidate),
+  )
+  const maxPicks = Math.min(target, Math.max(1, availablePool.length - reserve))
+  for (const pick of templatePicks) {
+    if (picks.length >= maxPicks) break
+    if (tryAdd(pick)) continue
+    const alternatives = [
+      ...fallbackAlternatives(pick),
+      ...templatePicks.filter((item) => item.matchId === pick.matchId),
+    ]
+    for (const alternative of alternatives) {
+      if (tryAdd(alternative)) break
+    }
+  }
+  // Complète avec les marchés encore libres du sport, en réservant au moins
+  // une sélection unique pour chaque famille restante.
+  for (const candidate of availablePool) {
+    if (picks.length >= maxPicks) break
+    tryAdd(candidate)
+  }
+
   const totalOdds = round2(
     picks.reduce((acc, pick) => acc * (Number(pick.odds) || 1), 1),
   )
@@ -484,6 +672,8 @@ function strategyPick(prediction, signal) {
     home: prediction.home,
     away: prediction.away,
     kickoffISO: prediction.kickoffISO,
+    date: prediction.kickoffISO || '',
+    startTime: prediction.kickoffISO || '',
     kickoff: kickoffLabel(prediction.kickoffISO),
     leagueId: prediction.leagueId || null,
     leagueName: prediction.leagueName || '',
@@ -551,7 +741,10 @@ function makeStrategyCombo(definition, picks) {
 }
 
 /** Analyse chaque match et ne garde QUE les signaux des 13 règles actives. */
-export function buildStrategyCombos(predictions) {
+export function buildStrategyCombos(
+  predictions,
+  tracking = createSelectionTracking(),
+) {
   return STRATEGY_COMBOS.map((definition) => {
     const candidates = []
     for (const prediction of Array.isArray(predictions) ? predictions : []) {
@@ -568,9 +761,14 @@ export function buildStrategyCombos(predictions) {
       }
     }
 
-    candidates.sort(
-      (a, b) => b.successRate - a.successRate || b.odds - a.odds,
-    )
+    candidates.sort((a, b) => {
+      const aId = a.prediction.fixtureId || a.prediction.id
+      const bId = b.prediction.fixtureId || b.prediction.id
+      const aCount = tracking.usedMatchCounts.get(aId) || 0
+      const bCount = tracking.usedMatchCounts.get(bId) || 0
+      if (aCount !== bCount) return aCount - bCount
+      return b.successRate - a.successRate || b.odds - a.odds
+    })
 
     const picks = []
     const usedMatches = new Set()
@@ -580,6 +778,7 @@ export function buildStrategyCombos(predictions) {
       if (picks.length >= 5) break
       const matchId = candidate.prediction.fixtureId || candidate.prediction.id
       if (usedMatches.has(matchId)) continue
+      if (isSelectionBlocked(tracking, { matchId, market: `Stratégie 1xBet · R${candidate.signal.code || candidate.signal.id}`, selection: candidate.signal.tip })) continue
       const ruleCount = ruleCounts.get(candidate.signal.id) || 0
       // Diversification : jamais plus de 2 sélections de la même règle.
       if (ruleCount >= 2) continue
@@ -588,6 +787,7 @@ export function buildStrategyCombos(predictions) {
       usedMatches.add(matchId)
       ruleCounts.set(candidate.signal.id, ruleCount + 1)
       picks.push(pick)
+      recordSelection(tracking, pick)
     }
 
     return makeStrategyCombo(definition, picks)
@@ -603,31 +803,33 @@ export function buildStrategyCombos(predictions) {
  */
 export function generateDailyCombos(predictionsBySport = {}, fallbackCombos = []) {
   const combos = []
+  const tracking = createSelectionTracking()
 
   for (const sport of SPORT_IDS) {
     const predictions = Array.isArray(predictionsBySport?.[sport])
       ? predictionsBySport[sport]
       : []
     const candidates = predictions.flatMap((prediction) => candidatesFromPrediction(prediction))
-    const usedSelections = new Set()
 
-    for (const family of DAILY_FAMILIES) {
-      const picks = candidates.length ? pickDistinct(candidates, family, usedSelections) : []
+    for (const [familyIndex, family] of DAILY_FAMILIES.entries()) {
+      const picks = candidates.length ? pickDistinct(candidates, family, tracking) : []
       const complete = picks.length === family.count
-      for (const pick of picks) {
-        usedSelections.add(`${pick.matchId}|${pick.market}|${pick.selection}`)
-      }
-
-      combos.push(
-        complete
-          ? makeCombo(sport, family, picks)
-          : makeFallbackCombo(sport, family, fallbackCombos),
-      )
+      const combo = complete
+        ? makeCombo(sport, family, picks)
+        : makeFallbackCombo(
+            sport,
+            family,
+            fallbackCombos,
+            tracking,
+            DAILY_FAMILIES.length - familyIndex - 1,
+          )
+      for (const pick of combo.picks || []) recordSelection(tracking, pick)
+      combos.push(combo)
     }
   }
 
   combos.push(
-    ...buildStrategyCombos(predictionsBySport?.football || []),
+    ...buildStrategyCombos(predictionsBySport?.football || [], tracking),
   )
 
   return combos

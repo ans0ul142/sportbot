@@ -19,12 +19,27 @@ import { hasFullAccess } from '../lib/supabase'
 import { clearApiCache, lastSync, testConnection } from '../lib/api'
 import { Badge, Button } from '../components/ui'
 import { formatDateFR } from '../lib/format'
+import {
+  COMMON_TIMEZONES,
+  formatKickoffInUserTimezone,
+  getBrowserTimezone,
+  getUserTimezone,
+  getTimezonePreference,
+  setUserTimezone,
+} from '../lib/timezone'
 
 export default function Profile() {
   const { user, onboarding, signOut } = useAuth()
   const navigate = useNavigate()
   // Repli sur `plan` pour les sessions locales créées avant `isSubscribed`.
   const hasAccess = hasFullAccess(user)
+  const [timezoneMode, setTimezoneMode] = useState(() => getTimezonePreference())
+  const [timezone, setTimezone] = useState(() => getUserTimezone())
+
+  const changeTimezone = (value) => {
+    setTimezoneMode(value)
+    setTimezone(setUserTimezone(value))
+  }
 
   const reset = async () => {
     try {
@@ -163,6 +178,36 @@ export default function Profile() {
       </div>
 
       {/* Connexion aux données */}
+      {/* Fuseau horaire */}
+      <div className="card mt-4 p-5">
+        <div className="flex items-center gap-2 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-500">
+          <CalendarCheck className="h-3.5 w-3.5" /> Fuseau horaire des matchs
+        </div>
+        <p className="mt-1 text-[0.7rem] leading-relaxed text-gray-500">
+          Les dates et heures des sélections s’adaptent automatiquement à votre pays. Vous pouvez
+          choisir un autre fuseau de référence ci-dessous.
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <select
+            value={timezoneMode}
+            onChange={(event) => changeTimezone(event.target.value)}
+            aria-label="Fuseau horaire des matchs"
+            className="field max-w-md !py-2 !text-[0.74rem]"
+          >
+            <option value="auto">Automatique ({getBrowserTimezone()})</option>
+            {COMMON_TIMEZONES.map((zone) => (
+              <option key={zone.id} value={zone.id}>
+                {zone.label}
+              </option>
+            ))}
+          </select>
+          <span className="font-mono text-[0.55rem] uppercase tracking-wide text-gray-500">
+            Heure locale : {timezone} ·{' '}
+            {formatKickoffInUserTimezone(new Date().toISOString(), timezone)}
+          </span>
+        </div>
+      </div>
+
       <DataConnection />
 
       {/* Zone technique */}

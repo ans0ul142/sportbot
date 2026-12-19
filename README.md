@@ -64,6 +64,8 @@ les marchés affichés changent avec le sport choisi.
 - **Analyses récentes** : les 6 dernières analyses sont conservées (`localStorage`)
   et rechargeables en un clic, avec leur sport.
 - **Ticket unifié 1xBet** : toutes les sélections (Dashboard, détail, Stratégie, Pronos, MultiAnalyse, Historique) utilisent `TicketMatchRow` — encoches de coupon, séparateurs pointillés, pilule cote + marché et score IA.
+- **Horaires locaux** : date/heure de chaque sélection adaptée au fuseau de l'abonné (`src/lib/timezone.js`, profil « Fuseau horaire des matchs », repli `Africa/Abidjan`, 8 zones Afrique francophone/international) et reprise dans les partages 1xBet/Betclic.
+- **Diversification stricte** : suivi global `usedMatchCounts` / `usedMatchMarkets` dans la vague des 67 combinés — priorité aux matchs distincts, interdiction des doublons `matchId::marché::sélection` avec bascule vers un marché alternatif du même match, y compris entre `STRATÉGIE SAFE 5` et `STRATÉGIE FUN 5`.
 - **Copier le résumé** : exporte un texte prêt à partager (WhatsApp, Telegram)
   avec projection, marchés principaux et confiance.
 - **Section « Facteurs clés & limites de fiabilité »** et note de jeu responsable.
@@ -281,7 +283,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**234 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**243 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
