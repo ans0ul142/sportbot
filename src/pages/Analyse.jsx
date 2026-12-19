@@ -37,7 +37,12 @@ import { Badge, Button, ConfidenceRing } from '../components/ui'
 import SportSelector from '../components/SportSelector'
 import SportBackdrop from '../components/SportBackdrop'
 import { useBasket } from '../lib/basket'
-import { competitionsForSport } from '../data/leagues'
+import {
+  CONTINENT_ALL,
+  buildCascadeOptions,
+  resolveContinent,
+} from '../lib/matchCascade'
+import { formatKickoffInUserTimezone } from '../lib/timezone'
 import { sportById, sportName } from '../data/sports'
 import { fetchTeamStats } from '../lib/api'
 import { calibrateOdd } from '../lib/bettingStrategy'
@@ -480,10 +485,13 @@ export default function Analyse() {
   } = useWorldMatches()
   const [worldInjected, setWorldInjected] = useState([])
   const [worldSelection, setWorldSelection] = useState('')
+  const [continent, setContinent] = useState(CONTINENT_ALL)
+  const [freeEntry, setFreeEntry] = useState({ home: false, away: false })
   const [teamStatsIndex, setTeamStatsIndex] = useState({})
   const selectedMatchRef = useRef('')
   const pendingMatchRef = useRef(null)
   const reviewRecordedRef = useRef('')
+  const lastAutoMatchedRef = useRef('')
   const [reviewState, setReviewState] = useState({ saving: false, saved: false })
   const { add: addToBasket } = useBasket()
   const worldMatches = useMemo(() => {
@@ -654,6 +662,9 @@ export default function Analyse() {
       : base.stats
 
     const next = { ...base, home: seed.home, away: seed.away, competition, stats }
+    setContinent(CONTINENT_ALL)
+    setFreeEntry({ home: false, away: false })
+    lastAutoMatchedRef.current = ''
     setForm(next)
     setSeeded({
       home: seed.home,
@@ -671,9 +682,27 @@ export default function Analyse() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.state, location.search])
 
-  /** Sélection directe d'un match mondial : live d'abord. */
+  /** Cascade Continent → Compétition → Domicile ↔ Extérieur. */
+  const cascade = useMemo(
+    () =>
+      buildCascadeOptions(
+        worldMatches,
+        sportId,
+        continent,
+        form.competition,
+        form.home,
+        form.away,
+      ),
+    [worldMatches, sportId, continent, form.competition, form.home, form.away],
+  )
+
+  /** Sélection directe d'un match mondial : live d'abord, filtrée par continent. */
   const worldOptions = useMemo(() => {
-    const matches = worldMatches.filter((match) => match.sport === sportId)
+    const matches = worldMatches.filter(
+      (match) =>
+        match.sport === sportId &&
+        (continent === CONTINENT_ALL || resolveContinent(match) === continent),
+    )
     return [...matches]
       .sort((a, b) => {
         if (a.id === worldSelection) return -1
@@ -683,20 +712,7 @@ export default function Analyse() {
         return String(a.kickoffISO || '').localeCompare(String(b.kickoffISO || ''))
       })
       .slice(0, 60)
-  }, [worldMatches, sportId, worldSelection])
-
-  /** Catalogue mondial + compétitions réellement présentes dans les matchs. */
-  const competitionOptions = useMemo(
-    () =>
-      competitionsForSport(
-        sportId,
-        worldMatches
-          .filter((match) => match.sport === sportId)
-          .map((match) => match.leagueName)
-          .concat(form.competition && form.competition !== 'Autre' ? [form.competition] : []),
-      ),
-    [worldMatches, sportId, form.competition],
-  )
+  }, [worldMatches, sportId, worldSelection, continent])
 
   const pickWorldMatch = (match) => {
     if (!match?.home || !match?.away) return
@@ -711,6 +727,8 @@ export default function Analyse() {
       stats: resolved.stats,
     }
     selectedMatchRef.current = match.id || `${match.home}-${match.away}`
+    lastAutoMatchedRef.current = match.id || `${match.home}-${match.away}`
+    setFreeEntry({ home: false, away: false })
     setForm(next)
     setSeeded({
       home: match.home,
@@ -754,6 +772,109 @@ export default function Analyse() {
   }
 
   /** Lance le moteur correspondant à la discipline du formulaire. */
+  /** Changement de continent : la compétition et les équipes se recalent. */
+  const changeContinent = (nextContinent) => {
+    const next = buildCascadeOptions(worldMatches, sportId, nextContinent, '', '', '')
+    const nextCompetition = next.competitions.includes(form.competition)
+      ? form.competition
+      : next.competitions[0] || 'Autre'
+    setContinent(nextContinent)
+    setWorldSelection('')
+    setFreeEntry({ home: false, away: false })
+    setSeeded(null)
+    lastAutoMatchedRef.current = ''
+    setResult(null)
+    setNarrative('')
+    setDirty(true)
+    setForm((current) => ({
+      ...current,
+      competition: nextCompetition,
+      competitionCustom: '',
+      home: '',
+      away: '',
+    }))
+  }
+
+  /** Changement de compétition : les listes Domicile/Extérieur suivent. */
+  const changeCompetition = (value) => {
+    setFreeEntry({ home: false, away: false })
+    setSeeded(null)
+    lastAutoMatchedRef.current = ''
+    setResult(null)
+    setNarrative('')
+    setDirty(true)
+    setForm((current) => ({
+      ...current,
+      competition: value,
+      competitionCustom: '',
+      home: '',
+      away: '',
+    }))
+  }
+
+  /** Choix Domicile → Extérieur priorisé sur les adversaires programmés. */
+  const handleHomeSelect = (value) => {
+    if (value === '__free__') {
+      setFreeEntry((current) => ({ ...current, home: true }))
+      if (form.home && cascade.homeOptionValues.includes(form.home)) {
+        setField({ home: '' })
+      }
+      return
+    }
+    setFreeEntry((current) => ({ ...current, home: false }))
+    const nextCascade = buildCascadeOptions(
+      worldMatches,
+      sportId,
+      continent,
+      form.competition,
+      value,
+      form.away,
+    )
+    const nextAway =
+      form.away && nextCascade.awayOptionValues.includes(form.away) ? form.away : ''
+    setField({ home: value, away: nextAway })
+  }
+
+  /** Choix Extérieur → Domicile priorisé sur les équipes qui reçoivent. */
+  const handleAwaySelect = (value) => {
+    if (value === '__free__') {
+      setFreeEntry((current) => ({ ...current, away: true }))
+      if (form.away && cascade.awayOptionValues.includes(form.away)) {
+        setField({ away: '' })
+      }
+      return
+    }
+    setFreeEntry((current) => ({ ...current, away: false }))
+    const nextCascade = buildCascadeOptions(
+      worldMatches,
+      sportId,
+      continent,
+      form.competition,
+      form.home,
+      value,
+    )
+    const nextHome =
+      form.home && nextCascade.homeOptionValues.includes(form.home) ? form.home : ''
+    setField({ away: value, home: nextHome })
+  }
+
+  /** Dès que le couple (Domicile, Extérieur) correspond à un match réel,
+   *  on déclenche le même préremplissage complet qu'un clic sur « Monde ». */
+  useEffect(() => {
+    const match = cascade.matchedFixture
+    if (!match) {
+      lastAutoMatchedRef.current = ''
+      return
+    }
+    const key = String(match.id || `${match.home}-${match.away}`)
+    if (lastAutoMatchedRef.current === key) return
+    lastAutoMatchedRef.current = key
+    // Un résultat déjà affiché (historique/rejeu) n'est pas écrasé silencieusement.
+    if (!dirty && result) return
+    pickWorldMatch(match)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cascade.matchedFixture, dirty, result])
+
   const runPrediction = (inputForm) => {
     const competition =
       inputForm.competition === 'Autre'
@@ -822,6 +943,9 @@ export default function Analyse() {
 
   const reuse = (entry) => {
     selectedMatchRef.current = ''
+    lastAutoMatchedRef.current = ''
+    setContinent(CONTINENT_ALL)
+    setFreeEntry({ home: false, away: false })
     const restored = {
       ...JSON.parse(JSON.stringify(entry.form)),
       sport: entry.sport || entry.form.sport || 'football',
@@ -833,6 +957,21 @@ export default function Analyse() {
     setDirty(false)
     setLlmState({ status: 'idle', message: '' })
   }
+
+  const homeSelectValue =
+    freeEntry.home || (form.home && !cascade.homeOptionValues.includes(form.home))
+      ? '__free__'
+      : form.home && cascade.homeOptionValues.includes(form.home)
+        ? form.home
+        : ''
+  const awaySelectValue =
+    freeEntry.away || (form.away && !cascade.awayOptionValues.includes(form.away))
+      ? '__free__'
+      : form.away && cascade.awayOptionValues.includes(form.away)
+        ? form.away
+        : ''
+  const showHomeFree = homeSelectValue === '__free__'
+  const showAwayFree = awaySelectValue === '__free__'
 
   const canSubmit = form.home.trim().length > 1 && form.away.trim().length > 1
 
@@ -853,6 +992,10 @@ export default function Analyse() {
 
   /** Change de discipline : formulaire, exemple et marchés suivent. */
   const changeSport = (id) => {
+    selectedMatchRef.current = ''
+    lastAutoMatchedRef.current = ''
+    setContinent(CONTINENT_ALL)
+    setFreeEntry({ home: false, away: false })
     setForm(defaultForm(id))
     setWorldSelection('')
     setResult(null)
@@ -864,6 +1007,8 @@ export default function Analyse() {
 
   const loadExample = () => {
     const next = { ...JSON.parse(JSON.stringify(config.example)), sport: sportId }
+    lastAutoMatchedRef.current = ''
+    setFreeEntry({ home: false, away: false })
     setForm(next)
     applyPrediction(runPrediction(next), next)
   }
@@ -874,6 +1019,8 @@ export default function Analyse() {
   }
 
   const reset = () => {
+    lastAutoMatchedRef.current = ''
+    setFreeEntry({ home: false, away: false })
     setForm(defaultForm(sportId))
     setResult(null)
     setNarrative('')
@@ -1069,55 +1216,83 @@ export default function Analyse() {
           <Card className="p-4">
             <FormSection
               icon={Trophy}
-              title="Matchs mondiaux"
+              title="Monde"
               hint={worldLoading ? 'chargement…' : `${worldOptions.length} matchs`}
             >
-              <select
-                value={worldSelection}
-                onChange={(event) =>
-                  pickWorldMatch(worldOptions.find((match) => match.id === event.target.value))
-                }
-                disabled={worldLoading || worldOptions.length === 0}
-                className="field !py-2 !text-[0.78rem]"
-              >
-                <option value="">
-                  {worldLoading
-                    ? 'Chargement des matchs…'
-                    : worldOptions.length
-                      ? 'Choisir un match mondial…'
-                      : 'Aucun match disponible'}
-                </option>
-                {worldOptions.map((match) => (
-                  <option key={match.id} value={match.id}>
-                    {match.status === 'live' ? '🔴 LIVE · ' : ''}
-                    {match.home} – {match.away} · {match.leagueName} · {match.kickoff}
+              <label className="block">
+                <span className="mb-1 block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
+                  Continent / Zone
+                </span>
+                <select
+                  value={continent}
+                  onChange={(event) => changeContinent(event.target.value)}
+                  aria-label="Continent ou zone"
+                  className="field !py-2 !text-[0.78rem]"
+                >
+                  {cascade.continents.map((zone) => (
+                    <option key={zone} value={zone}>
+                      {zone}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="mt-3 block">
+                <span className="mb-1 block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
+                  Matchs du continent
+                </span>
+                <select
+                  value={worldSelection}
+                  onChange={(event) =>
+                    pickWorldMatch(worldOptions.find((match) => match.id === event.target.value))
+                  }
+                  disabled={worldLoading || worldOptions.length === 0}
+                  aria-label="Matchs du continent sélectionné"
+                  className="field !py-2 !text-[0.78rem]"
+                >
+                  <option value="">
+                    {worldLoading
+                      ? 'Chargement des matchs…'
+                      : worldOptions.length
+                        ? 'Choisir un match mondial…'
+                        : 'Aucun match sur cette zone'}
                   </option>
-                ))}
-              </select>
+                  {worldOptions.map((match) => (
+                    <option key={match.id} value={match.id}>
+                      {match.status === 'live' ? '🔴 LIVE · ' : ''}
+                      {match.home} – {match.away} · {match.leagueName} ·{' '}
+                      {formatKickoffInUserTimezone(match.kickoffISO || match.kickoff)} ·{' '}
+                      {resolveContinent(match)}
+                      {match.country ? ` · ${match.country}` : ''}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <p className="mt-1.5 text-[0.62rem] leading-relaxed text-gray-500">
-                ESPN + TheSportsDB · sélection directe pour préremplir l'analyse.
+                ESPN + TheSportsDB · zone {continent === CONTINENT_ALL ? 'monde' : continent} ·
+                heure locale de l’abonné.
               </p>
             </FormSection>
           </Card>
 
           <Card className="p-4">
-            <FormSection icon={Flag} title="Le match">
+            <FormSection icon={Flag} title="Le match" hint="Cascade zone → compétition → équipes">
               <label className="block">
                 <span className="mb-1 block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
                   Compétition
                 </span>
                 <select
                   value={form.competition}
-                  onChange={(e) => {
-                    const value = e.target.value
-                    setField({
-                      competition: value,
-                      ...(value === 'Autre' ? {} : { competitionCustom: '' }),
-                    })
-                  }}
+                  onChange={(e) => changeCompetition(e.target.value)}
+                  aria-label="Compétition"
                   className="field !py-2 !text-[0.8rem]"
                 >
-                  {competitionOptions.map((name) => (
+                  {form.competition &&
+                    form.competition !== 'Autre' &&
+                    !cascade.competitions.includes(form.competition) && (
+                      <option value={form.competition}>{form.competition}</option>
+                    )}
+                  {cascade.competitions.map((name) => (
                     <option key={name} value={name}>
                       {name}
                     </option>
@@ -1139,25 +1314,72 @@ export default function Analyse() {
                   <span className="mb-1 block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
                     Domicile
                   </span>
-                  <input
-                    value={form.home}
-                    onChange={(e) => setField({ home: e.target.value })}
-                    placeholder={config.example.home}
-                    className="field !py-2 !text-[0.8rem]"
-                  />
+                  <select
+                    value={homeSelectValue}
+                    onChange={(e) => handleHomeSelect(e.target.value)}
+                    aria-label="Domicile"
+                    className="field !py-2 !text-[0.78rem]"
+                  >
+                    <option value="">Choisir Domicile…</option>
+                    {cascade.homeGroups.map((group) => (
+                      <optgroup key={group.label} label={group.label}>
+                        {group.options.map((item) => (
+                          <option key={item.value} value={item.value}>
+                            {item.label}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                    <option value="__free__">Saisie libre…</option>
+                  </select>
+                  {showHomeFree && (
+                    <input
+                      value={form.home}
+                      onChange={(e) => setField({ home: e.target.value })}
+                      placeholder={config.example.home}
+                      aria-label="Domicile en saisie libre"
+                      className="field mt-2 !py-2 !text-[0.8rem]"
+                    />
+                  )}
                 </label>
                 <label className="block">
                   <span className="mb-1 block font-mono text-[0.55rem] uppercase tracking-[0.12em] text-gray-500">
                     Extérieur
                   </span>
-                  <input
-                    value={form.away}
-                    onChange={(e) => setField({ away: e.target.value })}
-                    placeholder={config.example.away}
-                    className="field !py-2 !text-[0.8rem]"
-                  />
+                  <select
+                    value={awaySelectValue}
+                    onChange={(e) => handleAwaySelect(e.target.value)}
+                    aria-label="Extérieur"
+                    className="field !py-2 !text-[0.78rem]"
+                  >
+                    <option value="">Choisir Extérieur…</option>
+                    {cascade.awayGroups.map((group) => (
+                      <optgroup key={group.label} label={group.label}>
+                        {group.options.map((item) => (
+                          <option key={item.value} value={item.value}>
+                            {item.label}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                    <option value="__free__">Saisie libre…</option>
+                  </select>
+                  {showAwayFree && (
+                    <input
+                      value={form.away}
+                      onChange={(e) => setField({ away: e.target.value })}
+                      placeholder={config.example.away}
+                      aria-label="Extérieur en saisie libre"
+                      className="field mt-2 !py-2 !text-[0.8rem]"
+                    />
+                  )}
                 </label>
               </div>
+              {cascade.matchedFixture && (
+                <p className="mt-2 font-mono text-[0.52rem] uppercase tracking-wide text-accent-green">
+                  Match programmé trouvé · préremplissage automatique en cours
+                </p>
+              )}
             </FormSection>
           </Card>
 

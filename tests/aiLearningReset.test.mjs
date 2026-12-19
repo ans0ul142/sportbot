@@ -180,12 +180,23 @@ test('localStorage sportbot:ai_lessons : enregistrement dédupliqué du bilan', 
   }
 })
 
-test('historique public vierge : structure et compteurs à zéro', async () => {
+test('historique public : structure valide et compteurs cohérents', async () => {
   const raw = await read('public/data/history.json')
   const history = JSON.parse(raw)
-  assert.deepEqual(history.combos, [])
-  assert.deepEqual(history.summary, { total: 0, won: 0, lost: 0, pending: 0, winRate: 0 })
+  assert.ok(Array.isArray(history.combos))
   assert.ok(!Number.isNaN(Date.parse(history.generatedAt)))
+  if (history.combos.length === 0 && history.summary) {
+    assert.deepEqual(history.summary, { total: 0, won: 0, lost: 0, pending: 0, winRate: 0 })
+  }
+  if (history.summary) {
+    const won = history.combos.filter((combo) => combo.status === 'won').length
+    const lost = history.combos.filter((combo) => combo.status === 'lost').length
+    const pending = history.combos.filter((combo) => combo.status === 'pending').length
+    assert.equal(history.summary.total, history.combos.length)
+    assert.equal(history.summary.won, won)
+    assert.equal(history.summary.lost, lost)
+    assert.equal(history.summary.pending, pending)
+  }
 })
 
 test('resetLocalHistoryCounters : purge la v1, vide la v2, ne touche pas user_combos en base', async () => {

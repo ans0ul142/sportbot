@@ -65,6 +65,7 @@ les marchés affichés changent avec le sport choisi.
   et rechargeables en un clic, avec leur sport.
 - **Ticket unifié 1xBet** : toutes les sélections (Dashboard, détail, Stratégie, Pronos, MultiAnalyse, Historique) utilisent `TicketMatchRow` — encoches de coupon, séparateurs pointillés, pilule cote + marché et score IA.
 - **Horaires locaux** : date/heure de chaque sélection adaptée au fuseau de l'abonné (`src/lib/timezone.js`, profil « Fuseau horaire des matchs », repli `Africa/Abidjan`, 8 zones Afrique francophone/international) et reprise dans les partages 1xBet/Betclic.
+- **Sélection de match en cascade** : carte « Monde » filtrée par continent/zone (International inclus), puis Compétition → Domicile ↔ Extérieur avec priorité aux adversaires programmés et préremplissage automatique du match réel (`src/lib/matchCascade.js`).
 - **Diversification stricte** : suivi global `usedMatchCounts` / `usedMatchMarkets` dans la vague des 67 combinés — priorité aux matchs distincts, interdiction des doublons `matchId::marché::sélection` avec bascule vers un marché alternatif du même match, y compris entre `STRATÉGIE SAFE 5` et `STRATÉGIE FUN 5`.
 - **Boucle post-match & auto-amélioration** : bilan comparatif Prédiction vs Réalité sur les matchs terminés (points forts validés en vert, écarts, pari principal IA), leçons enregistrées dans `sportbot:ai_lessons` et `public.ai_learning_notes`, directives `learning_context` injectées dans les prompts IA, et pondération `marketWeights` des combinés issue de l'historique vérifié.
 - **Remise à zéro** : historique public vierge, cache local visiteur v2 purgé via `resetLocalHistoryCounters()`, bouton admin « Réinitialiser les statistiques IA & tickets » relié à la RPC `admin_reset_stats()` (`SECURITY DEFINER`, `public.is_admin()`).
@@ -285,7 +286,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**253 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**258 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
