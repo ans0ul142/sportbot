@@ -34,6 +34,181 @@ export const STRATEGY_RULES = 15 // 14 règles actives + le Tableau 0-0 informat
 export const ULTRA_SAFE_THRESHOLD = 80
 export const SAFE_THRESHOLD = 60
 
+/** Pondération du score contextuel IA /100 (architecture en 3 étapes). */
+export const AI_SCORE_WEIGHTS = {
+  base: 50,
+  stake: 20,
+  tactical: 20,
+  calendar: 10,
+  trap: 25,
+}
+
+export const AI_TIER_THRESHOLDS = { high: 80, standard: 60 }
+
+/** Décalage standard par discipline pour la Catégorie 3 (réduit de 1 en Haute Confiance). */
+export const STAT_DISCIPLINE_D = { corners: 2, fouls: 3, touches: 4 }
+
+const normalizeToken = (value) =>
+  String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9.:]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+
+/** Alias de marchés acceptés pour la vérification préalable (étape 1). */
+export const STRATEGY_MARKET_ALIASES = {
+  '1.1': ['1.1', 'r1.1', 'tr:over25', 'over25', 'total_over_2_5', 'total:over25'],
+  '1.2': ['1.2', 'r1.2', 'tr:btts', 'btts', 'btts_yes', 'les_deux_equipes_vont_marquer'],
+  '1.3': ['1.3', 'r1.3', 'tr:over15', 'over15', 'total_over_1_5', 'total:over15'],
+  '1.4': ['1.4', 'r1.4', 'tr:under35', 'under35', 'total_under_3_5', 'total:under35'],
+  '1.5': ['1.5', 'r1.5', 'ht2:over15', 'second_half_over15', '2e_mi_temps_total_plus_de_1_5'],
+  '2.1': ['2.1', 'r2.1', 'ht1:over05', 'over05_ht1', '1re_mi_temps_total_plus_de_0_5'],
+  '2.2': ['2.2', 'r2.2', 'halves:goal', 'goal_each_half', 'but_dans_chaque_mi_temps'],
+  '2.3': ['2.3', 'r2.3', 'halves:draw', 'draw_at_least_one_half', 'nul_au_moins_une_mi_temps'],
+  '3.1': ['3.1', 'r3.1', 'stat:touches', 'touches', 'touches_total', 'stat:touches:total'],
+  '3.2': ['3.2', 'r3.2', 'stat:fouls', 'fouls', 'fautes', 'stat:fouls:total'],
+  '3.3': ['3.3', 'r3.3', 'stat:corners', 'corners', 'stat:corners:total'],
+  '4.1': ['4.1', 'r4.1', 'stat:touches:1x2', 'touches_1x2', 'touches:1x2'],
+  '4.2': ['4.2', 'r4.2', 'stat:shots:1x2', 'shots_1x2', 'tirs_cadres_1x2'],
+  '4.3': ['4.3', 'r4.3', 'stat:clearances:1x2', 'clearances_1x2', 'degagements_1x2'],
+}
+
+const marketAliases = (code) => {
+  const base = [...(STRATEGY_MARKET_ALIASES[code] || [code])]
+  const spec = STRATEGY_RULE_CATALOG.find((rule) => rule.code === code)
+  if (spec?.marketLabel) base.push(spec.marketLabel)
+  if (spec?.selection) base.push(spec.selection)
+  return base.map(normalizeToken)
+}
+
+/**
+ * Résout les marchés disponibles/attribués.
+ * - tableau = liste blanche des marchés attribués au match ;
+ * - objet = carte marché -> booléen / { available } (les clés absentes restent disponibles).
+ */
+export function resolveMarketAvailability(prediction = {}, options = {}) {
+  const listSources = [
+    options.availableMarkets,
+    options.marketsAvailable,
+    options.assignedMarkets,
+    options.marketAvailability,
+    prediction?.available_markets,
+    prediction?.availableMarkets,
+    prediction?.assigned_markets,
+    prediction?.assignedMarkets,
+    prediction?.markets_available,
+  ]
+  const mapSources = [
+    options.marketAvailability && !Array.isArray(options.marketAvailability) ? options.marketAvailability : null,
+    options.marketsAvailability,
+    prediction?.market_availability,
+    prediction?.marketAvailability,
+    prediction?.availableMarkets && !Array.isArray(prediction.availableMarkets) ? prediction.availableMarkets : null,
+    prediction?.markets && typeof prediction.markets === 'object' && !Array.isArray(prediction.markets)
+      ? prediction.markets
+      : null,
+  ]
+  const mapSource = mapSources.find((value) => value && typeof value === 'object' && !Array.isArray(value))
+  const listSource = listSources.find((value) => Array.isArray(value))
+
+  if (mapSource) {
+    const tokens = new Set(Object.keys(mapSource).map(normalizeToken))
+    return {
+      mode: 'map',
+      tokens,
+      mapSource,
+      isAvailable: (code) => {
+        const entries = Object.entries(mapSource)
+        for (const alias of marketAliases(code)) {
+          const found = entries.find(([key]) => normalizeToken(key) === alias)
+          if (!found) continue
+          const value = found[1]
+          if (value === false || value === null) return false
+          if (value && typeof value === 'object') {
+            if (value.available === false || value.assigned === false) return false
+            if (String(value.status || '').toLowerCase() === 'unavailable') return false
+          }
+          return true
+        }
+        return true
+      },
+    }
+  }
+  if (listSource) {
+    const tokens = new Set(
+      listSource.map((item) =>
+        normalizeToken(
+          typeof item === 'string'
+            ? item
+            : item?.code || item?.id || item?.market || item?.label || item?.name || '',
+        ),
+      ),
+    )
+    return {
+      mode: 'list',
+      tokens,
+      isAvailable: (code) => marketAliases(code).some((alias) => tokens.has(alias)),
+    }
+  }
+  return { mode: 'all', tokens: new Set(), isAvailable: () => true }
+}
+
+const aiValuePoints = (value, max) => {
+  if (value === true) return max
+  if (value === false || value == null || value === '') return 0
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value) || value <= 0) return 0
+    return clamp(value <= 1 ? value * max : value, 0, max)
+  }
+  if (typeof value === 'string') {
+    const text = value.toLowerCase()
+    if (/(high|fort|strong|good|oui|yes|true|derby|final|europe|titre|maintien)/.test(text)) return max
+    if (/(medium|moyen|average|normal)/.test(text)) return max * 0.5
+    return 0
+  }
+  return 0
+}
+
+const AI_FIELDS = {
+  stake: ['stake', 'enjeu', 'importance', 'pressure', 'knockout', 'elimination', 'eliminationDirecte', 'final', 'title', 'titleRace', 'titre', 'europe', 'european', 'europeen', 'relegation', 'maintien', 'maintenance', 'derby', 'rivalry', 'rivalite', 'mustWin', 'qualification', 'playoff', 'cupFinal', 'coupe', 'topMatch'],
+  tactical: ['tactical', 'tactique', 'tactics', 'form', 'forme', 'formIndex', 'bonneForme', 'momentum', 'tacticalEdge', 'goodForm', 'xgEdge', 'styleEdge', 'pressing', 'qualiteTactique'],
+  calendar: ['home', 'homeAdvantage', 'avantageDomicile', 'domicile', 'isHome', 'rest', 'rested', 'repos', 'calendar', 'calendrier', 'calendarAdvantage', 'schedule', 'scheduleAdvantage', 'homeCrowd', 'frais'],
+  trap: ['trap', 'piege', 'noStake', 'sansEnjeu', 'deadRubber', 'rotation', 'rotationBeforeCup', 'rotationAvantCoupe', 'cupRotation', 'motivationLow', 'peuMotivation', 'tired', 'fatigue', 'trapMatch'],
+}
+
+export function computeAiScoreBreakdown(context = {}) {
+  const ctx = context && typeof context === 'object' ? context : {}
+  const categoryPoints = (keys, max) =>
+    Math.max(0, ...keys.map((key) => aiValuePoints(ctx[key], max)))
+  const stake = categoryPoints(AI_FIELDS.stake, AI_SCORE_WEIGHTS.stake)
+  const tactical = categoryPoints(AI_FIELDS.tactical, AI_SCORE_WEIGHTS.tactical)
+  const calendar = categoryPoints(AI_FIELDS.calendar, AI_SCORE_WEIGHTS.calendar)
+  const trap = categoryPoints(AI_FIELDS.trap, AI_SCORE_WEIGHTS.trap)
+  const score = clamp(
+    Math.round(AI_SCORE_WEIGHTS.base + stake + tactical + calendar - trap),
+    0,
+    100,
+  )
+  return {
+    score,
+    breakdown: {
+      base: AI_SCORE_WEIGHTS.base,
+      stake,
+      tactical,
+      calendar,
+      trap,
+    },
+    tier: score >= AI_TIER_THRESHOLDS.high ? 'high-confidence' : score >= AI_TIER_THRESHOLDS.standard ? 'standard' : 'low',
+    palier: score >= AI_TIER_THRESHOLDS.high ? 'Haute Confiance' : score >= AI_TIER_THRESHOLDS.standard ? 'Standard' : 'Surveillance',
+  }
+}
+
+/** Score contextuel IA /100 (base 50 + enjeu 20 + tactique 20 + calendrier 10 - piège 25). */
+export function computeAiScore(context = {}) {
+  return computeAiScoreBreakdown(context).score
+}
+
 /** Catalogue exact des 4 catégories et des 14 règles actives 1xBet. */
 export const STRATEGY_RULE_CATALOG = [
   { code: '1.1', category: 1, marketLabel: 'Total -> Total Plus de (2.5) [Temps réglementaire]', selection: 'Total Plus de (2.5)' },
@@ -136,7 +311,8 @@ function halvesOutcomeProbabilities(firstMarkets, secondMarkets) {
 }
 
 /** Construit toutes les cotes et les 14 règles actives + tableau 0-0 pour un match. */
-export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, overrides = {} } = {}) {
+export function buildBettingStrategy(prediction, options = {}) {
+  const { margin = BOOKMAKER_MARGIN, overrides = {} } = options || {}
   const expected = prediction?.expectedGoals || prediction?.expected || {}
   const lambdaHome =
     Number(prediction?.meta?.lambdaH) || Number(expected.homeGoals ?? expected.home) || 1.35
@@ -196,6 +372,49 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
 
   const favoriteScore = favoriteHome ? '3-2' : '2-3'
   const overridesMap = overrides || {}
+
+  // Architecture de décision en 3 étapes :
+  // 1) marché attribué + seuils ; 2) score contextuel IA /100 ; 3) palier.
+  const mergeContext = (...sources) =>
+    sources.reduce(
+      (acc, source) =>
+        source && typeof source === 'object' && !Array.isArray(source)
+          ? { ...acc, ...source }
+          : acc,
+      {},
+    )
+  const aiContext = mergeContext(
+    prediction?.context,
+    prediction?.aiContext,
+    prediction?.ai_context,
+    options.context,
+    options.aiContext,
+    options.ai_context,
+  )
+  const availability = resolveMarketAvailability(prediction, options)
+  const marketAvailable = (code) => availability.isAvailable(code)
+  const rawAiScore =
+    options.aiScore ?? options.ai_score ?? prediction?.aiScore ?? prediction?.ai_score
+  const aiFromContext = computeAiScoreBreakdown(aiContext)
+  const aiScore = Number.isFinite(Number(rawAiScore))
+    ? clamp(Math.round(Number(rawAiScore)), 0, 100)
+    : aiFromContext.score
+  const aiBreakdown = Number.isFinite(Number(rawAiScore))
+    ? { override: true, base: AI_SCORE_WEIGHTS.base, stake: 0, tactical: 0, calendar: 0, trap: 0 }
+    : aiFromContext.breakdown
+  const aiTier =
+    aiScore >= AI_TIER_THRESHOLDS.high
+      ? 'high-confidence'
+      : aiScore >= AI_TIER_THRESHOLDS.standard
+        ? 'standard'
+        : 'low'
+  const palier =
+    aiScore >= AI_TIER_THRESHOLDS.high
+      ? 'Haute Confiance'
+      : aiScore >= AI_TIER_THRESHOLDS.standard
+        ? 'Standard'
+        : 'Surveillance'
+  const highConfidence = aiScore >= AI_TIER_THRESHOLDS.high
 
   const odd = (key, fallback) => {
     const raw = overridesMap[key]
@@ -305,8 +524,10 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
   const homeCorners = Number(expected.homeCorners ?? prediction?.corners?.home) || 5
   const awayCorners = Number(expected.awayCorners ?? prediction?.corners?.away) || 5
 
-  const statRule = ({ code, key, label, homeValue, awayValue, sigma }) => {
+  const statRule = ({ code, key, label, homeValue, awayValue, sigma, D }) => {
     const total = homeValue + awayValue
+    const disciplineD = Number(D) || STAT_DISCIPLINE_D[key] || 2
+    const appliedShift = highConfidence ? Math.max(1, disciplineD - 1) : disciplineD
     const pivotOverride = Number(
       overridesMap[`stat:${key}:pivot`] ??
         overridesMap[`${key}:pivot`] ??
@@ -322,7 +543,7 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
     const b = odd(`stat:${key}:under`, Number.isFinite(Number(underOverride)) ? Number(underOverride) : calibrateOdd(1 - overProbability, statsMargin))
     const difference = Math.abs(a - b)
     const overSelected = a < b
-    const line = overSelected ? pivot - 2 : pivot + 2
+    const line = overSelected ? pivot - appliedShift : pivot + appliedShift
     const selectedProbability = overSelected
       ? probabilityOver(total, line, sigma)
       : 1 - probabilityOver(total, line, sigma)
@@ -334,14 +555,17 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       selection,
       odds: odd(`stat:${key}:total`, calibrateOdd(selectedProbability, statsMargin)),
       successRate: percentage(selectedProbability),
-      triggered: difference <= 0.1 + 1e-9,
+      triggered: difference <= 0.1 + 1e-9 && marketAvailable(code),
       triggerInfo: {
         pivot,
         a,
         b,
         difference,
         threshold: 0.1,
-        shift: 2,
+        shift: appliedShift,
+        disciplineD,
+        highConfidence,
+        marketAvailable: marketAvailable(code),
         projection: Math.round(total * 100) / 100,
       },
       stat: label,
@@ -358,6 +582,22 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
     ? trMarkets.result.away
     : trMarkets.result.home
 
+  const jointOver25BttsProbability = (() => {
+    const matrix = scoreMatrix(lambdaHome, lambdaAway)
+    let probability = 0
+    for (let i = 0; i <= 8; i++) {
+      for (let j = 0; j <= 8; j++) {
+        if (i + j > 2.5 && i > 0 && j > 0) probability += matrix[i][j]
+      }
+    }
+    return clamp(probability, 0, 1)
+  })()
+  const firstHalfOver1Probability = clamp(
+    1 - ((ht1Markets.totals[0] || 0) + (ht1Markets.totals[1] || 0)),
+    0,
+    1,
+  )
+
   const statOneX2 = ({ code, key, label, selection, probability, inverted }) => ({
     category: 4,
     code,
@@ -365,26 +605,28 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
     selection,
     odds: odd(`stat:${key}:1x2`, calibrateOdd(probability, mainMargin)),
     successRate: percentage(probability),
-    triggered: true,
+    triggered: marketAvailable(code),
     triggerInfo: {
       offenseSide,
       offenseTeam: offenseFavoriteName,
       selectionSide: selection === 'V1' ? 'home' : 'away',
       inverted: Boolean(inverted),
+      marketAvailable: marketAvailable(code),
     },
     stat: label,
   })
 
-  const activeSignals = [
+  const rawSignals = [
     {
       category: 1,
       code: '1.1',
       marketLabel: 'Total -> Total Plus de (2.5) [Temps réglementaire]',
       selection: 'Total Plus de (2.5)',
       odds: over25Tr,
+      baseOdds: over25Tr,
       successRate: percentage(trMarkets.goals.over25),
-      triggered: trTwoTwo <= 10,
-      triggerInfo: { score: '2:2', odd: trTwoTwo, threshold: 10 },
+      triggered: trTwoTwo <= 10 && marketAvailable('1.1'),
+      triggerInfo: { score: '2:2', odd: trTwoTwo, threshold: 10, marketAvailable: marketAvailable('1.1') },
     },
     {
       category: 1,
@@ -392,9 +634,10 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       marketLabel: 'Les deux équipes vont marquer -> Oui [Temps réglementaire]',
       selection: 'Oui',
       odds: bttsOdd,
+      baseOdds: bttsOdd,
       successRate: percentage(trMarkets.goals.bttsYes),
-      triggered: trTwoTwo <= 13,
-      triggerInfo: { score: '2:2', odd: trTwoTwo, threshold: 13 },
+      triggered: trTwoTwo <= 13 && marketAvailable('1.2'),
+      triggerInfo: { score: '2:2', odd: trTwoTwo, threshold: 13, marketAvailable: marketAvailable('1.2') },
     },
     {
       category: 1,
@@ -402,9 +645,16 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       marketLabel: 'Total -> Total Plus de (1.5) [Temps réglementaire]',
       selection: 'Total Plus de (1.5)',
       odds: over15Tr,
+      baseOdds: over15Tr,
       successRate: percentage(trMarkets.goals.over15),
-      triggered: trZeroZero >= 10 && trOneZero >= 10 && trZeroOne >= 10,
-      triggerInfo: { zeroZero: trZeroZero, oneZero: trOneZero, zeroOne: trZeroOne, threshold: 10 },
+      triggered: trZeroZero >= 10 && trOneZero >= 10 && trZeroOne >= 10 && marketAvailable('1.3'),
+      triggerInfo: {
+        zeroZero: trZeroZero,
+        oneZero: trOneZero,
+        zeroOne: trZeroOne,
+        threshold: 10,
+        marketAvailable: marketAvailable('1.3'),
+      },
     },
     {
       category: 1,
@@ -412,9 +662,15 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       marketLabel: 'Total -> Total Moins de (3.5) [Temps réglementaire]',
       selection: 'Total Moins de (3.5)',
       odds: under35Tr,
+      baseOdds: under35Tr,
       successRate: percentage(1 - trMarkets.goals.over35),
-      triggered: minTrValue <= 5,
-      triggerInfo: { minScore: minTrKey, minOdd: minTrValue, threshold: 5 },
+      triggered: minTrValue <= 5 && marketAvailable('1.4'),
+      triggerInfo: {
+        minScore: minTrKey,
+        minOdd: minTrValue,
+        threshold: 5,
+        marketAvailable: marketAvailable('1.4'),
+      },
     },
     {
       category: 1,
@@ -422,9 +678,15 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       marketLabel: '2ème Mi-temps -> Total Plus de (1.5)',
       selection: 'Total Plus de (1.5)',
       odds: over15Second,
+      baseOdds: over15Second,
       successRate: percentage(ht2Markets.goals.over15),
-      triggered: favoriteExactOdd <= 18,
-      triggerInfo: { favoriteScore, odd: favoriteExactOdd, threshold: 18 },
+      triggered: favoriteExactOdd <= 18 && marketAvailable('1.5'),
+      triggerInfo: {
+        favoriteScore,
+        odd: favoriteExactOdd,
+        threshold: 18,
+        marketAvailable: marketAvailable('1.5'),
+      },
     },
     {
       category: 2,
@@ -432,9 +694,10 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       marketLabel: '1ère Mi-temps -> Total Plus de (0.5)',
       selection: 'Total Plus de (0.5)',
       odds: over05First,
+      baseOdds: over05First,
       successRate: percentage(over05FirstProbability),
-      triggered: ht1ZeroZero >= 3,
-      triggerInfo: { score: '0:0', odd: ht1ZeroZero, threshold: 3 },
+      triggered: ht1ZeroZero >= 3 && marketAvailable('2.1'),
+      triggerInfo: { score: '0:0', odd: ht1ZeroZero, threshold: 3, marketAvailable: marketAvailable('2.1') },
     },
     {
       category: 2,
@@ -442,9 +705,10 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       marketLabel: 'But dans chaque mi-temps -> Oui',
       selection: 'Oui',
       odds: goalEachHalf,
+      baseOdds: goalEachHalf,
       successRate: percentage(goalEachHalfProbability),
-      triggered: ht1ZeroZero >= 4,
-      triggerInfo: { score: '0:0', odd: ht1ZeroZero, threshold: 4 },
+      triggered: ht1ZeroZero >= 4 && marketAvailable('2.2'),
+      triggerInfo: { score: '0:0', odd: ht1ZeroZero, threshold: 4, marketAvailable: marketAvailable('2.2') },
     },
     {
       category: 2,
@@ -452,14 +716,17 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       marketLabel: 'Match nul dans au moins une mi-temps -> Oui',
       selection: 'Oui',
       odds: drawAtLeastOneHalf,
+      baseOdds: drawAtLeastOneHalf,
       successRate: percentage(drawAtLeastOneHalfProbability),
       triggered:
         ['0-0', '1-1', '2-2'].includes(minHt1Key) &&
-        ['0-0', '1-1', '2-2'].includes(minTrKey),
+        ['0-0', '1-1', '2-2'].includes(minTrKey) &&
+        marketAvailable('2.3'),
       triggerInfo: {
         minHt1Score: minHt1Key,
         minTrScore: minTrKey,
         allowed: ['0-0', '1-1', '2-2'],
+        marketAvailable: marketAvailable('2.3'),
       },
     },
     statRule({
@@ -469,6 +736,7 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       homeValue: homeTouches,
       awayValue: awayTouches,
       sigma: 55,
+      D: STAT_DISCIPLINE_D.touches,
     }),
     statRule({
       code: '3.2',
@@ -477,6 +745,7 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       homeValue: homeFouls,
       awayValue: awayFouls,
       sigma: 4,
+      D: STAT_DISCIPLINE_D.fouls,
     }),
     statRule({
       code: '3.3',
@@ -485,6 +754,7 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       homeValue: homeCorners,
       awayValue: awayCorners,
       sigma: 2.6,
+      D: STAT_DISCIPLINE_D.corners,
     }),
     statOneX2({
       code: '4.1',
@@ -510,16 +780,71 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
       probability: invertedProbability,
       inverted: true,
     }),
-  ].map((signal, index) => ({
-    ...signal,
-    id: index + 1,
-    rule: index + 1,
-    ruleName: CATEGORY_NAMES[signal.category],
-    tip: signal.selection,
-    label: signal.marketLabel,
-    stat: signal.stat || '',
-    comboEligible: true,
-  }))
+  ]
+
+  const highConfidenceVariants = {
+    '1.1': {
+      marketLabel: 'Total -> Total Plus de (2.5) & BTTS Oui [Temps réglementaire]',
+      selection: 'Total Plus de (2.5) & BTTS Oui',
+      odds: odd('tr:over25_btts', calibrateOdd(jointOver25BttsProbability, mainMargin)),
+      successRate: percentage(jointOver25BttsProbability),
+    },
+    '1.3': {
+      marketLabel: 'Total -> Total Plus de (2.5) [Temps réglementaire]',
+      selection: 'Total Plus de (2.5)',
+      odds: over25Tr,
+      successRate: percentage(trMarkets.goals.over25),
+    },
+    '1.4': {
+      marketLabel: 'Total -> Total Moins de (2.5) [Temps réglementaire]',
+      selection: 'Total Moins de (2.5)',
+      odds: odd('tr:under25', calibrateOdd(1 - trMarkets.goals.over25, mainMargin)),
+      successRate: percentage(1 - trMarkets.goals.over25),
+    },
+    '2.1': {
+      marketLabel: '1ère Mi-temps - Total Plus de (1.0)',
+      selection: 'Total Plus de (1.0)',
+      odds: odd('ht1:over10', calibrateOdd(firstHalfOver1Probability, statsMargin)),
+      successRate: percentage(firstHalfOver1Probability),
+    },
+    '2.3': {
+      marketLabel: '1ère Mi-temps - Match nul (X)',
+      selection: 'X',
+      odds: odd('ht1:draw', calibrateOdd(ht1Markets.result.draw, statsMargin)),
+      successRate: percentage(ht1Markets.result.draw),
+    },
+  }
+
+  const activeSignals = rawSignals.map((signal, index) => {
+    const variant =
+      highConfidence && Number(signal.baseOdds) < MIN_ONE_XBET_ODDS
+        ? highConfidenceVariants[signal.code] || null
+        : null
+    return {
+      ...signal,
+      ...(variant || {}),
+      ...(variant
+        ? {
+            variant: true,
+            baseSelection: signal.selection,
+            baseOdds: signal.baseOdds,
+            triggerInfo: {
+              ...signal.triggerInfo,
+              variant: true,
+              baseSelection: signal.selection,
+              baseOdds: signal.baseOdds,
+            },
+          }
+        : {}),
+      id: index + 1,
+      rule: index + 1,
+      ruleName: CATEGORY_NAMES[signal.category],
+      tip: variant?.selection || signal.selection,
+      label: variant?.marketLabel || signal.marketLabel,
+      stat: signal.stat || '',
+      comboEligible: true,
+    }
+  })
 
   const tableSignal = {
     id: 15,
@@ -534,13 +859,23 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
     odds: trZeroZero,
     successRate: percentage(tableProbability),
     triggered: Boolean(tableTip),
-    triggerInfo: { zeroZeroOdd: trZeroZero },
+    triggerInfo: { zeroZeroOdd: trZeroZero, marketAvailable: true },
+    marketAvailable: true,
     stat: '',
     comboEligible: false,
   }
 
   const signals = [...activeSignals, tableSignal].map((signal) => ({
     ...signal,
+    aiScore,
+    aiBreakdown,
+    aiTier,
+    palier,
+    highConfidence,
+    marketAvailable:
+      signal.marketAvailable ?? signal.triggerInfo?.marketAvailable ?? true,
+    marketAssigned:
+      signal.marketAvailable ?? signal.triggerInfo?.marketAvailable ?? true,
     level:
       signal.successRate >= ULTRA_SAFE_THRESHOLD
         ? 'ultra-safe'
@@ -553,6 +888,13 @@ export function buildBettingStrategy(prediction, { margin = BOOKMAKER_MARGIN, ov
 
   return {
     margin,
+    aiScore,
+    aiBreakdown,
+    aiTier,
+    palier,
+    highConfidence,
+    context: aiContext,
+    marketAvailability: { mode: availability.mode, tokens: [...availability.tokens] },
     lambdas: { home: lambdaHome, away: lambdaAway, firstHalfShare },
     exactScores: { tr, ht1, ht2 },
     markets: { tr: trMarkets, ht1: ht1Markets, ht2: ht2Markets },

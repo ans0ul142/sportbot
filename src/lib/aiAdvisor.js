@@ -36,6 +36,9 @@ export async function analyzeMatchWithSupabaseAI({
   markets = [],
   strategy = {},
   minOdds,
+  profile,
+  bettorProfile,
+  context,
 } = {}) {
   const client = requireAdvisor()
   const floor = resolveOddsFloor(minOdds, strategy)
@@ -54,11 +57,14 @@ export async function analyzeMatchWithSupabaseAI({
         id: match?.id || `${home}-${away}`,
         name: `${home} vs ${away}`,
         discipline: match?.sport || match?.discipline || 'football',
-        league: match?.leagueName || match?.league || '',
+        league: match?.leagueName || match?.league || match?.competition || '',
+        competition: match?.competition || match?.leagueName || match?.league || '',
         date: match?.date || match?.kickoffISO || '',
         stats: match?.stats || {},
       },
       available_markets: eligibleMarkets,
+      bettor_profile: bettorProfile || profile || '',
+      context: context && typeof context === 'object' ? context : {},
       strategy: {
         name: strategy?.name || 'analyze-match',
         rules: strategy?.rules || '',
@@ -67,6 +73,86 @@ export async function analyzeMatchWithSupabaseAI({
   })
   throwAdvisorError(error)
   return data
+}
+
+/**
+ * Audit IA d'un marché de règle Stratégie 1xBet (3 étapes) :
+ * marché attribué, score contextuel /100, palier Standard / Haute Confiance.
+ */
+export async function verifyStrategyMatchWithAI({
+  match,
+  rule = {},
+  context = {},
+  availableMarkets,
+  marketAvailable,
+  userId,
+} = {}) {
+  const client = requireAdvisor()
+  const home = match?.home || match?.homeTeam || 'Domicile'
+  const away = match?.away || match?.awayTeam || 'Extérieur'
+  const code = rule?.code || rule?.rule_code || ''
+  const { data, error } = await client.functions.invoke('sports-ai-advisor', {
+    body: {
+      action: 'verify_strategy_match',
+      match: {
+        id: match?.id || `${home}-${away}`,
+        name: match?.name || `${home} vs ${away}`,
+        home,
+        away,
+        sport: match?.sport || 'football',
+        league: match?.leagueName || match?.league || match?.competition || '',
+        competition: match?.competition || match?.leagueName || match?.league || '',
+        date: match?.date || match?.kickoffISO || '',
+      },
+      rule: {
+        code,
+        rule_code: code,
+        marketLabel: rule?.marketLabel || rule?.label || '',
+        selection: rule?.selection || rule?.tip || '',
+        odds: Number(rule?.odds) || 0,
+        aiScore: rule?.aiScore ?? null,
+      },
+      context: context && typeof context === 'object' ? context : {},
+      market_available: marketAvailable !== false,
+      available_markets: Array.isArray(availableMarkets) ? availableMarkets : undefined,
+      user_id: userId || 'local',
+    },
+  })
+  throwAdvisorError(error)
+  const raw = data?.verification || data?.result || data?.analysis_data || data || {}
+  const aiScore = Number.isFinite(Number(raw.ai_score ?? raw.aiScore))
+    ? Math.max(0, Math.min(100, Math.round(Number(raw.ai_score ?? raw.aiScore))))
+    : 0
+  const tier =
+    raw.tier ||
+    raw.aiTier ||
+    (aiScore >= 80 ? 'high-confidence' : aiScore >= 60 ? 'standard' : 'low')
+  const palier =
+    raw.palier ||
+    (tier === 'high-confidence'
+      ? 'Haute Confiance'
+      : tier === 'standard'
+        ? 'Standard'
+        : 'Surveillance')
+  const targetOddsMin = Number(raw.target_odds_min ?? raw.targetOddsMin ?? 1.5)
+  return {
+    ...raw,
+    provider: data?.provider_used || raw.provider_used || 'IA',
+    marketAssigned:
+      raw.market_assigned ?? raw.marketAssigned ?? data?.market_assigned ?? marketAvailable !== false,
+    aiScore,
+    tier,
+    palier,
+    riskLevel: raw.risk_level || raw.riskLevel || (aiScore >= 80 ? 'faible' : aiScore >= 60 ? 'moyen' : 'élevé'),
+    palierConfirmed:
+      raw.palier_confirmed ??
+      raw.palierConfirmed ??
+      (tier === 'high-confidence' ? Number(rule?.odds) >= 1.5 : tier === 'standard'),
+    targetOddsMin,
+    oddsOk: raw.odds_ok ?? raw.oddsOk ?? (Number(rule?.odds) >= targetOddsMin),
+    reasoning: raw.reasoning || '',
+    missingData: raw.missing_data || raw.missingData || [],
+  }
 }
 
 const normalizeProbs = (match, prediction) => {
@@ -435,6 +521,11 @@ export async function generateComboWithSupabaseAI({
   })
   throwAdvisorError(error)
   return data
+}
+
+/** Alias court de vérification d'un marché Stratégie. */
+export async function verifyStrategyMatch(args = {}) {
+  return verifyStrategyMatchWithAI(args)
 }
 
 /** Alias historique conservé pour compatibilité. */

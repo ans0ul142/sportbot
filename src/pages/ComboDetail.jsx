@@ -6,6 +6,7 @@ import { leagueById } from '../data/leagues'
 import { matchById } from '../data/matches'
 import { sportById } from '../data/sports'
 import { useBasket } from '../lib/basket'
+import TicketMatchRow from '../components/TicketMatchRow'
 import { useAuth } from '../lib/auth'
 import { combosFromPrevisions, loadPrevisions } from '../lib/previsions'
 import {
@@ -177,63 +178,20 @@ export default function ComboDetail() {
         <div className="space-y-3">
           {combo.picks.map((pick, i) => {
             const m = matchById(pick.matchId)
-            // Combinés générés : champs embarqués dans le pick (matchs réels).
             const home = m?.home || pick.home || '—'
             const away = m?.away || pick.away || '—'
             const kickoff = m?.kickoff || pick.kickoff || '—'
-            const competition =
-              pick.competition ||
-              (m && leagueById(m.leagueId)?.name) ||
-              pick.leagueName ||
-              '—'
             const inBasket = has(`${pick.matchId}-${pick.market}`)
             return (
-              <div key={`${pick.matchId}-${pick.market}-${i}`} className="card p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-gray-500">
-                    <span>{competition}</span>
-                    <span className="text-gray-700">·</span>
-                    <Clock className="h-3 w-3" />
-                    <span>{kickoff}</span>
-                  </div>
-                  <Badge color={pick.status === 'won' ? 'green' : 'muted'}>{pick.status}</Badge>
-                </div>
-
-                <div className="mt-3 flex items-center gap-3">
-                  <div className="flex-1 space-y-1.5">
-                    <div className="flex items-center gap-2">
-                      <TeamCrest name={home} size={20} />
-                      <span className="text-[0.88rem] font-semibold text-white">{home}</span>
-                      {m?.status === 'live' && (
-                        <span className="font-mono text-[0.6rem] text-accent-red">
-                          {m.score?.home}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <TeamCrest name={away} size={20} />
-                      <span className="text-[0.88rem] font-semibold text-white">{away}</span>
-                      {m?.status === 'live' && (
-                        <span className="font-mono text-[0.6rem] text-accent-red">
-                          {m.score?.away}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2 text-right">
-                    <div className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-500">
-                      {pick.market}
-                    </div>
-                    <div className="mt-0.5 text-[0.8rem] font-semibold text-white">
-                      {pick.selection}
-                    </div>
-                    {pick.rule && pick.rule !== 'Repli' && (
-                      <div className="mt-0.5 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-accent-gold/80">
-                        R{pick.rule} · {pick.ruleLabel}
-                        {pick.successRate ? ` · ${pick.successRate}%` : ''}
-                      </div>
-                    )}
+              <div key={`${pick.matchId}-${pick.market}-${i}`} className="card overflow-hidden p-0">
+                <TicketMatchRow
+                  pick={pick}
+                  sport={combo.sport}
+                  evaluation={{ status: pick.status }}
+                  showSeparator={i < combo.picks.length - 1}
+                />
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1e2433] px-4 py-2.5">
+                  <div className="min-w-0 flex-1">
                     {(() => {
                       const comparison =
                         pick.oddsComparison ||
@@ -246,46 +204,37 @@ export default function ComboDetail() {
                       return (
                         <OddsComparisonNote
                           comparison={comparison}
-                          className="mt-1 text-left text-[0.5rem]"
+                          className="text-left text-[0.5rem]"
                         />
                       )
                     })()}
-                    <div className="mt-1 flex items-center justify-end gap-2">
-                      <span className="font-mono text-[0.82rem] font-bold text-accent-green">
-                        {frNumber(pick.odds)}
-                      </span>
-                      <span className="font-mono text-[0.55rem] text-gray-500">
-                        {pick.confidence}%
-                      </span>
-                    </div>
                   </div>
+                  <button
+                    onClick={() =>
+                      add({
+                        matchId: pick.matchId,
+                        market: pick.market,
+                        selection: pick.selection,
+                        odds: pick.odds,
+                        home,
+                        away,
+                        kickoff,
+                      })
+                    }
+                    disabled={inBasket}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/8 px-3 py-2 font-mono text-[0.54rem] uppercase tracking-[0.1em] text-gray-400 transition hover:border-accent-red/40 hover:text-white disabled:opacity-40"
+                  >
+                    {inBasket ? (
+                      <>
+                        <Check className="h-3 w-3 text-accent-green" /> Dans le panier
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingBag className="h-3 w-3" /> Ajouter au panier
+                      </>
+                    )}
+                  </button>
                 </div>
-
-                <button
-                  onClick={() =>
-                    add({
-                      matchId: pick.matchId,
-                      market: pick.market,
-                      selection: pick.selection,
-                      odds: pick.odds,
-                      home,
-                      away,
-                      kickoff,
-                    })
-                  }
-                  disabled={inBasket}
-                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/8 py-2 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-gray-400 transition hover:border-accent-red/40 hover:text-white disabled:opacity-40"
-                >
-                  {inBasket ? (
-                    <>
-                      <Check className="h-3 w-3 text-accent-green" /> Dans le panier
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingBag className="h-3 w-3" /> Ajouter au panier
-                    </>
-                  )}
-                </button>
               </div>
             )
           })}

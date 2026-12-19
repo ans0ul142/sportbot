@@ -185,7 +185,7 @@ test('catégorie 3 : décalage de 2 paliers selon a/b sur la ligne pivot', () =>
   })
   const touchesOver = byCode(over, '3.1')
   assert.equal(touchesOver.triggered, true) // |1.85 - 1.90| = 0.05
-  assert.equal(touchesOver.selection, 'Total Plus de (8.5)') // pivot 10.5 - 2
+  assert.equal(touchesOver.selection, 'Total Plus de (6.5)') // D=4 : pivot 10.5 - 4
   assert.equal(touchesOver.triggerInfo.pivot, 10.5)
   assert.equal(touchesOver.triggerInfo.difference <= 0.1, true)
   assert.match(touchesOver.marketLabel, /^Touches -> Total \(Temps réglementaire\)$/)
@@ -199,7 +199,7 @@ test('catégorie 3 : décalage de 2 paliers selon a/b sur la ligne pivot', () =>
   })
   const touchesUnder = byCode(under, '3.1')
   assert.equal(touchesUnder.triggered, true) // |1.95 - 1.90| = 0.05
-  assert.equal(touchesUnder.selection, 'Total Moins de (12.5)') // pivot 10.5 + 2
+  assert.equal(touchesUnder.selection, 'Total Moins de (14.5)') // D=4 : pivot 10.5 + 4
 
   const tooFar = buildBettingStrategy(PREDICTION, {
     overrides: {

@@ -19,6 +19,7 @@ import {
 } from '../lib/comboStorage'
 import { SPORTS, sportById } from '../data/sports'
 import { Badge } from '../components/ui'
+import TicketMatchRow from '../components/TicketMatchRow'
 import { frNumber } from '../lib/format'
 import { competitionOf } from '../lib/pickCompetition.js'
 
@@ -526,36 +527,13 @@ function HistoryCombo({ combo, onStatus, onDelete }) {
         {(combo.picks || []).map((pick, index) => {
           const evaluation = pick.evaluation || { status: 'pending' }
           return (
-            <div key={`${pick.matchId}-${index}`} className="flex flex-wrap items-center gap-2 px-4 py-2">
-              <span
-                className={`flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full ${
-                  evaluation.status === 'won'
-                    ? 'bg-accent-green/15 text-accent-green'
-                    : evaluation.status === 'lost'
-                      ? 'bg-accent-red/15 text-accent-red'
-                      : 'bg-accent-gold/15 text-accent-gold'
-                }`}
-              >
-                {evaluation.status === 'won' ? (
-                  <Check className="h-3 w-3" />
-                ) : evaluation.status === 'lost' ? (
-                  <X className="h-3 w-3" />
-                ) : (
-                  <Clock className="h-3 w-3" />
-                )}
-              </span>
-              <span className="min-w-0 flex-1 truncate text-[0.74rem] text-gray-300">
-                {pick.home} – {pick.away}
-                <span className="ml-1 font-mono text-[0.48rem] uppercase text-gray-600">
-                  · {competitionOf(pick) || '—'}
-                </span>
-                <span className="text-gray-600"> · {pick.selection}</span>
-              </span>
-              <span className="font-mono text-[0.6rem] text-gray-500">
-                {evaluation.actual || pick.evaluation?.actual || '—'}
-              </span>
-              <span className="font-mono text-[0.7rem] text-white">{frNumber(pick.odds)}</span>
-            </div>
+            <TicketMatchRow
+              key={`${pick.matchId}-${index}`}
+              pick={pick}
+              sport={combo.sport}
+              evaluation={evaluation}
+              showSeparator={index < (combo.picks?.length || 0) - 1}
+            />
           )
         })}
       </div>

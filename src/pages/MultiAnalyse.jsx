@@ -11,6 +11,7 @@ import {
 import { openShare, telegramShareUrl, whatsappShareUrl, copyText, formatTicketFor1xBet, formatTicketForBetclic, BOOKMAKER_LINKS } from '../lib/share'
 import { buildOddsComparison } from '../lib/odds'
 import OddsComparisonNote from '../components/OddsComparisonNote'
+import TicketMatchRow from '../components/TicketMatchRow'
 import { frNumber } from '../lib/format'
 import { Badge } from '../components/ui'
 
@@ -183,39 +184,15 @@ export default function MultiAnalyse() {
                 {coupon.count}/{MAX_MULTI_MATCHES}
               </span>
             </div>
-            <div className="mt-2 space-y-1.5">
+            <div className="mt-2 overflow-hidden rounded-xl border border-[#1e2433]">
               {coupon.picks.length ? (
-                coupon.picks.map((pick) => (
-                  <div key={pick.matchId} className="flex items-start gap-2 text-[0.68rem]">
-                    <div className="min-w-0 flex-1">
-                      <span className="block truncate text-gray-300">
-                        {pick.home} – {pick.away}
-                        <span className="ml-1 font-mono text-[0.48rem] uppercase text-gray-600">
-                          · {pick.competition || pick.leagueName || '—'}
-                        </span>
-                      </span>
-                      <span className="block truncate text-[0.58rem] text-gray-500">
-                        {pick.selection} · {pick.market}
-                      </span>
-                      {(() => {
-                        const comparison =
-                          pick.oddsComparison ||
-                          buildOddsComparison({
-                            probability: pick.probability,
-                            marketOdd: pick.odds,
-                            market: pick.market,
-                            selection: pick.selection,
-                          })
-                        return (
-                          <OddsComparisonNote
-                            comparison={comparison}
-                            className="mt-0.5 text-[0.48rem]"
-                          />
-                        )
-                      })()}
-                    </div>
-                    <span className="font-mono text-accent-green">{frNumber(pick.odds)}</span>
-                  </div>
+                coupon.picks.map((pick, i) => (
+                  <TicketMatchRow
+                    key={pick.matchId}
+                    pick={pick}
+                    sport="football"
+                    showSeparator={i < coupon.picks.length - 1}
+                  />
                 ))
               ) : (
                 <p className="text-[0.72rem] text-gray-500">

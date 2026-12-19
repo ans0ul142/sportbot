@@ -17,6 +17,7 @@ import {
 import { buildOddsComparison } from '../lib/odds'
 import OddsComparisonNote from './OddsComparisonNote'
 import TeamCrest from './TeamCrest'
+import TicketMatchRow from './TicketMatchRow'
 import { formatOdds } from '../lib/format'
 
 /**
@@ -80,80 +81,16 @@ export default function CouponCard({
       </div>
 
       {/* Sélections */}
-      <div className="px-4">
-        {picks.map((pick, i) => {
-          const m = matchById(pick.matchId)
-          // Les combinés générés référencent des matchs réels absents de
-          // `src/data/matches.js` : on retombe sur les champs du pick.
-          const home = m?.home || pick.home || '—'
-          const away = m?.away || pick.away || '—'
-          const kickoff = m?.kickoff || pick.kickoff || '—'
-          const competition =
-            pick.competition ||
-            (m && leagueById(m.leagueId)?.name) ||
-            pick.leagueName ||
-            '—'
-
-          return (
-            <div key={`${pick.matchId}-${pick.market}-${i}`} className="relative">
-              <div className="flex items-start gap-3 py-2.5">
-                <div className="w-9 pt-0.5 font-mono text-[0.6rem] leading-tight text-gray-500">
-                  {kickoff}
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <div
-                    className="mb-1 truncate font-mono text-[0.54rem] uppercase tracking-[0.1em] text-gray-600"
-                    title={competition}
-                  >
-                    · {competition}
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <TeamCrest name={home} size={14} />
-                    <span className="truncate text-[0.76rem] font-semibold text-white">{home}</span>
-                  </div>
-                  <div className="mt-0.5 flex items-center gap-1.5">
-                    <TeamCrest name={away} size={14} />
-                    <span className="truncate text-[0.76rem] font-semibold text-white">{away}</span>
-                  </div>
-                  <div className="mt-1.5 text-[0.72rem] font-medium text-gray-300">
-                    {locked ? <span className="blur-[3px] select-none">Victoire équipe</span> : pick.selection}
-                  </div>
-                  {pick.rule && pick.rule !== 'Repli' && (
-                    <div className="mt-1 font-mono text-[0.48rem] uppercase tracking-[0.08em] text-accent-gold/80">
-                      R{pick.rule} · {pick.ruleLabel}
-                      {pick.successRate ? ` · ${pick.successRate}%` : ''}
-                    </div>
-                  )}
-                  {!locked && (() => {
-                    const comparison =
-                      pick.oddsComparison ||
-                      buildOddsComparison({
-                        probability: pick.probability || 1 / Number(pick.odds),
-                        marketOdd: pick.odds,
-                        market: pick.market,
-                        selection: pick.selection,
-                      })
-                    return (
-                      <OddsComparisonNote
-                        comparison={comparison}
-                        className="mt-1 text-[0.46rem]"
-                      />
-                    )
-                  })()}
-                </div>
-
-                <div className="flex flex-col items-end pt-0.5">
-                  <span className="font-mono text-[0.85rem] font-bold text-white">
-                    {locked ? '?.??' : formatOdds(pick.odds)}
-                  </span>
-                  <span className="font-mono text-[0.6rem] text-gray-500">{pick.confidence}%</span>
-                </div>
-              </div>
-              {i < picks.length - 1 && <div className="h-px w-full bg-white/[0.06]" />}
-            </div>
-          )
-        })}
+      <div className="px-0">
+        {picks.map((pick, i) => (
+          <TicketMatchRow
+            key={`${pick.matchId}-${pick.market}-${i}`}
+            pick={pick}
+            sport={combo.sport}
+            locked={locked}
+            showSeparator={i < picks.length - 1}
+          />
+        ))}
       </div>
 
       {/* Pied : cote totale */}

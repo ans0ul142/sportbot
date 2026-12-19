@@ -20,8 +20,8 @@ La barre mobile et la sidebar desktop ont **5 onglets** dans l’ordre : Combin�
 | Connexion | `/login` | Connexion / inscription locale |
 | Dashboard | `/dashboard` | Les 13 combinés du jour par sport + 2 stratégies football (**67 au total**), rafraîchissement dynamique + diversité des sélections, cotes 1xBet/Betclic, filtre par sport, recherche, paywall, **bandeau « Combiné personnalisé » juste après « Analyse par match »** |
 | Historique | `/historique` · `/dashboard/historique` | **Résultats vérifiés** des combinés (30 jours), bilan, filtres, tickets IA/personnels (Supabase `user_combos` pour les connectés, `localStorage` pour les visiteurs), **Stratégie 1xBet** avec sous-filtre par règle (`Safe 5`, `Fun 5`, règles 1.1–4.3), auto-vérification des scores via ESPN/TheSportsDB et actions Gagné/Perdu/Supprimer |
-| **Analyse de match** | `/dashboard/analyse` | **Hub 3 sous-onglets : Analyse Match, Analyse Pro (Max 15), Direct (Live)** |
-| **Stratégie Pro 1xBet** | `/dashboard/strategie` | **4 catégories / 14 règles actives 1xBet**, sélections en accordéons par règle (`1.1`–`4.3`), constructeur **Combiné Stratégie personnalisé (5 max)** avec ajout manuel, combinés automatiques SAFE/FUN/par règle et historique Stratégie en bas de page |
+| **Analyse de match** | `/dashboard/analyse` | **Hub 3 sous-onglets : Analyse Match, Analyse Pro (Max 15), Direct (Live)** · 7 profils de parieurs · rapport IA Pro (forces/faiblesses, scénarios, value bets, pièges, données manquantes) |
+| **Stratégie Pro 1xBet** | `/dashboard/strategie` | **4 catégories / 14 règles actives 1xBet** en 3 étapes (marché attribué → score IA /100 → palier Standard / Haute Confiance), sélections en accordéons `1.1`–`4.3` avec audit IA, constructeur **Combiné Stratégie personnalisé (5 max)**, combinés automatiques SAFE/FUN/par règle et historique |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
 | Matchs | `/dashboard/matchs` | **Calendriers réels + probabilités calculées** (1N2, +2,5, confiance) ; mode démo avec cotes |
 | Live | `/dashboard/live` | Scores, stats, opportunités IA temps réel |
@@ -63,6 +63,7 @@ les marchés affichés changent avec le sport choisi.
   équitable (`1 / probabilité`) et ajout direct au panier.
 - **Analyses récentes** : les 6 dernières analyses sont conservées (`localStorage`)
   et rechargeables en un clic, avec leur sport.
+- **Ticket unifié 1xBet** : toutes les sélections (Dashboard, détail, Stratégie, Pronos, MultiAnalyse, Historique) utilisent `TicketMatchRow` — encoches de coupon, séparateurs pointillés, pilule cote + marché et score IA.
 - **Copier le résumé** : exporte un texte prêt à partager (WhatsApp, Telegram)
   avec projection, marchés principaux et confiance.
 - **Section « Facteurs clés & limites de fiabilité »** et note de jeu responsable.
@@ -280,7 +281,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**224 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**234 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
@@ -500,6 +501,8 @@ retombent instantanément sur `src/data/combos.js` si le fichier est absent ou
 ancien.
 
 ### Stratégie 1xBet (4 catégories, 14 règles actives + tableau 0-0)
+
+**Architecture de décision en 3 étapes** : (1) vérification préalable du marché attribué et des seuils 1xBet, (2) score contextuel **IA /100** = base 50 + enjeu 20 + tactique/forme 20 + calendrier/domicile 10 − piège 25, (3) palier **Standard 60–79** ou **Haute Confiance ≥ 80** avec variantes de cotes et décalages Catégorie 3 (`D=2` Corners, `D=3` Fautes, `D=4` Touches, réduits de 1 en Haute Confiance). L’action `verify_strategy_match` audite un marché via `sports-ai-advisor`.
 
 [`src/lib/bettingStrategy.js`](src/lib/bettingStrategy.js) calcule les cotes
 calibrées 1xBet selon le type de marché (≈4,5 % sur 1N2/totaux, ≈6,5 % sur les

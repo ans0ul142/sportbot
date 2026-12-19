@@ -28,7 +28,7 @@ test('Edge Function IA : origine, taille de payload, plafond de matchs et audit 
   assert.match(fn, /matches_list\.length > MAX_MATCHES/)
   assert.match(fn, /auditMatch/)
   assert.match(fn, /action === "audit_history" \|\| \/\^audit-\//)
-  assert.match(fn, /if \(!auditMatch\) \{\s*await supabase\.from\("ai_analyses"\)/)
+  assert.match(fn, /if \(!auditMatch(?: && !proMode)?\) \{\s*await supabase\.from\("ai_analyses"\)/)
 })
 
 test('audit IA : identifiant unique par utilisateur et cache global désactivé', async () => {

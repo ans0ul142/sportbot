@@ -24,6 +24,7 @@ import {
 } from '../lib/share'
 import { buildOddsComparison } from '../lib/odds'
 import OddsComparisonNote from '../components/OddsComparisonNote'
+import TicketMatchRow from '../components/TicketMatchRow'
 import {
   deleteUserCombo,
   fetchUserCombos,
@@ -31,6 +32,7 @@ import {
   updateUserComboStatus,
 } from '../lib/comboStorage'
 import { summarizeHistory } from '../lib/comboHistory'
+import { verifyStrategyMatchWithAI } from '../lib/aiAdvisor'
 import { useAuth } from '../lib/auth'
 import { frNumber } from '../lib/format'
 import { competitionOf } from '../lib/pickCompetition.js'
@@ -73,6 +75,10 @@ const signalToPick = (signal) => {
     ruleName: signal.ruleName || null,
     ruleLabel: signal.label || signal.marketLabel,
     triggerInfo: signal.triggerInfo || null,
+    aiScore: signal.aiScore ?? null,
+    aiTier: signal.aiTier || null,
+    palier: signal.palier || null,
+    variant: Boolean(signal.variant),
     oddsComparison: buildOddsComparison({
       probability: (Number(signal.successRate) || 0) / 100,
       marketOdd: Number(signal.odds) || 1.01,
@@ -111,6 +117,7 @@ export default function Strategie({ embedded = false }) {
   const [selectedPicks, setSelectedPicks] = useState([])
   const [openRules, setOpenRules] = useState({})
   const [builderError, setBuilderError] = useState(null)
+  const [strategyAudits, setStrategyAudits] = useState({})
   const [customCopied, setCustomCopied] = useState(false)
   const [saveState, setSaveState] = useState({ saving: false, saved: false, error: null })
   const [actionError, setActionError] = useState(null)
@@ -233,6 +240,45 @@ export default function Strategie({ embedded = false }) {
       ...current.filter((item) => item.matchId !== pick.matchId),
       pick,
     ])
+  }
+
+  const auditSignal = async (signal) => {
+    const key = `${signal.code}|${matchKey(signal.match)}`
+    setStrategyAudits((current) => ({
+      ...current,
+      [key]: { loading: true, error: '', result: null },
+    }))
+    try {
+      const result = await verifyStrategyMatchWithAI({
+        match: signal.match,
+        rule: {
+          code: signal.code,
+          marketLabel: signal.marketLabel || signal.label,
+          selection: signal.selection || signal.tip,
+          odds: signal.odds,
+          aiScore: signal.aiScore,
+        },
+        context: signal.analysis?.context || {
+          competition: signal.match?.leagueName || '',
+        },
+        marketAvailable: signal.triggerInfo?.marketAvailable !== false,
+        availableMarkets:
+          signal.triggerInfo?.marketAvailable === false ? [] : undefined,
+      })
+      setStrategyAudits((current) => ({
+        ...current,
+        [key]: { loading: false, error: '', result },
+      }))
+    } catch (error) {
+      setStrategyAudits((current) => ({
+        ...current,
+        [key]: {
+          loading: false,
+          error: error?.message || 'Audit IA indisponible.',
+          result: null,
+        },
+      }))
+    }
   }
 
   const removeSelectedPick = (matchId) =>
@@ -490,6 +536,8 @@ export default function Strategie({ embedded = false }) {
                                     const selected = selectedPicks.some(
                                       (item) => item.matchId === pick.matchId,
                                     )
+                                    const auditKey = `${signal.code}|${pick.matchId}`
+                                    const audit = strategyAudits[auditKey]
                                     return (
                                       <div
                                         key={`${group.code}-${pick.matchId}`}
@@ -515,6 +563,31 @@ export default function Strategie({ embedded = false }) {
                                         >
                                           {selected ? '✓ Sélectionné' : '+ Choisir'}
                                         </button>
+                                        <button
+                                          type="button"
+                                          onClick={() => auditSignal(signal)}
+                                          disabled={Boolean(audit?.loading)}
+                                          className="rounded-lg border border-white/10 px-2 py-1 font-mono text-[0.52rem] uppercase tracking-wide text-gray-300 transition hover:border-accent-gold/40 hover:text-accent-gold disabled:opacity-40"
+                                        >
+                                          {audit?.loading ? 'Audit…' : 'Audit IA'}
+                                        </button>
+                                        {audit?.result && (
+                                          <div className="w-full rounded-lg border border-[#1e2433] bg-[#131620] px-2 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-slate-400">
+                                            {audit.result.marketAssigned
+                                              ? 'Marché attribué'
+                                              : 'Marché non attribué'}{' '}
+                                            · IA {audit.result.aiScore}/100 · {audit.result.palier}
+                                            {audit.result.palierConfirmed ? ' confirmé' : ' à confirmer'}
+                                            {audit.result.targetOddsMin
+                                              ? ` · cote cible ≥ ${audit.result.targetOddsMin}`
+                                              : ''}
+                                          </div>
+                                        )}
+                                        {audit?.error && (
+                                          <div className="w-full text-[0.56rem] text-accent-gold">
+                                            {audit.error}
+                                          </div>
+                                        )}
                                       </div>
                                     )
                                   })}
@@ -562,47 +635,23 @@ export default function Strategie({ embedded = false }) {
                 </p>
               ) : (
                 <div className="space-y-2">
-                  {selectedPicks.map((pick) => (
-                    <div
+                  {selectedPicks.map((pick, index) => (
+                    <TicketMatchRow
                       key={pick.matchId}
-                      className="rounded-lg border border-white/8 bg-white/[0.02] p-2"
+                      pick={pick}
+                      sport="football"
+                      showSeparator={index < selectedPicks.length - 1}
+                      onRemove={() => removeSelectedPick(pick.matchId)}
+                      className="overflow-hidden rounded-xl border border-[#1e2433]"
                     >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <div className="truncate text-[0.72rem] font-semibold text-white">
-                            {pick.home} — {pick.away}
-                          </div>
-                          <div className="truncate font-mono text-[0.48rem] uppercase tracking-wide text-gray-500">
-                            · {competitionOf(pick) || '—'}
-                          </div>
-                          <div className="mt-0.5 text-[0.6rem] text-gray-400">
-                            {pick.selection}
-                          </div>
-                        </div>
-                        <button
-                          onClick={() => removeSelectedPick(pick.matchId)}
-                          className="text-gray-500 hover:text-accent-red"
-                          title="Retirer"
-                        >
-                          <Trash2 className="h-3 w-3" />
-                        </button>
-                      </div>
-                      <div className="mt-1 flex items-center gap-2 font-mono text-[0.52rem] text-gray-500">
-                        <Badge color="muted">cote {frNumber(pick.odds)}</Badge>
-                        <span>
-                          {pick.successRate
-                            ? `${pick.successRate}% de réussite`
-                            : pick.ruleLabel}
-                        </span>
-                      </div>
                       {pick.oddsComparison && (
                         <OddsComparisonNote
                           comparison={pick.oddsComparison}
                           oneXBetOnly
-                          className="mt-1 text-[0.48rem]"
+                          className="text-[0.48rem]"
                         />
                       )}
-                    </div>
+                    </TicketMatchRow>
                   ))}
                 </div>
               )}
@@ -865,27 +914,14 @@ function StrategyComboCard({ combo, onSaved }) {
           </div>
         </div>
       </div>
-      <div className="mt-2 space-y-1">
+      <div className="mt-2 overflow-hidden rounded-xl border border-[#1e2433]">
         {combo.picks.slice(0, 5).map((pick, index) => (
-          <div
+          <TicketMatchRow
             key={`${pick.matchId}-${index}`}
-            className="flex flex-wrap items-center justify-between gap-1 rounded-md border border-white/[0.05] px-2 py-1"
-          >
-            <div className="min-w-0">
-              <div className="truncate text-[0.66rem] text-gray-200">
-                {pick.home} — {pick.away}
-              </div>
-              <div className="truncate font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
-                · {pick.competition || pick.leagueName || '—'}
-              </div>
-              <div className="truncate font-mono text-[0.48rem] text-gray-500">
-                {pick.selection}
-              </div>
-            </div>
-            <span className="font-mono text-[0.55rem] text-gray-400">
-              {frNumber(pick.odds)}
-            </span>
-          </div>
+            pick={pick}
+            sport={combo.sport || 'football'}
+            showSeparator={index < Math.min(combo.picks.length, 5) - 1}
+          />
         ))}
       </div>
       {combo.picks?.[0]?.oddsComparison && (
@@ -1003,37 +1039,17 @@ function StrategyHistoryCard({ combo, onStatus, onDelete }) {
         <summary className="cursor-pointer font-mono text-[0.5rem] uppercase tracking-wide text-gray-500">
           Voir les {combo.picks?.length || 0} sélections
         </summary>
-        <div className="mt-1.5 space-y-1">
+        <div className="mt-1.5 overflow-hidden rounded-xl border border-[#1e2433]">
           {(combo.picks || []).map((pick, index) => {
-            const evaluation = pick.evaluation || {}
+            const evaluation = pick.evaluation || { status: 'pending' }
             return (
-              <div
+              <TicketMatchRow
                 key={`${pick.matchId}-${index}`}
-                className="flex flex-wrap items-center justify-between gap-1 rounded-md border border-white/[0.05] px-2 py-1 text-[0.62rem]"
-              >
-                <span className="min-w-0 truncate text-gray-300">
-                  {pick.home} — {pick.away}
-                  <span className="ml-1 font-mono text-[0.48rem] uppercase text-gray-600">
-                    · {pick.competition || pick.leagueName || '—'}
-                  </span>
-                  <span className="ml-1 text-gray-500">· {pick.selection}</span>
-                </span>
-                <span
-                  className={`font-mono text-[0.46rem] uppercase ${
-                    evaluation.status === 'won'
-                      ? 'text-accent-green'
-                      : evaluation.status === 'lost'
-                        ? 'text-accent-red'
-                        : 'text-accent-gold'
-                  }`}
-                >
-                  {evaluation.status === 'won'
-                    ? 'Gagné'
-                    : evaluation.status === 'lost'
-                      ? 'Perdu'
-                      : 'En cours'}
-                </span>
-              </div>
+                pick={pick}
+                sport={combo.sport || 'strategie-1xbet'}
+                evaluation={evaluation}
+                showSeparator={index < (combo.picks?.length || 0) - 1}
+              />
             )
           })}
         </div>

@@ -26,6 +26,7 @@ import { predictFromOdds } from '../lib/prediction'
 import { comboStyles } from '../data/combos'
 import SportSelector from '../components/SportSelector'
 import CouponCard from '../components/CouponCard'
+import TicketMatchRow from '../components/TicketMatchRow'
 import { Badge, Button } from '../components/ui'
 import { frNumber } from '../lib/format'
 
@@ -634,44 +635,26 @@ export default function Pronos() {
               )}
             </div>
 
-            <div className="mt-3 grid gap-1.5 sm:grid-cols-2">
-              {safe50.picks.map((pick) => {
+            <div className="mt-3 overflow-hidden rounded-xl border border-[#1e2433]">
+              {safe50.picks.map((pick, index) => {
                 const pickSport = sportById(pick.sport)
                 return (
-                  <div
+                  <TicketMatchRow
                     key={pick.matchId}
-                    className="flex items-start gap-2 rounded-lg border border-white/[0.06] bg-white/[0.015] p-2"
+                    pick={pick}
+                    sport={pick.sport}
+                    onRemove={() => removeSafe50Pick(pick.matchId)}
+                    showSeparator={index < safe50.picks.length - 1}
                   >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="truncate text-[0.7rem] font-semibold text-white">
-                          {pick.home} — {pick.away}
-                        </span>
-                        <Badge color="muted">
-                          {pickSport?.emoji} {pickSport?.name || pick.sport}
-                        </Badge>
-                        <span className="truncate font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
-                          · {pick.competition || pick.leagueName || '—'}
-                        </span>
-                      </div>
-                      <div className="mt-0.5 font-mono text-[0.52rem] text-gray-400">
-                        {pick.market} · {pick.selection}
-                      </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                        <Badge color="green">cote {frNumber(pick.odds)}</Badge>
-                        <Badge color="gold">
-                          {Math.round(Number(pick.probability) * 100)}% probabilité
-                        </Badge>
-                      </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Badge color="muted">
+                        {pickSport?.emoji} {pickSport?.name || pick.sport}
+                      </Badge>
+                      <Badge color="gold">
+                        {Math.round(Number(pick.probability) * 100)}% probabilité
+                      </Badge>
                     </div>
-                    <button
-                      onClick={() => removeSafe50Pick(pick.matchId)}
-                      title="Retirer ce match du combiné"
-                      className="text-gray-500 transition hover:text-accent-red"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </button>
-                  </div>
+                  </TicketMatchRow>
                 )
               })}
             </div>

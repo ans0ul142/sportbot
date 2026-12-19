@@ -80,6 +80,12 @@ const normalizePick = (pick = {}) => {
     successRate: Number(pick.successRate) || Number(pick.confidence) || 0,
     rule: pick.rule || null,
     ruleLabel: pick.ruleLabel || '',
+    aiScore: pick.aiScore ?? pick.ai_score ?? null,
+    aiTier: pick.aiTier || pick.ai_tier || null,
+    palier: pick.palier || null,
+    highConfidence: Boolean(pick.highConfidence),
+    variant: Boolean(pick.variant),
+    baseOdds: pick.baseOdds ?? null,
     status,
     evaluation: pick.evaluation || { status },
   }

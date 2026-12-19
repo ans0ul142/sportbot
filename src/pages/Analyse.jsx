@@ -33,7 +33,7 @@ import {
   probabilityLevel,
 } from '../lib/prediction'
 import { predictSport } from '../lib/sportAnalysis'
-import { Badge, ConfidenceRing } from '../components/ui'
+import { Badge, Button, ConfidenceRing } from '../components/ui'
 import SportSelector from '../components/SportSelector'
 import SportBackdrop from '../components/SportBackdrop'
 import { useBasket } from '../lib/basket'
@@ -52,6 +52,8 @@ import {
   profileToFormStats,
 } from '../lib/teamStats'
 import { HUB_TABS } from '../config/navigation'
+import { analyzeMatchWithSupabaseAI } from '../lib/aiAdvisor'
+import ProAiAnalysisReport from '../components/ProAiAnalysisReport'
 import { useWorldMatches } from '../hooks/useWorldMatches'
 import PageLoader from '../components/PageLoader'
 
@@ -433,6 +435,18 @@ function HubTabs({ active, onSelect }) {
   )
 }
 
+export const BETTOR_PROFILES = [
+  { id: 'Prudent', label: 'Prudent', guidance: 'Priorité à la préservation du capital : marchés à forte probabilité, mise réduite, aucun pari à cote élevée sans justification.' },
+  { id: 'Équilibré', label: 'Équilibré', guidance: 'Équilibre entre probabilité et valeur : 1 à 2 sélections cohérentes, risque maîtrisé, pas de surcharge.' },
+  { id: 'Agressif', label: 'Agressif', guidance: 'Recherche de valeur à cote plus élevée, tolérance au risque supérieure, scénarios alternatifs explicités.' },
+  { id: 'Spécialiste Buteurs', label: 'Spécialiste Buteurs', guidance: 'Concentre l’analyse sur les buts et les profils offensifs : buteurs, équipes qui marquent, xG, forme offensive.' },
+  { id: 'Spécialiste Buts (+2,5 / BTTS)', label: 'Spécialiste Buts (+2,5 / BTTS)', guidance: 'Concentre l’analyse sur les totaux de buts (+2,5) et les deux équipes marquent (BTTS), avec scénarios de rythme.' },
+  { id: 'Combinés', label: 'Combinés', guidance: 'Pense en tickets combinés : corrélations à éviter, marchés complémentaires, gestion du risque global et cote cumulée.' },
+  { id: 'Paris Simples', label: 'Paris Simples', guidance: 'Recommande une seule sélection claire par match, sans combinaison, avec raisonnement factuel et risque explicite.' },
+]
+
+const BETTOR_PROFILE_OPTIONS = BETTOR_PROFILES.map(({ id, label }) => ({ id, label }))
+
 export default function Analyse() {
   const location = useLocation()
   const navigate = useNavigate()
@@ -450,6 +464,8 @@ export default function Analyse() {
   const [llmState, setLlmState] = useState({ status: 'idle', message: '' })
   const [llm, setLlm] = useState({ provider: 'openai', key: '' })
   const [showLlm, setShowLlm] = useState(false)
+  const [bettorProfile, setBettorProfile] = useState('Équilibré')
+  const [proAi, setProAi] = useState({ loading: false, error: '', report: null })
   const [copied, setCopied] = useState(false)
   const [seeded, setSeeded] = useState(null)
   const [history, setHistory] = useState(readHistory)
@@ -714,6 +730,7 @@ export default function Analyse() {
     setNarrative(narrativeFor(prediction))
     setDirty(false)
     setLlmState({ status: 'idle', message: '' })
+    setProAi({ loading: false, error: '', report: null })
 
     const entry = {
       id: `${Date.now()}`,
@@ -826,6 +843,61 @@ export default function Analyse() {
     }
   }
 
+  const runProAi = async () => {
+    if (!result || proAi.loading) return
+    setProAi({ loading: true, error: '', report: null })
+    try {
+      const markets = buildTopPicks(result).map((pick, index) => ({
+        id: `pro-market-${index}`,
+        market: pick.market || 'Marché',
+        label: pick.selection || 'Sélection',
+        selection: pick.selection || 'Sélection',
+        odds: calibrateOdd(Number(pick.p) || 0.5),
+        probability: Math.round((Number(pick.p) || 0) * 100),
+      }))
+      if (!markets.length) throw new Error('Aucun marché exploitable pour cette analyse.')
+      const profile = BETTOR_PROFILES.find((item) => item.id === bettorProfile) || BETTOR_PROFILES[1]
+      const competition = result.meta?.competition || ''
+      const data = await analyzeMatchWithSupabaseAI({
+        match: {
+          id: `analyse-${result.meta?.home || 'home'}-${result.meta?.away || 'away'}`,
+          home: result.meta?.home || 'Domicile',
+          away: result.meta?.away || 'Extérieur',
+          sport: result.sport || 'football',
+          leagueName: competition,
+          competition,
+          date: new Date().toISOString(),
+          stats: result.meta || {},
+        },
+        markets,
+        profile: profile.id,
+        bettorProfile: profile.id,
+        context: {
+          competition,
+          tournament: /world cup|coupe du monde|\bcan\b|afcon|\beuro\b|champions league|ligue des champions|\bcopa\b/i.test(competition),
+          sport: result.sport || 'football',
+        },
+        strategy: {
+          name: `Analyse Pro IA · ${profile.id}`,
+          rules: profile.guidance,
+        },
+      })
+      const report = data?.analysis_data || data?.report || data || null
+      if (!report) throw new Error('Réponse IA vide.')
+      setProAi({
+        loading: false,
+        error: '',
+        report: { ...report, profile: profile.id },
+      })
+    } catch (error) {
+      setProAi({
+        loading: false,
+        error: error?.message || 'Analyse IA Pro indisponible pour le moment.',
+        report: null,
+      })
+    }
+  }
+
   if (activeTab !== 'match') {
     return (
       <div className="mx-auto max-w-6xl">
@@ -915,6 +987,19 @@ export default function Analyse() {
           <Card className="p-4">
             <FormSection icon={Trophy} title="Discipline" hint={sport?.name}>
               <SportSelector value={sportId} onChange={changeSport} compact />
+            </FormSection>
+          </Card>
+
+          <Card className="p-4">
+            <FormSection icon={Target} title="Profil de parieur" hint="Analyse IA Pro">
+              <Select
+                options={BETTOR_PROFILE_OPTIONS}
+                value={bettorProfile}
+                onChange={setBettorProfile}
+              />
+              <p className="mt-1.5 text-[0.62rem] leading-relaxed text-gray-500">
+                Le profil oriente la lecture du match : risque, marchés privilégiés et scénarios.
+              </p>
             </FormSection>
           </Card>
 
@@ -1279,6 +1364,49 @@ export default function Analyse() {
                 ))
               )}
               <Factors result={result} />
+              <Card className="border-accent-gold/20 p-4">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <div className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-accent-gold">
+                      Analyse IA Pro · multi-sport &amp; tournois
+                    </div>
+                    <h2 className="mt-1 font-archivo text-[0.9rem] font-bold text-white">
+                      Rapport IA Pro — profil {bettorProfile}
+                    </h2>
+                    <p className="mt-0.5 max-w-xl text-[0.68rem] leading-relaxed text-gray-500">
+                      Forces/faiblesses, scénarios, value bets, pièges et données manquantes. Posture
+                      critique, aucune garantie de gain.
+                    </p>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    onClick={runProAi}
+                    disabled={proAi.loading}
+                    className="!px-4 !py-2 !text-[0.62rem]"
+                  >
+                    {proAi.loading ? 'Analyse en cours…' : 'Lancer l’analyse IA Pro'}
+                  </Button>
+                </div>
+                <div className="mt-3">
+                  <ProAiAnalysisReport
+                    report={proAi.report}
+                    loading={proAi.loading}
+                    error={proAi.error}
+                    onAdd={(bet) => {
+                      if (!bet || !result) return
+                      addToBasket({
+                        matchId: `analyse-${result.meta?.home || 'home'}-${result.meta?.away || 'away'}`,
+                        market: bet.market || 'Value bet IA',
+                        selection: bet.selection || bet.label || 'Sélection',
+                        odds: Number(bet.odds) || 1.5,
+                        home: result.meta?.home || 'Domicile',
+                        away: result.meta?.away || 'Extérieur',
+                        kickoff: '—',
+                      })
+                    }}
+                  />
+                </div>
+              </Card>
             </div>
           )}
         </div>
