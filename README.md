@@ -71,6 +71,7 @@ les marchés affichés changent avec le sport choisi.
 - **Résilience IA** : CORS complet `sports-ai-advisor` (origines officielles, `*.vercel.app`, `APP_URL`, repli apikey/Referer) ; `aiAdvisor` tente un `fetch` direct puis bascule sur un **repli local déterministe riche** pour le Rapport IA Pro et l'Audit IA (jamais de message technique `Failed to send…`).
 - **7 profils immédiats** : la carte de recommandation dans Analyse se met à jour dès le changement de profil (pari principal, sélections filtrées, cotes 1xBet calibrées, risque) et le rapport Pro/les value bets suivent le profil actif.
 - **Historique dynamique** : `buildLiveDynamicHistory` fusionne archives + 67 combinés du jour + tickets personnels, évalue les sélections sur les matchs terminés, bascule immédiatement `won`/`lost`, persiste `user_combos` et enregistre les leçons ; bouton « Actualiser les scores » dans l'historique et compteurs Admin en direct.
+- **Analyses récentes synchronisées** : `public.user_analyses` (RLS `auth.uid() = user_id`, admin en lecture) + `src/lib/analysisStorage.js` ; cache `sportbot:recent_analyses` pour les visiteurs, upsert cloud et fusion local/cloud dédupliquée par `match_key`, badge « Cloud synchronisé », score final et restauration complète (résultat + rapport IA Pro + bilan post-match) sur PC/Android/iPhone ; onglet **« Mes Analyses »** dans l'historique.
 - **Remise à zéro** : historique public vierge, cache local visiteur v2 purgé via `resetLocalHistoryCounters()`, bouton admin « Réinitialiser les statistiques IA & tickets » relié à la RPC `admin_reset_stats()` (`SECURITY DEFINER`, `public.is_admin()`).
 - **Copier le résumé** : exporte un texte prêt à partager (WhatsApp, Telegram)
   avec projection, marchés principaux et confiance.
@@ -289,7 +290,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**266 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**273 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par

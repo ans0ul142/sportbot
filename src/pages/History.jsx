@@ -15,6 +15,7 @@ import {
   recordPostMatchLessonWithAI,
 } from '../lib/aiAdvisor'
 import { fetchWorldMatches } from '../lib/api'
+import { fetchUserAnalyses } from '../lib/analysisStorage'
 import {
   autoVerifyPendingCombos,
   deleteUserCombo,
@@ -32,6 +33,7 @@ const STATUS_TABS = [
   { id: 'won', label: 'Gagnés ✅' },
   { id: 'lost', label: 'Perdus ❌' },
   { id: 'pending', label: 'En cours ⏳' },
+  { id: 'analyses', label: 'Mes Analyses' },
 ]
 
 export default function History({ embedded = false }) {
@@ -48,12 +50,14 @@ export default function History({ embedded = false }) {
   const [actionError, setActionError] = useState(null)
   const [verification, setVerification] = useState({ checking: false, updated: 0, error: null })
   const [refreshKey, setRefreshKey] = useState(0)
+  const [analyses, setAnalyses] = useState({ list: [], loading: true, error: null })
 
   useEffect(() => {
     let alive = true
     const loadDynamic = async () => {
       setVerification((current) => ({ ...current, checking: true, updated: 0, error: null }))
-      const [historyResult, userResult, previsionsResult, worldResult] = await Promise.allSettled([
+      const [historyResult, userResult, previsionsResult, worldResult, analysesResult] =
+        await Promise.allSettled([
         fetch('/data/history.json', { cache: 'no-cache' }).then((response) =>
           response.ok ? response.json() : { combos: [] },
         ),
@@ -62,6 +66,7 @@ export default function History({ embedded = false }) {
           response.ok ? response.json() : { combos: [] },
         ),
         fetchWorldMatches({ force: refreshKey > 0 }),
+        fetchUserAnalyses(user?.id, { limit: 50 }),
       ])
       if (!alive) return
       const data = historyResult.status === 'fulfilled' ? historyResult.value : { combos: [] }
@@ -73,6 +78,18 @@ export default function History({ embedded = false }) {
           ? (worldResult.value?.matches || []).filter((match) => match?.status === 'finished')
           : []
       const worldError = worldResult.status === 'rejected'
+      const analysisList =
+        analysesResult.status === 'fulfilled' && Array.isArray(analysesResult.value)
+          ? analysesResult.value
+          : []
+      setAnalyses({
+        list: analysisList,
+        loading: false,
+        error:
+          analysesResult.status === 'rejected'
+            ? 'Analyses synchronisées momentanément indisponibles.'
+            : null,
+      })
 
       // Historique dynamique : archives + 67 combinés du jour + tickets personnels,
       // évalués immédiatement sur les matchs terminés.
@@ -446,7 +463,33 @@ export default function History({ embedded = false }) {
         </p>
       )}
 
-      {history.loading ? (
+      {status === 'analyses' ? (
+        <div className="mt-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-500">
+              Mes Analyses · {analyses.list.length} analyse{analyses.list.length > 1 ? 's' : ''}
+            </p>
+            {analyses.error && (
+              <span className="text-[0.62rem] text-accent-gold">{analyses.error}</span>
+            )}
+          </div>
+          {analyses.loading ? (
+            <p className="mt-6 text-center text-[0.8rem] text-gray-500">
+              Chargement de vos analyses synchronisées…
+            </p>
+          ) : analyses.list.length === 0 ? (
+            <div className="card mt-4 p-8 text-center text-[0.8rem] text-gray-500">
+              Aucune analyse individuelle synchronisée pour le moment.
+            </div>
+          ) : (
+            <div className="mt-3 space-y-2">
+              {analyses.list.map((analysis) => (
+                <AnalysisHistoryRow key={analysis.match_key || analysis.id} analysis={analysis} />
+              ))}
+            </div>
+          )}
+        </div>
+      ) : history.loading ? (
         <p className="mt-8 text-center text-[0.8rem] text-gray-500">Chargement de l’historique…</p>
       ) : filtered.length === 0 ? (
         <div className="card mt-6 p-8 text-center text-[0.8rem] text-gray-500">
@@ -564,6 +607,69 @@ function HistoryCombo({ combo, onStatus, onDelete }) {
           )
         })}
       </div>
+    </div>
+  )
+}
+
+/** Ligne d'une analyse individuelle synchronisée (onglet « Mes Analyses »). */
+function AnalysisHistoryRow({ analysis }) {
+  const payload = analysis.result_payload || {}
+  const home =
+    analysis.home_team || analysis.home || payload.result?.meta?.home || 'Domicile'
+  const away =
+    analysis.away_team || analysis.away || payload.result?.meta?.away || 'Extérieur'
+  const competition =
+    analysis.competition || payload.result?.meta?.competition || 'Compétition'
+  const finalScore = analysis.final_score || payload.finalScore || ''
+  const status = String(
+    analysis.match_status || payload.matchStatus || 'pending',
+  ).toLowerCase()
+  const profile =
+    payload.bettorProfile || analysis.bettor_profile || 'equilibre'
+  const date = analysis.updated_at || analysis.at || payload.savedAt
+  const hasPro = Boolean(payload.proReport || analysis.proReport)
+  const statusLabel =
+    status === 'won' ? 'Gagnée' : status === 'lost' ? 'Perdue' : status === 'finished' ? 'Terminée' : 'En cours'
+  return (
+    <div className="card flex flex-wrap items-start justify-between gap-3 p-4">
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <span aria-hidden="true">{sportById(analysis.sport || 'football')?.emoji || '🏆'}</span>
+          <span className="font-archivo text-[0.86rem] font-bold text-white">
+            {home} – {away}
+          </span>
+          {finalScore && <Badge color="gold">Score final {finalScore}</Badge>}
+          <Badge color={status === 'won' ? 'green' : status === 'lost' ? 'red' : 'muted'}>
+            {statusLabel}
+          </Badge>
+          {hasPro && <Badge color="gold">Rapport IA Pro</Badge>}
+        </div>
+        <div className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-[0.5rem] uppercase tracking-wide text-gray-500">
+          <span>{competition}</span>
+          <span>· Profil {profile}</span>
+          {analysis.confidence != null && <span>· Confiance {analysis.confidence}%</span>}
+          {date && (
+            <span>
+              ·{' '}
+              {new Date(date).toLocaleDateString('fr-FR', {
+                day: '2-digit',
+                month: 'short',
+              })}{' '}
+              {new Date(date).toLocaleTimeString('fr-FR', {
+                hour: '2-digit',
+                minute: '2-digit',
+              })}
+            </span>
+          )}
+        </div>
+      </div>
+      <Link
+        to="/dashboard/analyse"
+        state={{ analysis }}
+        className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-lg border border-accent-red/30 bg-accent-red/[0.06] px-3 py-2 font-mono text-[0.54rem] uppercase tracking-wide text-accent-red transition hover:bg-accent-red/10"
+      >
+        Ouvrir l’analyse
+      </Link>
     </div>
   )
 }

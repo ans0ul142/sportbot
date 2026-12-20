@@ -9,6 +9,7 @@ import {
   Check,
   CircleDot,
   Clock,
+  Cloud,
   Copy,
   Flag,
   Goal,
@@ -37,6 +38,13 @@ import { Badge, Button, ConfidenceRing } from '../components/ui'
 import SportSelector from '../components/SportSelector'
 import SportBackdrop from '../components/SportBackdrop'
 import { useBasket } from '../lib/basket'
+import { useAuth } from '../lib/auth'
+import {
+  analysisMatchKey,
+  clearUserAnalyses,
+  fetchUserAnalyses,
+  saveUserAnalysis,
+} from '../lib/analysisStorage'
 import {
   CONTINENT_ALL,
   buildCascadeOptions,
@@ -369,27 +377,6 @@ function sportSummaryToText(result, narrative) {
 
 /* ------------------------------------------------------- historique local */
 
-const HISTORY_KEY = 'sportbot:analyses'
-const HISTORY_MAX = 6
-
-function readHistory() {
-  try {
-    const raw = localStorage.getItem(HISTORY_KEY)
-    const list = raw ? JSON.parse(raw) : []
-    return Array.isArray(list) ? list : []
-  } catch {
-    return []
-  }
-}
-
-function writeHistory(list) {
-  try {
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, HISTORY_MAX)))
-  } catch {
-    /* stockage indisponible : on ignore */
-  }
-}
-
 /** Trois sélections les plus lisibles, issues de familles différentes. */
 function buildTopPicks(result) {
   if (Array.isArray(result.topPicks) && result.topPicks.length) return result.topPicks
@@ -460,6 +447,7 @@ export const BETTOR_PROFILES = [
 const BETTOR_PROFILE_OPTIONS = BETTOR_PROFILES.map(({ id, label }) => ({ id, label }))
 
 export default function Analyse() {
+  const { user } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
   const initialSport = SPORT_FORMS[location.state?.sport] ? location.state.sport : 'football'
@@ -480,7 +468,8 @@ export default function Analyse() {
   const [proAi, setProAi] = useState({ loading: false, error: '', report: null })
   const [copied, setCopied] = useState(false)
   const [seeded, setSeeded] = useState(null)
-  const [history, setHistory] = useState(readHistory)
+  const [history, setHistory] = useState([])
+  const activeAnalysisKeyRef = useRef('')
   const {
     matches: worldRemote,
     loading: worldLoading,
@@ -495,6 +484,21 @@ export default function Analyse() {
   const reviewRecordedRef = useRef('')
   const lastAutoMatchedRef = useRef('')
   const [reviewState, setReviewState] = useState({ saving: false, saved: false })
+  /** Analyses récentes : cloud si connecté, localStorage pour les visiteurs. */
+  useEffect(() => {
+    let alive = true
+    fetchUserAnalyses(user?.id, { limit: 25 })
+      .then((list) => {
+        if (alive) setHistory(Array.isArray(list) ? list : [])
+      })
+      .catch(() => {
+        if (alive) setHistory([])
+      })
+    return () => {
+      alive = false
+    }
+  }, [user?.id])
+
   const { add: addToBasket } = useBasket()
   const worldMatches = useMemo(() => {
     const remote = worldRemote || []
@@ -584,6 +588,18 @@ export default function Analyse() {
     if (reviewRecordedRef.current === signature) return
     reviewRecordedRef.current = signature
     saveAiLessons(postMatchReview)
+    if (finishedMatch?.score) {
+      persistAnalysis({
+        result,
+        proReport: proAi.report,
+        narrative,
+        bettorProfile,
+        form,
+        matchKey: activeAnalysisKeyRef.current || undefined,
+        matchStatus: 'finished',
+        finalScore: `${finishedMatch.score.home}-${finishedMatch.score.away}`,
+      })
+    }
     setReviewState({ saving: true, saved: false })
     let alive = true
     recordPostMatchLessonWithAI({ review: postMatchReview, match: finishedMatch })
@@ -934,55 +950,163 @@ export default function Analyse() {
     prediction.sport === 'football' ? localNarrative(prediction) : localNarrativeSport(prediction)
 
   /** Applique un résultat et l'enregistre dans l'historique. */
-  const applyPrediction = (prediction, inputForm) => {
-    setResult(prediction)
-    setNarrative(narrativeFor(prediction))
-    setDirty(false)
-    setLlmState({ status: 'idle', message: '' })
-    setProAi({ loading: false, error: '', report: null })
-
-    const entry = {
-      id: `${Date.now()}`,
-      at: new Date().toISOString(),
-      sport: prediction.sport || inputForm.sport || 'football',
-      home: prediction.meta.home,
-      away: prediction.meta.away,
-      competition: prediction.meta.competition,
-      homeP: prediction.result.home,
-      confidence: prediction.confidence.global,
-      form: JSON.parse(JSON.stringify(inputForm)),
-    }
-    setHistory((prev) => {
-      const next = [entry, ...prev.filter((h) => !(h.home === entry.home && h.away === entry.away))].slice(
-        0,
-        HISTORY_MAX,
-      )
-      writeHistory(next)
+  /** Met à jour la liste locale des analyses récentes sans doublon. */
+  const upsertAnalysisInState = (record) => {
+    if (!record?.match_key) return
+    setHistory((current) => {
+      const next = [
+        record,
+        ...(current || []).filter((item) => item.match_key !== record.match_key),
+      ]
+        .sort((a, b) =>
+          String(b.updated_at || b.at || '').localeCompare(String(a.updated_at || a.at || '')),
+        )
+        .slice(0, 25)
       return next
     })
   }
 
-  const clearHistory = () => {
+  /** Sauvegarde locale + cloud (si connecté) ; jamais bloquant pour l'UI. */
+  const persistAnalysis = async ({
+    result: targetResult,
+    proReport = null,
+    narrative: text = '',
+    bettorProfile: profile = '',
+    form: targetForm = null,
+    matchKey = null,
+    matchStatus = null,
+    finalScore = null,
+  } = {}) => {
+    if (!targetResult) return null
+    try {
+      const record = await saveUserAnalysis({
+        userId: user?.id,
+        result: targetResult,
+        proReport: proReport ?? null,
+        narrative: text || '',
+        bettorProfile: profile || bettorProfile,
+        form: targetForm,
+        matchKey: matchKey || activeAnalysisKeyRef.current || null,
+        matchStatus,
+        finalScore,
+      })
+      if (record) {
+        activeAnalysisKeyRef.current = record.match_key || activeAnalysisKeyRef.current
+        upsertAnalysisInState(record)
+      }
+      return record
+    } catch {
+      return null
+    }
+  }
+
+  const applyPrediction = (prediction, inputForm) => {
+    setResult(prediction)
+    const text = narrativeFor(prediction)
+    setNarrative(text)
+    setDirty(false)
+    setLlmState({ status: 'idle', message: '' })
+    setProAi({ loading: false, error: '', report: null })
+    const matchKey = analysisMatchKey(prediction, inputForm)
+    activeAnalysisKeyRef.current = matchKey
+    const finished = (worldMatches || []).find(
+      (match) =>
+        match?.status === 'finished' &&
+        match.home === prediction.meta.home &&
+        match.away === prediction.meta.away,
+    )
+    persistAnalysis({
+      result: prediction,
+      proReport: null,
+      narrative: text,
+      bettorProfile,
+      form: inputForm,
+      matchKey,
+      matchStatus: finished ? 'finished' : 'pending',
+      finalScore:
+        finished?.score && Number.isFinite(Number(finished.score.home))
+          ? `${finished.score.home}-${finished.score.away}`
+          : null,
+    })
+  }
+
+  const clearHistory = async () => {
+    activeAnalysisKeyRef.current = ''
     setHistory([])
-    writeHistory([])
+    await clearUserAnalyses(user?.id)
   }
 
   const reuse = (entry) => {
+    if (!entry) return
+    const payload = entry.result_payload || {}
+    const storedProfile =
+      payload.bettorProfile || entry.bettorProfile || entry.bettor_profile || 'Équilibré'
+    const matchedProfile =
+      BETTOR_PROFILES.find(
+        (item) =>
+          item.id === storedProfile ||
+          item.label === storedProfile ||
+          item.id.toLowerCase() === String(storedProfile).toLowerCase() ||
+          (String(storedProfile).toLowerCase() === 'equilibre' && item.id === 'Équilibré'),
+      ) || BETTOR_PROFILES[1]
+    setBettorProfile(matchedProfile.id)
     selectedMatchRef.current = ''
     lastAutoMatchedRef.current = ''
     setContinent(CONTINENT_ALL)
     setFreeEntry({ home: false, away: false })
+    setSeeded(null)
+    setLlmState({ status: 'idle', message: '' })
+    setProAi({ loading: false, error: '', report: null })
+
+    const restoredResult = payload.result || entry.result || null
+    if (restoredResult?.meta?.home && restoredResult?.meta?.away) {
+      // Restauration immédiate : aucun recalcul nécessaire (PC / Android / iPhone).
+      const sport = restoredResult.sport || entry.sport || 'football'
+      const restoredForm =
+        payload.form ||
+        entry.form || {
+          ...defaultForm(sport),
+          home: restoredResult.meta.home,
+          away: restoredResult.meta.away,
+          competition: restoredResult.meta.competition || entry.competition || '',
+        }
+      setForm(restoredForm)
+      setResult(restoredResult)
+      setNarrative(
+        payload.narrative || entry.narrative || narrativeFor(restoredResult),
+      )
+      setProAi({
+        loading: false,
+        error: '',
+        report: payload.proReport || entry.proReport || null,
+      })
+      setDirty(false)
+      activeAnalysisKeyRef.current =
+        entry.match_key || analysisMatchKey(restoredResult, restoredForm)
+      return
+    }
+
+    // Anciens tickets locaux sans result_payload : recalcul à partir du formulaire.
     const restored = {
-      ...JSON.parse(JSON.stringify(entry.form)),
-      sport: entry.sport || entry.form.sport || 'football',
+      ...JSON.parse(JSON.stringify(entry.form || {})),
+      sport: entry.sport || entry.form?.sport || 'football',
     }
     setForm(restored)
     const prediction = runPrediction(restored)
     setResult(prediction)
-    setNarrative(narrativeFor(prediction))
+    setNarrative(entry.narrative || narrativeFor(prediction))
+    setProAi({ loading: false, error: '', report: entry.proReport || null })
     setDirty(false)
-    setLlmState({ status: 'idle', message: '' })
+    activeAnalysisKeyRef.current =
+      entry.match_key || analysisMatchKey(prediction, restored)
   }
+
+  // Ouverture d'une analyse depuis l'onglet « Mes Analyses » de l'historique.
+  useEffect(() => {
+    const incoming = location.state?.analysis
+    if (incoming) reuse(incoming)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.state])
 
   const homeSelectValue =
     freeEntry.home || (form.home && !cascade.homeOptionValues.includes(form.home))
@@ -1156,14 +1280,28 @@ export default function Analyse() {
       })
       const report = data?.analysis_data || data?.report || data || null
       if (!report) throw new Error('Réponse IA vide.')
+      const reportWithProfile = {
+        ...report,
+        profile: profile.id,
+        fallback: Boolean(report.fallback || data?.fallback),
+      }
       setProAi({
         loading: false,
         error: '',
-        report: {
-          ...report,
-          profile: profile.id,
-          fallback: Boolean(report.fallback || data?.fallback),
-        },
+        report: reportWithProfile,
+      })
+      persistAnalysis({
+        result,
+        proReport: reportWithProfile,
+        narrative,
+        bettorProfile: profile.id,
+        form,
+        matchKey: activeAnalysisKeyRef.current || analysisMatchKey(result, form),
+        matchStatus: finishedMatch ? 'finished' : 'pending',
+        finalScore:
+          finishedMatch?.score && Number.isFinite(Number(finishedMatch.score.home))
+            ? `${finishedMatch.score.home}-${finishedMatch.score.away}`
+            : null,
       })
     } catch (error) {
       // Double sécurité : même si l'Edge Function et le fetch direct échouent,
@@ -1176,10 +1314,24 @@ export default function Analyse() {
         bettorProfile: profile.id,
         context: proContext,
       })
+      const localReport = { ...local, profile: profile.id, fallback: true }
       setProAi({
         loading: false,
         error: '',
-        report: { ...local, profile: profile.id, fallback: true },
+        report: localReport,
+      })
+      persistAnalysis({
+        result,
+        proReport: localReport,
+        narrative,
+        bettorProfile: profile.id,
+        form,
+        matchKey: activeAnalysisKeyRef.current || analysisMatchKey(result, form),
+        matchStatus: finishedMatch ? 'finished' : 'pending',
+        finalScore:
+          finishedMatch?.score && Number.isFinite(Number(finishedMatch.score.home))
+            ? `${finishedMatch.score.home}-${finishedMatch.score.away}`
+            : null,
       })
     }
   }
@@ -1619,45 +1771,71 @@ export default function Analyse() {
 
           {history.length > 0 && (
             <Card className="p-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <History className="h-3.5 w-3.5 text-accent-red" />
                   <span className="font-archivo text-[0.8rem] font-bold text-white">
                     Analyses récentes
                   </span>
+                  {user && (
+                    <span
+                      className="inline-flex items-center gap-1 rounded-full border border-accent-green/30 bg-accent-green/[0.06] px-2 py-0.5 font-mono text-[0.44rem] uppercase tracking-wide text-accent-green"
+                      title="Synchronisé sur PC, Android et iPhone"
+                    >
+                      <Cloud className="h-2.5 w-2.5" /> Cloud synchronisé
+                    </span>
+                  )}
                 </div>
                 <button
                   onClick={clearHistory}
                   className="text-gray-600 transition hover:text-accent-red"
                   aria-label="Effacer l'historique des analyses"
+                  title="Effacer les analyses récentes (local et cloud)"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>
               <div className="mt-2 space-y-1">
-                {history.map((h) => (
-                  <button
-                    key={h.id}
-                    onClick={() => reuse(h)}
-                    className="flex w-full items-center gap-2 rounded-md border border-white/[0.06] bg-white/[0.02] px-2 py-1.5 text-left transition hover:border-accent-red/30"
-                  >
-                    <span className="min-w-0 flex-1 truncate text-[0.7rem] text-gray-300">
-                      <span aria-hidden="true" className="mr-1">
-                        {sportById(h.sport)?.emoji || '🏆'}
+                {history.map((h) => {
+                  const home = h.home || h.home_team || 'Domicile'
+                  const away = h.away || h.away_team || 'Extérieur'
+                  const at = h.at || h.updated_at
+                  const finalScore =
+                    h.final_score || h.result_payload?.finalScore || h.result_payload?.matchScore || ''
+                  return (
+                    <button
+                      key={h.match_key || h.id || `${home}-${away}`}
+                      onClick={() => reuse(h)}
+                      className="flex w-full items-center gap-2 rounded-md border border-white/[0.06] bg-white/[0.02] px-2 py-1.5 text-left transition hover:border-accent-red/30"
+                    >
+                      <span className="min-w-0 flex-1 truncate text-[0.7rem] text-gray-300">
+                        <span aria-hidden="true" className="mr-1">
+                          {sportById(h.sport || 'football')?.emoji || '🏆'}
+                        </span>
+                        {home} – {away}
                       </span>
-                      {h.home} – {h.away}
-                    </span>
-                    <span className="font-mono text-[0.56rem] text-gray-600">
-                      {new Date(h.at).toLocaleTimeString('fr-FR', {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
-                    </span>
-                    <span className="font-mono text-[0.6rem] font-bold text-accent-green">
-                      {h.confidence}
-                    </span>
-                  </button>
-                ))}
+                      {finalScore && (
+                        <span
+                          className="flex-shrink-0 rounded-full border border-accent-gold/30 bg-accent-gold/[0.06] px-1.5 py-0.5 font-mono text-[0.48rem] font-bold text-accent-gold"
+                          title="Score final"
+                        >
+                          {finalScore}
+                        </span>
+                      )}
+                      <span className="flex-shrink-0 font-mono text-[0.56rem] text-gray-600">
+                        {at
+                          ? new Date(at).toLocaleTimeString('fr-FR', {
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })
+                          : '—'}
+                      </span>
+                      <span className="flex-shrink-0 font-mono text-[0.6rem] font-bold text-accent-green">
+                        {h.confidence}
+                      </span>
+                    </button>
+                  )
+                })}
               </div>
             </Card>
           )}
