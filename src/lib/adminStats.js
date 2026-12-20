@@ -6,7 +6,7 @@
  *   · public.ai_analyses ;
  *   · public.profiles, subscriptions, payment_transactions, affiliate_commissions.
  */
-import { summarizeHistory } from './comboHistory.js'
+import { buildLiveDynamicHistory, summarizeHistory } from './comboHistory.js'
 import { strategyRuleId } from './historyFilters.js'
 import { STRATEGY_RULE_CATALOG } from './bettingStrategy.js'
 import { SPORTS } from '../data/sports.js'
@@ -220,6 +220,8 @@ function revenueActivity(profiles, subscriptions, payments, commissions, totalPr
 export function aggregateAdminStats({
   history = [],
   userCombos = [],
+  todayCombos = [],
+  finishedMatches = [],
   aiAnalyses = [],
   profiles = [],
   subscriptions = [],
@@ -229,7 +231,15 @@ export function aggregateAdminStats({
 } = {}) {
   const staticCombos = Array.isArray(history) ? history : []
   const userTickets = Array.isArray(userCombos) ? userCombos : []
-  const allCombos = [...staticCombos, ...userTickets]
+  // Les archivés + les 67 combinés du jour + les tickets personnels sont
+  // fusionnés et évalués en direct dès que des matchs sont terminés.
+  const dynamic = buildLiveDynamicHistory({
+    archivedCombos: staticCombos,
+    todayCombos: Array.isArray(todayCombos) ? todayCombos : [],
+    userCombos: userTickets,
+    finishedMatches: Array.isArray(finishedMatches) ? finishedMatches : [],
+  })
+  const allCombos = dynamic.combos
 
   return {
     performance: {

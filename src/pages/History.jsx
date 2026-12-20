@@ -1,15 +1,19 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Check, ChevronDown, Clock, Filter, Sparkles, Trash2, Trophy, X } from 'lucide-react'
+import { Check, ChevronDown, Clock, Filter, RefreshCw, Sparkles, Trash2, Trophy, X } from 'lucide-react'
 import { useAuth } from '../lib/auth'
-import { summarizeHistory } from '../lib/comboHistory'
+import { buildLiveDynamicHistory, summarizeHistory } from '../lib/comboHistory'
 import {
   filterHistoryCombos,
   historyRuleOptions,
   strategyRuleId,
   strategyRuleLabel,
 } from '../lib/historyFilters'
-import { auditHistoryWithAI, recordPostMatchLessonWithAI } from '../lib/aiAdvisor'
+import {
+  auditHistoryWithAI,
+  recordPostMatchLesson,
+  recordPostMatchLessonWithAI,
+} from '../lib/aiAdvisor'
 import { fetchWorldMatches } from '../lib/api'
 import {
   autoVerifyPendingCombos,
@@ -43,77 +47,65 @@ export default function History({ embedded = false }) {
   const [audit, setAudit] = useState({ open: false, loading: false, data: null, error: null })
   const [actionError, setActionError] = useState(null)
   const [verification, setVerification] = useState({ checking: false, updated: 0, error: null })
+  const [refreshKey, setRefreshKey] = useState(0)
 
   useEffect(() => {
     let alive = true
-    const staticRequest = fetch('/data/history.json', { cache: 'no-cache' })
-      .then((response) => (response.ok ? response.json() : { combos: [] }))
-      .catch(() => ({ combos: [] }))
-    const userRequest = fetchUserCombos(user?.id).catch(() => [])
-
-    Promise.all([staticRequest, userRequest]).then(async ([data, userCombos]) => {
+    const loadDynamic = async () => {
+      setVerification((current) => ({ ...current, checking: true, updated: 0, error: null }))
+      const [historyResult, userResult, previsionsResult, worldResult] = await Promise.allSettled([
+        fetch('/data/history.json', { cache: 'no-cache' }).then((response) =>
+          response.ok ? response.json() : { combos: [] },
+        ),
+        fetchUserCombos(user?.id),
+        fetch('/data/previsions.json', { cache: 'no-cache' }).then((response) =>
+          response.ok ? response.json() : { combos: [] },
+        ),
+        fetchWorldMatches({ force: refreshKey > 0 }),
+      ])
       if (!alive) return
+      const data = historyResult.status === 'fulfilled' ? historyResult.value : { combos: [] }
+      const userCombos = userResult.status === 'fulfilled' ? userResult.value : []
+      const previsions = previsionsResult.status === 'fulfilled' ? previsionsResult.value : null
+      const todayCombos = Array.isArray(previsions?.combos) ? previsions.combos : []
+      const finishedMatches =
+        worldResult.status === 'fulfilled'
+          ? (worldResult.value?.matches || []).filter((match) => match?.status === 'finished')
+          : []
+      const worldError = worldResult.status === 'rejected'
+
+      // Historique dynamique : archives + 67 combinés du jour + tickets personnels,
+      // évalués immédiatement sur les matchs terminés.
+      const live = buildLiveDynamicHistory({
+        archivedCombos: data?.combos || [],
+        todayCombos,
+        userCombos,
+        finishedMatches,
+        persistUserCombo: (combo) => {
+          updateUserComboStatus(combo.id, { status: combo.status, picks: combo.picks }).catch(
+            () => {},
+          )
+        },
+        recordLesson: (lesson) => {
+          recordPostMatchLesson({ combo: lesson.combo, outcome: lesson.outcome }).catch(() => {})
+        },
+      })
       setHistory({
-        combos: [...userCombos, ...(data.combos || [])],
-        generatedAt: data.generatedAt || null,
+        combos: live.combos,
+        generatedAt: live.generatedAt || data?.generatedAt || null,
         loading: false,
       })
-
-      const pending = userCombos.filter(
-        (combo) => combo.isUserCombo === true && combo.status === 'pending',
-      )
-      if (pending.length === 0) return
-
-      setVerification({ checking: true, updated: 0, error: null })
-      try {
-        const world = await fetchWorldMatches()
-        if (!alive) return
-        const finished = (world.matches || []).filter((match) => match.status === 'finished')
-        const verified = await autoVerifyPendingCombos(userCombos, finished)
-        if (!alive) return
-        const updatedCount = verified.filter((combo, index) => {
-          const before = userCombos[index]
-          return (
-            before &&
-            (combo.status !== before.status ||
-              JSON.stringify(combo.picks) !== JSON.stringify(before.picks))
-          )
-        }).length
-        const byHistoryId = new Map(verified.map((combo) => [combo.historyId, combo]))
-        setHistory((current) => ({
-          ...current,
-          combos: current.combos.map((combo) => byHistoryId.get(combo.historyId) || combo),
-        }))
-        // Boucle d'apprentissage : les combinés nouvellement évalués alimentent
-        // les directives de calibration (won/lost), sans bloquer l'interface.
-        verified
-          .filter((combo, index) => {
-            const before = userCombos[index]
-            return (
-              ['won', 'lost'].includes(combo.status) &&
-              before &&
-              before.status !== combo.status
-            )
-          })
-          .slice(0, 10)
-          .forEach((combo) => {
-            recordPostMatchLessonWithAI({ combo, outcome: combo.status }).catch(() => {})
-          })
-        setVerification({ checking: false, updated: updatedCount, error: null })
-      } catch (error) {
-        if (alive) {
-          setVerification({
-            checking: false,
-            updated: 0,
-            error: error?.message || 'Vérification automatique indisponible.',
-          })
-        }
-      }
-    })
+      setVerification({
+        checking: false,
+        updated: live.changedCombos.length,
+        error: worldError ? 'Scores en direct momentanément indisponibles.' : null,
+      })
+    }
+    loadDynamic()
     return () => {
       alive = false
     }
-  }, [user?.id])
+  }, [user?.id, refreshKey])
 
   useEffect(() => {
     if (searchParams.get('sport') === 'strategie-1xbet') setSport('strategie-1xbet')
@@ -420,6 +412,21 @@ export default function History({ embedded = false }) {
       {actionError && (
         <p className="mt-3 text-[0.68rem] text-accent-gold">{actionError}</p>
       )}
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setRefreshKey((key) => key + 1)}
+          disabled={verification.checking}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/30 bg-accent-gold/[0.06] px-3 py-1.5 font-mono text-[0.54rem] uppercase tracking-wide text-accent-gold transition hover:bg-accent-gold/10 disabled:opacity-40"
+        >
+          <RefreshCw className={`h-3 w-3 ${verification.checking ? 'animate-spin' : ''}`} />
+          Actualiser les scores
+        </button>
+        <span className="font-mono text-[0.5rem] uppercase tracking-wide text-gray-600">
+          Historique dynamique · archives + combinés du jour + tickets personnels
+        </span>
+      </div>
 
       {verification.checking && (
         <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.08em] text-accent-gold">

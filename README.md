@@ -68,6 +68,9 @@ les marchés affichés changent avec le sport choisi.
 - **Sélection de match en cascade** : carte « Monde » filtrée par continent/zone (International inclus), puis Compétition → Domicile ↔ Extérieur avec priorité aux adversaires programmés et préremplissage automatique du match réel (`src/lib/matchCascade.js`).
 - **Diversification stricte** : suivi global `usedMatchCounts` / `usedMatchMarkets` dans la vague des 67 combinés — priorité aux matchs distincts, interdiction des doublons `matchId::marché::sélection` avec bascule vers un marché alternatif du même match, y compris entre `STRATÉGIE SAFE 5` et `STRATÉGIE FUN 5`.
 - **Boucle post-match & auto-amélioration** : bilan comparatif Prédiction vs Réalité sur les matchs terminés (points forts validés en vert, écarts, pari principal IA), leçons enregistrées dans `sportbot:ai_lessons` et `public.ai_learning_notes`, directives `learning_context` injectées dans les prompts IA, et pondération `marketWeights` des combinés issue de l'historique vérifié.
+- **Résilience IA** : CORS complet `sports-ai-advisor` (origines officielles, `*.vercel.app`, `APP_URL`, repli apikey/Referer) ; `aiAdvisor` tente un `fetch` direct puis bascule sur un **repli local déterministe riche** pour le Rapport IA Pro et l'Audit IA (jamais de message technique `Failed to send…`).
+- **7 profils immédiats** : la carte de recommandation dans Analyse se met à jour dès le changement de profil (pari principal, sélections filtrées, cotes 1xBet calibrées, risque) et le rapport Pro/les value bets suivent le profil actif.
+- **Historique dynamique** : `buildLiveDynamicHistory` fusionne archives + 67 combinés du jour + tickets personnels, évalue les sélections sur les matchs terminés, bascule immédiatement `won`/`lost`, persiste `user_combos` et enregistre les leçons ; bouton « Actualiser les scores » dans l'historique et compteurs Admin en direct.
 - **Remise à zéro** : historique public vierge, cache local visiteur v2 purgé via `resetLocalHistoryCounters()`, bouton admin « Réinitialiser les statistiques IA & tickets » relié à la RPC `admin_reset_stats()` (`SECURITY DEFINER`, `public.is_admin()`).
 - **Copier le résumé** : exporte un texte prêt à partager (WhatsApp, Telegram)
   avec projection, marchés principaux et confiance.
@@ -286,7 +289,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**258 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**266 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par

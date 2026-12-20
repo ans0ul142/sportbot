@@ -460,6 +460,211 @@ export function appendHistory(history, combos, { date = new Date().toISOString()
 }
 
 /** Normalise un marché pour les statistiques de réussite réelle. */
+/**
+ * Historique 100 % dynamique : fusionne archives + combinés du jour + tickets
+ * personnels, puis évalue chaque sélection face aux matchs terminés.
+ * Les tickets personnels modifiés et les leçons peuvent être persistés via
+ * les callbacks optionnels (Histoire/Admin).
+ */
+export function buildLiveDynamicHistory({
+  archivedCombos = [],
+  todayCombos = [],
+  userCombos = [],
+  finishedMatches = [],
+  persistUserCombo = null,
+  recordLesson = null,
+} = {}) {
+  const archived = Array.isArray(archivedCombos) ? archivedCombos : []
+  const today = Array.isArray(todayCombos) ? todayCombos : []
+  const users = Array.isArray(userCombos) ? userCombos : []
+  const finished = Array.isArray(finishedMatches)
+    ? finishedMatches
+    : finishedMatches?.matches || []
+  const now = new Date()
+  const todayDate = now.toISOString().slice(0, 10)
+
+  /* ---- Fusion sans doublon : archives, jour, tickets personnels ---- */
+  const byHistoryId = new Map()
+  const archivedIds = new Set()
+  const archivedList = []
+  for (const combo of archived) {
+    if (!combo) continue
+    const date = combo.date || ''
+    const key = combo.historyId || `${date}|${combo.id || combo.label || ''}`
+    if (byHistoryId.has(key)) continue
+    const normalized = { ...combo, historyId: key, source: combo.source || 'archive' }
+    byHistoryId.set(key, normalized)
+    archivedIds.add(key)
+    archivedIds.add(`${date}|${combo.id || combo.label || ''}`)
+    archivedList.push(normalized)
+  }
+  const todayList = []
+  const todayIds = new Set()
+  for (const combo of today) {
+    if (!combo) continue
+    const date = combo.date || todayDate
+    const key = combo.historyId || `${date}|${combo.id || combo.label || ''}`
+    const idKey = `${date}|${combo.id || combo.label || ''}`
+    if (byHistoryId.has(key) || archivedIds.has(key) || archivedIds.has(idKey)) continue
+    if (todayIds.has(idKey)) continue
+    const normalized = {
+      ...combo,
+      historyId: key,
+      date,
+      source: 'today',
+      generated: combo.generated !== false,
+    }
+    byHistoryId.set(key, normalized)
+    todayList.push(normalized)
+    todayIds.add(idKey)
+  }
+  const userList = []
+  for (const combo of users) {
+    if (!combo) continue
+    const key = combo.historyId || `user-${combo.id || combo.label || ''}`
+    if (byHistoryId.has(key)) continue
+    const normalized = {
+      ...combo,
+      historyId: key,
+      source: 'user',
+      isUserCombo: combo.isUserCombo !== false,
+    }
+    byHistoryId.set(key, normalized)
+    userList.push(normalized)
+  }
+
+  /* ---- Index des résultats finaux ---- */
+  const byId = new Map()
+  const byPair = new Map()
+  for (const match of finished) {
+    if (!match || match.status !== 'finished') continue
+    const home = Number(match.score?.home)
+    const away = Number(match.score?.away)
+    if (!Number.isFinite(home) || !Number.isFinite(away)) continue
+    const normalizedMatch = {
+      ...match,
+      status: 'finished',
+      score: { home, away },
+      halfScore: match.halfScore || match.htScore || match.halftime || null,
+    }
+    if (match.id) byId.set(String(match.id), normalizedMatch)
+    byPair.set(resultKey(match.home, match.away), normalizedMatch)
+  }
+  const findResult = (pick) => {
+    if (pick?.matchId && byId.has(String(pick.matchId))) return byId.get(String(pick.matchId))
+    return byPair.get(resultKey(pick?.home, pick?.away)) || null
+  }
+
+  const ordered = [...userList, ...todayList, ...archivedList]
+  const changedUserCombos = []
+  const changedCombos = []
+  const lessons = []
+
+  const evaluated = ordered.map((combo) => {
+    const previousStatus = combo.status
+    const picks = (combo.picks || []).map((pick) => {
+      const result = findResult(pick)
+      if (!result) {
+        return {
+          ...pick,
+          evaluation: pick.evaluation || { status: 'pending' },
+        }
+      }
+      const evaluation = evaluateSelection(
+        { ...pick, home: pick.home || result.home, away: pick.away || result.away },
+        {
+          status: 'finished',
+          score: result.score,
+          halfScore: result.halfScore || null,
+        },
+      )
+      return {
+        ...pick,
+        evaluation: {
+          status: evaluation.status,
+          actual: `${result.score.home}-${result.score.away}`,
+          expected: evaluation.expected,
+          reason: evaluation.reason,
+        },
+      }
+    })
+    const anyLost = picks.some((pick) => pick.evaluation?.status === 'lost')
+    const allWon =
+      picks.length > 0 && picks.every((pick) => pick.evaluation?.status === 'won')
+    let status
+    if (anyLost) status = 'lost'
+    else if (allWon) status = 'won'
+    else if (['won', 'lost'].includes(previousStatus)) status = previousStatus
+    else status = 'pending'
+
+    const next = {
+      ...combo,
+      picks,
+      status,
+      settledAt:
+        status === 'pending'
+          ? null
+          : combo.settledAt || new Date().toISOString(),
+    }
+    const previousPicks = JSON.stringify((combo.picks || []).map((pick) => pick.evaluation || null))
+    const nextPicks = JSON.stringify(picks.map((pick) => pick.evaluation || null))
+    const changed = previousStatus !== status || previousPicks !== nextPicks
+    if (changed) {
+      changedCombos.push(next)
+      if (combo.source === 'user' || combo.isUserCombo) changedUserCombos.push(next)
+      if (
+        ['won', 'lost'].includes(status) &&
+        !['won', 'lost'].includes(previousStatus)
+      ) {
+        lessons.push({
+          comboId: combo.id || combo.historyId,
+          historyId: next.historyId,
+          outcome: status,
+          combo: next,
+        })
+      }
+    }
+    return next
+  })
+
+  for (const combo of changedUserCombos) {
+    if (typeof persistUserCombo === 'function') {
+      try {
+        const pending = persistUserCombo(combo)
+        pending?.catch?.(() => {})
+      } catch {
+        /* la persistance ne doit jamais bloquer l'affichage */
+      }
+    }
+  }
+  for (const lesson of lessons) {
+    if (typeof recordLesson === 'function') {
+      try {
+        const pending = recordLesson(lesson)
+        pending?.catch?.(() => {})
+      } catch {
+        /* idem */
+      }
+    }
+  }
+
+  return {
+    combos: evaluated,
+    generatedAt: now.toISOString(),
+    summary: summarizeHistory(evaluated),
+    changedCombos,
+    changedUserCombos,
+    lessons,
+    counts: {
+      archived: archivedList.length,
+      today: todayList.length,
+      user: userList.length,
+      merged: evaluated.length,
+      finished: finished.length,
+    },
+  }
+}
+
 export function marketTypeKey(market = '', selection = '') {
   const rawMarket = String(market || '').toLowerCase()
   const text = `${rawMarket} ${String(selection || '').toLowerCase()}`

@@ -1,6 +1,11 @@
-import { supabase } from './supabase.js'
+import { SUPABASE_ANON_KEY, SUPABASE_URL, supabase } from './supabase.js'
 import { calibrateOdd } from './bettingStrategy.js'
 import { analyzeWorldMatch } from './strategyBoard.js'
+import {
+  buildLocalTeamsAnalysis,
+  buildProfileRecommendations,
+  resolveProfile,
+} from './profileRecommendations.js'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
@@ -31,6 +36,270 @@ const resolveOddsFloor = (minOdds, strategy) => {
  * Analyse un match via l'action standardisée `analyze_match`.
  * Les marchés sous le plancher (1,40 minimum, 1,45 par défaut) sont écartés.
  */
+const toError = (value, fallback = 'Edge Function IA inaccessible.') => {
+  if (value instanceof Error) return value
+  const message =
+    typeof value === 'string'
+      ? value
+      : value?.message || value?.error_description || value?.error || fallback
+  return new Error(message || fallback)
+}
+
+/**
+ * Appelle l'Edge Function avec repli fetch direct (apikey + Authorization).
+ * Le premier échec (FunctionsFetchError/CORS) n'est jamais exposé tel quel.
+ */
+async function invokeAdvisor(body, client = supabase) {
+  if (!client?.functions?.invoke) {
+    throw new Error('Service IA indisponible : configuration Supabase manquante.')
+  }
+  let firstError = null
+  try {
+    const { data, error } = await client.functions.invoke('sports-ai-advisor', { body })
+    if (!error && data) return data
+    firstError = error || new Error('Réponse IA vide.')
+  } catch (error) {
+    firstError = error
+  }
+
+  const baseUrl = String(SUPABASE_URL || client?.supabaseUrl || '').replace(/\/+$/, '')
+  const anonKey = SUPABASE_ANON_KEY || client?.supabaseKey || ''
+  if (!baseUrl || typeof fetch !== 'function') {
+    throw toError(firstError)
+  }
+
+  let token = anonKey
+  try {
+    const session = await client?.auth?.getSession?.()
+    token = session?.data?.session?.access_token || anonKey
+  } catch {
+    /* session indisponible : apikey seule */
+  }
+
+  let response
+  try {
+    response = await fetch(`${baseUrl}/functions/v1/sports-ai-advisor`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: anonKey,
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(body),
+    })
+  } catch (error) {
+    throw toError(error || firstError)
+  }
+
+  let parsed = null
+  const text = await response.text().catch(() => '')
+  try {
+    parsed = text ? JSON.parse(text) : null
+  } catch {
+    parsed = null
+  }
+  if (!response.ok) {
+    throw new Error(parsed?.error || `Edge Function HTTP ${response.status}`)
+  }
+  if (!parsed) throw new Error('Réponse IA vide.')
+  return parsed
+}
+
+/** Repli local déterministe et complet du Rapport IA Pro. */
+export function buildLocalProAnalysisFallback({
+  match = {},
+  markets = [],
+  strategy = {},
+  profile = 'Équilibré',
+  bettorProfile,
+  context = {},
+} = {}) {
+  match = match || {}
+  context = context && typeof context === 'object' ? context : {}
+  const activeProfile = resolveProfile(bettorProfile || profile || context.profile || 'Équilibré')
+  const home = match?.home || context.home || 'Domicile'
+  const away = match?.away || context.away || 'Extérieur'
+  const competition = match?.competition || match?.leagueName || context.competition || 'Compétition'
+  const tournament = Boolean(context.tournament) ||
+    /world cup|coupe du monde|\bcan\b|afcon|\beuro\b|champions league|ligue des champions|\bcopa\b|nations league/i.test(
+      competition,
+    )
+  const prediction = context.prediction || null
+  const availableMarkets = Array.isArray(markets) && markets.length
+    ? markets
+    : Array.isArray(prediction?.topPicks)
+      ? prediction.topPicks
+      : []
+  const recommendation = buildProfileRecommendations({
+    prediction,
+    profile: activeProfile,
+    markets: availableMarkets,
+  })
+  const fallbackMarket = {
+    id: 'local-fallback-market',
+    market: '1X2',
+    selection: `Victoire ${home}`,
+    odds: 1.55,
+    probability: 55,
+  }
+  const main = recommendation.recommended || {
+    ...fallbackMarket,
+    probability: 0.55,
+    probabilityPct: 55,
+    calibratedOdds: 1.55,
+    riskLevel: recommendation.riskLevel,
+  }
+  const selections = recommendation.selections.length
+    ? recommendation.selections
+    : [main]
+  const valueBets = selections.slice(0, 4).map((selection) => ({
+    market: selection.market,
+    selection: selection.selection,
+    odds: selection.odds,
+    confidence: selection.probabilityPct,
+    recommended: Boolean(selection.recommended),
+    reasoning: `Profil ${activeProfile} : cote 1xBet calibrée ${selection.odds}, probabilité estimée ${selection.probabilityPct} %.`,
+  }))
+
+  const teams_analysis = buildLocalTeamsAnalysis({
+    prediction,
+    context: { ...context, home, away },
+    match,
+  })
+
+  const probabilities = prediction?.result || context.probabilities || {}
+  const expected = prediction?.expected || context.expected || {}
+  const homeP = Math.round((Number(probabilities.home) || 0) * 100)
+  const awayP = Math.round((Number(probabilities.away) || 0) * 100)
+  const expectedTotal = Number(
+    expected.totalGoals ?? expected.total ?? prediction?.meta?.lambdaTotal ?? NaN,
+  )
+  const contextFactors = [
+    tournament
+      ? 'Compétition internationale : pression psychologique, expérience tournoi et gestion émotionnelle.'
+      : `Contexte de compétition : ${competition}.`,
+    'Fatigue et rotations à surveiller selon le calendrier.',
+    'Coups de pied arrêtés et gestion des temps faibles à intégrer.',
+    `Profil actif : ${activeProfile} — ${recommendation.advice}`,
+  ]
+  const probableScenarios = [
+    homeP >= 50
+      ? `Scénario principal : ${home} prend le contrôle à domicile (${homeP} % de victoire estimée).`
+      : `Scénario principal : match ouvert, ${away} capable de répondre à l'extérieur (${awayP} %).`,
+    Number.isFinite(expectedTotal)
+      ? `Scénario de rythme : ${expectedTotal.toFixed(2)} but(s) attendu(s), à confronter au total réel.`
+      : 'Scénario de rythme : observer la maîtrise des temps faibles et les transitions.',
+    activeProfile === 'Agressif'
+      ? 'Scénario alternatif : recherche de valeur sur une cote plus élevée, sans garantie.'
+      : 'Scénario alternatif : match verrouillé, privilégier la patience et les marchés à forte probabilité.',
+  ]
+  const traps = [
+    activeProfile === 'Agressif'
+      ? 'Éviter de surcharger le ticket : une cote élevée ne compense pas un manque de value.'
+      : 'Éviter les cotes très élevées sans justification statistique.',
+    'Se méfier des marchés BTTS/total en cas de rotation ou de match sans enjeu.',
+    'Ne jamais considérer une sélection comme sûre ou garantie : le repli local est une lecture critique.',
+  ]
+  if (activeProfile === 'Paris Simples') {
+    traps.push('Ne pas transformer la sélection simple en combiné artificiel.')
+  }
+  const missing_data = [
+    ...(Array.isArray(context.missing_data) ? context.missing_data : []),
+    'Repli local : pas d’appel LLM disponible, lecture fondée sur les projections et les marchés fournis.',
+  ]
+
+  return {
+    selected_market_id: main.id || 'local-fallback-market',
+    selection_label: main.selection,
+    odds: Number(main.odds) || 1.55,
+    confidence: Number(main.probabilityPct ?? Math.round((Number(main.probability) || 0.55) * 100)),
+    risk_level: recommendation.riskLevel,
+    reasoning: `${recommendation.reasoning} ${recommendation.advice}`,
+    profile: activeProfile,
+    teams_analysis,
+    context_and_tournament_factors: contextFactors,
+    probable_scenarios: probableScenarios,
+    value_bets: valueBets,
+    traps_to_avoid: traps,
+    missing_data,
+    fallback: true,
+    provider_used: 'Repli local',
+  }
+}
+
+/** Repli local déterministe et complet de l'Audit IA des performances. */
+export function buildLocalHistoryAuditFallback(
+  summary = {},
+  recentCombos = [],
+  userId = 'local',
+) {
+  const total = Number(summary?.total) || 0
+  const won = Number(summary?.won) || 0
+  const lost = Number(summary?.lost) || 0
+  const pending = Number(summary?.pending) || 0
+  const settled = won + lost
+  const winRate = Number.isFinite(Number(summary?.winRate))
+    ? Number(summary.winRate)
+    : settled
+      ? Math.round((won / settled) * 1000) / 10
+      : 0
+  const recent = Array.isArray(recentCombos) ? recentCombos : []
+  const recentSettled = recent.filter((combo) => ['won', 'lost'].includes(combo?.status))
+  const recentWon = recentSettled.filter((combo) => combo.status === 'won').length
+  const recentLost = recentSettled.filter((combo) => combo.status === 'lost').length
+  const avgOdds = Number(summary?.avgWinningOdds) || 0
+
+  const strengths = []
+  const recurringMistakes = []
+  if (total === 0) {
+    strengths.push('Aucun historique évalué : la base est vierge, ce qui évite tout biais de surconfiance.')
+    recurringMistakes.push('Pas encore assez de résultats vérifiés pour calibrer les marchés.')
+  } else {
+    if (winRate >= 55) strengths.push(`Taux de réussite solide : ${winRate} % sur ${settled} combiné(s) évalué(s).`)
+    else if (winRate >= 45) strengths.push(`Taux de réussite équilibré : ${winRate} % — base perfectible.`)
+    else strengths.push(`Taux de réussite perfectible (${winRate} %) : la prudence reste de mise.`)
+    if (won > 0) strengths.push(`${won} combiné(s) gagné(s) sur ${total} suivi(s).`)
+    if (avgOdds > 1.6) strengths.push(`Cote moyenne gagnante intéressante : ${avgOdds}.`)
+    if (recentWon > 0) strengths.push(`${recentWon} ticket(s) récent(s) gagné(s) sur les ${recentSettled.length} derniers résultats.`)
+    if (pending > 0) strengths.push(`${pending} ticket(s) en attente : la couverture reste active.`)
+
+    if (lost > 0) recurringMistakes.push(`${lost} combiné(s) perdu(s) : revoir les marchés à cote élevée et les sélections trop corrélées.`)
+    if (recentLost > 0) recurringMistakes.push(`${recentLost} perte(s) récente(s) : analyser les marchés BTTS/total et les matchs sans enjeu.`)
+    if (pending > settled && total > 0) recurringMistakes.push('Trop de paris en attente : privilégier des marchés à échéance proche.')
+    if (!recurringMistakes.length) recurringMistakes.push('Surveiller les marchés qui sous-performent malgré un bon taux global.')
+  }
+
+  let advice = 'Continuer avec une mise réduite et une sélection par match.'
+  if (winRate >= 60) advice = 'Maintenir la discipline actuelle, sans augmenter excessivement les mises ni les cotes.'
+  else if (winRate < 40) advice = 'Réduire les combinés à cotes élevées et privilégier 2 à 3 sélections à forte probabilité.'
+  else if (pending > settled) advice = 'Attendre la résolution des tickets en cours avant d’empiler de nouveaux combinés.'
+  else advice = 'Équilibrer les marchés : privilégier les plus fiables et limiter les paris à faible valeur.'
+
+  const summaryText = total === 0
+    ? 'Aucun combiné évalué pour le moment : l’audit local recommande de commencer avec des mises réduites et de suivre les résultats avant d’ajuster la stratégie.'
+    : `${total} combiné(s) suivi(s), ${won} gagné(s), ${lost} perdu(s), ${pending} en attente — taux de réussite ${winRate} %. Audit local déterministe : les marchés les plus fiables doivent être privilégiés, les marchés pièges limités.`
+
+  const analysis = {
+    summary: summaryText,
+    strengths,
+    recurring_mistakes: recurringMistakes,
+    adjustment_advice: advice,
+    confidence: total ? Math.min(95, Math.max(35, Math.round(winRate || 50))) : 40,
+  }
+  return {
+    provider: 'Repli local',
+    analysis,
+    strengths,
+    weaknesses: recurringMistakes,
+    recurringMistakes,
+    advice,
+    summary: summaryText,
+    cached: false,
+    fallback: true,
+    userId,
+  }
+}
+
 export async function analyzeMatchWithSupabaseAI({
   match,
   markets = [],
@@ -40,7 +309,6 @@ export async function analyzeMatchWithSupabaseAI({
   bettorProfile,
   context,
 } = {}) {
-  const client = requireAdvisor()
   const floor = resolveOddsFloor(minOdds, strategy)
   const eligibleMarkets = (markets || []).filter(
     (market) => Number(market?.odds) >= floor,
@@ -50,35 +318,47 @@ export async function analyzeMatchWithSupabaseAI({
   }
   const home = match?.home || match?.homeTeam || 'Domicile'
   const away = match?.away || match?.awayTeam || 'Extérieur'
-  const { data, error } = await client.functions.invoke('sports-ai-advisor', {
-    body: {
-      action: 'analyze_match',
-      match: {
-        id: match?.id || `${home}-${away}`,
-        name: `${home} vs ${away}`,
-        discipline: match?.sport || match?.discipline || 'football',
-        league: match?.leagueName || match?.league || match?.competition || '',
-        competition: match?.competition || match?.leagueName || match?.league || '',
-        date: match?.date || match?.kickoffISO || '',
-        stats: match?.stats || {},
-      },
-      available_markets: eligibleMarkets,
-      bettor_profile: bettorProfile || profile || '',
-      context: context && typeof context === 'object' ? context : {},
-      strategy: {
-        name: strategy?.name || 'analyze-match',
-        rules: strategy?.rules || '',
-      },
+  const activeProfile = bettorProfile || profile || context?.profile || 'Équilibré'
+  const body = {
+    action: 'analyze_match',
+    match: {
+      id: match?.id || `${home}-${away}`,
+      name: `${home} vs ${away}`,
+      discipline: match?.sport || match?.discipline || 'football',
+      league: match?.leagueName || match?.league || match?.competition || '',
+      competition: match?.competition || match?.leagueName || match?.league || '',
+      date: match?.date || match?.kickoffISO || '',
+      stats: match?.stats || {},
     },
-  })
-  throwAdvisorError(error)
-  return data
+    available_markets: eligibleMarkets,
+    bettor_profile: activeProfile,
+    context: context && typeof context === 'object' ? context : {},
+    strategy: {
+      name: strategy?.name || 'analyze-match',
+      rules: strategy?.rules || '',
+    },
+  }
+  try {
+    return await invokeAdvisor(body, supabase)
+  } catch (error) {
+    // Repli local riche : l'utilisateur obtient toujours son Rapport IA Pro,
+    // même si l'Edge Function est inaccessible (CORS, réseau, 5xx).
+    return {
+      provider_used: 'Repli local',
+      analysis_data: buildLocalProAnalysisFallback({
+        match,
+        markets: eligibleMarkets,
+        strategy,
+        profile: activeProfile,
+        bettorProfile: activeProfile,
+        context,
+      }),
+      fallback: true,
+      error: null,
+    }
+  }
 }
 
-/**
- * Audit IA d'un marché de règle Stratégie 1xBet (3 étapes) :
- * marché attribué, score contextuel /100, palier Standard / Haute Confiance.
- */
 export async function verifyStrategyMatchWithAI({
   match,
   rule = {},
@@ -242,9 +522,6 @@ function liveMarkets(match) {
  * L'identifiant de cache est quotidien pour éviter de rappeler le LLM.
  */
 export async function auditHistoryWithAI(summary, recentCombos = [], userId = 'local') {
-  requireAdvisor()
-  // Identifiant unique par audit : le cache public n'est jamais partagé entre
-  // utilisateurs (et l'Edge Function ignore le cache pour les match_id audit-*).
   const cacheId = `audit-history-${userId || 'local'}-${Date.now()}`
   const recent = (recentCombos || []).slice(0, 10).map((combo) => ({
     date: combo.date,
@@ -269,38 +546,42 @@ export async function auditHistoryWithAI(summary, recentCombos = [], userId = 'l
     recent_combos: recent,
   }
 
-  const { data, error } = await supabase.functions.invoke('sports-ai-advisor', {
-    body: {
-      action: 'audit_history',
-      audit_context: auditContext,
-      match: {
-        id: cacheId,
-        name: 'Audit des performances historiques',
-        discipline: 'general',
-        league: 'Sportbot',
-        stats: auditContext,
-      },
-      available_markets: [
-        { id: 'audit', label: 'Audit global', odds: 1.45 },
-      ],
-      strategy: {
-        name: 'audit-history',
-        rules:
-          'Analyser objectivement le taux de réussite, les disciplines performantes, les erreurs récurrentes et proposer un ajustement concret.',
-      },
+  const body = {
+    action: 'audit_history',
+    audit_context: auditContext,
+    match: {
+      id: cacheId,
+      name: 'Audit des performances historiques',
+      discipline: 'general',
+      league: 'Sportbot',
+      stats: auditContext,
     },
-  })
-  throwAdvisorError(error)
-  const analysis = data?.analysis_data || data || {}
-  return {
-    provider: data?.provider_used || 'IA',
-    analysis,
-    strengths: analysis.strengths || [],
-    weaknesses: analysis.weaknesses || analysis.recurring_mistakes || [],
-    recurringMistakes: analysis.recurring_mistakes || analysis.weaknesses || [],
-    advice: analysis.adjustment_advice || analysis.advice || analysis.reasoning || '',
-    summary: analysis.summary || analysis.reasoning || '',
-    cached: Boolean(data?.cached),
+    available_markets: [
+      { id: 'audit', label: 'Audit global', odds: 1.45 },
+    ],
+    strategy: {
+      name: 'audit-history',
+      rules:
+        'Analyser objectivement le taux de réussite, les disciplines performantes, les erreurs récurrentes et proposer un ajustement concret.',
+    },
+  }
+
+  try {
+    const data = await invokeAdvisor(body, supabase)
+    const analysis = data?.analysis_data || data || {}
+    return {
+      provider: data?.provider_used || 'IA',
+      analysis,
+      strengths: analysis.strengths || [],
+      weaknesses: analysis.weaknesses || analysis.recurring_mistakes || [],
+      recurringMistakes: analysis.recurring_mistakes || analysis.weaknesses || [],
+      advice: analysis.adjustment_advice || analysis.advice || analysis.reasoning || '',
+      summary: analysis.summary || analysis.reasoning || '',
+      cached: Boolean(data?.cached),
+    }
+  } catch (error) {
+    // Repli local riche : jamais de message technique « Failed to send… »
+    return buildLocalHistoryAuditFallback(summary, recentCombos, userId)
   }
 }
 
@@ -561,9 +842,7 @@ export async function recordPostMatchLesson({
       : null,
     user_id: userId || 'local',
   }
-  const { data, error } = await client.functions.invoke('sports-ai-advisor', { body })
-  throwAdvisorError(error)
-  return data
+  return invokeAdvisor(body, client)
 }
 
 /** Alias explicite pour les appels issus du bilan post-match. */
@@ -574,14 +853,14 @@ export async function recordPostMatchLessonWithAI(args = {}) {
 /** Récupère les directives de calibration apprises des évaluations réelles. */
 export async function getLearningContext({ discipline, limit = 200 } = {}) {
   const client = requireAdvisor()
-  const { data, error } = await client.functions.invoke('sports-ai-advisor', {
-    body: {
+  const data = await invokeAdvisor(
+    {
       action: 'get_learning_context',
       discipline: discipline || null,
       limit,
     },
-  })
-  throwAdvisorError(error)
+    client,
+  )
   return data?.learning_context || data || {}
 }
 

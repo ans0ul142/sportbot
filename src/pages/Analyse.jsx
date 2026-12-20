@@ -59,11 +59,13 @@ import {
 import { HUB_TABS } from '../config/navigation'
 import {
   analyzeMatchWithSupabaseAI,
+  buildLocalProAnalysisFallback,
   recordPostMatchLessonWithAI,
 } from '../lib/aiAdvisor'
 import ProAiAnalysisReport from '../components/ProAiAnalysisReport'
 import PostMatchReview from '../components/PostMatchReview'
 import { buildPostMatchReview, saveAiLessons } from '../lib/postMatchReview'
+import { buildProfileRecommendations } from '../lib/profileRecommendations'
 import { useWorldMatches } from '../hooks/useWorldMatches'
 import PageLoader from '../components/PageLoader'
 
@@ -549,6 +551,30 @@ export default function Analyse() {
         report: proAi.report,
       }),
     [result, finishedMatch, proAi.report],
+  )
+
+  /** Marchés calibrés 1xBet + recommandation immédiate selon le profil actif. */
+  const profileMarkets = useMemo(() => {
+    if (!result) return []
+    return buildTopPicks(result).map((pick, index) => ({
+      id: `profile-market-${index}`,
+      market: pick.market || 'Marché',
+      label: pick.selection || 'Sélection',
+      selection: pick.selection || 'Sélection',
+      odds: calibrateOdd(Number(pick.p) || 0.5),
+      probability: Math.round((Number(pick.p) || 0) * 100),
+      confidence: Math.round((Number(pick.p) || 0) * 100),
+    }))
+  }, [result])
+
+  const profileRecommendation = useMemo(
+    () =>
+      buildProfileRecommendations({
+        prediction: result,
+        profile: bettorProfile,
+        markets: profileMarkets,
+      }),
+    [result, bettorProfile, profileMarkets],
   )
 
   /** Enregistre automatiquement le bilan dans localStorage et via l'Edge Function. */
@@ -1053,40 +1079,76 @@ export default function Analyse() {
     }
   }
 
+  const changeBettorProfile = (nextProfile) => {
+    setBettorProfile(nextProfile)
+    // Le rapport précédent ne doit pas continuer à afficher un autre profil.
+    setProAi({ loading: false, error: '', report: null })
+  }
+
   const runProAi = async () => {
     if (!result || proAi.loading) return
     setProAi({ loading: true, error: '', report: null })
+    const competition = result.meta?.competition || ''
+    const profile = BETTOR_PROFILES.find((item) => item.id === bettorProfile) || BETTOR_PROFILES[1]
+    const matchForPro = {
+      id: `analyse-${result.meta?.home || 'home'}-${result.meta?.away || 'away'}`,
+      home: result.meta?.home || 'Domicile',
+      away: result.meta?.away || 'Extérieur',
+      sport: result.sport || 'football',
+      leagueName: competition,
+      competition,
+      date: new Date().toISOString(),
+      stats: result.meta || {},
+    }
+    const predictionContext = {
+      sport: result.sport || 'football',
+      meta: {
+        home: result.meta?.home || 'Domicile',
+        away: result.meta?.away || 'Extérieur',
+        competition,
+      },
+      result: result.result,
+      expected: result.expected,
+      goals: result.goals,
+      doubleChance: result.doubleChance,
+      topPicks: profileMarkets,
+      factors: (result.factors || []).slice(0, 6),
+      limits: (result.limits || []).slice(0, 4),
+    }
+    const proContext = {
+      competition,
+      tournament: /world cup|coupe du monde|\bcan\b|afcon|\beuro\b|champions league|ligue des champions|\bcopa\b/i.test(
+        competition,
+      ),
+      sport: result.sport || 'football',
+      home: result.meta?.home || 'Domicile',
+      away: result.meta?.away || 'Extérieur',
+      profile: profile.id,
+      probabilities: result.result,
+      expected: result.expected,
+      goals: result.goals,
+      topPicks: profileMarkets,
+      factors: predictionContext.factors,
+      limits: predictionContext.limits,
+      prediction: predictionContext,
+    }
     try {
-      const markets = buildTopPicks(result).map((pick, index) => ({
-        id: `pro-market-${index}`,
-        market: pick.market || 'Marché',
-        label: pick.selection || 'Sélection',
-        selection: pick.selection || 'Sélection',
-        odds: calibrateOdd(Number(pick.p) || 0.5),
-        probability: Math.round((Number(pick.p) || 0) * 100),
-      }))
-      if (!markets.length) throw new Error('Aucun marché exploitable pour cette analyse.')
-      const profile = BETTOR_PROFILES.find((item) => item.id === bettorProfile) || BETTOR_PROFILES[1]
-      const competition = result.meta?.competition || ''
+      const markets = profileMarkets.length
+        ? profileMarkets
+        : buildTopPicks(result).map((pick, index) => ({
+            id: `pro-market-${index}`,
+            market: pick.market || 'Marché',
+            label: pick.selection || 'Sélection',
+            selection: pick.selection || 'Sélection',
+            odds: calibrateOdd(Number(pick.p) || 0.5),
+            probability: Math.round((Number(pick.p) || 0) * 100),
+          }))
       const data = await analyzeMatchWithSupabaseAI({
-        match: {
-          id: `analyse-${result.meta?.home || 'home'}-${result.meta?.away || 'away'}`,
-          home: result.meta?.home || 'Domicile',
-          away: result.meta?.away || 'Extérieur',
-          sport: result.sport || 'football',
-          leagueName: competition,
-          competition,
-          date: new Date().toISOString(),
-          stats: result.meta || {},
-        },
+        match: matchForPro,
         markets,
         profile: profile.id,
         bettorProfile: profile.id,
-        context: {
-          competition,
-          tournament: /world cup|coupe du monde|\bcan\b|afcon|\beuro\b|champions league|ligue des champions|\bcopa\b/i.test(competition),
-          sport: result.sport || 'football',
-        },
+        context: proContext,
         strategy: {
           name: `Analyse Pro IA · ${profile.id}`,
           rules: profile.guidance,
@@ -1097,13 +1159,27 @@ export default function Analyse() {
       setProAi({
         loading: false,
         error: '',
-        report: { ...report, profile: profile.id },
+        report: {
+          ...report,
+          profile: profile.id,
+          fallback: Boolean(report.fallback || data?.fallback),
+        },
       })
     } catch (error) {
+      // Double sécurité : même si l'Edge Function et le fetch direct échouent,
+      // le rapport local riche remplace toute erreur technique.
+      const local = buildLocalProAnalysisFallback({
+        match: matchForPro,
+        markets: profileMarkets,
+        strategy: { name: `Analyse Pro IA · ${profile.id}`, rules: profile.guidance },
+        profile: profile.id,
+        bettorProfile: profile.id,
+        context: proContext,
+      })
       setProAi({
         loading: false,
-        error: error?.message || 'Analyse IA Pro indisponible pour le moment.',
-        report: null,
+        error: '',
+        report: { ...local, profile: profile.id, fallback: true },
       })
     }
   }
@@ -1205,7 +1281,7 @@ export default function Analyse() {
               <Select
                 options={BETTOR_PROFILE_OPTIONS}
                 value={bettorProfile}
-                onChange={setBettorProfile}
+                onChange={changeBettorProfile}
               />
               <p className="mt-1.5 text-[0.62rem] leading-relaxed text-gray-500">
                 Le profil oriente la lecture du match : risque, marchés privilégiés et scénarios.
@@ -1632,6 +1708,108 @@ export default function Analyse() {
                   saving={reviewState.saving}
                   saved={reviewState.saved}
                 />
+              )}
+              {profileRecommendation?.recommended && (
+                <Card className="border-accent-red/20 p-4">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <div className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-accent-red">
+                        Recommandation immédiate · profil {bettorProfile}
+                      </div>
+                      <p className="mt-1 text-[0.68rem] leading-relaxed text-gray-500">
+                        {profileRecommendation.advice}
+                      </p>
+                    </div>
+                    <Badge color="muted">Risque : {profileRecommendation.riskLevel}</Badge>
+                  </div>
+
+                  {(() => {
+                    const main = profileRecommendation.recommended
+                    return (
+                      <div className="mt-3 rounded-xl border border-accent-red/30 bg-accent-red/[0.06] p-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-archivo text-[0.9rem] font-black text-white">
+                            {main.selection}
+                          </span>
+                          <span className="font-mono text-[0.52rem] uppercase tracking-wide text-gray-400">
+                            {main.market}
+                          </span>
+                          <span className="inline-flex items-center rounded-full border border-accent-red/40 bg-accent-red/15 px-2.5 py-0.5 font-mono text-xs font-bold text-accent-green">
+                            {Number(main.odds).toFixed(2)}
+                          </span>
+                          <Badge color="gold">{main.probabilityPct}% estimé</Badge>
+                          <Badge color="muted">Risque {main.riskLevel}</Badge>
+                        </div>
+                        <p className="mt-2 text-[0.7rem] leading-relaxed text-gray-300">
+                          {profileRecommendation.reasoning}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            result &&
+                            addToBasket({
+                              matchId: `analyse-${result.meta?.home || 'home'}-${result.meta?.away || 'away'}`,
+                              market: main.market,
+                              selection: main.selection,
+                              odds: main.odds,
+                              home: result.meta?.home || 'Domicile',
+                              away: result.meta?.away || 'Extérieur',
+                              kickoff: '—',
+                            })
+                          }
+                          className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-accent-green/30 bg-accent-green/[0.06] px-3 py-1.5 font-mono text-[0.54rem] uppercase tracking-wide text-accent-green transition hover:bg-accent-green/10"
+                        >
+                          + Panier
+                        </button>
+                      </div>
+                    )
+                  })()}
+
+                  {profileRecommendation.selections.length > 1 && (
+                    <div className="mt-3">
+                      <div className="font-mono text-[0.48rem] uppercase tracking-[0.12em] text-gray-500">
+                        Sélections filtrées pour {bettorProfile}
+                      </div>
+                      <div className="mt-1.5 grid gap-1.5 sm:grid-cols-2">
+                        {profileRecommendation.selections.map((selection) => (
+                          <button
+                            key={`${selection.market}-${selection.selection}`}
+                            type="button"
+                            onClick={() =>
+                              result &&
+                              addToBasket({
+                                matchId: `analyse-${result.meta?.home || 'home'}-${result.meta?.away || 'away'}`,
+                                market: selection.market,
+                                selection: selection.selection,
+                                odds: selection.odds,
+                                home: result.meta?.home || 'Domicile',
+                                away: result.meta?.away || 'Extérieur',
+                                kickoff: '—',
+                              })
+                            }
+                            className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left transition ${
+                              selection.recommended
+                                ? 'border-accent-gold/35 bg-accent-gold/[0.06]'
+                                : 'border-white/8 bg-white/[0.02] hover:border-accent-red/30'
+                            }`}
+                          >
+                            <span className="min-w-0">
+                              <span className="block truncate text-[0.7rem] font-semibold text-white">
+                                {selection.selection}
+                              </span>
+                              <span className="block truncate font-mono text-[0.48rem] uppercase tracking-wide text-gray-500">
+                                {selection.market} · {selection.probabilityPct}% · risque {selection.riskLevel}
+                              </span>
+                            </span>
+                            <span className="flex-shrink-0 font-mono text-[0.6rem] font-bold text-accent-green">
+                              {Number(selection.odds).toFixed(2)}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </Card>
               )}
               <div aria-live="polite">
                 {result.sport === 'football' ? (

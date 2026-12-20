@@ -185,14 +185,14 @@ test('aiAdvisor : actions explicites, filtrage des cotes et erreurs réseau', as
         invoke: async () => ({ data: null, error: { message: 'Réseau indisponible' } }),
       },
     })
-    await assert.rejects(
-      () =>
-        analyzeMatchWithSupabaseAI({
-          match: { id: 'm1', home: 'A', away: 'B' },
-          markets: [{ odds: 1.6 }],
-        }),
-      /Réseau indisponible/,
-    )
+    const localFallback = await analyzeMatchWithSupabaseAI({
+      match: { id: 'm1', home: 'A', away: 'B' },
+      markets: [{ odds: 1.6 }],
+    })
+    assert.equal(localFallback.fallback, true)
+    assert.equal(localFallback.provider_used, 'Repli local')
+    assert.ok(localFallback.analysis_data?.selection_label)
+    assert.doesNotMatch(JSON.stringify(localFallback), /Failed to send|Réseau indisponible/)
     await assert.rejects(
       () =>
         analyzeMatchWithSupabaseAI({

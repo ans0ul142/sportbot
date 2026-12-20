@@ -4,43 +4,76 @@ const MAX_PAYLOAD_LENGTH = 25000;
 const MAX_MATCHES = 15;
 const APP_URL = (Deno.env.get("APP_URL") || "").trim();
 
+/** Origines officielles + tout *.vercel.app + localhost + APP_URL. */
+const PUBLIC_ORIGINS = [
+  "https://sportbot-ai.js.org",
+  "https://sportbot-ai.vercel.app",
+  "https://sportbot-nine.vercel.app",
+];
+const ALLOWED_HEADERS = "authorization, x-client-info, apikey, content-type";
+
+function normalizeOrigin(value: string): string {
+  const raw = String(value || "").trim();
+  if (!raw || raw === "null") return "";
+  try {
+    const url = new URL(raw.includes("://") ? raw : `https://${raw}`);
+    return url.origin;
+  } catch {
+    return "";
+  }
+}
+
+function appOrigin(): string {
+  if (!APP_URL) return "";
+  return normalizeOrigin(APP_URL);
+}
+
 function corsHeaders(origin: string) {
   return {
-    "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Origin": origin || "*",
+    "Access-Control-Allow-Headers": ALLOWED_HEADERS,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Vary": "Origin",
   };
 }
 
 function isAllowedOrigin(origin: string) {
-  if (!origin || origin === "null") return false;
+  const normalized = normalizeOrigin(origin);
+  if (!normalized) return false;
+  if (PUBLIC_ORIGINS.includes(normalized)) return true;
+  const configured = appOrigin();
+  if (configured && normalized === configured) return true;
   try {
-    const url = new URL(origin);
+    const url = new URL(normalized);
     if (!["http:", "https:"].includes(url.protocol)) return false;
     if (["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) return true;
     if (url.hostname === "vercel.app" || url.hostname.endsWith(".vercel.app")) return true;
-    if (APP_URL) {
-      const allowed = new URL(APP_URL);
-      if (url.origin === allowed.origin) return true;
-    }
     return false;
   } catch {
     return false;
   }
 }
 
+function hasSupabaseCredential(req: Request): boolean {
+  const apikey = (req.headers.get("apikey") || "").trim();
+  const authorization = (req.headers.get("authorization") || "").trim();
+  return Boolean(apikey || /^Bearer\s+/i.test(authorization));
+}
+
 function resolveAllowedOrigin(req: Request) {
-  const origin = (req.headers.get("origin") || "").trim();
+  const origin = normalizeOrigin(req.headers.get("origin") || "");
   if (isAllowedOrigin(origin)) return origin;
+
   const referer = (req.headers.get("referer") || "").trim();
   if (referer) {
-    try {
-      const refOrigin = new URL(referer).origin;
-      if (isAllowedOrigin(refOrigin)) return refOrigin;
-    } catch {
-      /* Referer invalide */
-    }
+    const refOrigin = normalizeOrigin(referer);
+    if (isAllowedOrigin(refOrigin)) return refOrigin;
+  }
+
+  // Requête serveur / curl / Edge-to-Edge avec apikey Supabase valide :
+  // jamais de 403 sans CORS. On renvoie une origine officielle plutôt que "*".
+  if (hasSupabaseCredential(req)) {
+    return PUBLIC_ORIGINS[0];
   }
   return null;
 }
@@ -292,16 +325,17 @@ async function callLLMWithFallback(systemPrompt: string, userPayload: unknown) {
 }
 
 Deno.serve(async (req) => {
+  const isOptions = req.method === "OPTIONS";
   const origin = resolveAllowedOrigin(req);
-  if (!origin) {
+  if (!origin && !isOptions) {
     return new Response(JSON.stringify({ error: "Origine non autorisée" }), {
       status: 403,
-      headers: { "Content-Type": "application/json" },
+      headers: { ...corsHeaders("*"), "Content-Type": "application/json" },
     });
   }
-  const cors = corsHeaders(origin);
+  const cors = corsHeaders(origin || "*");
 
-  if (req.method === "OPTIONS") {
+  if (isOptions) {
     return new Response("ok", { headers: cors });
   }
 
@@ -763,8 +797,10 @@ Réponds strictement en JSON :
 
     throw new Error("Action non reconnue");
   } catch (error) {
-    return new Response(JSON.stringify({ error: error instanceof Error ? error.message : String(error) }), {
-      status: 400,
+    const message = error instanceof Error ? error.message : String(error);
+    const isClientError = /Action non reconnue|JSON invalide/i.test(message);
+    return new Response(JSON.stringify({ error: message }), {
+      status: isClientError ? 400 : 500,
       headers: { ...cors, "Content-Type": "application/json" },
     });
   }

@@ -14,6 +14,7 @@ import { formatDateFR, formatMoney, frNumber } from '../lib/format'
 import { useAuth } from '../lib/auth'
 import { aggregateAdminStats } from '../lib/adminStats'
 import { isSupabaseEnabled, sumCommissions, supabase } from '../lib/supabase'
+import { fetchWorldMatches } from '../lib/api'
 
 const TABS = [
   { id: 'overview', label: 'Vue d’ensemble' },
@@ -60,6 +61,8 @@ export default function Admin() {
     allPayments: [],
     aiAnalyses: [],
     userCombos: [],
+    todayCombos: [],
+    finishedMatches: [],
     totalProfiles: 0,
     error: '',
     paymentsError: '',
@@ -106,6 +109,8 @@ export default function Admin() {
         allPaymentsResult,
         aiAnalysesResult,
         userCombosResult,
+        previsionsResult,
+        worldResult,
       ] = await Promise.all([
         supabase
           .from('profiles')
@@ -144,6 +149,10 @@ export default function Admin() {
           .from('user_combos')
           .select('sport, label, provider_used, status, total_odds, picks, created_at, combo_date')
           .limit(5000),
+        fetch('/data/previsions.json', { cache: 'no-cache' })
+          .then((response) => (response.ok ? response.json() : { combos: [] }))
+          .catch(() => ({ combos: [] })),
+        fetchWorldMatches().catch(() => ({ matches: [] })),
       ])
 
       if (!alive) return
@@ -206,6 +215,10 @@ export default function Admin() {
         allPayments: allPaymentsResult.data || [],
         aiAnalyses: aiAnalysesResult.data || [],
         userCombos: userCombosResult.data || [],
+        todayCombos: Array.isArray(previsionsResult?.combos) ? previsionsResult.combos : [],
+        finishedMatches: (worldResult?.matches || []).filter(
+          (match) => match?.status === 'finished',
+        ),
         totalProfiles: countResult.count || 0,
         error: '',
         paymentsError,
@@ -290,6 +303,8 @@ export default function Admin() {
       aggregateAdminStats({
         history: history.combos,
         userCombos: isLive ? live.userCombos : [],
+        todayCombos: isLive ? live.todayCombos : [],
+        finishedMatches: isLive ? live.finishedMatches : [],
         aiAnalyses: isLive ? live.aiAnalyses : [],
         profiles: isLive ? live.statsProfiles : [],
         subscriptions: isLive ? live.activeSubscriptions : [],
@@ -301,6 +316,8 @@ export default function Admin() {
       history.combos,
       isLive,
       live.userCombos,
+      live.todayCombos,
+      live.finishedMatches,
       live.aiAnalyses,
       live.statsProfiles,
       live.activeSubscriptions,
