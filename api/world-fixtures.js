@@ -22,10 +22,23 @@ export default async function handler(req, res) {
   const days = requestedDays === 3 ? 3 : 2
 
   try {
-    const world = await fetchWorldFixtures({
+    let world = await fetchWorldFixtures({
       force,
       dates: worldDates(new Date(), days),
     })
+    // Repli de sécurité : si la fenêtre 3 jours ne renvoie rien (source
+    // momentanément muette), on tente la fenêtre 2 jours déjà éprouvée.
+    if (!world.matches?.length && days === 3) {
+      try {
+        const narrow = await fetchWorldFixtures({
+          force,
+          dates: worldDates(new Date(), 2),
+        })
+        if (narrow.matches?.length) world = { ...narrow, fallbackDays: 3 }
+      } catch {
+        /* conserve le résultat 3 jours */
+      }
+    }
     let matches = world.matches
 
     if (sport && allowedSports.includes(sport)) {

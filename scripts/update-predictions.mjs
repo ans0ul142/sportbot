@@ -23,6 +23,7 @@ import {
   currentSeason,
   fetchWorldFixtures,
   fetchWorldResultsForDates,
+  worldDates,
   normalizeOpenFootballMatch,
 } from '../src/lib/api.js'
 import {
@@ -40,6 +41,7 @@ import {
 } from '../src/lib/teamStats.js'
 import { buildPrevisionsDocument, compactPrediction } from '../src/lib/previsionsBuild.js'
 import { generateDailyCombos } from '../src/lib/dailyCombos.js'
+import { matchesBySport } from '../src/data/matches.js'
 import {
   appendHistory,
   marketWeightsFromHistory,
@@ -231,11 +233,12 @@ function buildWorldPrediction(fixture, sport, globalStatsMap) {
  * combinés. Les doublons avec les ligues suivies sont écartés.
  */
 async function collectWorld(footballLeagues, sportLeagues, fullBySport, globalStatsMap) {
-  console.log('\nMatchs mondiaux (aujourd’hui + demain)…')
+  console.log('\nMatchs mondiaux (fenêtre 3 jours : 2j football · 3j autres sports)…')
 
   let world
   try {
-    world = await fetchWorldFixtures({ force: true })
+    // Fenêtre 3 jours : football limité à 2 jours, autres sports sur 3 jours.
+    world = await fetchWorldFixtures({ force: true, dates: worldDates(new Date(), 3) })
   } catch (error) {
     console.warn(`  ⚠ récupération mondiale impossible : ${error.message}`)
     world = { matches: [], bySport: {}, requests: 0, error: error.message }
@@ -361,6 +364,50 @@ async function main() {
   // bornée. Les équipes sans historique récent reçoivent une estimation
   // différenciée selon leur profil et le niveau de compétition.
   await collectWorld(footballLeagues, sportLeagues, fullBySport, globalStatsMap)
+
+  // Repli démo explicite : une discipline sans aucun match réel dans la fenêtre
+  // (ex. tennis hors saison) reçoit quelques matchs de démonstration marqués
+  // `source: demo` pour que les 5 disciplines restent alimentées.
+  for (const sport of Object.keys(fullBySport)) {
+    if (fullBySport[sport].length > 0) continue
+    const demos = matchesBySport(sport)
+      .filter((match) => match.status !== 'finished')
+      .slice(0, 6)
+    if (!demos.length) continue
+    const tomorrow = new Date(Date.now() + 864e5)
+    const day = tomorrow.toISOString().slice(0, 10)
+    const demoPredictions = []
+    for (const [index, match] of demos.entries()) {
+      const kickoffISO = `${day}T${String(match.kickoff || '18:00').slice(0, 5)}:00.000Z`
+      const prediction = buildWorldPrediction(
+        {
+          ...match,
+          id: `${sport}-demo-${match.id || index}`,
+          sport,
+          kickoffISO,
+          leagueName: match.leagueName || (sport === 'tennis' ? 'Tennis · démo' : 'Démo'),
+        },
+        sport,
+        globalStatsMap,
+      )
+      if (prediction) demoPredictions.push({ ...prediction, source: 'demo' })
+    }
+    if (!demoPredictions.length) continue
+    fullBySport[sport].push(...demoPredictions)
+    sportLeagues[sport] = {
+      ...(sportLeagues[sport] || {}),
+      demo: {
+        name: 'Démo (aucun match réel dans la fenêtre)',
+        playedMatches: 0,
+        fixtures: demoPredictions
+          .map((prediction) => compactPrediction({ ...prediction, sport }))
+          .filter(Boolean),
+        source: 'demo',
+        error: null,
+      },
+    }
+    console.warn(`  ⚠ [${sport}] aucun match réel dans la fenêtre : ${demoPredictions.length} matchs de démo utilisés`)
+  }
 
   // 3 formats courts haute précision par discipline, uniquement si assez de matchs réels.
   const historyForWeights = await loadHistory()

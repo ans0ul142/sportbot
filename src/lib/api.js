@@ -1234,8 +1234,19 @@ export async function fetchWorldMatches({ force = false, days = 2 } = {}) {
     const contentType = response.headers.get('content-type') || ''
     if (response.ok && contentType.includes('json')) {
       const data = await response.json()
-      if (Array.isArray(data?.matches)) {
+      if (Array.isArray(data?.matches) && data.matches.length > 0) {
         return { ...data, via: 'server' }
+      }
+      // 3 jours demandés mais source muette : tentative 2 jours côté serveur.
+      if (safeDays > 2) {
+        try {
+          const narrow = await fetchWorldMatches({ force, days: 2 })
+          if (Array.isArray(narrow?.matches) && narrow.matches.length > 0) {
+            return { ...narrow, via: narrow.via || 'server', fallbackDays: 3 }
+          }
+        } catch {
+          /* repli client ci-dessous */
+        }
       }
     }
   } catch {
@@ -1246,6 +1257,22 @@ export async function fetchWorldMatches({ force = false, days = 2 } = {}) {
     force,
     dates: worldDates(new Date(), safeDays),
   })
+  if (Array.isArray(fallback?.matches) && fallback.matches.length > 0) {
+    return { ...fallback, via: 'client' }
+  }
+  if (safeDays > 2) {
+    try {
+      const narrow = await fetchWorldFixtures({
+        force,
+        dates: worldDates(new Date(), 2),
+      })
+      if (Array.isArray(narrow?.matches) && narrow.matches.length > 0) {
+        return { ...narrow, via: 'client', fallbackDays: 3 }
+      }
+    } catch {
+      /* conserve le résultat vide */
+    }
+  }
   return { ...fallback, via: 'client' }
 }
 

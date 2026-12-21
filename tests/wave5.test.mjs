@@ -138,6 +138,19 @@ test('Épuration : MyCombi supprimé des données et du dashboard, zéro remplis
   assert.ok(staticCombos.every((combo) => combo.styleKey !== 'mycombi'))
 })
 
+test('fenêtre 3 jours : Dashboard, History et script de prévisions', async () => {
+  const dashboard = await read('src/pages/Dashboard.jsx')
+  assert.match(dashboard, /fetchWorldMatches\(\{ force, days: 3 \}\)/)
+  assert.match(dashboard, /fetchWorldMatches\(\{ force: true, days: 3 \}\)/)
+  const history = await read('src/pages/History.jsx')
+  assert.match(history, /fetchWorldMatches\(\{ force: refreshKey > 0, days: 3 \}\)/)
+  const script = await read('scripts/update-predictions.mjs')
+  assert.match(script, /worldDates\(new Date\(\), 3\)/)
+  assert.match(script, /fetchWorldFixtures\(\{ force: true, dates: worldDates\(new Date\(\), 3\) \}\)/)
+  const api = await read('src/lib/api.js')
+  assert.match(api, /fallbackDays: 3/)
+})
+
 test('MultiAnalyse et Pronos : pourcentage visible dans les sélections', async () => {
   const multi = await read('src/pages/MultiAnalyse.jsx')
   assert.match(multi, /entry\.best\.probability/)

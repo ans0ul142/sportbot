@@ -66,6 +66,32 @@ function mergeWorldFootball(bySport, worldMatches) {
   return { ...bySport, football: [...football, ...added] }
 }
 
+/** Convertit les prévisions (5 disciplines) en matchs exploitables par LA MONTANTE. */
+function montanteMatchesFromPredictions(bySport) {
+  const seen = new Set()
+  const out = []
+  for (const [sport, predictions] of Object.entries(bySport || {})) {
+    for (const prediction of predictions || []) {
+      if (!prediction?.home || !prediction?.away) continue
+      const id = prediction.fixtureId || prediction.id || `${sport}-${prediction.home}-${prediction.away}`
+      if (seen.has(id)) continue
+      seen.add(id)
+      out.push({
+        id,
+        sport: prediction.sport || sport,
+        home: prediction.home,
+        away: prediction.away,
+        leagueName: prediction.leagueName || '',
+        competition: prediction.leagueName || '',
+        kickoffISO: prediction.kickoffISO,
+        status: prediction.status || 'upcoming',
+        prediction,
+      })
+    }
+  }
+  return out
+}
+
 export default function Dashboard() {
   const { user } = useAuth()
   const { add: addToBasket } = useBasket()
@@ -100,7 +126,7 @@ export default function Dashboard() {
     try {
       const [previsionsResult, worldResult, historyResult] = await Promise.allSettled([
         loadPrevisions({ force }),
-        fetchWorldMatches({ force }),
+        fetchWorldMatches({ force, days: 3 }),
         fetch('/data/history.json', { cache: 'no-cache' }).then((response) =>
           response.ok ? response.json() : { combos: [] },
         ),
@@ -119,7 +145,10 @@ export default function Dashboard() {
       const generated = generateDailyCombos(merged, [], { marketWeights })
       setCatalog(generated)
       setWorldMatches(nextWorldMatches)
-      await loadMontante(nextWorldMatches)
+      await loadMontante([
+        ...nextWorldMatches,
+        ...montanteMatchesFromPredictions(merged),
+      ])
       setLastRefresh(new Date())
     } catch {
       /* conserve le catalogue courant */
@@ -139,7 +168,7 @@ export default function Dashboard() {
     let alive = true
     const tick = async () => {
       try {
-        const data = await fetchWorldMatches({ force: true })
+        const data = await fetchWorldMatches({ force: true, days: 3 })
         if (!alive) return
         const next = await syncSingleSurePickLifecycle(data?.matches || [])
         if (alive) setMontante({ ...next, loading: false })

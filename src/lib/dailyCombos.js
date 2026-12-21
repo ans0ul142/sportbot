@@ -63,6 +63,35 @@ export const DAILY_FAMILIES = [
   },
 ]
 
+/**
+ * Seuils calibrés par discipline.
+ * Football : Double Chance et +1,5 buts disponibles → seuils plus exigeants.
+ * Sports à 2 issues principales : seuils adaptés au vivier et à l'absence de DC.
+ */
+export const SPORT_THRESHOLDS = {
+  football: { 'safe-duo': 0.74, 'equilibre-trio': 0.66, 'value-pick': 0.6 },
+  basketball: { 'safe-duo': 0.64, 'equilibre-trio': 0.58, 'value-pick': 0.55 },
+  tennis: { 'safe-duo': 0.64, 'equilibre-trio': 0.58, 'value-pick': 0.55 },
+  volleyball: { 'safe-duo': 0.64, 'equilibre-trio': 0.58, 'value-pick': 0.55 },
+  hockey: { 'safe-duo': 0.64, 'equilibre-trio': 0.58, 'value-pick': 0.55 },
+}
+
+export function minProbabilityFor(sport, familyId) {
+  const bySport = SPORT_THRESHOLDS[sport] || SPORT_THRESHOLDS.football
+  return Number(bySport[familyId] ?? 0.6)
+}
+
+/** Priorité SAFE DUO : DC/+1,5 au football ; vainqueur ou total sécurisé ailleurs. */
+function safeDuoPreference(sport, candidate) {
+  const text = `${candidate.market} ${candidate.selection}`
+  if (sport === 'football') {
+    return /double chance|plus de 1[.,]5|over 1[.,]5/i.test(text) ? 1 : 0
+  }
+  return /1x2|vainqueur|winner|moneyline|total|points|jeux|sets|buts|over|plus de/i.test(text)
+    ? 1
+    : 0
+}
+
 /** Heure locale courte (« 21:00 ») depuis un ISO. */
 function kickoffLabel(iso) {
   if (!iso) return '—'
@@ -119,7 +148,7 @@ export function candidatesFromPrediction(prediction) {
       valueGap:
         Number.isFinite(Number(prediction?.valueGap)) && String(prediction.market || '') === String(market)
           ? Number(prediction.valueGap)
-          : p - 0.58,
+          : p - (sport === 'football' ? 0.58 : 0.55),
     })
   }
 
@@ -184,11 +213,17 @@ const SORTERS = {
     (b.valueGap || 0) - (a.valueGap || 0) ||
     scoreOf(b) - scoreOf(a) ||
     a.matchId.localeCompare(b.matchId),
-  safeDuo: (a, b) => {
-    const aPref = /double chance|plus de 1[.,]5|over 1[.,]5/i.test(`${a.market} ${a.selection}`) ? 1 : 0
-    const bPref = /double chance|plus de 1[.,]5|over 1[.,]5/i.test(`${b.market} ${b.selection}`) ? 1 : 0
-    return bPref - aPref || scoreOf(b) - scoreOf(a) || a.matchId.localeCompare(b.matchId)
-  },
+}
+
+function sorterFor(family, sport) {
+  if (family.sort === 'safeDuo') {
+    return (a, b) => {
+      const aPref = safeDuoPreference(sport, a)
+      const bPref = safeDuoPreference(sport, b)
+      return bPref - aPref || scoreOf(b) - scoreOf(a) || a.matchId.localeCompare(b.matchId)
+    }
+  }
+  return SORTERS[family.sort] || SORTERS.probability
 }
 
 export function createSelectionTracking() {
@@ -250,10 +285,16 @@ function marketWeightFor(marketWeights, market, selection = '') {
 }
 
 /** Sélectionne `count` candidats qualifiés sur des matchs distincts. */
-function pickDistinct(candidates, family, tracking = createSelectionTracking(), marketWeights = null) {
+function pickDistinct(
+  candidates,
+  family,
+  tracking = createSelectionTracking(),
+  marketWeights = null,
+  sport = 'football',
+) {
   const minProbability = Number(family.minProbability ?? 0)
   const filter = family.filter || ((candidate) => candidate.p >= minProbability)
-  const sorter = SORTERS[family.sort] || SORTERS.probability
+  const sorter = sorterFor(family, sport)
   const usedMatches = new Set()
   const picks = []
 
@@ -362,10 +403,17 @@ export function generateDailyCombos(predictionsBySport = {}, fallbackCombos = []
     const predictions = Array.isArray(predictionsBySport?.[sport]) ? predictionsBySport[sport] : []
     const candidates = predictions.flatMap((prediction) => candidatesFromPrediction(prediction))
     for (const family of DAILY_FAMILIES) {
+      const effectiveFamily = {
+        ...family,
+        minProbability: minProbabilityFor(sport, family.id),
+      }
       const picks = candidates.length
-        ? pickDistinct(candidates, family, tracking, marketWeights)
+        ? pickDistinct(candidates, effectiveFamily, tracking, marketWeights, sport)
         : []
-      if (picks.length < family.count) continue
+      // Haute sélectivité : un format n'est publié que s'il reste au moins un
+      // match réel qualifié. Un seul match qualifié donne un ticket à 1 sélection
+      // (jamais de liste vide, jamais de remplissage par un match faible).
+      if (picks.length < 1) continue
       const combo = makeCombo(sport, family, picks)
       for (const pick of combo.picks || []) recordSelection(tracking, pick)
       combos.push(combo)

@@ -71,7 +71,8 @@ les marchés affichés changent avec le sport choisi.
 - **Résilience IA** : CORS complet `sports-ai-advisor` (origines officielles, `*.vercel.app`, `APP_URL`, repli apikey/Referer) ; `aiAdvisor` tente un `fetch` direct puis bascule sur un **repli local déterministe riche** pour le Rapport IA Pro et l'Audit IA (jamais de message technique `Failed to send…`).
 - **7 profils immédiats** : la carte de recommandation dans Analyse se met à jour dès le changement de profil (pari principal, sélections filtrées, cotes 1xBet calibrées, risque) et le rapport Pro/les value bets suivent le profil actif.
 - **Historique dynamique** : `buildLiveDynamicHistory` fusionne archives + combinés du jour (formats courants uniquement) + tickets personnels, évalue les sélections sur les matchs terminés, bascule immédiatement `won`/`lost`, persiste `user_combos` et enregistre les leçons ; bouton « Actualiser les scores », **bilan détaillé par marché (X / N)**, **bannière Telegram**, onglet **Suivi LA MONTANTE**.
-- **LA MONTANTE** : module phare 1 match · cote 1xBet 1.48–1.65 · issue la plus probable (`src/lib/singleSurePick.js`, `LaMontanteCard`) ; renouvellement automatique à la fin du match, leçon post-match, archive `public.single_sure_picks`, historique chronologique + courbe de bankroll témoin (base 10 000 FCFA, mise 1 000 FCFA).
+- **LA MONTANTE multi-sport** : 1 match parmi les **5 disciplines** (football, basketball, tennis, volleyball, hockey), cote 1xBet 1.48–1.65, issue la plus probable toutes disciplines confondues, badge de discipline, renouvellement automatique, leçon post-match, archive `public.single_sure_picks`, historique + courbe de bankroll témoin (base 10 000 FCFA, mise 1 000 FCFA).
+- **Seuils par discipline** : football 74 / 66 / 60 % ; basketball, tennis, volley, hockey 64 / 58 / 55 % ; fenêtre de génération **3 jours** (2j football, 3j autres sports) ; un seul match qualifié autorise un ticket à 1 sélection (jamais de liste vide). Repli 3j → 2j automatique si la source est muette. Le tennis hors saison (0 fixture réelle dans la fenêtre) reçoit un repli **démo explicite** `source: demo` pour alimenter la discipline.
 - **Analyseur en 4 onglets** : Synthèse (verdict, barres 1N2, pari principal du profil, **Probabilité Sportbot % vs Implicite 1xBet %**, cote repère, + Panier), Marchés, Scénarios, Bilan (X / N marchés validés) ; restauration cloud PC/Android/iPhone via `result_payload`.
 - **Stratégie pure** : 14 règles 1xBet, Audit IA, `+ Choisir`, constructeur manuel 2 à 5 matchs et historique personnel ; aucun combiné automatique SAFE/FUN/par règle.
 - **Analyses récentes synchronisées** : `public.user_analyses` (RLS `auth.uid() = user_id`, admin en lecture) + `src/lib/analysisStorage.js` ; cache `sportbot:recent_analyses` pour les visiteurs, upsert cloud et fusion local/cloud dédupliquée par `match_key`, badge « Cloud synchronisé », score final et restauration complète (résultat + rapport IA Pro + bilan post-match) sur PC/Android/iPhone ; onglet **« Mes Analyses »** dans l'historique.
@@ -293,7 +294,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**286 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**293 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par

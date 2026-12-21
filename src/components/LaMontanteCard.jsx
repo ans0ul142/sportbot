@@ -19,6 +19,7 @@ import {
 import { copyText } from '../lib/share.js'
 import { frNumber } from '../lib/format.js'
 import { formatKickoffInUserTimezone } from '../lib/timezone.js'
+import { sportById } from '../data/sports.js'
 
 const money = (value) => `${new Intl.NumberFormat('fr-FR').format(Math.round(Number(value) || 0))} FCFA`
 
@@ -112,6 +113,9 @@ function MontanteHistoryRow({ pick }) {
       <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] font-mono text-[0.58rem] font-bold text-accent-gold">
         {pick.stepNumber || pick.step_number || '—'}
       </span>
+      <span aria-hidden="true" title={sportById(pick.sport || 'football')?.name || ''}>
+        {sportById(pick.sport || 'football')?.emoji || '🏆'}
+      </span>
       <div className="min-w-0 flex-1">
         <div className="truncate text-[0.7rem] font-semibold text-white">
           {pick.homeTeam || pick.home_team || pick.home || 'Domicile'} —{' '}
@@ -173,6 +177,7 @@ export default function LaMontanteCard({
   const kickoff = active
     ? formatKickoffInUserTimezone(active.kickoffISO || active.kickoff_iso)
     : ''
+  const activeSport = sportById(active?.sport || 'football')
 
   const handleCopy = async () => {
     if (!active) return
@@ -233,6 +238,12 @@ export default function LaMontanteCard({
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-accent-gold/30 bg-accent-gold/[0.08] px-2 py-0.5 font-mono text-[0.5rem] uppercase tracking-wide text-accent-gold">
                     Palier #{step} · 1 Match · Cote 1.48–1.65
+                  </span>
+                  <span
+                    className="rounded-full border border-white/15 bg-white/[0.05] px-2 py-0.5 font-mono text-[0.5rem] uppercase tracking-wide text-white"
+                    data-montante-sport={active?.sport || 'football'}
+                  >
+                    {activeSport?.emoji || '🏆'} {activeSport?.name || active?.sport || 'Football'}
                   </span>
                   {active.competition && (
                     <span className="font-mono text-[0.5rem] uppercase tracking-wide text-gray-500">

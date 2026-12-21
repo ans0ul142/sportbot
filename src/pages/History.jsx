@@ -74,7 +74,7 @@ export default function History({ embedded = false }) {
         fetch('/data/previsions.json', { cache: 'no-cache' }).then((response) =>
           response.ok ? response.json() : { combos: [] },
         ),
-        fetchWorldMatches({ force: refreshKey > 0 }),
+        fetchWorldMatches({ force: refreshKey > 0, days: 3 }),
         fetchUserAnalyses(user?.id, { limit: 50 }),
         loadSingleSurePickState(),
       ])

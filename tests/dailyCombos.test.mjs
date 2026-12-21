@@ -10,7 +10,9 @@ import { combos as staticCombos, comboStyles } from '../src/data/combos.js'
 import { SPORT_IDS } from '../src/data/sports.js'
 import {
   DAILY_FAMILIES,
+  SPORT_THRESHOLDS,
   candidatesFromPrediction,
+  minProbabilityFor,
   dailyCombosForSport,
   generateDailyCombos,
 } from '../src/lib/dailyCombos.js'
@@ -117,16 +119,98 @@ test('seuils, nombre de sélections et probabilités', () => {
   assert.ok(byId['football-value-pick'].picks.every((pick) => pick.valueGap > 0))
 })
 
-test('aucun remplissage forcé : sport vide ou trop peu de matchs = aucun combiné', () => {
-  assert.equal(generateDailyCombos({}, staticCombos).length, 0)
+test('un seul match qualifié : ticket à 1 sélection au lieu d’une liste vide', () => {
   const oneMatch = generateDailyCombos({ football: [footballPrediction(1)] }, staticCombos)
-  assert.equal(oneMatch.length, 0)
+  assert.equal(oneMatch.length, 3, 'les 3 formats doivent être publiés avec 1 sélection')
+  for (const combo of oneMatch) {
+    assert.equal(combo.picks.length, 1, `${combo.id} : 1 sélection attendue`)
+    assert.ok(combo.picks[0].probability >= 0.66)
+  }
   const twoMatches = generateDailyCombos({ football: [1, 2].map(footballPrediction) }, staticCombos)
-  assert.ok(twoMatches.length <= 2, 'deux matchs ne peuvent pas remplir un trio complet')
-  // Les autres sports n'ont aucune prévision : aucun de leurs anciens statiques n'est réinjecté.
+  assert.equal(twoMatches.length, 3)
+  for (const combo of twoMatches) {
+    assert.ok(combo.picks.length >= 1 && combo.picks.length <= 2)
+  }
+})
+
+test('aucun remplissage forcé : sport vide = aucun combiné, aucun statique réinjecté', () => {
+  assert.equal(generateDailyCombos({}, staticCombos).length, 0)
   for (const sport of SPORT_IDS.filter((id) => id !== 'football')) {
     assert.equal(dailyCombosForSport(generateDailyCombos(predictionsBySport(), staticCombos), sport).length, 0)
   }
+})
+
+test('seuils différenciés par discipline : football vs sports à 2 issues', () => {
+  assert.deepEqual(SPORT_THRESHOLDS.football, { 'safe-duo': 0.74, 'equilibre-trio': 0.66, 'value-pick': 0.6 })
+  for (const sport of ['basketball', 'tennis', 'volleyball', 'hockey']) {
+    assert.deepEqual(SPORT_THRESHOLDS[sport], { 'safe-duo': 0.64, 'equilibre-trio': 0.58, 'value-pick': 0.55 })
+    assert.equal(minProbabilityFor(sport, 'safe-duo'), 0.64)
+    assert.equal(minProbabilityFor(sport, 'equilibre-trio'), 0.58)
+    assert.equal(minProbabilityFor(sport, 'value-pick'), 0.55)
+  }
+  assert.equal(minProbabilityFor('football', 'safe-duo'), 0.74)
+  assert.equal(minProbabilityFor('football', 'equilibre-trio'), 0.66)
+  assert.equal(minProbabilityFor('football', 'value-pick'), 0.6)
+})
+
+function sportPrediction(sport, index, p = 0.62) {
+  const home = `${sport} Home ${index}`
+  const away = `${sport} Away ${index}`
+  return {
+    fixtureId: `${sport}-fx-${index}`,
+    sport,
+    home,
+    away,
+    leagueId: `${sport}-league`,
+    leagueName: `${sport} League`,
+    kickoffISO: '2026-12-09T20:00:00.000Z',
+    confidence: 60,
+    probs: { home: p, draw: 0, away: 1 - p },
+    markets: [
+      {
+        key: 'winner',
+        title: 'Vainqueur',
+        pickLabel: 'Vainqueur',
+        rows: [{ kind: 'prob', label: `${home} gagne`, value: '1', p }],
+      },
+    ],
+  }
+}
+
+test('calibrage : un même 0.62 ne passe pas les mêmes formats au football et au tennis', () => {
+  const football = generateDailyCombos(
+    { football: Array.from({ length: 6 }, (_, i) => sportPrediction('football', i + 1, 0.62)) },
+    staticCombos,
+  )
+  const tennis = generateDailyCombos(
+    { tennis: Array.from({ length: 6 }, (_, i) => sportPrediction('tennis', i + 1, 0.62)) },
+    staticCombos,
+  )
+  assert.deepEqual(football.map((c) => c.id), ['football-value-pick'])
+  assert.deepEqual(tennis.map((c) => c.id), ['tennis-equilibre-trio', 'tennis-value-pick'])
+  // Aucun format sous son seuil.
+  assert.ok(football[0].picks.every((pick) => pick.probability >= 0.6))
+  for (const combo of tennis) {
+    const min = minProbabilityFor('tennis', combo.id.replace('tennis-', ''))
+    assert.ok(combo.picks.every((pick) => pick.probability >= min))
+  }
+})
+
+test('calibrage : 0.64 passe SAFE DUO au basket mais pas au football', () => {
+  const football = generateDailyCombos(
+    { football: Array.from({ length: 6 }, (_, i) => sportPrediction('football', i + 1, 0.64)) },
+    staticCombos,
+  )
+  const basketball = generateDailyCombos(
+    { basketball: Array.from({ length: 6 }, (_, i) => sportPrediction('basketball', i + 1, 0.64)) },
+    staticCombos,
+  )
+  assert.deepEqual(football.map((c) => c.id), ['football-value-pick'])
+  assert.deepEqual(
+    basketball.map((c) => c.id),
+    ['basketball-safe-duo', 'basketball-equilibre-trio', 'basketball-value-pick'],
+  )
+  assert.equal(basketball.find((c) => c.id === 'basketball-safe-duo').picks.length, 2)
 })
 
 test('plus aucun MyCombi, aucune stratégie SAFE/FUN dans le générateur', async () => {

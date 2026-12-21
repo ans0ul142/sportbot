@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import { readFile } from 'node:fs/promises'
 
 import {
@@ -79,6 +80,69 @@ test('sélection LA MONTANTE : un seul match, cote 1.48–1.65, priorité à la 
   assert.ok(pick.confidence <= 99)
   assert.equal(pick.stepNumber, 1)
   assert.equal(pick.selection, 'Victoire Home m2')
+})
+
+test('multi-sport : sélection transversale des 5 disciplines, badge de sport', () => {
+  const sports = ['football', 'basketball', 'tennis', 'volleyball', 'hockey']
+  const probs = { football: 0.62, basketball: 0.66, tennis: 0.61, volleyball: 0.65, hockey: 0.6 }
+  const odds = { football: 1.54, basketball: 1.52, tennis: 1.58, volleyball: 1.5, hockey: 1.6 }
+  const matches = sports.map((sport) => ({
+    id: `${sport}-fx`,
+    sport,
+    home: `${sport} Home`,
+    away: `${sport} Away`,
+    leagueName: `${sport} League`,
+    kickoffISO: FUTURE,
+    status: 'upcoming',
+    markets: [
+      {
+        market: sport === 'football' ? '1N2' : 'Vainqueur',
+        selection: `Victoire ${sport} Home`,
+        probability: probs[sport],
+        odds: odds[sport],
+      },
+    ],
+  }))
+  const pick = selectNextSingleSurePick(matches, [], NOW)
+  assert.ok(pick)
+  assert.equal(pick.sport, 'basketball', 'la plus forte probabilité toutes disciplines confondues')
+  assert.equal(pick.matchId, 'basketball-fx')
+  assert.equal(pick.selection, 'Victoire basketball Home')
+  assert.ok(pick.odds >= 1.48 && pick.odds <= 1.65)
+
+  // Chaque discipline peut être retenue quand elle est seule.
+  for (const sport of sports) {
+    const only = matches.filter((match) => match.sport === sport)
+    const single = selectNextSingleSurePick(only, [], NOW)
+    assert.ok(single, `${sport} : aucun candidat multi-sport`)
+    assert.equal(single.sport, sport)
+    assert.equal(single.matchId, `${sport}-fx`)
+  }
+
+  const card = fs.readFileSync(new URL('../src/components/LaMontanteCard.jsx', import.meta.url), 'utf8')
+  assert.match(card, /data-montante-sport/)
+  assert.match(card, /sportById/)
+  assert.match(card, /activeSport/)
+})
+
+test('multi-sport : marchés du moteur pour basket, volley, hockey (sans Double Chance)', () => {
+  for (const sport of ['basketball', 'volleyball', 'hockey']) {
+    const match = {
+      id: `${sport}-model`,
+      sport,
+      home: `${sport} Home`,
+      away: `${sport} Away`,
+      leagueName: `${sport} League`,
+      kickoffISO: FUTURE,
+      status: 'upcoming',
+    }
+    const markets = buildSingleSurePickMarkets(match)
+    assert.ok(markets.length > 0, `${sport} : marchés moteur manquants`)
+    assert.ok(markets.some((m) => /Vainqueur|1X2/.test(m.market)))
+    assert.ok(markets.some((m) => /Total|Période|Mi-temps/.test(m.market)))
+    assert.ok(markets.every((m) => m.sport === sport))
+    assert.ok(!markets.some((m) => /Double Chance/.test(m.market)), `${sport} : pas de Double Chance`)
+  }
 })
 
 test('sélection : aucun candidat qualifié = null (pas de repli)', () => {

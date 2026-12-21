@@ -15,6 +15,7 @@ import { evaluateSelection } from './postMatchReview.js'
 import { buildOddsComparison } from './odds.js'
 import { supabase } from './supabase.js'
 import { analyzeWorldMatch } from './strategyBoard.js'
+import { predictFixtureForSport } from './predictions.js'
 
 export const MONTANTE_STORAGE_KEY = 'sportbot:la_montante_v1'
 export const MONTANTE_MIN_ODDS = 1.48
@@ -112,7 +113,6 @@ function candidateFromMarket(match, market, selection, probability, explicitOdds
 /** Tous les marchés disponibles d'un match, avec probabilité estimée. */
 export function buildSingleSurePickMarkets(match) {
   if (!match) return []
-  const { home, away } = teamNamesOf(match)
 
   // 1) Marchés explicitement fournis (fixtures, tests, flux enrichis).
   if (Array.isArray(match.markets) && match.markets.length) {
@@ -135,49 +135,88 @@ export function buildSingleSurePickMarkets(match) {
     if (explicit.length) return explicit
   }
 
-  // 2) Modèle Sportbot : 1N2, double chance, totaux, BTTS, 1re MT.
+  // 2) Modèle / moteur multi-sport : 1N2, double chance, totaux, BTTS, 1re MT,
+  //    ou sections de marchés du sport (basket, tennis, volley, hockey).
   let prediction = match.prediction || null
   if (!prediction) {
     try {
-      prediction = analyzeWorldMatch(match)?.prediction || null
+      prediction =
+        match.sport && match.sport !== 'football'
+          ? predictFixtureForSport(
+              {
+                ...match,
+                id: matchIdOf(match),
+                stats: match.stats || { home: {}, away: {} },
+              },
+              { sport: match.sport },
+            )
+          : analyzeWorldMatch(match)?.prediction || null
     } catch {
       prediction = null
     }
   }
   if (!prediction) return []
 
+  const sport = match.sport || prediction.sport || 'football'
+  const candidates = []
+  const seen = new Set()
+  const push = (market, selection, probability, explicitOdds = null) => {
+    if (!probability) return
+    const key = `${market}|${selection}`
+    if (seen.has(key)) return
+    seen.add(key)
+    const candidate = candidateFromMarket(match, market, selection, probability, explicitOdds)
+    if (candidate) candidates.push(candidate)
+  }
+
+  // Sections de marchés multi-sport (points, sets, jeux, périodes, vainqueur).
+  if (Array.isArray(prediction.markets) && prediction.markets.length) {
+    for (const section of prediction.markets) {
+      const market = section.pickLabel || section.title || 'Marché'
+      for (const row of section.rows || []) {
+        if (row.kind === 'ou') {
+          const over = Number(row.over)
+          const under = Number(row.under)
+          if (!Number.isFinite(over) || !Number.isFinite(under)) continue
+          const takeOver = over >= under
+          const unit = row.unit ? ` ${row.unit}` : ''
+          push(
+            market,
+            `${takeOver ? 'Plus' : 'Moins'} de ${row.line}${unit}`,
+            takeOver ? over : under,
+          )
+        } else if (row.kind === 'prob') {
+          push(market, row.value ? `${row.label} (${row.value})` : row.label, row.p)
+        }
+      }
+    }
+    if (candidates.length) return candidates
+  }
+
   const probs = prediction.result || prediction.probs || {}
   const dc = prediction.doubleChance || {}
   const goals = prediction.goals || {}
   const halves = prediction.halves || {}
-  const raw = [
-    ['1N2', `Victoire ${home}`, probs.home],
-    ['1N2', 'Match nul', probs.draw],
-    ['1N2', `Victoire ${away}`, probs.away],
-    ['Double Chance', `1X — ${home} ou nul`, dc['1X']],
-    ['Double Chance', `12 — pas de nul`, dc['12']],
-    ['Double Chance', `X2 — ${away} ou nul`, dc.X2],
-    ['Over/Under 1.5', 'Plus de 1,5 buts', goals.over15],
-    ['Over/Under 1.5', 'Moins de 1,5 buts', goals.over15 != null ? 1 - goals.over15 : null],
-    ['Over/Under 2.5', 'Plus de 2,5 buts', goals.over25],
-    ['Over/Under 2.5', 'Moins de 2,5 buts', goals.over25 != null ? 1 - goals.over25 : null],
-    ['Over/Under 3.5', 'Plus de 3,5 buts', goals.over35],
-    ['Over/Under 3.5', 'Moins de 3,5 buts', goals.over35 != null ? 1 - goals.over35 : null],
-    ['BTTS', 'Oui', goals.bttsYes],
-    ['BTTS', 'Non', goals.bttsYes != null ? 1 - goals.bttsYes : goals.bttsNo],
-    ['1re MT (mi-temps)', `Victoire ${home}`, halves.firstMore],
-    ['1re MT (mi-temps)', 'Match nul', halves.equal],
-    ['1re MT (mi-temps)', `Victoire ${away}`, halves.secondMore],
-  ]
-  const candidates = []
-  const seen = new Set()
-  for (const [market, selection, probability] of raw) {
-    const p = Number(probability)
-    if (!Number.isFinite(p) || p <= 0 || p >= 1) continue
-    if (seen.has(`${market}|${selection}`)) continue
-    seen.add(`${market}|${selection}`)
-    const candidate = candidateFromMarket(match, market, selection, p)
-    if (candidate) candidates.push(candidate)
+  const { home, away } = teamNamesOf(match)
+  const winnerMarket = sport === 'football' ? '1N2' : 'Vainqueur'
+  push(winnerMarket, `Victoire ${home}`, probs.home)
+  if (Number(probs.draw) > 0) push(winnerMarket, 'Match nul', probs.draw)
+  push(winnerMarket, `Victoire ${away}`, probs.away)
+  if (sport === 'football') {
+    push('Double Chance', `1X — ${home} ou nul`, dc['1X'])
+    push('Double Chance', `12 — pas de nul`, dc['12'])
+    push('Double Chance', `X2 — ${away} ou nul`, dc.X2)
+    push('Over/Under 1.5', 'Plus de 1,5 buts', goals.over15)
+    push('Over/Under 1.5', 'Moins de 1,5 buts', goals.over15 != null ? 1 - goals.over15 : null)
+    push('Over/Under 2.5', 'Plus de 2,5 buts', goals.over25)
+    push('Over/Under 2.5', 'Moins de 2,5 buts', goals.over25 != null ? 1 - goals.over25 : null)
+    push('Over/Under 3.5', 'Plus de 3,5 buts', goals.over35)
+    push('Over/Under 3.5', 'Moins de 3,5 buts', goals.over35 != null ? 1 - goals.over35 : null)
+    push('BTTS', 'Oui', goals.bttsYes)
+    push('BTTS', 'Non', goals.bttsYes != null ? 1 - goals.bttsYes : goals.bttsNo)
+    push('1re MT (mi-temps)', `Victoire ${home}`, halves.firstMore)
+    push('1re MT (mi-temps)', 'Match nul', halves.equal)
+    push('1re MT (mi-temps)', `Victoire ${away}`, halves.secondMore)
   }
   return candidates
 }
