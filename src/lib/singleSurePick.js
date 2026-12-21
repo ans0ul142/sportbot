@@ -62,7 +62,9 @@ export function computeSolidity(probability) {
 }
 
 function candidateFromMarket(match, market, selection, probability, explicitOdds = null) {
-  const p = Number(probability)
+  const rawProbability = Number(probability)
+  // Accepte 0–1 comme 0–100 (certains flux exposent une confiance en %).
+  const p = rawProbability > 1 ? rawProbability / 100 : rawProbability
   if (!Number.isFinite(p) || p <= 0 || p >= 1) return null
   const label = String(selection || '').trim()
   if (!label) return null
