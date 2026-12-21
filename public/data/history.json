@@ -1,6 +1,337 @@
 {
-  "generatedAt": "2026-12-21T18:11:49.418Z",
+  "generatedAt": "2026-12-21T18:37:18.985Z",
   "combos": [
+    {
+      "historyId": "2026-12-21|tennis-safe-duo",
+      "id": "tennis-safe-duo",
+      "date": "2026-12-21",
+      "sport": "tennis",
+      "label": "SAFE DUO",
+      "styleKey": "safe-duo",
+      "ruleId": null,
+      "ruleLabel": null,
+      "rule": null,
+      "ruleCode": null,
+      "strategy": false,
+      "averageSuccessRate": 78,
+      "qualified": null,
+      "stake": 3000,
+      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
+      "totalOdds": 1.66,
+      "confidence": 78,
+      "picks": [
+        {
+          "matchId": "tennis-demo-t1",
+          "home": "Jannik Sinner",
+          "away": "Carlos Alcaraz",
+          "kickoff": "14:00",
+          "kickoffISO": "2026-12-22T14:00:00.000Z",
+          "date": "2026-12-22T14:00:00.000Z",
+          "startTime": "2026-12-22T14:00:00.000Z",
+          "leagueId": "atp1000",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
+          "market": "Total jeux",
+          "selection": "Moins de 29.5 jeux",
+          "odds": 1.29,
+          "confidence": 78,
+          "successRate": null,
+          "level": null,
+          "rule": null,
+          "ruleId": null,
+          "ruleLabel": "",
+          "code": null,
+          "category": null,
+          "ruleName": null,
+          "marketLabel": "",
+          "triggerInfo": null,
+          "aiScore": null,
+          "aiTier": null,
+          "palier": null,
+          "highConfidence": false,
+          "variant": false,
+          "baseOdds": null,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tennis-demo-t2",
+          "home": "Alexander Zverev",
+          "away": "Daniil Medvedev",
+          "kickoff": "16:30",
+          "kickoffISO": "2026-12-22T16:30:00.000Z",
+          "date": "2026-12-22T16:30:00.000Z",
+          "startTime": "2026-12-22T16:30:00.000Z",
+          "leagueId": "atp1000",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
+          "market": "Total jeux",
+          "selection": "Moins de 29.5 jeux",
+          "odds": 1.29,
+          "confidence": 78,
+          "successRate": null,
+          "level": null,
+          "rule": null,
+          "ruleId": null,
+          "ruleLabel": "",
+          "code": null,
+          "category": null,
+          "ruleName": null,
+          "marketLabel": "",
+          "triggerInfo": null,
+          "aiScore": null,
+          "aiTier": null,
+          "palier": null,
+          "highConfidence": false,
+          "variant": false,
+          "baseOdds": null,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-21T18:37:15.895Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-21|tennis-equilibre-trio",
+      "id": "tennis-equilibre-trio",
+      "date": "2026-12-21",
+      "sport": "tennis",
+      "label": "ÉQUILIBRE TRIO",
+      "styleKey": "equilibre-trio",
+      "ruleId": null,
+      "ruleLabel": null,
+      "rule": null,
+      "ruleCode": null,
+      "strategy": false,
+      "averageSuccessRate": 78,
+      "qualified": null,
+      "stake": 2000,
+      "tagline": "3 sélections max · probabilité ≥ 66 %",
+      "totalOdds": 2.15,
+      "confidence": 78,
+      "picks": [
+        {
+          "matchId": "tennis-demo-t3",
+          "home": "Iga Świątek",
+          "away": "Aryna Sabalenka",
+          "kickoff": "13:00",
+          "kickoffISO": "2026-12-22T13:00:00.000Z",
+          "date": "2026-12-22T13:00:00.000Z",
+          "startTime": "2026-12-22T13:00:00.000Z",
+          "leagueId": "wta1000",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
+          "market": "Total jeux",
+          "selection": "Moins de 29.5 jeux",
+          "odds": 1.29,
+          "confidence": 78,
+          "successRate": null,
+          "level": null,
+          "rule": null,
+          "ruleId": null,
+          "ruleLabel": "",
+          "code": null,
+          "category": null,
+          "ruleName": null,
+          "marketLabel": "",
+          "triggerInfo": null,
+          "aiScore": null,
+          "aiTier": null,
+          "palier": null,
+          "highConfidence": false,
+          "variant": false,
+          "baseOdds": null,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tennis-demo-t4",
+          "home": "Holger Rune",
+          "away": "Casper Ruud",
+          "kickoff": "11:00",
+          "kickoffISO": "2026-12-22T11:00:00.000Z",
+          "date": "2026-12-22T11:00:00.000Z",
+          "startTime": "2026-12-22T11:00:00.000Z",
+          "leagueId": "atp500",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
+          "market": "Total jeux",
+          "selection": "Moins de 29.5 jeux",
+          "odds": 1.29,
+          "confidence": 78,
+          "successRate": null,
+          "level": null,
+          "rule": null,
+          "ruleId": null,
+          "ruleLabel": "",
+          "code": null,
+          "category": null,
+          "ruleName": null,
+          "marketLabel": "",
+          "triggerInfo": null,
+          "aiScore": null,
+          "aiTier": null,
+          "palier": null,
+          "highConfidence": false,
+          "variant": false,
+          "baseOdds": null,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tennis-demo-t5",
+          "home": "Coco Gauff",
+          "away": "Elena Rybakina",
+          "kickoff": "15:00",
+          "kickoffISO": "2026-12-22T15:00:00.000Z",
+          "date": "2026-12-22T15:00:00.000Z",
+          "startTime": "2026-12-22T15:00:00.000Z",
+          "leagueId": "wta1000",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
+          "market": "Total jeux",
+          "selection": "Moins de 29.5 jeux",
+          "odds": 1.29,
+          "confidence": 78,
+          "successRate": null,
+          "level": null,
+          "rule": null,
+          "ruleId": null,
+          "ruleLabel": "",
+          "code": null,
+          "category": null,
+          "ruleName": null,
+          "marketLabel": "",
+          "triggerInfo": null,
+          "aiScore": null,
+          "aiTier": null,
+          "palier": null,
+          "highConfidence": false,
+          "variant": false,
+          "baseOdds": null,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-21T18:37:15.895Z",
+      "settledAt": null
+    },
+    {
+      "historyId": "2026-12-21|tennis-value-pick",
+      "id": "tennis-value-pick",
+      "date": "2026-12-21",
+      "sport": "tennis",
+      "label": "VALUE PICK",
+      "styleKey": "value-pick",
+      "ruleId": null,
+      "ruleLabel": null,
+      "rule": null,
+      "ruleCode": null,
+      "strategy": false,
+      "averageSuccessRate": 75,
+      "qualified": null,
+      "stake": 1500,
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "totalOdds": 1.77,
+      "confidence": 75,
+      "picks": [
+        {
+          "matchId": "tennis-demo-t1",
+          "home": "Jannik Sinner",
+          "away": "Carlos Alcaraz",
+          "kickoff": "14:00",
+          "kickoffISO": "2026-12-22T14:00:00.000Z",
+          "date": "2026-12-22T14:00:00.000Z",
+          "startTime": "2026-12-22T14:00:00.000Z",
+          "leagueId": "atp1000",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
+          "market": "Handicap sets",
+          "selection": "Carlos Alcaraz remporte au moins un set (+1,5 sets)",
+          "odds": 1.33,
+          "confidence": 75,
+          "successRate": null,
+          "level": null,
+          "rule": null,
+          "ruleId": null,
+          "ruleLabel": "",
+          "code": null,
+          "category": null,
+          "ruleName": null,
+          "marketLabel": "",
+          "triggerInfo": null,
+          "aiScore": null,
+          "aiTier": null,
+          "palier": null,
+          "highConfidence": false,
+          "variant": false,
+          "baseOdds": null,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        },
+        {
+          "matchId": "tennis-demo-t2",
+          "home": "Alexander Zverev",
+          "away": "Daniil Medvedev",
+          "kickoff": "16:30",
+          "kickoffISO": "2026-12-22T16:30:00.000Z",
+          "date": "2026-12-22T16:30:00.000Z",
+          "startTime": "2026-12-22T16:30:00.000Z",
+          "leagueId": "atp1000",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
+          "market": "Handicap sets",
+          "selection": "Daniil Medvedev remporte au moins un set (+1,5 sets)",
+          "odds": 1.33,
+          "confidence": 75,
+          "successRate": null,
+          "level": null,
+          "rule": null,
+          "ruleId": null,
+          "ruleLabel": "",
+          "code": null,
+          "category": null,
+          "ruleName": null,
+          "marketLabel": "",
+          "triggerInfo": null,
+          "aiScore": null,
+          "aiTier": null,
+          "palier": null,
+          "highConfidence": false,
+          "variant": false,
+          "baseOdds": null,
+          "status": "pending",
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          }
+        }
+      ],
+      "status": "pending",
+      "archivedAt": "2026-12-21T18:37:15.896Z",
+      "settledAt": null
+    },
     {
       "historyId": "2026-12-21|football-safe-duo",
       "id": "football-safe-duo",
@@ -8984,7 +9315,7 @@
       ],
       "status": "won",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-21T18:11:49.424Z"
+      "settledAt": "2026-12-21T18:37:18.992Z"
     },
     {
       "historyId": "2026-12-20|football-safe",
@@ -9084,7 +9415,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-21T18:11:49.428Z"
+      "settledAt": "2026-12-21T18:37:18.993Z"
     },
     {
       "historyId": "2026-12-20|football-equilibre",
@@ -9356,7 +9687,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-21T18:11:49.428Z"
+      "settledAt": "2026-12-21T18:37:18.993Z"
     },
     {
       "historyId": "2026-12-20|football-daily-combo",
@@ -9531,7 +9862,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-21T18:11:49.428Z"
+      "settledAt": "2026-12-21T18:37:18.993Z"
     },
     {
       "historyId": "2026-12-20|football-combine-ia",
@@ -9668,7 +9999,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-21T18:11:49.428Z"
+      "settledAt": "2026-12-21T18:37:18.994Z"
     },
     {
       "historyId": "2026-12-20|football-coupon-fun",
@@ -9804,7 +10135,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-21T18:11:49.428Z"
+      "settledAt": "2026-12-21T18:37:18.994Z"
     },
     {
       "historyId": "2026-12-20|football-total-match",
@@ -9904,7 +10235,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-21T18:11:49.428Z"
+      "settledAt": "2026-12-21T18:37:18.994Z"
     },
     {
       "historyId": "2026-12-20|basketball-ultra-safe",
@@ -13841,7 +14172,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.336Z",
-      "settledAt": "2026-12-21T18:11:49.429Z"
+      "settledAt": "2026-12-21T18:37:18.995Z"
     },
     {
       "historyId": "2026-12-20|football-strategie-fun",
@@ -16714,7 +17045,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-21T18:11:49.430Z"
+      "settledAt": "2026-12-21T18:37:18.995Z"
     },
     {
       "historyId": "2026-12-19|football-equilibre",
@@ -16986,7 +17317,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-21T18:11:49.430Z"
+      "settledAt": "2026-12-21T18:37:18.995Z"
     },
     {
       "historyId": "2026-12-19|football-daily-combo",
@@ -17161,7 +17492,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-21T18:11:49.430Z"
+      "settledAt": "2026-12-21T18:37:18.996Z"
     },
     {
       "historyId": "2026-12-19|football-combine-ia",
@@ -17299,7 +17630,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-21T18:11:49.430Z"
+      "settledAt": "2026-12-21T18:37:18.996Z"
     },
     {
       "historyId": "2026-12-19|football-coupon-fun",
@@ -17436,7 +17767,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-21T18:11:49.430Z"
+      "settledAt": "2026-12-21T18:37:18.996Z"
     },
     {
       "historyId": "2026-12-19|football-total-match",
@@ -17536,7 +17867,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-21T18:11:49.430Z"
+      "settledAt": "2026-12-21T18:37:18.996Z"
     },
     {
       "historyId": "2026-12-19|basketball-ultra-safe",
@@ -21472,7 +21803,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": "2026-12-21T18:11:49.431Z"
+      "settledAt": "2026-12-21T18:37:18.996Z"
     },
     {
       "historyId": "2026-12-19|football-strategie-fun",
@@ -21711,7 +22042,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": "2026-12-21T18:11:49.431Z"
+      "settledAt": "2026-12-21T18:37:18.996Z"
     },
     {
       "historyId": "2026-12-19|strategie-rule-4.1",
@@ -24424,7 +24755,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": "2026-12-21T18:11:49.432Z"
+      "settledAt": "2026-12-21T18:37:18.997Z"
     },
     {
       "historyId": "2026-12-19|strategie-rule-1.2",
@@ -24661,7 +24992,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": "2026-12-21T18:11:49.432Z"
+      "settledAt": "2026-12-21T18:37:18.997Z"
     }
   ]
 }

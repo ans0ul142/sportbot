@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T18:11:42.516Z",
+  "generatedAt": "2026-12-21T18:37:12.625Z",
   "season": "2026-27",
   "source": "openfootball+espn+thesportsdb",
   "leagues": {
@@ -9616,6 +9616,99 @@
               "inputStats": null
             },
             {
+              "fixtureId": "espn-basketball-401910169",
+              "sport": "basketball",
+              "home": "Washington Wizards",
+              "away": "Toronto Raptors",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "kickoffISO": "2026-12-23T00:00:00.000Z",
+              "probs": {
+                "home": 0.622078818156972,
+                "draw": 0,
+                "away": 0.37792118184302803
+              },
+              "expected": {
+                "home": 113.8591666048048,
+                "away": 110.51036758701642,
+                "total": 224.36953419182123,
+                "unit": "points",
+                "label": "Points attendus",
+                "secondary": {
+                  "label": "Marge projetée",
+                  "value": 3.34879901778838,
+                  "unit": "pts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 39,
+              "marketsCount": 17,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-basketball-401910170",
+              "sport": "basketball",
+              "home": "Oklahoma City Thunder",
+              "away": "Detroit Pistons",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "kickoffISO": "2026-12-23T01:00:00.000Z",
+              "probs": {
+                "home": 0.622078818156972,
+                "draw": 0,
+                "away": 0.37792118184302803
+              },
+              "expected": {
+                "home": 113.8591666048048,
+                "away": 110.51036758701642,
+                "total": 224.36953419182123,
+                "unit": "points",
+                "label": "Points attendus",
+                "secondary": {
+                  "label": "Marge projetée",
+                  "value": 3.34879901778838,
+                  "unit": "pts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 39,
+              "marketsCount": 17,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-basketball-401910171",
+              "sport": "basketball",
+              "home": "Golden State Warriors",
+              "away": "Dallas Mavericks",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "kickoffISO": "2026-12-23T03:30:00.000Z",
+              "probs": {
+                "home": 0.622078818156972,
+                "draw": 0,
+                "away": 0.37792118184302803
+              },
+              "expected": {
+                "home": 113.8591666048048,
+                "away": 110.51036758701642,
+                "total": 224.36953419182123,
+                "unit": "points",
+                "label": "Points attendus",
+                "secondary": {
+                  "label": "Marge projetée",
+                  "value": 3.34879901778838,
+                  "unit": "pts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 39,
+              "marketsCount": 17,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
               "fixtureId": "tsdb-2515645",
               "sport": "basketball",
               "home": "USC Heidelberg",
@@ -9654,6 +9747,99 @@
               "leagueId": "thesportsdb-basketball-5132",
               "leagueName": "German ProA",
               "kickoffISO": "2026-12-22T18:00:00.000Z",
+              "probs": {
+                "home": 0.622078818156972,
+                "draw": 0,
+                "away": 0.37792118184302803
+              },
+              "expected": {
+                "home": 113.8591666048048,
+                "away": 110.51036758701642,
+                "total": 224.36953419182123,
+                "unit": "points",
+                "label": "Points attendus",
+                "secondary": {
+                  "label": "Marge projetée",
+                  "value": 3.34879901778838,
+                  "unit": "pts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 39,
+              "marketsCount": 17,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2515650",
+              "sport": "basketball",
+              "home": "Nürnberg Falcons BC",
+              "away": "SparkassenStars Bochum",
+              "leagueId": "thesportsdb-basketball-5132",
+              "leagueName": "German ProA",
+              "kickoffISO": "2026-12-23T18:00:00.000Z",
+              "probs": {
+                "home": 0.622078818156972,
+                "draw": 0,
+                "away": 0.37792118184302803
+              },
+              "expected": {
+                "home": 113.8591666048048,
+                "away": 110.51036758701642,
+                "total": 224.36953419182123,
+                "unit": "points",
+                "label": "Points attendus",
+                "secondary": {
+                  "label": "Marge projetée",
+                  "value": 3.34879901778838,
+                  "unit": "pts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 39,
+              "marketsCount": 17,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2515651",
+              "sport": "basketball",
+              "home": "Tigers Tübingen",
+              "away": "Bayreuth",
+              "leagueId": "thesportsdb-basketball-5132",
+              "leagueName": "German ProA",
+              "kickoffISO": "2026-12-23T18:30:00.000Z",
+              "probs": {
+                "home": 0.622078818156972,
+                "draw": 0,
+                "away": 0.37792118184302803
+              },
+              "expected": {
+                "home": 113.8591666048048,
+                "away": 110.51036758701642,
+                "total": 224.36953419182123,
+                "unit": "points",
+                "label": "Points attendus",
+                "secondary": {
+                  "label": "Marge projetée",
+                  "value": 3.34879901778838,
+                  "unit": "pts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 39,
+              "marketsCount": 17,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2487981",
+              "sport": "basketball",
+              "home": "Melbourne United",
+              "away": "Cairns Taipans",
+              "leagueId": "thesportsdb-basketball-4434",
+              "leagueName": "Australian NBL",
+              "kickoffISO": "2026-12-23T09:00:00.000Z",
               "probs": {
                 "home": 0.622078818156972,
                 "draw": 0,
@@ -10112,6 +10298,130 @@
               "inputStats": null
             },
             {
+              "fixtureId": "espn-basketball-401916295",
+              "sport": "basketball",
+              "home": "Indiana Hoosiers",
+              "away": "Fairleigh Dickinson Knights",
+              "leagueId": "espn-basketball-basketball-mens-college-basketball",
+              "leagueName": "NCAA Basketball",
+              "kickoffISO": "2026-12-23T00:00:00.000Z",
+              "probs": {
+                "home": 0.622078818156972,
+                "draw": 0,
+                "away": 0.37792118184302803
+              },
+              "expected": {
+                "home": 113.8591666048048,
+                "away": 110.51036758701642,
+                "total": 224.36953419182123,
+                "unit": "points",
+                "label": "Points attendus",
+                "secondary": {
+                  "label": "Marge projetée",
+                  "value": 3.34879901778838,
+                  "unit": "pts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 39,
+              "marketsCount": 17,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-basketball-401921745",
+              "sport": "basketball",
+              "home": "BYU Cougars",
+              "away": "La Salle Explorers",
+              "leagueId": "espn-basketball-basketball-mens-college-basketball",
+              "leagueName": "NCAA Basketball",
+              "kickoffISO": "2026-12-23T02:00:00.000Z",
+              "probs": {
+                "home": 0.622078818156972,
+                "draw": 0,
+                "away": 0.37792118184302803
+              },
+              "expected": {
+                "home": 113.8591666048048,
+                "away": 110.51036758701642,
+                "total": 224.36953419182123,
+                "unit": "points",
+                "label": "Points attendus",
+                "secondary": {
+                  "label": "Marge projetée",
+                  "value": 3.34879901778838,
+                  "unit": "pts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 39,
+              "marketsCount": 17,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-basketball-401926775",
+              "sport": "basketball",
+              "home": "USC Trojans",
+              "away": "Western Michigan Broncos",
+              "leagueId": "espn-basketball-basketball-mens-college-basketball",
+              "leagueName": "NCAA Basketball",
+              "kickoffISO": "2026-12-23T03:00:00.000Z",
+              "probs": {
+                "home": 0.622078818156972,
+                "draw": 0,
+                "away": 0.37792118184302803
+              },
+              "expected": {
+                "home": 113.8591666048048,
+                "away": 110.51036758701642,
+                "total": 224.36953419182123,
+                "unit": "points",
+                "label": "Points attendus",
+                "secondary": {
+                  "label": "Marge projetée",
+                  "value": 3.34879901778838,
+                  "unit": "pts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 39,
+              "marketsCount": 17,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-basketball-401920578",
+              "sport": "basketball",
+              "home": "UConn Huskies",
+              "away": "Georgetown Hoyas",
+              "leagueId": "espn-basketball-basketball-mens-college-basketball",
+              "leagueName": "NCAA Basketball",
+              "kickoffISO": "2026-12-23T20:00:00.000Z",
+              "probs": {
+                "home": 0.622078818156972,
+                "draw": 0,
+                "away": 0.37792118184302803
+              },
+              "expected": {
+                "home": 113.8591666048048,
+                "away": 110.51036758701642,
+                "total": 224.36953419182123,
+                "unit": "points",
+                "label": "Points attendus",
+                "secondary": {
+                  "label": "Marge projetée",
+                  "value": 3.34879901778838,
+                  "unit": "pts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 39,
+              "marketsCount": 17,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
               "fixtureId": "tsdb-2487980",
               "sport": "basketball",
               "home": "New Zealand Breakers",
@@ -10179,7 +10489,7 @@
         }
       },
       "totals": {
-        "fixtures": 28,
+        "fixtures": 38,
         "leagues": 1
       }
     },
@@ -10252,6 +10562,99 @@
               "inputStats": null
             },
             {
+              "fixtureId": "tsdb-2553053",
+              "sport": "volleyball",
+              "home": "SVG Lüneburg",
+              "away": "Berlin Recycling Volleys",
+              "leagueId": "thesportsdb-volleyball-5618",
+              "leagueName": "German 1. Bundesliga",
+              "kickoffISO": "2026-12-23T18:00:00.000Z",
+              "probs": {
+                "home": 0.5,
+                "draw": 0,
+                "away": 0.5
+              },
+              "expected": {
+                "home": 2.0625,
+                "away": 2.0625,
+                "total": 4.125,
+                "unit": "sets",
+                "label": "Sets attendus",
+                "secondary": {
+                  "label": "Points attendus",
+                  "value": 181.809375,
+                  "unit": "pts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 17,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2553054",
+              "sport": "volleyball",
+              "home": "Barock Volleys MTV Ludwigsburg",
+              "away": "VfB Friedrichshafen",
+              "leagueId": "thesportsdb-volleyball-5618",
+              "leagueName": "German 1. Bundesliga",
+              "kickoffISO": "2026-12-23T18:30:00.000Z",
+              "probs": {
+                "home": 0.5,
+                "draw": 0,
+                "away": 0.5
+              },
+              "expected": {
+                "home": 2.0625,
+                "away": 2.0625,
+                "total": 4.125,
+                "unit": "sets",
+                "label": "Sets attendus",
+                "secondary": {
+                  "label": "Points attendus",
+                  "value": 181.809375,
+                  "unit": "pts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 17,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2558092",
+              "sport": "volleyball",
+              "home": "Tectum Achel",
+              "away": "Knack Roeselare",
+              "leagueId": "thesportsdb-volleyball-5617",
+              "leagueName": "Volleyliga Belgium",
+              "kickoffISO": "2026-12-23T19:30:00.000Z",
+              "probs": {
+                "home": 0.5,
+                "draw": 0,
+                "away": 0.5
+              },
+              "expected": {
+                "home": 2.0625,
+                "away": 2.0625,
+                "total": 4.125,
+                "unit": "sets",
+                "label": "Sets attendus",
+                "secondary": {
+                  "label": "Points attendus",
+                  "value": 181.809375,
+                  "unit": "pts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 17,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
               "fixtureId": "tsdb-2553996",
               "sport": "volleyball",
               "home": "ChKS Chełm",
@@ -10288,15 +10691,179 @@
         }
       },
       "totals": {
-        "fixtures": 3,
+        "fixtures": 6,
         "leagues": 1
       }
     },
     "tennis": {
-      "leagues": {},
+      "leagues": {
+        "demo": {
+          "name": "Démo (aucun match réel dans la fenêtre)",
+          "playedMatches": 0,
+          "fixtures": [
+            {
+              "fixtureId": "tennis-demo-t1",
+              "sport": "tennis",
+              "home": "Jannik Sinner",
+              "away": "Carlos Alcaraz",
+              "leagueId": "atp1000",
+              "leagueName": "Tennis · démo",
+              "kickoffISO": "2026-12-22T14:00:00.000Z",
+              "probs": {
+                "home": 0.5,
+                "draw": 0,
+                "away": 0.5
+              },
+              "expected": {
+                "home": 1.25,
+                "away": 1.25,
+                "total": 2.5,
+                "unit": "sets",
+                "label": "Sets attendus",
+                "secondary": {
+                  "label": "Jeux attendus",
+                  "value": 26,
+                  "unit": "jeux"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 16,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tennis-demo-t2",
+              "sport": "tennis",
+              "home": "Alexander Zverev",
+              "away": "Daniil Medvedev",
+              "leagueId": "atp1000",
+              "leagueName": "Tennis · démo",
+              "kickoffISO": "2026-12-22T16:30:00.000Z",
+              "probs": {
+                "home": 0.5,
+                "draw": 0,
+                "away": 0.5
+              },
+              "expected": {
+                "home": 1.25,
+                "away": 1.25,
+                "total": 2.5,
+                "unit": "sets",
+                "label": "Sets attendus",
+                "secondary": {
+                  "label": "Jeux attendus",
+                  "value": 26,
+                  "unit": "jeux"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 16,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tennis-demo-t3",
+              "sport": "tennis",
+              "home": "Iga Świątek",
+              "away": "Aryna Sabalenka",
+              "leagueId": "wta1000",
+              "leagueName": "Tennis · démo",
+              "kickoffISO": "2026-12-22T13:00:00.000Z",
+              "probs": {
+                "home": 0.5,
+                "draw": 0,
+                "away": 0.5
+              },
+              "expected": {
+                "home": 1.25,
+                "away": 1.25,
+                "total": 2.5,
+                "unit": "sets",
+                "label": "Sets attendus",
+                "secondary": {
+                  "label": "Jeux attendus",
+                  "value": 26,
+                  "unit": "jeux"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 16,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tennis-demo-t4",
+              "sport": "tennis",
+              "home": "Holger Rune",
+              "away": "Casper Ruud",
+              "leagueId": "atp500",
+              "leagueName": "Tennis · démo",
+              "kickoffISO": "2026-12-22T11:00:00.000Z",
+              "probs": {
+                "home": 0.5,
+                "draw": 0,
+                "away": 0.5
+              },
+              "expected": {
+                "home": 1.25,
+                "away": 1.25,
+                "total": 2.5,
+                "unit": "sets",
+                "label": "Sets attendus",
+                "secondary": {
+                  "label": "Jeux attendus",
+                  "value": 26,
+                  "unit": "jeux"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 16,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tennis-demo-t5",
+              "sport": "tennis",
+              "home": "Coco Gauff",
+              "away": "Elena Rybakina",
+              "leagueId": "wta1000",
+              "leagueName": "Tennis · démo",
+              "kickoffISO": "2026-12-22T15:00:00.000Z",
+              "probs": {
+                "home": 0.5,
+                "draw": 0,
+                "away": 0.5
+              },
+              "expected": {
+                "home": 1.25,
+                "away": 1.25,
+                "total": 2.5,
+                "unit": "sets",
+                "label": "Sets attendus",
+                "secondary": {
+                  "label": "Jeux attendus",
+                  "value": 26,
+                  "unit": "jeux"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 16,
+              "teamStats": null,
+              "inputStats": null
+            }
+          ],
+          "source": "demo",
+          "error": null
+        }
+      },
       "totals": {
-        "fixtures": 0,
-        "leagues": 0
+        "fixtures": 5,
+        "leagues": 1
       }
     },
     "hockey": {
@@ -10461,6 +11028,440 @@
               "inputStats": null
             },
             {
+              "fixtureId": "espn-hockey-401892983",
+              "sport": "hockey",
+              "home": "Tampa Bay Lightning",
+              "away": "St. Louis Blues",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-23T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-hockey-401892984",
+              "sport": "hockey",
+              "home": "New York Islanders",
+              "away": "Boston Bruins",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-23T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-hockey-401892985",
+              "sport": "hockey",
+              "home": "New York Rangers",
+              "away": "New Jersey Devils",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-23T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-hockey-401892986",
+              "sport": "hockey",
+              "home": "Pittsburgh Penguins",
+              "away": "Buffalo Sabres",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-23T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-hockey-401892987",
+              "sport": "hockey",
+              "home": "Columbus Blue Jackets",
+              "away": "Montreal Canadiens",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-23T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-hockey-401892988",
+              "sport": "hockey",
+              "home": "Detroit Red Wings",
+              "away": "Toronto Maple Leafs",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-23T00:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-hockey-401892989",
+              "sport": "hockey",
+              "home": "Nashville Predators",
+              "away": "Winnipeg Jets",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-23T01:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-hockey-401892990",
+              "sport": "hockey",
+              "home": "Dallas Stars",
+              "away": "Calgary Flames",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-23T01:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-hockey-401892991",
+              "sport": "hockey",
+              "home": "Minnesota Wild",
+              "away": "Los Angeles Kings",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-23T01:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-hockey-401892993",
+              "sport": "hockey",
+              "home": "Anaheim Ducks",
+              "away": "Vegas Golden Knights",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-23T02:30:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "espn-hockey-401892992",
+              "sport": "hockey",
+              "home": "Seattle Kraken",
+              "away": "San Jose Sharks",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "kickoffISO": "2026-12-23T02:40:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2506957",
+              "sport": "hockey",
+              "home": "Dinamo Minsk",
+              "away": "HC Sochi",
+              "leagueId": "thesportsdb-hockey-4920",
+              "leagueName": "Russian KHL",
+              "kickoffISO": "2026-12-23T16:10:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2506955",
+              "sport": "hockey",
+              "home": "Barys Nur-Sultan",
+              "away": "Ak Bars Kazan",
+              "leagueId": "thesportsdb-hockey-4920",
+              "leagueName": "Russian KHL",
+              "kickoffISO": "2026-12-23T14:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
+              "fixtureId": "tsdb-2506956",
+              "sport": "hockey",
+              "home": "Severstal Cherepovets",
+              "away": "Avangard Omsk",
+              "leagueId": "thesportsdb-hockey-4920",
+              "leagueName": "Russian KHL",
+              "kickoffISO": "2026-12-23T16:00:00.000Z",
+              "probs": {
+                "home": 0.5550746527925747,
+                "draw": 0,
+                "away": 0.4449253472074256
+              },
+              "expected": {
+                "home": 3.24,
+                "away": 2.91,
+                "total": 6.15,
+                "unit": "buts",
+                "label": "Buts attendus",
+                "secondary": {
+                  "label": "Marge de buts",
+                  "value": 0.33000000000000007,
+                  "unit": "buts"
+                }
+              },
+              "expectedGoals": null,
+              "confidence": 40,
+              "marketsCount": 29,
+              "teamStats": null,
+              "inputStats": null
+            },
+            {
               "fixtureId": "tsdb-2480810",
               "sport": "hockey",
               "home": "Oceláři Třinec",
@@ -10590,22 +11591,22 @@
         }
       },
       "totals": {
-        "fixtures": 9,
+        "fixtures": 23,
         "leagues": 1
       }
     }
   },
   "totals": {
-    "fixtures": 103,
-    "leagues": 9,
+    "fixtures": 135,
+    "leagues": 10,
     "bySport": {
       "football": 63,
-      "basketball": 28,
-      "volleyball": 3,
-      "tennis": 0,
-      "hockey": 9
+      "basketball": 38,
+      "volleyball": 6,
+      "tennis": 5,
+      "hockey": 23
     },
-    "combos": 12
+    "combos": 15
   },
   "combos": [
     {
@@ -10648,8 +11649,8 @@
             "consensus": 1.18,
             "probability": 93,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.582Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.692Z",
+            "observedTime": "18:37",
             "explanation": "1X — domicile ou nul retenu car la probabilité IA de 93 % offre une cote de marché de 1.07.",
             "marketLabel": "Double chance"
           }
@@ -10679,8 +11680,8 @@
             "consensus": 1.2,
             "probability": 90,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.583Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.693Z",
+            "observedTime": "18:37",
             "explanation": "1X — domicile ou nul retenu car la probabilité IA de 90 % offre une cote de marché de 1.11.",
             "marketLabel": "Double chance"
           }
@@ -10693,46 +11694,15 @@
       "label": "ÉQUILIBRE TRIO",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
-      "confidence": 85,
-      "probability": 0.6035441119812976,
-      "probabilityPct": 60,
-      "totalOdds": 1.66,
+      "confidence": 86,
+      "probability": 0.645269124257009,
+      "probabilityPct": 65,
+      "totalOdds": 1.56,
       "status": "pending",
       "stake": 2000,
       "generated": true,
       "fallback": false,
       "picks": [
-        {
-          "matchId": "tsdb-2493864",
-          "market": "Les deux équipes marquent",
-          "selection": "Oui",
-          "odds": 1.19,
-          "confidence": 84,
-          "status": "pending",
-          "probability": 0.8368975448626716,
-          "valueGap": 0.2568975448626717,
-          "home": "Ironi Modi'in",
-          "away": "Hapoel Kfar Saba",
-          "kickoff": "17:00",
-          "kickoffISO": "2026-12-21T17:00:00.000Z",
-          "date": "2026-12-21T17:00:00.000Z",
-          "startTime": "2026-12-21T17:00:00.000Z",
-          "leagueId": "thesportsdb-football-4966",
-          "leagueName": "Israeli Liga Leumit",
-          "competition": "Israeli Liga Leumit",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.11,
-            "market": 1.19,
-            "consensus": 1.25,
-            "probability": 84,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.603Z",
-            "observedTime": "18:11",
-            "explanation": "Oui retenu car la probabilité IA de 84 % offre une cote de marché de 1.19.",
-            "marketLabel": "Les deux équipes marquent"
-          }
-        },
         {
           "matchId": "espn-football-401885358",
           "market": "Over/Under 2.5",
@@ -10758,21 +11728,21 @@
             "consensus": 1.23,
             "probability": 87,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.603Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.708Z",
+            "observedTime": "18:37",
             "explanation": "Moins de 2,5 buts retenu car la probabilité IA de 87 % offre une cote de marché de 1.16.",
             "marketLabel": "Over/Under 2.5"
           }
         },
         {
           "matchId": "espn-football-401888220",
-          "market": "Les deux équipes marquent",
-          "selection": "Oui",
-          "odds": 1.2,
-          "confidence": 83,
+          "market": "Over/Under 2.5",
+          "selection": "Plus de 2,5 buts",
+          "odds": 1.16,
+          "confidence": 86,
           "status": "pending",
-          "probability": 0.8329625198050701,
-          "valueGap": 0.2529625198050701,
+          "probability": 0.8633396176752802,
+          "valueGap": 0.28333961767528026,
           "home": "Trabzonspor",
           "away": "Kocaelispor",
           "kickoff": "17:00",
@@ -10784,15 +11754,46 @@
           "competition": "Süper Lig",
           "oddsComparison": {
             "oneXBet": 1.45,
-            "betclic": 1.11,
-            "market": 1.2,
-            "consensus": 1.25,
-            "probability": 83,
+            "betclic": 1.07,
+            "market": 1.16,
+            "consensus": 1.23,
+            "probability": 86,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.603Z",
-            "observedTime": "18:11",
-            "explanation": "Oui retenu car la probabilité IA de 83 % offre une cote de marché de 1.20.",
-            "marketLabel": "Les deux équipes marquent"
+            "observedAt": "2026-12-21T18:37:15.709Z",
+            "observedTime": "18:37",
+            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 86 % offre une cote de marché de 1.16.",
+            "marketLabel": "Over/Under 2.5"
+          }
+        },
+        {
+          "matchId": "tsdb-2493864",
+          "market": "Over/Under 2.5",
+          "selection": "Plus de 2,5 buts",
+          "odds": 1.16,
+          "confidence": 86,
+          "status": "pending",
+          "probability": 0.8632725882206622,
+          "valueGap": 0.28327258822066226,
+          "home": "Ironi Modi'in",
+          "away": "Hapoel Kfar Saba",
+          "kickoff": "17:00",
+          "kickoffISO": "2026-12-21T17:00:00.000Z",
+          "date": "2026-12-21T17:00:00.000Z",
+          "startTime": "2026-12-21T17:00:00.000Z",
+          "leagueId": "thesportsdb-football-4966",
+          "leagueName": "Israeli Liga Leumit",
+          "competition": "Israeli Liga Leumit",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.07,
+            "market": 1.16,
+            "consensus": 1.23,
+            "probability": 86,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-21T18:37:15.709Z",
+            "observedTime": "18:37",
+            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 86 % offre une cote de marché de 1.16.",
+            "marketLabel": "Over/Under 2.5"
           }
         }
       ]
@@ -10837,8 +11838,8 @@
             "consensus": 1.2,
             "probability": 90,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.619Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.719Z",
+            "observedTime": "18:37",
             "explanation": "X2 — extérieur ou nul retenu car la probabilité IA de 90 % offre une cote de marché de 1.12.",
             "marketLabel": "Double chance"
           }
@@ -10868,8 +11869,8 @@
             "consensus": 1.2,
             "probability": 89,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.619Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.719Z",
+            "observedTime": "18:37",
             "explanation": "X2 — extérieur ou nul retenu car la probabilité IA de 89 % offre une cote de marché de 1.12.",
             "marketLabel": "Double chance"
           }
@@ -10899,7 +11900,7 @@
           "confidence": 76,
           "status": "pending",
           "probability": 0.757056198761669,
-          "valueGap": 0.177056198761669,
+          "valueGap": 0.20705619876166892,
           "home": "Florida Gators",
           "away": "Florida A&M Rattlers",
           "kickoff": "00:00",
@@ -10916,8 +11917,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.658Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.747Z",
+            "observedTime": "18:37",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -10930,7 +11931,7 @@
           "confidence": 76,
           "status": "pending",
           "probability": 0.757056198761669,
-          "valueGap": 0.177056198761669,
+          "valueGap": 0.20705619876166892,
           "home": "Texas Longhorns",
           "away": "Prairie View A&M Panthers",
           "kickoff": "01:00",
@@ -10947,8 +11948,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.658Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.748Z",
+            "observedTime": "18:37",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -10978,7 +11979,7 @@
           "confidence": 76,
           "status": "pending",
           "probability": 0.757056198761669,
-          "valueGap": 0.177056198761669,
+          "valueGap": 0.20705619876166892,
           "home": "Duke Blue Devils",
           "away": "Texas Tech Red Raiders",
           "kickoff": "00:00",
@@ -10995,8 +11996,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.666Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.766Z",
+            "observedTime": "18:37",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -11009,7 +12010,7 @@
           "confidence": 76,
           "status": "pending",
           "probability": 0.757056198761669,
-          "valueGap": 0.177056198761669,
+          "valueGap": 0.20705619876166892,
           "home": "Arizona Wildcats",
           "away": "Northern Illinois Huskies",
           "kickoff": "02:00",
@@ -11026,8 +12027,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.666Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.767Z",
+            "observedTime": "18:37",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -11040,7 +12041,7 @@
           "confidence": 76,
           "status": "pending",
           "probability": 0.757056198761669,
-          "valueGap": 0.177056198761669,
+          "valueGap": 0.20705619876166892,
           "home": "Kansas Jayhawks",
           "away": "Indiana State Sycamores",
           "kickoff": "23:00",
@@ -11057,8 +12058,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.666Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.767Z",
+            "observedTime": "18:37",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -11088,7 +12089,7 @@
           "confidence": 76,
           "status": "pending",
           "probability": 0.757056198761669,
-          "valueGap": 0.177056198761669,
+          "valueGap": 0.20705619876166892,
           "home": "Charlotte Hornets",
           "away": "Philadelphia 76ers",
           "kickoff": "00:00",
@@ -11105,8 +12106,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.677Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.786Z",
+            "observedTime": "18:37",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -11119,7 +12120,7 @@
           "confidence": 76,
           "status": "pending",
           "probability": 0.757056198761669,
-          "valueGap": 0.177056198761669,
+          "valueGap": 0.20705619876166892,
           "home": "Cleveland Cavaliers",
           "away": "New York Knicks",
           "kickoff": "00:00",
@@ -11136,8 +12137,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.677Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.786Z",
+            "observedTime": "18:37",
             "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total points"
           }
@@ -11167,7 +12168,7 @@
           "confidence": 83,
           "status": "pending",
           "probability": 0.8276283261448004,
-          "valueGap": 0.24762832614480046,
+          "valueGap": 0.2776283261448004,
           "home": "SWD Powervolleys Düren",
           "away": "TV Rottenburg",
           "kickoff": "18:00",
@@ -11184,8 +12185,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.679Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.793Z",
+            "observedTime": "18:37",
             "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total points"
           }
@@ -11198,7 +12199,7 @@
           "confidence": 83,
           "status": "pending",
           "probability": 0.8276283261448004,
-          "valueGap": 0.24762832614480046,
+          "valueGap": 0.2776283261448004,
           "home": "Helios Grizzlys Giesen",
           "away": "SV Warnemünde",
           "kickoff": "18:00",
@@ -11215,8 +12216,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.679Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.793Z",
+            "observedTime": "18:37",
             "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total points"
           }
@@ -11229,15 +12230,77 @@
       "label": "ÉQUILIBRE TRIO",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
-      "confidence": 78,
-      "probability": 0.46554093345645026,
-      "probabilityPct": 47,
-      "totalOdds": 2.14,
+      "confidence": 83,
+      "probability": 0.5668994541470004,
+      "probabilityPct": 57,
+      "totalOdds": 1.77,
       "status": "pending",
       "stake": 2000,
       "generated": true,
       "fallback": false,
       "picks": [
+        {
+          "matchId": "tsdb-2553053",
+          "market": "Total points",
+          "selection": "Plus de 173.5 pts",
+          "odds": 1.21,
+          "confidence": 83,
+          "status": "pending",
+          "probability": 0.8276283261448004,
+          "valueGap": 0.2776283261448004,
+          "home": "SVG Lüneburg",
+          "away": "Berlin Recycling Volleys",
+          "kickoff": "18:00",
+          "kickoffISO": "2026-12-23T18:00:00.000Z",
+          "date": "2026-12-23T18:00:00.000Z",
+          "startTime": "2026-12-23T18:00:00.000Z",
+          "leagueId": "thesportsdb-volleyball-5618",
+          "leagueName": "German 1. Bundesliga",
+          "competition": "German 1. Bundesliga",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.12,
+            "market": 1.21,
+            "consensus": 1.26,
+            "probability": 83,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-21T18:37:15.796Z",
+            "observedTime": "18:37",
+            "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
+            "marketLabel": "Total points"
+          }
+        },
+        {
+          "matchId": "tsdb-2553054",
+          "market": "Total points",
+          "selection": "Plus de 173.5 pts",
+          "odds": 1.21,
+          "confidence": 83,
+          "status": "pending",
+          "probability": 0.8276283261448004,
+          "valueGap": 0.2776283261448004,
+          "home": "Barock Volleys MTV Ludwigsburg",
+          "away": "VfB Friedrichshafen",
+          "kickoff": "18:30",
+          "kickoffISO": "2026-12-23T18:30:00.000Z",
+          "date": "2026-12-23T18:30:00.000Z",
+          "startTime": "2026-12-23T18:30:00.000Z",
+          "leagueId": "thesportsdb-volleyball-5618",
+          "leagueName": "German 1. Bundesliga",
+          "competition": "German 1. Bundesliga",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.12,
+            "market": 1.21,
+            "consensus": 1.26,
+            "probability": 83,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-21T18:37:15.796Z",
+            "observedTime": "18:37",
+            "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
+            "marketLabel": "Total points"
+          }
+        },
         {
           "matchId": "tsdb-2553996",
           "market": "Total points",
@@ -11246,7 +12309,7 @@
           "confidence": 83,
           "status": "pending",
           "probability": 0.8276283261448004,
-          "valueGap": 0.24762832614480046,
+          "valueGap": 0.2776283261448004,
           "home": "ChKS Chełm",
           "away": "Ślepsk Suwałki",
           "kickoff": "19:30",
@@ -11263,8 +12326,56 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.680Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.797Z",
+            "observedTime": "18:37",
+            "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
+            "marketLabel": "Total points"
+          }
+        }
+      ]
+    },
+    {
+      "id": "volleyball-value-pick",
+      "sport": "volleyball",
+      "label": "VALUE PICK",
+      "styleKey": "value-pick",
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "confidence": 79,
+      "probability": 0.6207212446086003,
+      "probabilityPct": 62,
+      "totalOdds": 1.61,
+      "status": "pending",
+      "stake": 1500,
+      "generated": true,
+      "fallback": false,
+      "picks": [
+        {
+          "matchId": "tsdb-2558092",
+          "market": "Total points",
+          "selection": "Plus de 173.5 pts",
+          "odds": 1.21,
+          "confidence": 83,
+          "status": "pending",
+          "probability": 0.8276283261448004,
+          "valueGap": 0.2776283261448004,
+          "home": "Tectum Achel",
+          "away": "Knack Roeselare",
+          "kickoff": "19:30",
+          "kickoffISO": "2026-12-23T19:30:00.000Z",
+          "date": "2026-12-23T19:30:00.000Z",
+          "startTime": "2026-12-23T19:30:00.000Z",
+          "leagueId": "thesportsdb-volleyball-5617",
+          "leagueName": "Volleyliga Belgium",
+          "competition": "Volleyliga Belgium",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.12,
+            "market": 1.21,
+            "consensus": 1.26,
+            "probability": 83,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-21T18:37:15.798Z",
+            "observedTime": "18:37",
             "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total points"
           }
@@ -11277,7 +12388,7 @@
           "confidence": 75,
           "status": "pending",
           "probability": 0.75,
-          "valueGap": 0.17000000000000004,
+          "valueGap": 0.19999999999999996,
           "home": "SWD Powervolleys Düren",
           "away": "TV Rottenburg",
           "kickoff": "18:00",
@@ -11294,39 +12405,8 @@
             "consensus": 1.34,
             "probability": 75,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.680Z",
-            "observedTime": "18:11",
-            "explanation": "Plus de 3.5 sets retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
-            "marketLabel": "Total sets"
-          }
-        },
-        {
-          "matchId": "tsdb-2553052",
-          "market": "Total sets",
-          "selection": "Plus de 3.5 sets",
-          "odds": 1.33,
-          "confidence": 75,
-          "status": "pending",
-          "probability": 0.75,
-          "valueGap": 0.17000000000000004,
-          "home": "Helios Grizzlys Giesen",
-          "away": "SV Warnemünde",
-          "kickoff": "18:00",
-          "kickoffISO": "2026-12-22T18:00:00.000Z",
-          "date": "2026-12-22T18:00:00.000Z",
-          "startTime": "2026-12-22T18:00:00.000Z",
-          "leagueId": "thesportsdb-volleyball-5618",
-          "leagueName": "German 1. Bundesliga",
-          "competition": "German 1. Bundesliga",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.23,
-            "market": 1.33,
-            "consensus": 1.34,
-            "probability": 75,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.680Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.799Z",
+            "observedTime": "18:37",
             "explanation": "Plus de 3.5 sets retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
             "marketLabel": "Total sets"
           }
@@ -11334,38 +12414,227 @@
       ]
     },
     {
-      "id": "volleyball-value-pick",
-      "sport": "volleyball",
+      "id": "tennis-safe-duo",
+      "sport": "tennis",
+      "label": "SAFE DUO",
+      "styleKey": "safe-duo",
+      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
+      "confidence": 78,
+      "probability": 0.6042890668211316,
+      "probabilityPct": 60,
+      "totalOdds": 1.66,
+      "status": "pending",
+      "stake": 3000,
+      "generated": true,
+      "fallback": false,
+      "picks": [
+        {
+          "matchId": "tennis-demo-t1",
+          "market": "Total jeux",
+          "selection": "Moins de 29.5 jeux",
+          "odds": 1.29,
+          "confidence": 78,
+          "status": "pending",
+          "probability": 0.777360319813876,
+          "valueGap": 0.22736031981387594,
+          "home": "Jannik Sinner",
+          "away": "Carlos Alcaraz",
+          "kickoff": "14:00",
+          "kickoffISO": "2026-12-22T14:00:00.000Z",
+          "date": "2026-12-22T14:00:00.000Z",
+          "startTime": "2026-12-22T14:00:00.000Z",
+          "leagueId": "atp1000",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.19,
+            "market": 1.29,
+            "consensus": 1.31,
+            "probability": 78,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-21T18:37:15.801Z",
+            "observedTime": "18:37",
+            "explanation": "Moins de 29.5 jeux retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
+            "marketLabel": "Total jeux"
+          }
+        },
+        {
+          "matchId": "tennis-demo-t2",
+          "market": "Total jeux",
+          "selection": "Moins de 29.5 jeux",
+          "odds": 1.29,
+          "confidence": 78,
+          "status": "pending",
+          "probability": 0.777360319813876,
+          "valueGap": 0.22736031981387594,
+          "home": "Alexander Zverev",
+          "away": "Daniil Medvedev",
+          "kickoff": "16:30",
+          "kickoffISO": "2026-12-22T16:30:00.000Z",
+          "date": "2026-12-22T16:30:00.000Z",
+          "startTime": "2026-12-22T16:30:00.000Z",
+          "leagueId": "atp1000",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.19,
+            "market": 1.29,
+            "consensus": 1.31,
+            "probability": 78,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-21T18:37:15.801Z",
+            "observedTime": "18:37",
+            "explanation": "Moins de 29.5 jeux retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
+            "marketLabel": "Total jeux"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tennis-equilibre-trio",
+      "sport": "tennis",
+      "label": "ÉQUILIBRE TRIO",
+      "styleKey": "equilibre-trio",
+      "tagline": "3 sélections max · probabilité ≥ 66 %",
+      "confidence": 78,
+      "probability": 0.46975034224410356,
+      "probabilityPct": 47,
+      "totalOdds": 2.15,
+      "status": "pending",
+      "stake": 2000,
+      "generated": true,
+      "fallback": false,
+      "picks": [
+        {
+          "matchId": "tennis-demo-t3",
+          "market": "Total jeux",
+          "selection": "Moins de 29.5 jeux",
+          "odds": 1.29,
+          "confidence": 78,
+          "status": "pending",
+          "probability": 0.777360319813876,
+          "valueGap": 0.22736031981387594,
+          "home": "Iga Świątek",
+          "away": "Aryna Sabalenka",
+          "kickoff": "13:00",
+          "kickoffISO": "2026-12-22T13:00:00.000Z",
+          "date": "2026-12-22T13:00:00.000Z",
+          "startTime": "2026-12-22T13:00:00.000Z",
+          "leagueId": "wta1000",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.19,
+            "market": 1.29,
+            "consensus": 1.31,
+            "probability": 78,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-21T18:37:15.802Z",
+            "observedTime": "18:37",
+            "explanation": "Moins de 29.5 jeux retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
+            "marketLabel": "Total jeux"
+          }
+        },
+        {
+          "matchId": "tennis-demo-t4",
+          "market": "Total jeux",
+          "selection": "Moins de 29.5 jeux",
+          "odds": 1.29,
+          "confidence": 78,
+          "status": "pending",
+          "probability": 0.777360319813876,
+          "valueGap": 0.22736031981387594,
+          "home": "Holger Rune",
+          "away": "Casper Ruud",
+          "kickoff": "11:00",
+          "kickoffISO": "2026-12-22T11:00:00.000Z",
+          "date": "2026-12-22T11:00:00.000Z",
+          "startTime": "2026-12-22T11:00:00.000Z",
+          "leagueId": "atp500",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.19,
+            "market": 1.29,
+            "consensus": 1.31,
+            "probability": 78,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-21T18:37:15.802Z",
+            "observedTime": "18:37",
+            "explanation": "Moins de 29.5 jeux retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
+            "marketLabel": "Total jeux"
+          }
+        },
+        {
+          "matchId": "tennis-demo-t5",
+          "market": "Total jeux",
+          "selection": "Moins de 29.5 jeux",
+          "odds": 1.29,
+          "confidence": 78,
+          "status": "pending",
+          "probability": 0.777360319813876,
+          "valueGap": 0.22736031981387594,
+          "home": "Coco Gauff",
+          "away": "Elena Rybakina",
+          "kickoff": "15:00",
+          "kickoffISO": "2026-12-22T15:00:00.000Z",
+          "date": "2026-12-22T15:00:00.000Z",
+          "startTime": "2026-12-22T15:00:00.000Z",
+          "leagueId": "wta1000",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.19,
+            "market": 1.29,
+            "consensus": 1.31,
+            "probability": 78,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-21T18:37:15.803Z",
+            "observedTime": "18:37",
+            "explanation": "Moins de 29.5 jeux retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
+            "marketLabel": "Total jeux"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tennis-value-pick",
+      "sport": "tennis",
       "label": "VALUE PICK",
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
-      "confidence": 72,
-      "probability": 0.515625,
-      "probabilityPct": 52,
-      "totalOdds": 1.93,
+      "confidence": 75,
+      "probability": 0.5625,
+      "probabilityPct": 56,
+      "totalOdds": 1.77,
       "status": "pending",
       "stake": 1500,
       "generated": true,
       "fallback": false,
       "picks": [
         {
-          "matchId": "tsdb-2553996",
-          "market": "Total sets",
-          "selection": "Plus de 3.5 sets",
+          "matchId": "tennis-demo-t1",
+          "market": "Handicap sets",
+          "selection": "Carlos Alcaraz remporte au moins un set (+1,5 sets)",
           "odds": 1.33,
           "confidence": 75,
           "status": "pending",
           "probability": 0.75,
-          "valueGap": 0.17000000000000004,
-          "home": "ChKS Chełm",
-          "away": "Ślepsk Suwałki",
-          "kickoff": "19:30",
-          "kickoffISO": "2026-12-22T19:30:00.000Z",
-          "date": "2026-12-22T19:30:00.000Z",
-          "startTime": "2026-12-22T19:30:00.000Z",
-          "leagueId": "thesportsdb-volleyball-5619",
-          "leagueName": "Polish PlusLiga",
-          "competition": "Polish PlusLiga",
+          "valueGap": 0.19999999999999996,
+          "home": "Jannik Sinner",
+          "away": "Carlos Alcaraz",
+          "kickoff": "14:00",
+          "kickoffISO": "2026-12-22T14:00:00.000Z",
+          "date": "2026-12-22T14:00:00.000Z",
+          "startTime": "2026-12-22T14:00:00.000Z",
+          "leagueId": "atp1000",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
           "oddsComparison": {
             "oneXBet": 1.45,
             "betclic": 1.23,
@@ -11373,41 +12642,41 @@
             "consensus": 1.34,
             "probability": 75,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.681Z",
-            "observedTime": "18:11",
-            "explanation": "Plus de 3.5 sets retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
-            "marketLabel": "Total sets"
+            "observedAt": "2026-12-21T18:37:15.804Z",
+            "observedTime": "18:37",
+            "explanation": "Carlos Alcaraz remporte au moins un set (+1,5 sets) retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
+            "marketLabel": "Handicap sets"
           }
         },
         {
-          "matchId": "tsdb-2553051",
-          "market": "Handicap",
-          "selection": "TV Rottenburg remporte au moins 2 sets (+1.5)",
-          "odds": 1.45,
-          "confidence": 69,
+          "matchId": "tennis-demo-t2",
+          "market": "Handicap sets",
+          "selection": "Daniil Medvedev remporte au moins un set (+1,5 sets)",
+          "odds": 1.33,
+          "confidence": 75,
           "status": "pending",
-          "probability": 0.6875,
-          "valueGap": 0.10750000000000004,
-          "home": "SWD Powervolleys Düren",
-          "away": "TV Rottenburg",
-          "kickoff": "18:00",
-          "kickoffISO": "2026-12-22T18:00:00.000Z",
-          "date": "2026-12-22T18:00:00.000Z",
-          "startTime": "2026-12-22T18:00:00.000Z",
-          "leagueId": "thesportsdb-volleyball-5618",
-          "leagueName": "German 1. Bundesliga",
-          "competition": "German 1. Bundesliga",
+          "probability": 0.75,
+          "valueGap": 0.19999999999999996,
+          "home": "Alexander Zverev",
+          "away": "Daniil Medvedev",
+          "kickoff": "16:30",
+          "kickoffISO": "2026-12-22T16:30:00.000Z",
+          "date": "2026-12-22T16:30:00.000Z",
+          "startTime": "2026-12-22T16:30:00.000Z",
+          "leagueId": "atp1000",
+          "leagueName": "Tennis · démo",
+          "competition": "Tennis · démo",
           "oddsComparison": {
             "oneXBet": 1.45,
-            "betclic": 1.35,
-            "market": 1.45,
-            "consensus": 1.42,
-            "probability": 69,
+            "betclic": 1.23,
+            "market": 1.33,
+            "consensus": 1.34,
+            "probability": 75,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.681Z",
-            "observedTime": "18:11",
-            "explanation": "TV Rottenburg remporte au moins 2 sets (+1.5) retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
-            "marketLabel": "Handicap"
+            "observedAt": "2026-12-21T18:37:15.804Z",
+            "observedTime": "18:37",
+            "explanation": "Daniil Medvedev remporte au moins un set (+1,5 sets) retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
+            "marketLabel": "Handicap sets"
           }
         }
       ]
@@ -11435,7 +12704,7 @@
           "confidence": 91,
           "status": "pending",
           "probability": 0.9106760185733282,
-          "valueGap": 0.3306760185733283,
+          "valueGap": 0.3606760185733282,
           "home": "Toronto Maple Leafs",
           "away": "Washington Capitals",
           "kickoff": "19:00",
@@ -11452,8 +12721,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.688Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.831Z",
+            "observedTime": "18:37",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -11466,7 +12735,7 @@
           "confidence": 91,
           "status": "pending",
           "probability": 0.9106760185733282,
-          "valueGap": 0.3306760185733283,
+          "valueGap": 0.3606760185733282,
           "home": "Florida Panthers",
           "away": "St. Louis Blues",
           "kickoff": "00:00",
@@ -11483,8 +12752,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.688Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.831Z",
+            "observedTime": "18:37",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -11514,7 +12783,7 @@
           "confidence": 91,
           "status": "pending",
           "probability": 0.9106760185733282,
-          "valueGap": 0.3306760185733283,
+          "valueGap": 0.3606760185733282,
           "home": "Philadelphia Flyers",
           "away": "Columbus Blue Jackets",
           "kickoff": "00:00",
@@ -11531,8 +12800,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.695Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.848Z",
+            "observedTime": "18:37",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -11545,7 +12814,7 @@
           "confidence": 91,
           "status": "pending",
           "probability": 0.9106760185733282,
-          "valueGap": 0.3306760185733283,
+          "valueGap": 0.3606760185733282,
           "home": "Vancouver Canucks",
           "away": "Utah Mammoth",
           "kickoff": "02:00",
@@ -11562,8 +12831,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.695Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.848Z",
+            "observedTime": "18:37",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -11576,7 +12845,7 @@
           "confidence": 91,
           "status": "pending",
           "probability": 0.9106760185733282,
-          "valueGap": 0.3306760185733283,
+          "valueGap": 0.3606760185733282,
           "home": "Vegas Golden Knights",
           "away": "Carolina Hurricanes",
           "kickoff": "03:00",
@@ -11593,8 +12862,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.695Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.848Z",
+            "observedTime": "18:37",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -11617,23 +12886,23 @@
       "fallback": false,
       "picks": [
         {
-          "matchId": "tsdb-2480809",
+          "matchId": "espn-hockey-401892983",
           "market": "Total buts",
           "selection": "Les deux équipes marquent (Oui)",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
           "probability": 0.9106760185733282,
-          "valueGap": 0.3306760185733283,
-          "home": "Motor České Budějovice",
-          "away": "Olomouc",
-          "kickoff": "16:30",
-          "kickoffISO": "2026-12-22T16:30:00.000Z",
-          "date": "2026-12-22T16:30:00.000Z",
-          "startTime": "2026-12-22T16:30:00.000Z",
-          "leagueId": "thesportsdb-hockey-4923",
-          "leagueName": "Czech Extraliga",
-          "competition": "Czech Extraliga",
+          "valueGap": 0.3606760185733282,
+          "home": "Tampa Bay Lightning",
+          "away": "St. Louis Blues",
+          "kickoff": "00:00",
+          "kickoffISO": "2026-12-23T00:00:00.000Z",
+          "date": "2026-12-23T00:00:00.000Z",
+          "startTime": "2026-12-23T00:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
           "oddsComparison": {
             "oneXBet": 1.45,
             "betclic": 1.02,
@@ -11641,30 +12910,30 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.699Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.866Z",
+            "observedTime": "18:37",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
         },
         {
-          "matchId": "tsdb-2480810",
+          "matchId": "espn-hockey-401892984",
           "market": "Total buts",
           "selection": "Les deux équipes marquent (Oui)",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
           "probability": 0.9106760185733282,
-          "valueGap": 0.3306760185733283,
-          "home": "Oceláři Třinec",
-          "away": "Plzen",
-          "kickoff": "16:00",
-          "kickoffISO": "2026-12-21T16:00:00.000Z",
-          "date": "2026-12-21T16:00:00.000Z",
-          "startTime": "2026-12-21T16:00:00.000Z",
-          "leagueId": "thesportsdb-hockey-4923",
-          "leagueName": "Czech Extraliga",
-          "competition": "Czech Extraliga",
+          "valueGap": 0.3606760185733282,
+          "home": "New York Islanders",
+          "away": "Boston Bruins",
+          "kickoff": "00:00",
+          "kickoffISO": "2026-12-23T00:00:00.000Z",
+          "date": "2026-12-23T00:00:00.000Z",
+          "startTime": "2026-12-23T00:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
           "oddsComparison": {
             "oneXBet": 1.45,
             "betclic": 1.02,
@@ -11672,8 +12941,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-21T18:11:46.699Z",
-            "observedTime": "18:11",
+            "observedAt": "2026-12-21T18:37:15.866Z",
+            "observedTime": "18:37",
             "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total buts"
           }
@@ -11681,7 +12950,7 @@
       ]
     }
   ],
-  "combosGeneratedAt": "2026-12-21T18:11:42.516Z",
+  "combosGeneratedAt": "2026-12-21T18:37:12.625Z",
   "teamStats": {
     "aston villa": {
       "team": "Aston Villa",
@@ -13945,5 +15214,5 @@
       "source": "estimate"
     }
   },
-  "durationMs": 4188
+  "durationMs": 3244
 }
