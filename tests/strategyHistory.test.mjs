@@ -170,11 +170,11 @@ test('filtres historique : sport strategie-1xbet et sous-filtre par règle', () 
 
 test('script et pages : archivage stratégie et filtre URL câblés', async () => {
   const script = await readFile(new URL('../scripts/update-predictions.mjs', import.meta.url), 'utf8')
-  assert.match(script, /buildStrategyBoard/)
-  assert.match(script, /strategie-1xbet/)
-  assert.match(script, /safe-5/)
-  assert.match(script, /fun-5/)
-  assert.match(script, /rule-\$\{combo\.ruleCode|rule-\$\{combo\.rule\}/)
+  assert.match(script, /generateDailyCombos/)
+  assert.doesNotMatch(script, /buildStrategyBoard/)
+  assert.doesNotMatch(script, /strategie-1xbet/)
+  assert.doesNotMatch(script, /football-strategie-safe/)
+  assert.doesNotMatch(script, /football-strategie-fun/)
 
   const strategie = await readFile(new URL('../src/pages/Strategie.jsx', import.meta.url), 'utf8')
   assert.match(strategie, /sport: 'strategie-1xbet'/)

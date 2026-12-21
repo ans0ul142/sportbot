@@ -96,14 +96,22 @@ export function leagueCountForSport(previsions, sportId) {
 
 /* ------------------------------------------------------- combinés du jour */
 
+/** Formats courts publiés par la génération épurée (3 max par discipline). */
+export const CURRENT_COMBO_STYLE_KEYS = ['safe-duo', 'equilibre-trio', 'value-pick']
+
+export function isCurrentDailyCombo(combo) {
+  return Boolean(combo && CURRENT_COMBO_STYLE_KEYS.includes(combo.styleKey))
+}
+
 /**
- * Les 67 combinés générés la nuit précédente, ou `null` si le fichier ne les
- * contient pas encore (ancienne version) → l'appelant garde le repli statique.
+ * Les combinés du jour générés par la version épurée, ou `null` si le fichier
+ * ne contient pas encore de format courant (anciennes archives MyCombi/13
+ * familles ignorées : plus aucun remplissage forcé).
  */
 export function combosFromPrevisions(previsions) {
-  return Array.isArray(previsions?.combos) && previsions.combos.length > 0
-    ? previsions.combos
-    : null
+  if (!Array.isArray(previsions?.combos) || previsions.combos.length === 0) return null
+  const current = previsions.combos.filter(isCurrentDailyCombo)
+  return current.length > 0 ? current : null
 }
 
 /** Un combiné précis du fichier de prévisions. */

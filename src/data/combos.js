@@ -1,10 +1,10 @@
 /**
  * ============================================================================
- *  COMBINÉS DU JOUR — 13 formules × 5 sports
+ *  COMBINÉS LEGACY (archive / landing) — 8 familles × 5 sports
  * ============================================================================
- *  Familles publiées chaque jour (identiques pour chaque sport) :
- *    10 classiques : ULTRA SAFE, SAFE, EQUILIBRE, AGRESSIF, DAILY COMBO,
- *                    MyCombi 1 → MyCombi 5
+ *  Familles historiques conservées pour les archives et le funnel.
+ *  La génération quotidienne épurée (3 formats) vit dans src/lib/dailyCombos.js.
+ *    5 classiques historiques : ULTRA SAFE, SAFE, EQUILIBRE, AGRESSIF, DAILY COMBO
  *     3 premium IA : COMBINE IA, COUPON FUN, « BUTS / POINTS / SETS / JEUX MATCH »
  *
  *  Les combinés de football sont rédigés à la main (données historiques).
@@ -54,12 +54,26 @@ export const comboStyles = {
     label: 'DAILY COMBO',
     description: 'Combiné à très forte cote. Le combo de la chance.',
   },
-  mycombi: {
-    accent: '#7C8CF8',
-    glow: 'rgba(124,140,248,0.16)',
-    icon: 'user',
-    label: 'MYCOMBI',
-    description: 'Combinés personnalisés selon le profil du match.',
+  'safe-duo': {
+    accent: '#2ECC71',
+    glow: 'rgba(46,204,113,0.16)',
+    icon: 'shield-check',
+    label: 'SAFE DUO',
+    description: '2 sélections max à très haute probabilité (≥ 74 %), priorité Double Chance et +1,5 buts.',
+  },
+  'equilibre-trio': {
+    accent: '#F2B01E',
+    glow: 'rgba(242,176,30,0.16)',
+    icon: 'scale',
+    label: 'ÉQUILIBRE TRIO',
+    description: '3 sélections max à probabilité ≥ 66 %, compromis maîtrisé.',
+  },
+  'value-pick': {
+    accent: '#84CC16',
+    glow: 'rgba(132,204,22,0.18)',
+    icon: 'sparkles',
+    label: 'VALUE PICK',
+    description: '2 sélections max à probabilité ≥ 60 % avec écart de valeur positif.',
   },
   ia: {
     accent: '#84CC16',
@@ -149,83 +163,6 @@ const FOOTBALL_COMBOS_RAW = [
       { matchId: 'm4', market: '1X2', selection: 'Inter Milan', odds: 1.82, confidence: 55, status: 'pending' },
       { matchId: 'm12', market: 'Les deux équipes marquent', selection: 'Non', odds: 2.5, confidence: 41, status: 'pending' },
       { matchId: 'm9', market: 'Double chance', selection: 'Cameroun ou nul', odds: 1.5, confidence: 62, status: 'pending' },
-    ],
-  },
-  {
-    id: 'mycombi-1',
-    sport: 'football',
-    label: 'MyCombi 1',
-    styleKey: 'mycombi',
-    tagline: 'Profil : match maîtrisé',
-    confidence: 74,
-    totalOdds: 2.88,
-    status: 'pending',
-    stake: 2500,
-    picks: [
-      { matchId: 'm1', market: 'Les deux équipes marquent', selection: 'Non', odds: 1.9, confidence: 68, status: 'pending' },
-      { matchId: 'm2', market: 'Over/Under 2.5', selection: '+2,5 buts', odds: 1.65, confidence: 79, status: 'pending' },
-    ],
-  },
-  {
-    id: 'mycombi-2',
-    sport: 'football',
-    label: 'MyCombi 2',
-    styleKey: 'mycombi',
-    tagline: 'Profil : favori à domicile',
-    confidence: 68,
-    totalOdds: 3.15,
-    status: 'pending',
-    stake: 2000,
-    picks: [
-      { matchId: 'm5', market: 'Handicap', selection: 'Paris SG -1', odds: 1.75, confidence: 66, status: 'pending' },
-      { matchId: 'm11', market: '1X2', selection: 'PSV Eindhoven', odds: 1.8, confidence: 70, status: 'pending' },
-    ],
-  },
-  {
-    id: 'mycombi-3',
-    sport: 'football',
-    label: 'MyCombi 3',
-    styleKey: 'mycombi',
-    tagline: 'Profil : buts attendus',
-    confidence: 63,
-    totalOdds: 4.1,
-    status: 'pending',
-    stake: 1500,
-    picks: [
-      { matchId: 'm3', market: 'Over/Under 3.5', selection: '+3,5 buts', odds: 2.05, confidence: 58, status: 'pending' },
-      { matchId: 'm10', market: 'Les deux équipes marquent', selection: 'Oui', odds: 2.0, confidence: 67, status: 'pending' },
-    ],
-  },
-  {
-    id: 'mycombi-4',
-    sport: 'football',
-    label: 'MyCombi 4',
-    styleKey: 'mycombi',
-    tagline: 'Profil : outsider solide',
-    confidence: 57,
-    totalOdds: 5.6,
-    status: 'pending',
-    stake: 1500,
-    picks: [
-      { matchId: 'm8', market: 'Double chance', selection: "Côte d'Ivoire ou nul", odds: 1.4, confidence: 72, status: 'pending' },
-      { matchId: 'm7', market: 'Les deux équipes marquent', selection: 'Oui', odds: 2.0, confidence: 60, status: 'pending' },
-      { matchId: 'm14', market: 'Over/Under 2.5', selection: '+2,5 buts', odds: 2.0, confidence: 55, status: 'pending' },
-    ],
-  },
-  {
-    id: 'mycombi-5',
-    sport: 'football',
-    label: 'MyCombi 5',
-    styleKey: 'mycombi',
-    tagline: 'Profil : value betting pure',
-    confidence: 49,
-    totalOdds: 9.25,
-    status: 'pending',
-    stake: 1000,
-    picks: [
-      { matchId: 'm12', market: '1X2', selection: 'Benfica', odds: 2.3, confidence: 47, status: 'pending' },
-      { matchId: 'm15', market: 'Double chance', selection: 'Napoli ou nul', odds: 1.55, confidence: 64, status: 'pending' },
-      { matchId: 'm13', market: 'Les deux équipes marquent', selection: 'Oui', odds: 2.6, confidence: 52, status: 'pending' },
     ],
   },
   {
@@ -362,46 +299,6 @@ const GENERATED_FAMILIES = [
     select: pickBy(() => true, byOdds, 4),
   },
   {
-    id: 'mycombi-1',
-    label: 'MyCombi 1',
-    styleKey: 'mycombi',
-    tagline: 'Profil : match maîtrisé',
-    stake: 2500,
-    select: pickBy((e) => e.kind === 'winner', byProbability, 2),
-  },
-  {
-    id: 'mycombi-2',
-    label: 'MyCombi 2',
-    styleKey: 'mycombi',
-    tagline: 'Profil : favori à domicile',
-    stake: 2000,
-    select: pickBy((e) => e.kind === 'handicap', byProbability, 2),
-  },
-  {
-    id: 'mycombi-3',
-    label: 'MyCombi 3',
-    styleKey: 'mycombi',
-    tagline: 'Profil : rythme et total',
-    stake: 1500,
-    select: pickBy((e) => e.kind === 'total', byProbability, 3),
-  },
-  {
-    id: 'mycombi-4',
-    label: 'MyCombi 4',
-    styleKey: 'mycombi',
-    tagline: 'Profil : outsider solide',
-    stake: 1500,
-    select: pickBy((e) => e.odds >= 1.55 && e.odds <= 2.2, byProbability, 3),
-  },
-  {
-    id: 'mycombi-5',
-    label: 'MyCombi 5',
-    styleKey: 'mycombi',
-    tagline: 'Profil : value betting pure',
-    stake: 1000,
-    select: pickBy((e) => e.probability <= 0.55, byOdds, 3),
-  },
-  {
     id: 'combine-ia',
     label: 'COMBINE IA',
     styleKey: 'ia',
@@ -475,7 +372,7 @@ function buildCombo(sportId, family) {
   }
 }
 
-/** Les 13 combinés d'un sport donné. */
+/** Les 8 combinés legacy d'un sport donné. */
 const enrichCombo = (combo) => ({
   ...combo,
   picks: (combo.picks || []).map(withCompetition),

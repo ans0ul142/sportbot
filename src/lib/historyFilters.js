@@ -3,7 +3,7 @@
 /**
  * Identifie la règle d'un combiné Stratégie 1xBet.
  * Les archives récentes ont `ruleId`; les tickets personnels enregistrés via
- * `StrategyComboCard` conservent `rule` dans leurs picks et le libellé.
+ * les tickets Stratégie conservent `rule` dans leurs picks et le libellé.
  */
 export function strategyRuleId(combo) {
   if (!combo || combo.sport !== 'strategie-1xbet') return null

@@ -4,7 +4,6 @@ import { readFile } from 'node:fs/promises'
 
 import { combos as staticCombos } from '../src/data/combos.js'
 import { generateDailyCombos } from '../src/lib/dailyCombos.js'
-import { buildRuleCombos } from '../src/lib/strategyBoard.js'
 import { buildSafe50Combo } from '../src/lib/safe50Builder.js'
 import { normalizeUserCombo } from '../src/lib/comboStorage.js'
 import {
@@ -49,30 +48,6 @@ test('tous les picks générés portent competition (dailyCombos, règles, Safe 
       assert.ok(pick.competition, `${combo.id} ${pick.matchId} sans compétition`)
     }
   }
-
-  // Picks de règle Stratégie.
-  const fakeSignals = Array.from({ length: 5 }, (_, i) => {
-    const match = {
-      id: `rule-match-${i}`,
-      home: `Rule Home ${i}`,
-      away: `Rule Away ${i}`,
-      leagueName: 'La Liga',
-      kickoff: '21:00',
-    }
-    const base = {
-      id: 1,
-      code: '1.1',
-      label: 'Total -> Total Plus de (2.5) [Temps réglementaire]',
-      tip: 'Total Plus de (2.5)',
-      odds: 1.72,
-      successRate: 70,
-      level: 'safe',
-    }
-    return { match, signal: base, rule: 1, code: '1.1', ...base }
-  })
-  const ruleCombos = buildRuleCombos(fakeSignals)
-  assert.equal(ruleCombos.length, 1)
-  assert.ok(ruleCombos[0].picks.every((pick) => pick.competition === 'La Liga'))
 
   // Mega Safe 50.
   const safe50 = buildSafe50Combo(
@@ -162,7 +137,7 @@ test('UI : compétition rendue sur toutes les cartes et historiques', async () =
   assert.match(coupon, /TicketMatchRow/)
   assert.match(detail, /TicketMatchRow/)
   assert.match(strategie, /TicketMatchRow/)
-  assert.match(strategie, /StrategyComboCard/)
+  assert.doesNotMatch(strategie, /StrategyComboCard/)
   assert.match(pronos, /competition: leagueById/)
   assert.match(pronos, /TicketMatchRow/)
   assert.match(multi, /TicketMatchRow/)
@@ -183,9 +158,8 @@ test('normalisation : helper de compétition et picks statiques', async () => {
   assert.match(helper, /export function competitionOf/)
   assert.match(helper, /export function withCompetition/)
   assert.match(combos, /withCompetition/)
-  assert.match(daily, /withCompetition/)
   assert.match(daily, /competition: pick\.competition \|\| pick\.leagueName/)
-  assert.match(board, /competition: signal\.match\?\.leagueName/)
+  assert.match(board, /groupSignalsByRule/)
   assert.match(safe50, /competition: match\.leagueName \|\| match\.competition/)
   assert.match(storage, /competition: pick\.competition \|\| pick\.leagueName/)
 })

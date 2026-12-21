@@ -3,6 +3,7 @@ import { sportById } from '../data/sports.js'
 import { competitionOf } from '../lib/pickCompetition.js'
 import { formatOdds } from '../lib/format.js'
 import { formatKickoffInUserTimezone } from '../lib/timezone.js'
+import { probabilityPctOf, oneXBetOddOf } from '../lib/probability.js'
 
 const STATUS_LABELS = {
   won: 'Gagné',
@@ -38,6 +39,8 @@ export default function TicketMatchRow({
   const rawScore = Number(pick?.aiScore ?? pick?.ai_score ?? pick?.confidenceScore)
   const aiScore = Number.isFinite(rawScore) && rawScore > 0 ? Math.round(rawScore) : null
   const status = evaluation?.status || pick?.status
+  const probabilityPct = probabilityPctOf(pick)
+  const oneXBetOdd = oneXBetOddOf(pick)
   const statusLabel = STATUS_LABELS[status] || null
   const statusClass =
     status === 'won'
@@ -100,10 +103,13 @@ export default function TicketMatchRow({
           {home} - {away}
         </div>
 
-        {/* Ligne 3 — pilule cote + marché + score IA */}
-        <div className="mt-1.5 flex flex-wrap items-center gap-2">
-          <span className="inline-flex flex-shrink-0 items-center rounded-full border border-accent-red/40 bg-accent-red/15 px-2.5 py-0.5 font-mono text-xs font-bold text-accent-green">
-            {locked ? '?.??' : formatOdds(pick?.odds ?? 1.45)}
+        {/* Ligne 3 — probabilité en vedette, cote 1xBet en repère secondaire */}
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+          <span
+            className="inline-flex flex-shrink-0 items-center gap-1 rounded-full border border-accent-green/40 bg-accent-green/15 px-2.5 py-0.5 font-mono text-xs font-bold text-accent-green"
+            data-probability-pill="true"
+          >
+            {locked ? '?? %' : probabilityPct !== null ? `${probabilityPct} %` : '— %'}
           </span>
           <span className="min-w-0 flex-1 truncate text-xs text-slate-300">
             <span className="text-slate-500">{market}:</span>{' '}
@@ -112,6 +118,13 @@ export default function TicketMatchRow({
             ) : (
               selection || '—'
             )}
+          </span>
+          <span className="flex-shrink-0 font-mono text-[0.52rem] text-gray-500">
+            {locked
+              ? '· cote 1xBet ~?.??'
+              : oneXBetOdd
+                ? `· cote 1xBet ~${formatOdds(oneXBetOdd)}`
+                : '· cote 1xBet —'}
           </span>
           {!locked && aiScore && (
             <span className="flex-shrink-0 rounded-full border border-[#1e2433] bg-[#0e1017] px-2 py-0.5 font-mono text-[0.48rem] font-bold uppercase tracking-wide text-accent-gold">

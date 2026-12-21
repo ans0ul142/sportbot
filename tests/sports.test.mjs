@@ -72,15 +72,15 @@ test('les matchs respectent le contrat de données', () => {
   }
 })
 
-test('les 13 familles de combinés existent pour chaque sport', () => {
+test('les combinés statiques legacy par sport restent cohérents (sans MyCombi)', () => {
   for (const id of SPORT_IDS) {
     const list = combosBySport(id)
-    assert.equal(list.length, 13, `${id} : ${list.length} combinés au lieu de 13`)
+    assert.equal(list.length, 8, `${id} : ${list.length} combinés legacy au lieu de 8`)
     const keys = list.map((c) => c.styleKey)
     assert.ok(keys.includes('ultra-safe') && keys.includes('safe'))
-    assert.ok(keys.includes('mycombi') && keys.includes('ia'))
+    assert.ok(!keys.includes('mycombi'), 'MyCombi doit avoir disparu')
   }
-  assert.equal(combos.length, SPORT_IDS.length * 13)
+  assert.equal(combos.length, SPORT_IDS.length * 8)
   assert.equal(new Set(combos.map((c) => c.id)).size, combos.length, 'identifiants de combinés dupliqués')
 })
 

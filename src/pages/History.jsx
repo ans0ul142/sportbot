@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Check, ChevronDown, Clock, Filter, RefreshCw, Sparkles, Trash2, Trophy, X } from 'lucide-react'
+import { Check, ChevronDown, Clock, Filter, RefreshCw, Send, Sparkles, Trash2, Trophy, X } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { buildLiveDynamicHistory, summarizeHistory } from '../lib/comboHistory'
 import {
@@ -16,6 +16,9 @@ import {
 } from '../lib/aiAdvisor'
 import { fetchWorldMatches } from '../lib/api'
 import { fetchUserAnalyses } from '../lib/analysisStorage'
+import { isCurrentDailyCombo } from '../lib/previsions'
+import { loadSingleSurePickState, syncSingleSurePickLifecycle } from '../lib/singleSurePick'
+import LaMontanteCard from '../components/LaMontanteCard'
 import {
   autoVerifyPendingCombos,
   deleteUserCombo,
@@ -34,13 +37,18 @@ const STATUS_TABS = [
   { id: 'lost', label: 'Perdus ❌' },
   { id: 'pending', label: 'En cours ⏳' },
   { id: 'analyses', label: 'Mes Analyses' },
+  { id: 'montante', label: 'Suivi LA MONTANTE' },
 ]
 
 export default function History({ embedded = false }) {
   const { user } = useAuth()
   const [searchParams] = useSearchParams()
   const [history, setHistory] = useState({ combos: [], generatedAt: null, loading: true })
-  const [status, setStatus] = useState('all')
+  const [status, setStatus] = useState(() => {
+    const tab = searchParams.get('tab')
+    if (tab === 'montante' || tab === 'analyses') return tab
+    return 'all'
+  })
   const [sport, setSport] = useState(
     searchParams.get('sport') === 'strategie-1xbet' ? 'strategie-1xbet' : 'all',
   )
@@ -51,12 +59,13 @@ export default function History({ embedded = false }) {
   const [verification, setVerification] = useState({ checking: false, updated: 0, error: null })
   const [refreshKey, setRefreshKey] = useState(0)
   const [analyses, setAnalyses] = useState({ list: [], loading: true, error: null })
+  const [montante, setMontante] = useState({ loading: true, activePick: null, history: [], stats: null })
 
   useEffect(() => {
     let alive = true
     const loadDynamic = async () => {
       setVerification((current) => ({ ...current, checking: true, updated: 0, error: null }))
-      const [historyResult, userResult, previsionsResult, worldResult, analysesResult] =
+      const [historyResult, userResult, previsionsResult, worldResult, analysesResult, montanteResult] =
         await Promise.allSettled([
         fetch('/data/history.json', { cache: 'no-cache' }).then((response) =>
           response.ok ? response.json() : { combos: [] },
@@ -67,12 +76,15 @@ export default function History({ embedded = false }) {
         ),
         fetchWorldMatches({ force: refreshKey > 0 }),
         fetchUserAnalyses(user?.id, { limit: 50 }),
+        loadSingleSurePickState(),
       ])
       if (!alive) return
       const data = historyResult.status === 'fulfilled' ? historyResult.value : { combos: [] }
       const userCombos = userResult.status === 'fulfilled' ? userResult.value : []
       const previsions = previsionsResult.status === 'fulfilled' ? previsionsResult.value : null
-      const todayCombos = Array.isArray(previsions?.combos) ? previsions.combos : []
+      const todayCombos = Array.isArray(previsions?.combos)
+        ? previsions.combos.filter(isCurrentDailyCombo)
+        : []
       const finishedMatches =
         worldResult.status === 'fulfilled'
           ? (worldResult.value?.matches || []).filter((match) => match?.status === 'finished')
@@ -82,6 +94,20 @@ export default function History({ embedded = false }) {
         analysesResult.status === 'fulfilled' && Array.isArray(analysesResult.value)
           ? analysesResult.value
           : []
+      let montanteState =
+        montanteResult.status === 'fulfilled' && montanteResult.value
+          ? montanteResult.value
+          : { activePick: null, history: [] }
+      if (worldResult.status === 'fulfilled') {
+        try {
+          montanteState = await syncSingleSurePickLifecycle(worldResult.value?.matches || [], {
+            state: montanteState,
+          })
+        } catch {
+          /* conserve l'état local/cloud chargé */
+        }
+      }
+      setMontante({ ...montanteState, loading: false })
       setAnalyses({
         list: analysisList,
         loading: false,
@@ -126,6 +152,8 @@ export default function History({ embedded = false }) {
 
   useEffect(() => {
     if (searchParams.get('sport') === 'strategie-1xbet') setSport('strategie-1xbet')
+    const tab = searchParams.get('tab')
+    if (tab === 'montante' || tab === 'analyses') setStatus(tab)
   }, [searchParams])
 
   useEffect(() => {
@@ -271,6 +299,30 @@ export default function History({ embedded = false }) {
           color="text-accent-gold"
         />
       </div>
+
+      <a
+        href="https://t.me/sportbotai"
+        target="_blank"
+        rel="noreferrer"
+        className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#229ED9]/30 bg-gradient-to-r from-[#229ED9]/[0.12] to-transparent px-4 py-3 transition hover:border-[#229ED9]/50"
+      >
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#229ED9]/15">
+            <Send className="h-4 w-4 text-[#4db8e8]" />
+          </span>
+          <div>
+            <div className="font-archivo text-[0.82rem] font-bold text-white">
+              Rejoins le canal Telegram Sportbot
+            </div>
+            <p className="text-[0.66rem] text-gray-400">
+              Alertes, analyses et bilans partagés — gratuit, sans engagement.
+            </p>
+          </div>
+        </div>
+        <span className="rounded-lg border border-[#229ED9]/35 bg-[#229ED9]/10 px-3 py-1.5 font-mono text-[0.52rem] uppercase tracking-wide text-[#7cc7ef]">
+          Ouvrir Telegram
+        </span>
+      </a>
 
       {audit.open && (
         <div className="card mt-3 p-4">
@@ -463,7 +515,15 @@ export default function History({ embedded = false }) {
         </p>
       )}
 
-      {status === 'analyses' ? (
+      {status === 'montante' ? (
+        <div className="mt-5">
+          <LaMontanteCard
+            historyOnly
+            state={montante}
+            loading={montante.loading}
+          />
+        </div>
+      ) : status === 'analyses' ? (
         <div className="mt-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-500">
@@ -534,6 +594,16 @@ function HistoryCombo({ combo, onStatus, onDelete }) {
         ? { color: 'red', label: 'PERDU', icon: X }
         : { color: 'gold', label: 'EN COURS', icon: Clock }
   const Icon = badge.icon
+  const pickEvaluations = (combo.picks || []).map((pick) => ({
+    pick,
+    evaluation:
+      pick.evaluation ||
+      (['won', 'lost'].includes(pick.status) ? { status: pick.status } : { status: 'pending' }),
+  }))
+  const evaluatedPicks = pickEvaluations.filter(({ evaluation }) =>
+    ['won', 'lost'].includes(evaluation.status),
+  )
+  const wonPicks = evaluatedPicks.filter(({ evaluation }) => evaluation.status === 'won').length
   return (
     <div className="card overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-2.5">
@@ -582,7 +652,41 @@ function HistoryCombo({ combo, onStatus, onDelete }) {
           )}
         </div>
       </div>
-      {isUserCombo && combo.aiAdvice && (
+      {evaluatedPicks.length > 0 && (
+        <div
+          className="border-b border-white/[0.04] px-4 py-2.5"
+          data-market-breakdown="true"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-500">
+              Bilan détaillé par marché
+            </span>
+            <span className="font-mono text-[0.58rem] font-bold text-accent-green">
+              {wonPicks} / {evaluatedPicks.length} marchés validés
+            </span>
+          </div>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {evaluatedPicks.map(({ pick, evaluation }, index) => {
+              const won = evaluation.status === 'won'
+              return (
+                <span
+                  key={`${pick.matchId || 'match'}-${pick.market || index}-${index}`}
+                  className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[0.46rem] uppercase tracking-wide ${
+                    won
+                      ? 'border-accent-green/30 bg-accent-green/[0.06] text-accent-green'
+                      : 'border-accent-red/30 bg-accent-red/[0.06] text-accent-red'
+                  }`}
+                  title={evaluation.detail || ''}
+                >
+                  {won ? '✓' : '✗'}{' '}
+                  {pick.marketLabel || pick.market || 'Marché'}
+                </span>
+              )
+            })}
+          </div>
+        </div>
+      )}
+            {isUserCombo && combo.aiAdvice && (
         <div className="border-b border-white/[0.04] px-4 py-1.5 text-[0.62rem] leading-relaxed text-gray-500">
           <Sparkles className="mr-1 inline h-2.5 w-2.5 text-accent-gold" />
           {combo.aiAdvice}

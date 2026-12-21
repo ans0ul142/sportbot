@@ -18,10 +18,10 @@ La barre mobile et la sidebar desktop ont **5 onglets** dans l’ordre : Combin�
 |---|---|---|
 | Tunnel d'inscription | `/` | Les 10 étapes du funnel réel (sport, équipe, passion, profil, compétitions, match cible, analyse, révélation, compte, abonnement) |
 | Connexion | `/login` | Connexion / inscription locale |
-| Dashboard | `/dashboard` | Les 13 combinés du jour par sport + 2 stratégies football (**67 au total**), rafraîchissement dynamique + diversité des sélections, cotes 1xBet/Betclic, filtre par sport, recherche, paywall, **bandeau « Combiné personnalisé » juste après « Analyse par match »** |
+| Dashboard | `/dashboard` | **LA MONTANTE** (1 match · cote 1.48–1.65, renouvellement auto, historique + courbe bankroll), jusqu'à **3 formats courts haute précision par sport** (SAFE DUO, ÉQUILIBRE TRIO, VALUE PICK), zéro remplissage forcé, cotes 1xBet/Betclic, filtre par sport, recherche, paywall |
 | Historique | `/historique` · `/dashboard/historique` | **Résultats vérifiés** des combinés (30 jours), bilan, filtres, tickets IA/personnels (Supabase `user_combos` pour les connectés, `localStorage` pour les visiteurs), **Stratégie 1xBet** avec sous-filtre par règle (`Safe 5`, `Fun 5`, règles 1.1–4.3), auto-vérification des scores via ESPN/TheSportsDB et actions Gagné/Perdu/Supprimer |
 | **Analyse de match** | `/dashboard/analyse` | **Hub 3 sous-onglets : Analyse Match, Analyse Pro (Max 15), Direct (Live)** · 7 profils de parieurs · rapport IA Pro (forces/faiblesses, scénarios, value bets, pièges, données manquantes) |
-| **Stratégie Pro 1xBet** | `/dashboard/strategie` | **4 catégories / 14 règles actives 1xBet** en 3 étapes (marché attribué → score IA /100 → palier Standard / Haute Confiance), sélections en accordéons `1.1`–`4.3` avec audit IA, constructeur **Combiné Stratégie personnalisé (5 max)**, combinés automatiques SAFE/FUN/par règle et historique |
+| **Stratégie Pro 1xBet** | `/dashboard/strategie` | **Scanner pur** : 4 catégories / 14 règles actives 1xBet en accordéons `1.1`–`4.3`, audit IA et `+ Choisir` ; constructeur **personnalisé 2 à 5 matchs** (probabilité + cote repère 1xBet, copie/enregistrement) ; historique personnel. **Aucun combiné automatique** |
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
 | Matchs | `/dashboard/matchs` | **Calendriers réels + probabilités calculées** (1N2, +2,5, confiance) ; mode démo avec cotes |
 | Live | `/dashboard/live` | Scores, stats, opportunités IA temps réel |
@@ -63,14 +63,17 @@ les marchés affichés changent avec le sport choisi.
   équitable (`1 / probabilité`) et ajout direct au panier.
 - **Analyses récentes** : les 6 dernières analyses sont conservées (`localStorage`)
   et rechargeables en un clic, avec leur sport.
-- **Ticket unifié 1xBet** : toutes les sélections (Dashboard, détail, Stratégie, Pronos, MultiAnalyse, Historique) utilisent `TicketMatchRow` — encoches de coupon, séparateurs pointillés, pilule cote + marché et score IA.
+- **Ticket unifié 1xBet** : toutes les sélections (Dashboard, détail, Stratégie, Pronos, MultiAnalyse, Historique) utilisent `TicketMatchRow` — **probabilité estimée en % dans la pilule verte principale**, marché + sélection, puis **cote 1xBet en repère secondaire** ; probabilités également dans les tickets copiés/partagés.
 - **Horaires locaux** : date/heure de chaque sélection adaptée au fuseau de l'abonné (`src/lib/timezone.js`, profil « Fuseau horaire des matchs », repli `Africa/Abidjan`, 8 zones Afrique francophone/international) et reprise dans les partages 1xBet/Betclic.
 - **Sélection de match en cascade** : carte « Monde » filtrée par continent/zone (International inclus), puis Compétition → Domicile ↔ Extérieur avec priorité aux adversaires programmés et préremplissage automatique du match réel (`src/lib/matchCascade.js`).
-- **Diversification stricte** : suivi global `usedMatchCounts` / `usedMatchMarkets` dans la vague des 67 combinés — priorité aux matchs distincts, interdiction des doublons `matchId::marché::sélection` avec bascule vers un marché alternatif du même match, y compris entre `STRATÉGIE SAFE 5` et `STRATÉGIE FUN 5`.
+- **Sélectivité stricte** : 3 formats courts maximum par discipline (SAFE DUO ≥ 74 %, ÉQUILIBRE TRIO ≥ 66 %, VALUE PICK ≥ 60 % + valeur positive), un seul pari par match, **aucun repli statique ni remplissage forcé**. MyCombi et les combinés Stratégie automatiques ont été supprimés.
 - **Boucle post-match & auto-amélioration** : bilan comparatif Prédiction vs Réalité sur les matchs terminés (points forts validés en vert, écarts, pari principal IA), leçons enregistrées dans `sportbot:ai_lessons` et `public.ai_learning_notes`, directives `learning_context` injectées dans les prompts IA, et pondération `marketWeights` des combinés issue de l'historique vérifié.
 - **Résilience IA** : CORS complet `sports-ai-advisor` (origines officielles, `*.vercel.app`, `APP_URL`, repli apikey/Referer) ; `aiAdvisor` tente un `fetch` direct puis bascule sur un **repli local déterministe riche** pour le Rapport IA Pro et l'Audit IA (jamais de message technique `Failed to send…`).
 - **7 profils immédiats** : la carte de recommandation dans Analyse se met à jour dès le changement de profil (pari principal, sélections filtrées, cotes 1xBet calibrées, risque) et le rapport Pro/les value bets suivent le profil actif.
-- **Historique dynamique** : `buildLiveDynamicHistory` fusionne archives + 67 combinés du jour + tickets personnels, évalue les sélections sur les matchs terminés, bascule immédiatement `won`/`lost`, persiste `user_combos` et enregistre les leçons ; bouton « Actualiser les scores » dans l'historique et compteurs Admin en direct.
+- **Historique dynamique** : `buildLiveDynamicHistory` fusionne archives + combinés du jour (formats courants uniquement) + tickets personnels, évalue les sélections sur les matchs terminés, bascule immédiatement `won`/`lost`, persiste `user_combos` et enregistre les leçons ; bouton « Actualiser les scores », **bilan détaillé par marché (X / N)**, **bannière Telegram**, onglet **Suivi LA MONTANTE**.
+- **LA MONTANTE** : module phare 1 match · cote 1xBet 1.48–1.65 · issue la plus probable (`src/lib/singleSurePick.js`, `LaMontanteCard`) ; renouvellement automatique à la fin du match, leçon post-match, archive `public.single_sure_picks`, historique chronologique + courbe de bankroll témoin (base 10 000 FCFA, mise 1 000 FCFA).
+- **Analyseur en 4 onglets** : Synthèse (verdict, barres 1N2, pari principal du profil, **Probabilité Sportbot % vs Implicite 1xBet %**, cote repère, + Panier), Marchés, Scénarios, Bilan (X / N marchés validés) ; restauration cloud PC/Android/iPhone via `result_payload`.
+- **Stratégie pure** : 14 règles 1xBet, Audit IA, `+ Choisir`, constructeur manuel 2 à 5 matchs et historique personnel ; aucun combiné automatique SAFE/FUN/par règle.
 - **Analyses récentes synchronisées** : `public.user_analyses` (RLS `auth.uid() = user_id`, admin en lecture) + `src/lib/analysisStorage.js` ; cache `sportbot:recent_analyses` pour les visiteurs, upsert cloud et fusion local/cloud dédupliquée par `match_key`, badge « Cloud synchronisé », score final et restauration complète (résultat + rapport IA Pro + bilan post-match) sur PC/Android/iPhone ; onglet **« Mes Analyses »** dans l'historique.
 - **Remise à zéro** : historique public vierge, cache local visiteur v2 purgé via `resetLocalHistoryCounters()`, bouton admin « Réinitialiser les statistiques IA & tickets » relié à la RPC `admin_reset_stats()` (`SECURITY DEFINER`, `public.is_admin()`).
 - **Copier le résumé** : exporte un texte prêt à partager (WhatsApp, Telegram)
@@ -199,7 +202,7 @@ Toutes les classes `bg-dark-bg`, `text-accent-red`, `font-archivo`… en découl
 |---|---|
 | `src/data/sports.js` | **Catalogue des 5 sports** : identité, marchés statistiques (`kind`), indicateurs mis en avant |
 | `src/data/matches.js` | Matchs par sport, cotes, marchés, scores live, forme |
-| `src/data/combos.js` | Les 13 combinés par sport (65) — **repli statique instantané** |
+| `src/data/combos.js` | **Combinés legacy** (archives/landing, 8 familles, sans MyCombi) ; la génération quotidienne épurée vit dans `dailyCombos.js` |
 | `src/data/leagues.js` | Compétitions couvertes, rattachées à un sport |
 | `src/data/articles.js` | Articles du blog (avec leur sport) |
 | `src/config/site.js` | Textes marketing, statistiques, tarifs, FAQ |
@@ -290,12 +293,12 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**273 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**286 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par
 discipline, absence des marchés football hors football), **données des 5 sports et
-combinés** (13 familles × 5 sports, cohérence des cotes), **couche Supabase**
+combinés** (3 formats × 5 sports, sélectivité, zéro repli), **couche Supabase**
 (normalisation du code de parrainage, lien `?ref=`, abonnement actif, fusion profil
 + abonnement, cumul des commissions, repli démo) et **couche paiement** (résolution
 `manual`/`aggregator`/`demo`, numéros marchands, référence SMS, payloads de
@@ -439,7 +442,7 @@ Les pages **Matchs** (onglet **Monde** par défaut, onglets Tous / En direct /
 Compétition/Pays), **Live** et **Analyseur** (sélection directe d’un match
 mondial, matchs LIVE en tête, préremplissage automatique et paramètres d’URL)
 utilisent ce proxy. Le script nocturne s’appuie sur les mêmes matchs
-pour `previsions.json` et les 67 combinés ; les équipes sans historique récent
+pour `previsions.json` et les combinés épurés ; les équipes sans historique récent
 utilisent les moyennes de leur discipline.
 
 ### Profils statistiques — `/api/team-stats`
@@ -459,15 +462,15 @@ différenciée selon l’équipe et le niveau de compétition est appliquée.
 La page est organisée en **2 colonnes desktop** : à gauche, les sélections
 détectées en listes déroulantes par règle (`1.1` à `4.3`), classées par
 catégorie, avec le nombre de matchs qualifiés et le bouton `+ Choisir` /
-`✓ Sélectionné` ; à droite, le **Constructeur de Combiné Stratégie personnalisé
+`✓ Sélectionné` ; à droite, le **Constructeur de Combiné Stratégie personnalisé (2 à 5 matchs)
 (5 max)** alimenté par les clics + ajout manuel optionnel, avec cote totale
 cumulée, gain potentiel, copie 1xBet et enregistrement dans l’historique. Le
 générateur **Mega Safe 50** a été déplacé dans `/dashboard/pronos` (périmètre
 multi-sport ou discipline sélectionnée, cotes 1.10–1.30, fenêtre 2 j foot / 3 j
 autres sports, sauvegarde automatique, partage WhatsApp/Telegram avec ticket
-1xBet tronqué aux 15 premiers matchs). Les combinés automatiques (SAFE 5,
-FUN 5, combinés par règle) s’affichent sous le constructeur, puis
-l’**Historique Stratégie** fusionne les tickets personnalisés et les archives
+1xBet tronqué aux 15 premiers matchs). Aucun combiné automatique : le
+constructeur est entièrement manuel, puis l’**Historique Stratégie** fusionne les
+tickets personnalisés et les archives historiques
 vérifiées, avec actions rapides.
 
 ### Prévisions des matchs à venir (5 sports)
@@ -489,25 +492,18 @@ Le fichier est ensuite servi en statique : la page Matchs affiche les
 probabilités **sans aucun appel réseau**, sur les 5 onglets de sport, et
 « Analyser » pré-remplit l'analyseur correspondant.
 
-### 67 combinés générés chaque nuit
+### 3 formats courts générés chaque nuit (zéro remplissage)
 
-Le même script assemble **13 familles × 5 sports = 65 combinés**
-([`src/lib/dailyCombos.js`](src/lib/dailyCombos.js)) **+ 2 combinés Stratégie
-Football de 5 sélections** (STRATÉGIE SAFE 5 et STRATÉGIE FUN 5), soit
-**67 combinés** : ULTRA SAFE, SAFE, EQUILIBRE, AGRESSIF, DAILY COMBO, MyCombi 1 à 5,
-COMBINE IA, COUPON FUN et le combiné total du sport (« BUTS MATCH »,
-« POINTS MATCH », « SETS MATCH », « JEUX MATCH »).
+Le script assemble uniquement les formats réellement qualifiés par les matchs réels du jour
+([`src/lib/dailyCombos.js`](src/lib/dailyCombos.js)) :
 
-- sélections triées par **probabilité** et **cote équitable** (`1 / p`) ;
-- **un seul match par combiné** (pas de corrélation) ;
-- chaque pick embarque équipes, heure et compétition : il fonctionne même si le
-  match n'existe pas dans `src/data/matches.js` ;
-- **repli automatique** sur les combinés statiques quand un sport n'a pas assez
-  de matchs ce jour-là (les 67 combinés sont toujours présents).
+- **SAFE DUO** : 2 sélections max, probabilité estimée ≥ 74 %, priorité Double Chance 1X/X2 et Total Plus de 1,5 buts ;
+- **ÉQUILIBRE TRIO** : 3 sélections max, probabilité estimée ≥ 66 % ;
+- **VALUE PICK** : 2 sélections max, probabilité estimée ≥ 60 % avec écart de valeur positif.
 
-Le dashboard et la fiche combiné lisent `previsions.combos` **en priorité**, puis
-retombent instantanément sur `src/data/combos.js` si le fichier est absent ou
-ancien.
+Règles : un seul pari par match, pas de MyCombi, pas de SAFE/FUN automatiques, pas de repli
+statique. Si un sport n'a pas assez de matchs qualifiés, il n'a simplement aucun combiné ce
+jour-là. Les commodités « 13 familles / 67 coupons » ont été retirées des textes produit.
 
 ### Stratégie 1xBet (4 catégories, 14 règles actives + tableau 0-0)
 
@@ -531,11 +527,7 @@ marchés statistiques en Totaux (`3.1`–`3.3`, décalage de 2 paliers selon
 `odds` et `successRate`, plus le Tableau 0-0 informatif (id 15, jamais éligible).
 Le Tableau 0-0 reste affiché dans l’analyseur mais est **totalement exclu des
 combinés**.
-Les deux combinés `football-strategie-safe` (réussite ≥ 72 %, cote ≥ 1,25) et
-`football-strategie-fun` (réussite ≥ 60 %, cote > 1,35) ne retiennent **que**
-les signaux des 14 règles actives, avec au maximum 2 sélections d’une même
-règle et sans aucun repli 1X2/statique ; si moins de 5 matchs qualifient, seuls
-les qualifiés sont affichés avec leur taux et le taux moyen du ticket.
+Les combinés Stratégie automatiques (`football-strategie-safe`, `football-strategie-fun`, par règle) ont été supprimés : seuls le scanner 14 règles, le constructeur manuel et l’historique personnel subsistent.
 
 ```json
 {

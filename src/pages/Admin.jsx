@@ -15,6 +15,7 @@ import { useAuth } from '../lib/auth'
 import { aggregateAdminStats } from '../lib/adminStats'
 import { isSupabaseEnabled, sumCommissions, supabase } from '../lib/supabase'
 import { fetchWorldMatches } from '../lib/api'
+import { isCurrentDailyCombo } from '../lib/previsions'
 
 const TABS = [
   { id: 'overview', label: 'Vue d’ensemble' },
@@ -215,7 +216,9 @@ export default function Admin() {
         allPayments: allPaymentsResult.data || [],
         aiAnalyses: aiAnalysesResult.data || [],
         userCombos: userCombosResult.data || [],
-        todayCombos: Array.isArray(previsionsResult?.combos) ? previsionsResult.combos : [],
+        todayCombos: Array.isArray(previsionsResult?.combos)
+          ? previsionsResult.combos.filter(isCurrentDailyCombo)
+          : [],
         finishedMatches: (worldResult?.matches || []).filter(
           (match) => match?.status === 'finished',
         ),

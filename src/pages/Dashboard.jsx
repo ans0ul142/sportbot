@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Calculator, Flame, Lock, RefreshCw, Search, Sparkles, TrendingUp } from 'lucide-react'
-import { combos as staticCombos } from '../data/combos'
 import { matchById } from '../data/matches'
 import { DEFAULT_SPORT, SPORTS, sportById } from '../data/sports'
 import { useAuth } from '../lib/auth'
 import { hasFullAccess } from '../lib/supabase'
-import { ageInHours, combosFromPrevisions, loadPrevisions } from '../lib/previsions'
+import { loadPrevisions } from '../lib/previsions'
 import { fetchWorldMatches } from '../lib/api'
+import { useBasket } from '../lib/basket'
+import { syncSingleSurePickLifecycle } from '../lib/singleSurePick'
+import LaMontanteCard from '../components/LaMontanteCard'
 import { generateDailyCombos } from '../lib/dailyCombos'
 import { marketWeightsFromHistory } from '../lib/comboHistory'
 import { analyzeWorldMatch } from '../lib/strategyBoard'
@@ -19,12 +21,10 @@ import { Button, LiveDot } from '../components/ui'
 
 const TABS = [
   { id: 'all', label: 'Tous' },
-  { id: 'classique', label: 'Classiques' },
-  { id: 'mycombi', label: 'MyCombi' },
-  { id: 'ia', label: 'IA Premium' },
+  { id: 'safe-duo', label: 'SAFE DUO' },
+  { id: 'equilibre-trio', label: 'ÉQUILIBRE TRIO' },
+  { id: 'value-pick', label: 'VALUE PICK' },
 ]
-
-const CLASSIC = ['ultra-safe', 'safe', 'equilibre', 'agressif', 'daily-combo']
 
 /** Aplatit les prévisions du fichier et déduplique les matchs. */
 function predictionsFromPrevisions(previsions) {
@@ -68,14 +68,32 @@ function mergeWorldFootball(bySport, worldMatches) {
 
 export default function Dashboard() {
   const { user } = useAuth()
+  const { add: addToBasket } = useBasket()
   const [sportId, setSportId] = useState(DEFAULT_SPORT)
   const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
   // Repli instantané sur les combinés statiques, remplacés dès que le fichier
   // du jour (`previsions.json`) expose les 67 combinés générés.
-  const [catalog, setCatalog] = useState(staticCombos)
+  const [catalog, setCatalog] = useState([])
+  const [worldMatches, setWorldMatches] = useState([])
+  const [montante, setMontante] = useState({
+    loading: true,
+    activePick: null,
+    history: [],
+    stats: null,
+  })
   const [refreshing, setRefreshing] = useState(false)
   const [lastRefresh, setLastRefresh] = useState(null)
+
+  const loadMontante = async (matches = []) => {
+    setMontante((current) => ({ ...current, loading: true }))
+    try {
+      const next = await syncSingleSurePickLifecycle(matches || [])
+      setMontante({ ...next, loading: false })
+    } catch {
+      setMontante((current) => ({ ...current, loading: false }))
+    }
+  }
 
   const refreshCatalog = async ({ force = false } = {}) => {
     setRefreshing(true)
@@ -88,26 +106,20 @@ export default function Dashboard() {
         ),
       ])
       const previsions = previsionsResult.status === 'fulfilled' ? previsionsResult.value : null
-      const worldMatches =
+      const nextWorldMatches =
         worldResult.status === 'fulfilled' ? worldResult.value?.matches || [] : []
       const historyData =
         historyResult.status === 'fulfilled' ? historyResult.value : { combos: [] }
       const marketWeights = marketWeightsFromHistory(historyData?.combos || [])
 
       const bySport = previsions ? predictionsFromPrevisions(previsions) : predictionsFromPrevisions(null)
-      const merged = mergeWorldFootball(bySport, worldMatches)
-      const stale =
-        !previsions ||
-        !previsions.combosGeneratedAt ||
-        ageInHours(previsions.combosGeneratedAt) > 6
-
-      if (previsions && (worldMatches.length || stale)) {
-        const generated = generateDailyCombos(merged, staticCombos, { marketWeights })
-        if (generated.length) setCatalog(generated)
-      } else {
-        const daily = combosFromPrevisions(previsions)
-        if (daily?.length) setCatalog(daily)
-      }
+      const merged = mergeWorldFootball(bySport, nextWorldMatches)
+      // Plus aucun remplissage statique : seuls les formats réellement qualifiés
+      // par les matchs du jour sont publiés (3 formats courts par discipline).
+      const generated = generateDailyCombos(merged, [], { marketWeights })
+      setCatalog(generated)
+      setWorldMatches(nextWorldMatches)
+      await loadMontante(nextWorldMatches)
       setLastRefresh(new Date())
     } catch {
       /* conserve le catalogue courant */
@@ -121,6 +133,27 @@ export default function Dashboard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Renouvellement automatique : on vérifie périodiquement les scores et on
+  // résout le palier actif dès que son match passe à « finished ».
+  useEffect(() => {
+    let alive = true
+    const tick = async () => {
+      try {
+        const data = await fetchWorldMatches({ force: true })
+        if (!alive) return
+        const next = await syncSingleSurePickLifecycle(data?.matches || [])
+        if (alive) setMontante({ ...next, loading: false })
+      } catch {
+        /* prochain tick */
+      }
+    }
+    const timer = setInterval(tick, 60000)
+    return () => {
+      alive = false
+      clearInterval(timer)
+    }
+  }, [])
+
   const hasAccess = hasFullAccess(user)
   const sport = sportById(sportId)
 
@@ -131,9 +164,7 @@ export default function Dashboard() {
 
   const filtered = useMemo(() => {
     let list = sportCombos
-    if (tab === 'classique') list = list.filter((c) => CLASSIC.includes(c.styleKey))
-    if (tab === 'mycombi') list = list.filter((c) => c.styleKey === 'mycombi')
-    if (tab === 'ia') list = list.filter((c) => c.styleKey === 'ia')
+    if (tab !== 'all') list = list.filter((c) => c.styleKey === tab)
 
     if (query.trim()) {
       const q = query.toLowerCase()
@@ -216,6 +247,30 @@ export default function Dashboard() {
         </div>
       </div>
 
+      {/* LA MONTANTE — module phare */}
+      <div className="mt-5">
+        <LaMontanteCard
+          state={montante}
+          loading={montante.loading}
+          onRefresh={() => refreshCatalog({ force: true })}
+          onAdd={(pick) =>
+            pick &&
+            addToBasket({
+              matchId: pick.matchId || pick.match_id,
+              market: pick.market,
+              selection: pick.selection,
+              odds: pick.odds,
+              probability: pick.probability,
+              confidence: pick.confidence,
+              home: pick.homeTeam || pick.home_team || pick.home,
+              away: pick.awayTeam || pick.away_team || pick.away,
+              kickoff: pick.kickoffISO || pick.kickoff_iso || pick.kickoff || '—',
+              competition: pick.competition,
+            })
+          }
+        />
+      </div>
+
       {/* Sélecteur de sport */}
       <div className="mt-5">
         <div className="mb-2 flex items-center justify-between">
@@ -223,7 +278,7 @@ export default function Dashboard() {
             Sport · {SPORTS.length} disciplines
           </span>
           <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-600">
-            13 combinés / sport + 2 stratégies football
+            3 formats haute précision max / sport · zéro remplissage forcé
           </span>
         </div>
         <SportSelector value={sportId} onChange={setSportId} />

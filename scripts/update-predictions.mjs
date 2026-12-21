@@ -11,7 +11,7 @@
  * Écrit `public/data/previsions.json` avec :
  *   · bySport.football / basketball / volleyball / tennis / hockey ;
  *   · `leagues` (football) pour la compatibilité avec l'ancien format ;
- *   · les 67 combinés du jour.
+ *   · 3 formats courts haute précision par discipline (SAFE DUO, ÉQUILIBRE TRIO, VALUE PICK).
  *
  * Prévu pour tourner sans navigateur (Node 18+), donc en cron / GitHub Action.
  */
@@ -40,13 +40,11 @@ import {
 } from '../src/lib/teamStats.js'
 import { buildPrevisionsDocument, compactPrediction } from '../src/lib/previsionsBuild.js'
 import { generateDailyCombos } from '../src/lib/dailyCombos.js'
-import { buildStrategyBoard } from '../src/lib/strategyBoard.js'
 import {
   appendHistory,
   marketWeightsFromHistory,
   updateHistory,
 } from '../src/lib/comboHistory.js'
-import { combos as staticCombos } from '../src/data/combos.js'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OUTPUT = resolve(ROOT, 'public/data/previsions.json')
@@ -364,47 +362,11 @@ async function main() {
   // différenciée selon leur profil et le niveau de compétition.
   await collectWorld(footballLeagues, sportLeagues, fullBySport, globalStatsMap)
 
-  // 67 combinés (13 familles × 5 sports + 2 stratégies) à partir des prévisions réelles.
+  // 3 formats courts haute précision par discipline, uniquement si assez de matchs réels.
   const historyForWeights = await loadHistory()
-  const dailyCombos = generateDailyCombos(fullBySport, staticCombos, {
+  const dailyCombos = generateDailyCombos(fullBySport, [], {
     marketWeights: marketWeightsFromHistory(historyForWeights.combos || []),
   })
-
-  // Stratégie Pro 1xBet : les SAFE/FUN existent dans dailyCombos ; les combinés
-  // par règle active sont construits depuis le même tableau que la page.
-  const strategyMatches = (fullBySport.football || []).map((prediction) => ({
-    id: prediction.fixtureId || prediction.id,
-    home: prediction.home,
-    away: prediction.away,
-    leagueName: prediction.leagueName || '',
-    kickoffISO: prediction.kickoffISO,
-    prediction,
-  }))
-  let strategyRuleCombos = []
-  try {
-    strategyRuleCombos = buildStrategyBoard(strategyMatches).ruleCombos
-  } catch (error) {
-    console.error('  ✗ stratégie 1xBet : impossible de construire les combinés par règle', error)
-    process.exitCode = 1
-  }
-  const strategyIds = new Set(['football-strategie-safe', 'football-strategie-fun'])
-  const generalDailyCombos = dailyCombos.filter((combo) => !strategyIds.has(combo.id))
-  const strategyDailyCombos = dailyCombos
-    .filter((combo) => strategyIds.has(combo.id))
-    .map((combo) => ({
-      ...combo,
-      sport: 'strategie-1xbet',
-      ruleId: combo.id === 'football-strategie-safe' ? 'safe-5' : 'fun-5',
-      ruleLabel: combo.label,
-      strategy: true,
-    }))
-  const strategyRuleHistory = strategyRuleCombos.map((combo) => ({
-    ...combo,
-    sport: 'strategie-1xbet',
-    ruleId: `rule-${combo.ruleCode || combo.rule}`,
-    ruleLabel: combo.ruleLabel || combo.label,
-    strategy: true,
-  }))
 
   const output = buildPrevisionsDocument({
     generatedAt: startedAt.toISOString(),
@@ -424,47 +386,10 @@ async function main() {
 
   // ---------------------------------------------------------- historique
   let history = await loadHistory()
-  // Migration douce des archives antérieures : les SAFE/FUN et combinés de règle
-  // déjà présents pour la journée passent dans le sport Strategie 1xBet.
-  history = {
-    ...history,
-    combos: (history.combos || []).map((combo) => {
-      if (combo.id === 'football-strategie-safe' || combo.id === 'football-strategie-fun') {
-        return {
-          ...combo,
-          sport: 'strategie-1xbet',
-          ruleId: combo.id === 'football-strategie-safe' ? 'safe-5' : 'fun-5',
-          ruleLabel: combo.ruleLabel || combo.label,
-          strategy: true,
-        }
-      }
-      if (String(combo.id || '').startsWith('strategie-rule-')) {
-        return {
-          ...combo,
-          sport: 'strategie-1xbet',
-          ruleId: combo.ruleCode
-            ? `rule-${combo.ruleCode}`
-            : combo.ruleId || `rule-${combo.picks?.[0]?.rule ?? combo.rule}`,
-          ruleLabel: combo.ruleLabel || combo.label,
-          strategy: true,
-        }
-      }
-      return combo
-    }),
-  }
-  const historyCombos = [
-    ...generalDailyCombos,
-    ...strategyDailyCombos,
-    ...strategyRuleHistory,
-  ]
+  const historyCombos = [...dailyCombos]
   history = appendHistory(history, historyCombos, {
     date: startedAt.toISOString().slice(0, 10),
   })
-  if (strategyDailyCombos.length + strategyRuleHistory.length > 0) {
-    console.log(
-      `  ✓ stratégie 1xBet : ${strategyDailyCombos.length} SAFE/FUN + ${strategyRuleHistory.length} combinés de règle archivés`,
-    )
-  }
   const pendingDates = [...new Set(history.combos.map((combo) => combo.date))]
     .filter(Boolean)
     .sort()
@@ -507,7 +432,7 @@ async function main() {
   console.log(
     `\n→ ${output.totals.fixtures} prévisions sur ${output.totals.leagues} ligues (${summary}) écrites dans public/data/previsions.json (${output.durationMs} ms)`,
   )
-  console.log(`→ ${dailyCombos.length} combinés du jour (13 × 5 sports) inclus.`)
+  console.log(`→ ${dailyCombos.length} combinés du jour (3 formats max par sport, zéro remplissage forcé) inclus.`)
 
   if (output.totals.fixtures === 0) {
     console.warn('⚠ Aucune prévision générée : vérifiez la saison ou la connexion réseau.')

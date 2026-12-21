@@ -10,7 +10,6 @@ import {
   setUserTimezone,
 } from '../src/lib/timezone.js'
 import {
-  buildStrategyCombos,
   createSelectionTracking,
   isSelectionBlocked,
   recordSelection,
@@ -116,7 +115,8 @@ test('date/heure locale affichée dans TicketMatchRow, pickCompetition et share'
   const daily = await read('src/lib/dailyCombos.js')
   assert.match(daily, /kickoffISO: prediction\.kickoffISO/)
   const strategy = await read('src/lib/strategyBoard.js')
-  assert.match(strategy, /date: signal\.match\?\.kickoffISO/)
+  assert.match(strategy, /collectStrategySignals/)
+  assert.doesNotMatch(strategy, /football-strategie-safe/)
   const safe50 = await read('src/lib/safe50Builder.js')
   assert.match(safe50, /kickoffISO: match\.kickoffISO/)
 })
@@ -173,16 +173,17 @@ const footballPrediction = (index) => ({
   leagueName: 'Premier League',
   kickoffISO: '2026-12-19T20:00:00Z',
   confidence: 60,
-  probs: { home: 0.58, draw: 0.27, away: 0.15, over25: 0.55, btts: 0.52 },
+  probs: { home: 0.68, draw: 0.18, away: 0.14, over25: 0.55, btts: 0.52 },
   expectedGoals: { homeGoals: 1.5, awayGoals: 1.1 },
   expected: { homeFouls: 11, awayFouls: 11, homeCorners: 5, awayCorners: 5 },
 })
 
-test('diversification : aucun doublon (matchId, marché) dans la vague daily et priorité aux nouveaux matchs', () => {
+test('diversification : aucun doublon (matchId, marché) dans la vague daily et 3 formats max', () => {
   const football = Array.from({ length: 6 }, (_, index) => footballPrediction(index + 1))
   const daily = generateDailyCombos({ football }, staticCombos)
   const footballCombos = daily.filter((combo) => combo.sport === 'football')
 
+  assert.ok(footballCombos.length <= 3, '3 formats courts maximum par discipline')
   const seen = new Map()
   for (const combo of footballCombos) {
     for (const pick of combo.picks || []) {
@@ -195,57 +196,16 @@ test('diversification : aucun doublon (matchId, marché) dans la vague daily et 
       seen.set(pair, combo.id)
     }
   }
-
-  const nonFallback = footballCombos.filter((combo) => !combo.fallback)
-  assert.ok(nonFallback.length >= 4)
-  // Règle 1 : ultra-safe utilise fx-1, safe privilégie fx-2/fx-3, non utilisés avant.
-  const ultra = nonFallback.find((combo) => combo.id === 'football-ultra-safe')
-  const safe = nonFallback.find((combo) => combo.id === 'football-safe')
-  assert.ok(ultra.picks.length > 0)
-  assert.ok(safe.picks.length > 0)
-  const ultraMatches = new Set(ultra.picks.map((pick) => pick.matchId))
-  assert.ok(safe.picks.every((pick) => !ultraMatches.has(pick.matchId)))
+  assert.ok(footballCombos.length >= 2)
+  assert.ok(footballCombos.every((combo) => combo.id.endsWith('-safe-duo') || combo.id.endsWith('-equilibre-trio') || combo.id.endsWith('-value-pick')))
 })
 
-test('diversification du repli intégral : aucun doublon (matchId, marché) entre les 67 combinés', () => {
+test('aucun remplissage statique forcé : zéro prévision = zéro combiné', () => {
   const daily = generateDailyCombos({}, staticCombos)
-  assert.equal(daily.length, 67)
-  const pairs = new Map()
-  for (const combo of daily) {
-    for (const pick of combo.picks || []) {
-      const pair = `${pick.matchId}::${pick.market}`
-      assert.equal(
-        pairs.has(pair),
-        false,
-        `doublon ${pair} entre ${pairs.get(pair)} et ${combo.id}`,
-      )
-      pairs.set(pair, combo.id)
-    }
-  }
-  for (const combo of daily) {
-    if (!combo.strategy) assert.ok(combo.picks.length > 0, `${combo.id} : repli vide`)
-  }
+  assert.equal(daily.length, 0)
 })
 
-test('diversification Strategy : SAFE et FUN ne rejouent pas le même couple match + marché', () => {
-  const football = Array.from({ length: 8 }, (_, index) => footballPrediction(index + 1))
-  const combos = buildStrategyCombos(football)
-  const pairs = new Map()
-  for (const combo of combos) {
-    for (const pick of combo.picks || []) {
-      const pair = `${pick.matchId}::${pick.market}`
-      assert.equal(
-        pairs.has(pair),
-        false,
-        `doublon ${pair} entre ${pairs.get(pair)} et ${combo.id}`,
-      )
-      pairs.set(pair, combo.id)
-    }
-  }
-  assert.ok(combos.length === 2)
-  assert.ok(combos.some((combo) => (combo.picks || []).length > 0))
-
-  // Suivi directement testable : un couple attribué est bloqué, pas un autre marché du même match.
+test('suivi des sélections : un couple (match, marché) attribué est bloqué, pas un autre marché du même match', () => {
   const tracking = createSelectionTracking()
   const first = { matchId: 'fx-1', market: '1X2', selection: 'V1' }
   recordSelection(tracking, first)

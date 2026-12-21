@@ -260,7 +260,7 @@ test('marketWeights : taux réels par marché et pondération légère des combi
     leagueName: 'Premier League',
     kickoffISO: '2026-12-19T20:00:00Z',
     confidence: 60,
-    probs: { home: 0.58, draw: 0.27, away: 0.15, over25: 0.55, btts: 0.52 },
+    probs: { home: 0.68, draw: 0.18, away: 0.14, over15: 0.78, over25: 0.55, btts: 0.52 },
     expectedGoals: { homeGoals: 1.5, awayGoals: 1.1 },
     expected: { homeFouls: 11, awayFouls: 11, homeCorners: 5, awayCorners: 5 },
   })
@@ -268,13 +268,13 @@ test('marketWeights : taux réels par marché et pondération légère des combi
 
   const baseline = generateDailyCombos({ football }, staticCombos)
   const weighted = generateDailyCombos({ football }, staticCombos, {
-    marketWeights: { 'Double chance': 0.5, '1X2': 1.5, 'Over/Under 2.5': 1.2 },
+    marketWeights: { 'Double chance': 0.5, '1X2': 1.5, 'Over/Under 1.5': 1.2 },
   })
-  const baseUltra = baseline.find((combo) => combo.id === 'football-ultra-safe')
-  const weightedUltra = weighted.find((combo) => combo.id === 'football-ultra-safe')
-  assert.ok(baseUltra.picks.length > 0 && weightedUltra.picks.length > 0)
-  assert.notEqual(baseUltra.picks[0].market, weightedUltra.picks[0].market)
-  assert.equal(weightedUltra.picks[0].market, '1X2')
+  const baseValue = baseline.find((combo) => combo.id === 'football-value-pick')
+  const weightedValue = weighted.find((combo) => combo.id === 'football-value-pick')
+  assert.ok(baseValue.picks.length > 0 && weightedValue.picks.length > 0)
+  assert.notEqual(baseValue.picks[0].market, weightedValue.picks[0].market)
+  assert.ok(['1X2', 'Over/Under 1.5'].includes(weightedValue.picks[0].market))
 })
 
 test('migration + Edge Function : reset admin, notes d’apprentissage et injection learning_context', async () => {

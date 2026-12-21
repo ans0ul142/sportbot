@@ -11,6 +11,8 @@ export default function PostMatchReview({
   const strengths = review.strengths || []
   const gaps = review.gaps || []
   const neutral = (review.items || []).filter((item) => item.validated === null)
+  const evaluated = (review.items || []).filter((item) => item.validated !== null)
+  const validatedCount = evaluated.filter((item) => item.validated === true).length
 
   return (
     <div
@@ -33,6 +35,20 @@ export default function PostMatchReview({
           {saving ? 'Enregistrement…' : saved ? 'Leçon enregistrée ✓' : 'Retour d’expérience'}
         </span>
       </div>
+
+      {evaluated.length > 0 && (
+        <div
+          className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.07] bg-white/[0.02] px-2.5 py-2"
+          data-market-breakdown="true"
+        >
+          <span className="font-mono text-[0.48rem] uppercase tracking-[0.12em] text-gray-500">
+            Bilan détaillé par marché
+          </span>
+          <span className="font-mono text-[0.6rem] font-bold text-accent-green">
+            {validatedCount} / {evaluated.length} marchés validés
+          </span>
+        </div>
+      )}
 
       {strengths.length > 0 && (
         <div className="mt-3">

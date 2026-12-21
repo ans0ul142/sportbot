@@ -4,8 +4,6 @@ import {
   ArrowLeft,
   ChevronDown,
   ChevronUp,
-  MessageCircle,
-  Send,
   Sparkles,
   Trash2,
   Trophy,
@@ -13,15 +11,7 @@ import {
 import { useWorldMatches } from '../hooks/useWorldMatches'
 import { STRATEGY_RULE_CATALOG } from '../lib/bettingStrategy'
 import { buildStrategyBoard } from '../lib/strategyBoard'
-import {
-  BOOKMAKER_LINKS,
-  buildComboShareText,
-  copyText,
-  formatTicketFor1xBet,
-  openShare,
-  telegramShareUrl,
-  whatsappShareUrl,
-} from '../lib/share'
+import { copyText, formatTicketFor1xBet } from '../lib/share'
 import { buildOddsComparison } from '../lib/odds'
 import OddsComparisonNote from '../components/OddsComparisonNote'
 import TicketMatchRow from '../components/TicketMatchRow'
@@ -344,14 +334,21 @@ export default function Strategie({ embedded = false }) {
   }
 
   const copyBuilder = async () => {
-    if (!activePicks.length) return
+    if (activePicks.length < 2) {
+      setBuilderError('Sélectionnez au moins 2 matchs pour construire un combiné Stratégie.')
+      return
+    }
     await copyText(formatTicketFor1xBet(builtCombo))
     setCustomCopied(true)
     setTimeout(() => setCustomCopied(false), 1800)
   }
 
   const saveBuilder = async () => {
-    if (!activePicks.length || saveState.saving || saveState.saved) return
+    if (activePicks.length < 2) {
+      setBuilderError('Sélectionnez au moins 2 matchs pour enregistrer un combiné Stratégie.')
+      return
+    }
+    if (saveState.saving || saveState.saved) return
     setSaveState({ saving: true, saved: false, error: null })
     try {
       await saveGeneratedCombo({
@@ -400,8 +397,6 @@ export default function Strategie({ embedded = false }) {
       setActionError(error?.message || 'Suppression du ticket impossible.')
     }
   }
-
-  const combos = [...board.safeFunCombos, ...board.ruleCombos]
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -455,17 +450,18 @@ export default function Strategie({ embedded = false }) {
           </span>
         </div>
         <h1 className="mt-2 font-archivo text-2xl font-black tracking-tight text-white sm:text-3xl">
-          4 catégories, 14 règles, combinés 1xBet
+          4 catégories, 14 règles, scanner pur 1xBet
         </h1>
         <p className="mt-1 max-w-2xl text-[0.8rem] leading-relaxed text-gray-500">
-          Scores exacts, mi-temps, marchés statistiques en Totaux et en 1X2 : sélectionnez
-          vos matchs à gauche, puis construisez votre combiné 1xBet à droite (5 matchs max).
+          Scores exacts, mi-temps, marchés statistiques en Totaux et en 1X2 : scannez les
+          14 règles 1xBet, auditez chaque match avec l'IA, puis composez vous-même votre
+          combiné à droite (2 à 5 matchs). Aucun combiné automatique.
         </p>
       </div>
 
       <div className="mt-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
         {/* Colonne gauche — accordéons par règle */}
-        <section className="card p-4 lg:col-span-7 lg:sticky lg:top-20">
+        <section className="card p-4 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-accent-gold">
@@ -548,8 +544,8 @@ export default function Strategie({ embedded = false }) {
                                             {pick.home} — {pick.away}
                                           </div>
                                           <div className="mt-0.5 font-mono text-[0.5rem] text-gray-500">
-                                            {pick.selection} · cote {frNumber(pick.odds)} ·{' '}
-                                            {pick.successRate}%
+                                            <span className="font-bold text-accent-green">{pick.successRate} %</span>{' '}
+                                            · {pick.selection} · cote 1xBet ~{frNumber(pick.odds)}
                                             {pick.competition || pick.leagueName ? ` · ${pick.competition || pick.leagueName}` : ''}
                                           </div>
                                         </div>
@@ -739,7 +735,7 @@ export default function Strategie({ embedded = false }) {
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 onClick={copyBuilder}
-                disabled={activePicks.length === 0}
+                disabled={activePicks.length < 2}
                 aria-label="Copier 1xBet"
                 title="Copier ticket 1xBet"
                 className="rounded-lg border border-accent-gold/35 bg-accent-gold/[0.07] px-3 py-2 font-mono text-[0.55rem] uppercase tracking-[0.08em] text-accent-gold transition hover:bg-accent-gold/10 disabled:opacity-40"
@@ -749,7 +745,7 @@ export default function Strategie({ embedded = false }) {
               <button
                 onClick={saveBuilder}
                 disabled={
-                  activePicks.length === 0 || saveState.saving || saveState.saved
+                  activePicks.length < 2 || saveState.saving || saveState.saved
                 }
                 title="Sauvegarder dans l’historique"
                 className="rounded-lg border border-accent-green/35 bg-accent-green/[0.07] px-3 py-2 font-mono text-[0.55rem] uppercase tracking-[0.08em] text-accent-green transition hover:bg-accent-green/10 disabled:opacity-40"
@@ -776,35 +772,6 @@ export default function Strategie({ embedded = false }) {
         </section>
       </div>
 
-      {/* Combinés automatiques */}
-      <section className="card mt-5 p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-accent-gold">
-              Automatique
-            </div>
-            <h2 className="mt-1 font-archivo text-lg font-black text-white">
-              Combinés Stratégie 1xBet
-            </h2>
-            <p className="mt-0.5 text-[0.66rem] text-gray-500">
-              STRATÉGIE SAFE 5, STRATÉGIE FUN 5 et combinés par règle active.
-            </p>
-          </div>
-          <Badge color="muted">{combos.length} combinés</Badge>
-        </div>
-        {combos.length === 0 ? (
-          <p className="mt-4 text-[0.72rem] text-gray-500">
-            Aucun combiné automatique disponible sur les matchs analysés.
-          </p>
-        ) : (
-          <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
-            {combos.map((combo) => (
-              <StrategyComboCard key={combo.id} combo={combo} onSaved={loadStrategyHistory} />
-            ))}
-          </div>
-        )}
-      </section>
-
       {/* Historique en bas */}
       <section className="card mt-5 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -819,8 +786,7 @@ export default function Strategie({ embedded = false }) {
               Combinés personnalisés et archives vérifiées
             </h2>
             <p className="mt-0.5 text-[0.66rem] text-gray-500">
-              Vos tickets enregistrés et les combinés SAFE/FUN et par règle évalués avec les
-              scores finaux.
+              Vos tickets Stratégie enregistrés et évalués avec les scores finaux.
             </p>
           </div>
           <Link
@@ -862,127 +828,6 @@ function Mini({ label, value }) {
         {label}
       </div>
       <div className="mt-0.5 text-[0.7rem] font-semibold text-gray-200">{value}</div>
-    </div>
-  )
-}
-
-function StrategyComboCard({ combo, onSaved }) {
-  const { user } = useAuth()
-  const [saveState, setSaveState] = useState({ saving: false, saved: false, error: null })
-  const [copied, setCopied] = useState(false)
-  const share = () => buildComboShareText(combo, { origin: window.location.origin })
-  const copyBookmaker = async () => {
-    await copyText(formatTicketFor1xBet(combo))
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1800)
-  }
-  const saveCombo = async () => {
-    if (saveState.saving || saveState.saved) return
-    setSaveState({ saving: true, saved: false, error: null })
-    try {
-      await saveGeneratedCombo({
-        combo,
-        sport: 'strategie-1xbet',
-        aiAdvice: `Combiné ${combo.label} — ${combo.averageSuccessRate}% de réussite moyenne, cotes calibrées 1xBet.`,
-        providerUsed: 'Calibration 1xBet',
-        userId: user?.id,
-      })
-      setSaveState({ saving: false, saved: true, error: null })
-      onSaved?.()
-    } catch (error) {
-      setSaveState({
-        saving: false,
-        saved: false,
-        error: error?.message || 'Sauvegarde impossible pour le moment.',
-      })
-    }
-  }
-  return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <div className="font-archivo text-[0.82rem] font-bold text-white">{combo.label}</div>
-          <div className="mt-0.5 font-mono text-[0.48rem] uppercase tracking-wide text-gray-500">
-            {combo.picks.length} matchs · {combo.averageSuccessRate}% réussite moyenne
-            {combo.ruleCode ? ` · R${combo.ruleCode}` : ''}
-          </div>
-        </div>
-        <div className="text-right">
-          <div className="font-mono text-[0.46rem] uppercase text-gray-600">Cote</div>
-          <div className="font-archivo text-lg font-black text-accent-green">
-            {frNumber(combo.totalOdds)}
-          </div>
-        </div>
-      </div>
-      <div className="mt-2 overflow-hidden rounded-xl border border-[#1e2433]">
-        {combo.picks.slice(0, 5).map((pick, index) => (
-          <TicketMatchRow
-            key={`${pick.matchId}-${index}`}
-            pick={pick}
-            sport={combo.sport || 'football'}
-            showSeparator={index < Math.min(combo.picks.length, 5) - 1}
-          />
-        ))}
-      </div>
-      {combo.picks?.[0]?.oddsComparison && (
-        <OddsComparisonNote
-          comparison={combo.picks[0].oddsComparison}
-          oneXBetOnly
-          className="mt-2 text-[0.46rem]"
-        />
-      )}
-      {combo.ruleLabel && (
-        <p className="mt-1.5 text-[0.55rem] leading-relaxed text-gray-600">
-          {combo.ruleLabel}
-        </p>
-      )}
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        <button
-          onClick={copyBookmaker}
-          aria-label="Copier 1xBet"
-          title="Copier ticket 1xBet"
-          className="rounded-lg border border-accent-gold/35 bg-accent-gold/[0.07] px-2.5 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-accent-gold"
-        >
-          {copied ? 'Copié ✓' : 'Copier ticket 1xBet'}
-        </button>
-        <button
-          onClick={saveCombo}
-          disabled={saveState.saving || saveState.saved}
-          title="Sauvegarder dans l’historique"
-          className="rounded-lg border border-accent-green/35 bg-accent-green/[0.07] px-2.5 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-accent-green disabled:opacity-40"
-        >
-          {saveState.saving
-            ? 'Sauvegarde…'
-            : saveState.saved
-              ? 'Sauvegardé ✓'
-              : "Enregistrer dans l'historique"}
-        </button>
-        <button
-          onClick={() => openShare(BOOKMAKER_LINKS.oneXBet)}
-          className="rounded-lg border border-white/10 px-2.5 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-gray-400"
-        >
-          Ouvrir 1xBet
-        </button>
-        <a
-          href={whatsappShareUrl(share())}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2.5 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-gray-400"
-        >
-          <MessageCircle className="h-2.5 w-2.5" /> WhatsApp
-        </a>
-        <a
-          href={telegramShareUrl(share())}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2.5 py-1.5 font-mono text-[0.5rem] uppercase tracking-wide text-gray-400"
-        >
-          <Send className="h-2.5 w-2.5" /> Telegram
-        </a>
-      </div>
-      {saveState.error && (
-        <p className="mt-2 text-[0.62rem] text-accent-gold">{saveState.error}</p>
-      )}
     </div>
   )
 }

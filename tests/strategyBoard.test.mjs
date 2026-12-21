@@ -2,7 +2,6 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 
 import {
-  buildRuleCombos,
   buildStrategyBoard,
   collectStrategySignals,
   groupSignalsByRule,
@@ -63,27 +62,7 @@ test('collectStrategySignals exclut le tableau 0-0 et les règles inactives', ()
   assert.equal(signals[0].rule, 5)
 })
 
-test('buildRuleCombos : 5 matchs distincts par règle représentée', () => {
-  const signals = [1, 2, 3, 4, 5].map((index) => fakeSignal(index, 5))
-  signals.push(fakeSignal(6, 7))
-  const combos = buildRuleCombos(signals)
-
-  assert.equal(combos.length, 1)
-  const combo = combos[0]
-  assert.equal(combo.picks.length, 5)
-  assert.equal(new Set(combo.picks.map((pick) => pick.matchId)).size, 5)
-  assert.equal(combo.rule, 5)
-  assert.ok(combo.totalOdds > 1)
-  assert.ok(combo.averageSuccessRate >= 70)
-  assert.ok(combo.picks.every((pick) => pick.rule === 5))
-})
-
-test('buildRuleCombos ignore une règle avec moins de 5 matchs', () => {
-  const signals = [1, 2, 3, 4].map((index) => fakeSignal(index, 5))
-  assert.deepEqual(buildRuleCombos(signals), [])
-})
-
-test('buildStrategyBoard assemble analyses, groupes et SAFE/FUN', () => {
+test('buildStrategyBoard : scanner pur, aucun combiné automatique', () => {
   const matches = Array.from({ length: 8 }, (_, index) => ({
     id: `match-${index}`,
     home: `Home ${index}`,
@@ -96,9 +75,17 @@ test('buildStrategyBoard assemble analyses, groupes et SAFE/FUN', () => {
   assert.equal(board.analyses.length, 8)
   assert.ok(Array.isArray(board.signals))
   assert.ok(Array.isArray(board.groups))
-  assert.equal(board.safeFunCombos.length, 2)
-  assert.deepEqual(
-    board.safeFunCombos.map((combo) => combo.id),
-    ['football-strategie-safe', 'football-strategie-fun'],
-  )
+  // Plus aucun combiné SAFE/FUN ni par règle : le constructeur est manuel.
+  assert.equal(board.safeFunCombos, undefined)
+  assert.equal(board.ruleCombos, undefined)
+})
+
+test('stratégie pure : pas de buildRuleCombos ni de buildSafeFunCombos exportés', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const source = await readFile(new URL('../src/lib/strategyBoard.js', import.meta.url), 'utf8')
+  assert.doesNotMatch(source, /buildRuleCombos/)
+  assert.doesNotMatch(source, /buildSafeFunCombos/)
+  assert.doesNotMatch(source, /buildStrategyCombos/)
+  assert.doesNotMatch(source, /football-strategie-safe/)
+  assert.doesNotMatch(source, /football-strategie-fun/)
 })

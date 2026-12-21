@@ -7,6 +7,8 @@ import { matchById } from '../data/matches.js'
 import { leagueById } from '../data/leagues.js'
 import { competitionOf } from './pickCompetition.js'
 import { formatKickoffInUserTimezone } from './timezone.js'
+import { probabilityLabel } from './probability.js'
+export { probabilityLabel }
 
 export const SHARE_BASE_URL = 'https://sportbot-nine.vercel.app'
 export const BET_WARNING =
@@ -113,7 +115,10 @@ export function formatTicketFor1xBet(combo) {
       const triple = selection.match(/1\s*[<>=]\s*2/)
       term = `Score dans chaque mi-temps : ${triple?.[0] || selection.replace(/.*:\s*/, '')}`
     }
-    lines.push(`• ${matchDisplay(pick)} | ${term} | cote ${pick.odds ?? '—'}`)
+    const probability = probabilityLabel(pick)
+    lines.push(
+      `• ${matchDisplay(pick)} | ${term}${probability ? ` (${probability})` : ''} | cote ${pick.odds ?? '—'}`,
+    )
   }
   lines.push('', `Cote totale : ${combo.totalOdds ?? '—'}`)
   return [lines.join('\n'), footer(combo)].join('\n')
@@ -152,7 +157,10 @@ export function formatTicketForBetclic(combo) {
       special = true
       term = `${selection} (marché spécial 1xBet)`
     }
-    lines.push(`• ${matchDisplay(pick)} | ${term} | cote ${pick.odds ?? '—'}`)
+    const probability = probabilityLabel(pick)
+    lines.push(
+      `• ${matchDisplay(pick)} | ${term}${probability ? ` (${probability})` : ''} | cote ${pick.odds ?? '—'}`,
+    )
   }
 
   lines.push('', `Cote totale : ${combo.totalOdds ?? '—'}`)
@@ -175,7 +183,7 @@ export function buildComboShareText(combo, { ref = null, origin = SHARE_BASE_URL
   } else {
     for (const pick of combo.picks || []) {
       lines.push(
-        `• ${matchDisplay(pick)} : ${pick.selection || '—'} @ ${pick.odds || '—'}`,
+        `• ${matchDisplay(pick)} : ${pick.selection || '—'}${probabilityLabel(pick) ? ` (${probabilityLabel(pick)})` : ''} @ ${pick.odds || '—'}`,
       )
     }
     lines.push('', `Cote totale : ${combo.totalOdds || '—'}`)

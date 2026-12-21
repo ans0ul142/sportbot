@@ -1,6 +1,7 @@
 /**
- * Tests de la génération quotidienne des 65 combinés (13 familles × 5 sports).
- * Aucun réseau : on injecte des prévisions synthétiques et le repli statique.
+ * Tests de la génération épurée : 3 formats courts haute précision par discipline,
+ * zéro MyCombi, zéro remplissage statique forcé, zéro stratégie automatique.
+ * Aucun réseau.
  */
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -32,271 +33,141 @@ function footballPrediction(index) {
     leagueName: 'Premier League',
     kickoffISO: '2026-12-09T20:00:00.000Z',
     confidence: 60,
-    probs: { home: 0.58, draw: 0.27, away: 0.15, over25: 0.55, btts: 0.52 },
+    probs: {
+      home: 0.68,
+      draw: 0.18,
+      away: 0.14,
+      over15: 0.78,
+      over25: 0.55,
+      over35: 0.32,
+      btts: 0.52,
+    },
   }
 }
 
-function marketsPrediction(sport, index) {
+function predictionsBySport(count = 6) {
   return {
-    fixtureId: `${sport}-fx-${index}`,
-    sport,
-    home: `${sport} Home ${index}`,
-    away: `${sport} Away ${index}`,
-    leagueId: `${sport}-league`,
-    leagueName: `${sport} League`,
-    kickoffISO: '2026-12-09T20:00:00.000Z',
-    confidence: 58,
-    probs: { home: 0.62, draw: 0, away: 0.38 },
-    markets: [
-      {
-        key: 'winner',
-        title: 'Vainqueur',
-        pickLabel: 'Vainqueur',
-        rows: [
-          { kind: 'prob', label: 'Home gagne', value: '1', p: 0.62 },
-          { kind: 'prob', label: 'Away gagne', value: '2', p: 0.38 },
-        ],
-      },
-      {
-        key: 'handicap',
-        title: 'Handicap',
-        pickLabel: 'Handicap',
-        rows: [
-          { kind: 'prob', label: 'Home -4,5', value: '-4,5', p: 0.52 },
-          { kind: 'prob', label: 'Away +4,5', value: '+4,5', p: 0.48 },
-        ],
-      },
-      {
-        key: 'total',
-        title: 'Total points',
-        pickLabel: 'Total',
-        rows: [
-          { kind: 'ou', label: 'Total points', line: 210.5, over: 0.55, under: 0.45, unit: 'pts' },
-          { kind: 'ou', label: 'Total points', line: 220.5, over: 0.42, under: 0.58, unit: 'pts' },
-        ],
-      },
-      {
-        key: 'margin',
-        title: 'Écart final',
-        pickLabel: 'Écart',
-        rows: [
-          { kind: 'prob', label: 'Home de 5 à 9 pts', value: '', p: 0.22 },
-          { kind: 'prob', label: 'Away par 10 pts ou plus', value: '', p: 0.18 },
-        ],
-      },
-      {
-        key: 'periods',
-        title: 'Mi-temps & quart-temps',
-        pickLabel: 'Période',
-        rows: [{ kind: 'prob', label: 'Home mène à la mi-temps', value: 'MT', p: 0.58 }],
-      },
-    ],
+    football: Array.from({ length: count }, (_, index) => footballPrediction(index + 1)),
   }
 }
 
-function predictionsBySport({ football = 6, others = 6 } = {}) {
-  const bySport = { football: [] }
-  for (let i = 1; i <= football; i++) bySport.football.push(footballPrediction(i))
-
-  for (const sport of SPORT_IDS.filter((id) => id !== 'football')) {
-    bySport[sport] = []
-    for (let i = 1; i <= others; i++) bySport[sport].push(marketsPrediction(sport, i))
-  }
-  return bySport
-}
-
-test('exactement 67 combinés (65 familles + 2 stratégies)', () => {
-  const daily = generateDailyCombos(predictionsBySport(), staticCombos)
-
-  assert.equal(daily.length, 67)
-  assert.equal(daily.length, SPORT_IDS.length * DAILY_FAMILIES.length + 2)
-
-  for (const sport of SPORT_IDS) {
-    const sportCombos = dailyCombosForSport(daily, sport)
-    assert.equal(
-      sportCombos.length,
-      sport === 'football' ? 15 : 13,
-      `${sport} : combinés attendus`,
-    )
-    const expectedIds =
-      sport === 'football'
-        ? [
-            ...FAMILY_IDS.map((familyId) => `${sport}-${familyId}`),
-            'football-strategie-safe',
-            'football-strategie-fun',
-          ]
-        : FAMILY_IDS.map((familyId) => `${sport}-${familyId}`)
-    assert.deepEqual(
-      sportCombos.map((combo) => combo.id),
-      expectedIds,
-      `${sport} : familles attendues`,
-    )
-  }
-
-  assert.equal(new Set(daily.map((combo) => combo.id)).size, 67)
-})
-
-test('les 2 combinés Stratégie respectent seuils, cotes et 14 règles actives', () => {
-  const daily = generateDailyCombos(predictionsBySport(), staticCombos)
-  const definitions = {
-    'football-strategie-safe': { threshold: 72, minOdds: 1.25, strictOdds: false },
-    'football-strategie-fun': { threshold: 60, minOdds: 1.35, strictOdds: true },
-  }
-
-  for (const [id, ruleSet] of Object.entries(definitions)) {
-    const combo = daily.find((item) => item.id === id)
-    assert.ok(combo, `${id} manquant`)
-    assert.equal(combo.sport, 'football')
-    assert.ok(combo.picks.length <= 5)
-    assert.equal(new Set(combo.picks.map((pick) => pick.matchId)).size, combo.picks.length)
-
-    const ruleCounts = new Map()
-    for (const pick of combo.picks) {
-      assert.ok(pick.rule >= 1 && pick.rule <= 14, `${id} : tableau 0-0 ou pari hors règles`)
-      assert.ok(!/1X2|repli/i.test(pick.market), `${id} : repli interdit`)
-      assert.ok(pick.successRate >= ruleSet.threshold, `${id} : seuil non respecté`)
-      assert.ok(
-        ruleSet.strictOdds ? pick.odds > ruleSet.minOdds : pick.odds >= ruleSet.minOdds,
-        `${id} : cote minimale non respectée`,
-      )
-      assert.ok(pick.tip && pick.selection)
-      assert.ok(Number(pick.odds) > 1)
-      ruleCounts.set(pick.rule, (ruleCounts.get(pick.rule) || 0) + 1)
-    }
-
-    for (const [rule, count] of ruleCounts) {
-      assert.ok(count <= 2, `${id} : règle ${rule} répétée ${count} fois`)
-    }
-
-    if (combo.picks.length) {
-      const average = Math.round(
-        combo.picks.reduce((acc, pick) => acc + pick.successRate, 0) / combo.picks.length,
-      )
-      assert.equal(combo.averageSuccessRate, average)
-    }
-  }
-})
-
-test('chaque combiné est jouable : cotes, confiance, matchs distincts', () => {
-  const daily = generateDailyCombos(predictionsBySport(), staticCombos)
-
-  for (const combo of daily) {
-    assert.ok(SPORT_IDS.includes(combo.sport), `${combo.id} : sport`)
-    assert.equal(combo.status, 'pending')
-    assert.ok(comboStyles[combo.styleKey], `${combo.id} : styleKey inconnu`)
-    assert.ok(combo.label && typeof combo.label === 'string')
-    assert.ok(Number(combo.stake) > 0)
-    assert.ok(Array.isArray(combo.picks), `${combo.id} : sélections manquantes`)
-    if (combo.strategy) {
-      // Strict : un ticket stratégie peut être vide si aucun signal n'atteint
-      // le seuil ce jour-là. On ne tolère jamais de repli 1X2/statique.
-      assert.ok(combo.picks.length <= 5, `${combo.id} : trop de sélections`)
-      for (const pick of combo.picks) {
-        assert.ok(pick.rule >= 1 && pick.rule <= 14)
-      }
-      continue
-    }
-    assert.ok(combo.picks.length > 0, `${combo.id} : aucune sélection`)
-    assert.ok(combo.picks.length <= 5, `${combo.id} : trop de sélections`)
-
-    const matchIds = combo.picks.map((pick) => pick.matchId)
-    assert.equal(new Set(matchIds).size, matchIds.length, `${combo.id} : deux paris sur le même match`)
-
-    for (const pick of combo.picks) {
-      assert.ok(Number(pick.odds) > 1, `${combo.id} : cote invalide`)
-      assert.ok(Number(pick.confidence) >= 0 && Number(pick.confidence) <= 100)
-      assert.ok(pick.market && pick.selection)
-    }
-
-    const product = Number(
-      combo.picks.reduce((acc, pick) => acc * Number(pick.odds), 1).toFixed(2),
-    )
-    assert.equal(combo.totalOdds, product, `${combo.id} : cote totale incohérente`)
-    assert.ok(combo.confidence >= 0 && combo.confidence <= 100)
-  }
-})
-
-test('les sélections générées embarquent les équipes (matchs réels hors data/matches)', () => {
-  const daily = generateDailyCombos(predictionsBySport(), staticCombos)
-  const generated = daily.filter((combo) => combo.generated)
-
-  assert.ok(generated.length >= 50, 'la majorité des combinés doivent être générés')
-
-  for (const combo of generated) {
-    if (combo.strategy) continue
-    for (const pick of combo.picks) {
-      assert.ok(pick.home && pick.away, `${combo.id} : équipes manquantes`)
-      assert.ok(pick.kickoff && pick.kickoff !== '—', `${combo.id} : heure manquante`)
-      assert.equal(pick.odds, Number((1 / pick.probability).toFixed(2)))
-      assert.equal(pick.probability, Number(pick.probability))
-    }
-  }
-})
-
-test('repli statique intégral quand un sport n’a aucune prévision', () => {
-  const daily = generateDailyCombos({}, staticCombos)
-
-  assert.equal(daily.length, 67)
-  for (const combo of daily) {
-    if (combo.strategy) {
-      assert.equal(combo.fallback, false, `${combo.id} : repli interdit`)
-      continue
-    }
-    assert.equal(combo.fallback, true, `${combo.id} : repli attendu`)
-    assert.ok(combo.picks.length > 0)
-  }
-
-  const basketball = dailyCombosForSport(daily, 'basketball')
-  const staticBasket = staticCombos.find((combo) => combo.id === 'basketball-ultra-safe')
+test('3 formats seulement : SAFE DUO, ÉQUILIBRE TRIO, VALUE PICK', () => {
+  assert.deepEqual(FAMILY_IDS, ['safe-duo', 'equilibre-trio', 'value-pick'])
+  assert.equal(DAILY_FAMILIES.length, 3)
   assert.deepEqual(
-    basketball.find((combo) => combo.id === 'basketball-ultra-safe').picks.map((p) => p.selection),
-    staticBasket.picks.map((p) => p.selection),
+    DAILY_FAMILIES.map((family) => family.count),
+    [2, 3, 2],
   )
-
-  const football = dailyCombosForSport(daily, 'football')
-  assert.equal(football.find((combo) => combo.id === 'football-total-match').label, 'BUTS MATCH')
-  assert.equal(football.find((combo) => combo.id === 'football-ultra-safe').fallback, true)
+  assert.deepEqual(
+    DAILY_FAMILIES.map((family) => family.minProbability),
+    [0.74, 0.66, 0.6],
+  )
+  const source = DAILY_FAMILIES.map((family) => `${family.label} ${family.tagline}`).join(' ')
+  assert.match(source, /SAFE DUO/)
+  assert.match(source, /ÉQUILIBRE TRIO/)
+  assert.match(source, /VALUE PICK/)
+  assert.doesNotMatch(source, /MyCombi|STRATÉGIE SAFE|STRATÉGIE FUN/)
 })
 
-test('repli partiel quand un sport a trop peu de matchs', () => {
-  const daily = generateDailyCombos({ football: [footballPrediction(1)] }, staticCombos)
-  const football = dailyCombosForSport(daily, 'football')
+test('génération : 3 combinés qualifiés maximum par sport, sans stratégie ni repli', () => {
+  const daily = generateDailyCombos(predictionsBySport(), staticCombos)
+  assert.equal(daily.length, 3)
+  assert.deepEqual(
+    daily.map((combo) => combo.id),
+    ['football-safe-duo', 'football-equilibre-trio', 'football-value-pick'],
+  )
+  assert.ok(daily.every((combo) => combo.sport === 'football'))
+  assert.ok(daily.every((combo) => combo.generated === true))
+  assert.ok(daily.every((combo) => combo.fallback === false))
+  assert.ok(daily.every((combo) => !combo.strategy))
+  assert.equal(new Set(daily.map((combo) => combo.id)).size, 3)
+  assert.ok(daily.every((combo) => comboStyles[combo.styleKey]))
+})
 
-  assert.equal(daily.length, 67)
-  assert.equal(football.length, 15)
-  assert.ok(football.some((combo) => combo.generated), 'ULTRA SAFE doit être généré avec 1 match')
+test('seuils, nombre de sélections et probabilités', () => {
+  const daily = generateDailyCombos(predictionsBySport(), staticCombos)
+  const byId = Object.fromEntries(daily.map((combo) => [combo.id, combo]))
+  const rules = {
+    'football-safe-duo': { count: 2, minP: 0.74 },
+    'football-equilibre-trio': { count: 3, minP: 0.66 },
+    'football-value-pick': { count: 2, minP: 0.6 },
+  }
+  for (const [id, rule] of Object.entries(rules)) {
+    const combo = byId[id]
+    assert.ok(combo, `${id} manquant`)
+    assert.equal(combo.picks.length, rule.count, `${id} : nombre de sélections`)
+    assert.equal(new Set(combo.picks.map((pick) => pick.matchId)).size, rule.count)
+    for (const pick of combo.picks) {
+      assert.ok(pick.probability >= rule.minP, `${id} : probabilité ${pick.probability} < ${rule.minP}`)
+      assert.ok(Number(pick.odds) > 1)
+      assert.ok(pick.home && pick.away)
+      assert.ok(pick.competition === 'Premier League')
+      assert.equal(pick.confidence, Math.round(pick.probability * 100))
+    }
+    const product = Number(combo.picks.reduce((acc, pick) => acc * pick.odds, 1).toFixed(2))
+    assert.equal(combo.totalOdds, product)
+  }
+  // SAFE DUO privilégie Double Chance / +1,5 buts.
   assert.ok(
-    football.some((combo) => combo.fallback),
-    'les familles à 2+ matchs doivent retomber sur le statique',
+    byId['football-safe-duo'].picks.some((pick) =>
+      /double chance|plus de 1[.,]5/i.test(`${pick.market} ${pick.selection}`),
+    ),
   )
+  // VALUE PICK : écart de valeur positif.
+  assert.ok(byId['football-value-pick'].picks.every((pick) => pick.valueGap > 0))
 })
 
-test('les sélections suivent la probabilité et la cote équitable', () => {
-  const daily = generateDailyCombos(predictionsBySport(), staticCombos)
-  const ultraSafe = daily.find((combo) => combo.id === 'basketball-ultra-safe')
-  const allCandidates = predictionsBySport().basketball.flatMap((prediction) =>
-    candidatesFromPrediction(prediction),
-  )
-  const best = Math.max(...allCandidates.map((candidate) => candidate.p))
-
-  assert.equal(ultraSafe.generated, true)
-  assert.equal(ultraSafe.picks.length, 1)
-  assert.equal(ultraSafe.picks[0].probability, best)
-  assert.equal(ultraSafe.picks[0].odds, Number((1 / best).toFixed(2)))
-
-  const dailyCombo = daily.find((combo) => combo.id === 'basketball-daily-combo')
-  assert.equal(dailyCombo.picks.length, 4)
-  const pickOdds = dailyCombo.picks.map((pick) => pick.odds)
-  assert.deepEqual(pickOdds, [...pickOdds].sort((a, b) => b - a), 'DAILY COMBO trié par cote')
+test('aucun remplissage forcé : sport vide ou trop peu de matchs = aucun combiné', () => {
+  assert.equal(generateDailyCombos({}, staticCombos).length, 0)
+  const oneMatch = generateDailyCombos({ football: [footballPrediction(1)] }, staticCombos)
+  assert.equal(oneMatch.length, 0)
+  const twoMatches = generateDailyCombos({ football: [1, 2].map(footballPrediction) }, staticCombos)
+  assert.ok(twoMatches.length <= 2, 'deux matchs ne peuvent pas remplir un trio complet')
+  // Les autres sports n'ont aucune prévision : aucun de leurs anciens statiques n'est réinjecté.
+  for (const sport of SPORT_IDS.filter((id) => id !== 'football')) {
+    assert.equal(dailyCombosForSport(generateDailyCombos(predictionsBySport(), staticCombos), sport).length, 0)
+  }
 })
 
-test('diversité : les combinés ne répètent pas les mêmes sélections', () => {
-  const daily = generateDailyCombos(predictionsBySport(), staticCombos)
-  const footballPicks = daily
-    .filter((combo) => combo.sport === 'football')
-    .flatMap((combo) => combo.picks.map((pick) => `${pick.matchId}|${pick.market}|${pick.selection}`))
-  assert.ok(footballPicks.length > 0)
-  assert.equal(new Set(footballPicks).size, footballPicks.length)
+test('plus aucun MyCombi, aucune stratégie SAFE/FUN dans le générateur', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const source = await readFile(new URL('../src/lib/dailyCombos.js', import.meta.url), 'utf8')
+  assert.doesNotMatch(source, /MyCombi|mycombi/)
+  assert.doesNotMatch(source, /football-strategie-safe/)
+  assert.doesNotMatch(source, /football-strategie-fun/)
+  assert.doesNotMatch(source, /buildStrategyCombos/)
+  assert.doesNotMatch(source, /makeFallbackCombo/)
+})
+
+test('candidatesFromPrediction : marchés détaillés + repli football avec over 1,5', () => {
+  const candidates = candidatesFromPrediction(footballPrediction(1))
+  assert.ok(candidates.length >= 8)
+  for (const candidate of candidates) {
+    assert.ok(candidate.p > 0 && candidate.p < 1)
+    assert.equal(candidate.odds, Number((1 / candidate.p).toFixed(2)))
+  }
+  assert.ok(candidates.some((candidate) => candidate.selection === 'Plus de 1,5 buts'))
+  assert.ok(candidates.some((candidate) => candidate.selection === 'Plus de 2,5 buts'))
+  assert.ok(candidates.some((candidate) => /1X/.test(candidate.selection)))
+  assert.deepEqual(candidatesFromPrediction(null), [])
+  assert.deepEqual(candidatesFromPrediction({ home: 'A', away: 'B' }), [])
+})
+
+test('lecture des combinés depuis le fichier de prévisions', () => {
+  const combos = generateDailyCombos(predictionsBySport(), staticCombos)
+  const previsions = {
+    generatedAt: '2026-12-09T02:10:00.000Z',
+    combosGeneratedAt: '2026-12-09T02:10:00.000Z',
+    combos,
+  }
+  assert.equal(combosFromPrevisions(previsions).length, 3)
+  assert.equal(comboFromPrevisions(previsions, 'football-safe-duo').sport, 'football')
+  assert.equal(dailyCombosFromPrevisions(previsions, 'football').length, 3)
+  assert.equal(combosGeneratedAt(previsions), '2026-12-09T02:10:00.000Z')
+  assert.equal(combosFromPrevisions({ combos: [] }), null)
+  assert.equal(combosFromPrevisions(null), null)
+  assert.equal(comboFromPrevisions({ combos: [] }, 'x'), null)
+  assert.deepEqual(dailyCombosFromPrevisions({}, 'football'), [])
 })
 
 test('génération déterministe (hors horodatage de relevé)', () => {
@@ -311,39 +182,4 @@ test('génération déterministe (hors horodatage de relevé)', () => {
     stable(generateDailyCombos(input, staticCombos)),
     stable(generateDailyCombos(input, staticCombos)),
   )
-})
-
-test('candidatesFromPrediction : marchés + repli football', () => {
-  const marketCandidates = candidatesFromPrediction(marketsPrediction('basketball', 1))
-  assert.ok(marketCandidates.length >= 8)
-  for (const candidate of marketCandidates) {
-    assert.ok(candidate.p > 0 && candidate.p < 1)
-    assert.equal(candidate.odds, Number((1 / candidate.p).toFixed(2)))
-  }
-
-  const footballCandidates = candidatesFromPrediction(footballPrediction(1))
-  assert.ok(footballCandidates.some((candidate) => candidate.kind === 'total'))
-  assert.ok(footballCandidates.some((candidate) => candidate.selection === 'Plus de 2,5 buts'))
-
-  assert.deepEqual(candidatesFromPrediction(null), [])
-  assert.deepEqual(candidatesFromPrediction({ home: 'A', away: 'B' }), [])
-})
-
-test('lecture des combinés depuis le fichier de prévisions', () => {
-  const combos = generateDailyCombos(predictionsBySport(), staticCombos)
-  const previsions = {
-    generatedAt: '2026-12-09T02:10:00.000Z',
-    combosGeneratedAt: '2026-12-09T02:10:00.000Z',
-    combos,
-  }
-
-  assert.equal(combosFromPrevisions(previsions).length, 67)
-  assert.equal(comboFromPrevisions(previsions, 'tennis-safe').sport, 'tennis')
-  assert.equal(dailyCombosFromPrevisions(previsions, 'hockey').length, 13)
-  assert.equal(combosGeneratedAt(previsions), '2026-12-09T02:10:00.000Z')
-
-  assert.equal(combosFromPrevisions({ combos: [] }), null)
-  assert.equal(combosFromPrevisions(null), null)
-  assert.equal(comboFromPrevisions({ combos: [] }, 'x'), null)
-  assert.deepEqual(dailyCombosFromPrevisions({}, 'football'), [])
 })

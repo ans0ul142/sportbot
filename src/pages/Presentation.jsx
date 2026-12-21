@@ -29,7 +29,7 @@ const FEATURES = [
     n: '03',
     icon: '⚡',
     title: 'Publication automatique',
-    text: 'Les 13 combinés de chaque sport + 2 stratégies football (67 au total) sont publiés à 02:00 UTC dans ton tableau de bord, prêts à être joués.',
+    text: 'Jusqu’à 3 formats courts haute précision par sport (SAFE DUO, ÉQUILIBRE TRIO, VALUE PICK), publiés uniquement si les matchs réels du jour sont assez qualifiés — zéro remplissage forcé.',
   },
   {
     n: '04',
@@ -50,7 +50,7 @@ const FAQ = [
   },
   {
     q: 'Combien de combinés par jour ?',
-    a: '13 combinés par sport : 10 classiques (ULTRA SAFE, SAFE, EQUILIBRE, AGRESSIF, DAILY COMBO, MyCombi 1-5) + 3 premium IA (COMBINE IA, COUPON FUN, TOTAL MATCH), plus 2 stratégies football. Soit 67 coupons au total, mis à jour à 02:00 UTC.',
+    a: 'Jusqu’à 3 formats courts haute précision par sport : SAFE DUO (2 sélections max, ≥ 74 %), ÉQUILIBRE TRIO (3 max, ≥ 66 %) et VALUE PICK (2 max, ≥ 60 % avec écart de valeur positif). Aucun remplissage statique : un format n’est publié que si assez de matchs réels sont qualifiés.',
   },
   {
     q: 'Quelles compétitions sont couvertes ?',
@@ -204,8 +204,8 @@ export default function Presentation() {
         <div className="mx-auto max-w-6xl">
           <SectionHead
             label="Les coupons"
-            title="13 combinés par sport + 2 stratégies football"
-            description="Chaque profil de parieur trouve sa formule, du pari unique sécurisé au coupon de la chance — et ce sur les cinq disciplines."
+            title="3 formats courts haute précision par sport"
+            description="SAFE DUO, ÉQUILIBRE TRIO et VALUE PICK : moins de coupons, plus de sélectivité, uniquement sur des matchs réels qualifiés."
           />
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {Object.entries(comboStyles).map(([key, s]) => (
@@ -224,7 +224,7 @@ export default function Presentation() {
             ))}
           </div>
           <p className="mt-6 text-center font-mono text-[0.58rem] uppercase tracking-[0.14em] text-gray-600">
-            13 formules × 5 sports + 2 stratégies = 67 coupons publiés chaque jour
+            3 formats max × 5 sports = jusqu’à 15 coupons qualifiés, zéro remplissage forcé
           </p>
         </div>
       </section>

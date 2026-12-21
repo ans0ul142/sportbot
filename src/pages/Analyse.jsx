@@ -1906,16 +1906,19 @@ export default function Analyse() {
                     return (
                       <div className="mt-3 rounded-xl border border-accent-red/30 bg-accent-red/[0.06] p-3">
                         <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex items-center rounded-full border border-accent-green/40 bg-accent-green/15 px-2.5 py-0.5 font-mono text-xs font-bold text-accent-green">
+                            {main.probabilityPct} %
+                          </span>
                           <span className="font-archivo text-[0.9rem] font-black text-white">
                             {main.selection}
                           </span>
                           <span className="font-mono text-[0.52rem] uppercase tracking-wide text-gray-400">
                             {main.market}
                           </span>
-                          <span className="inline-flex items-center rounded-full border border-accent-red/40 bg-accent-red/15 px-2.5 py-0.5 font-mono text-xs font-bold text-accent-green">
-                            {Number(main.odds).toFixed(2)}
+                          <span className="font-mono text-[0.54rem] text-gray-500">
+                            cote 1xBet ~{Number(main.odds).toFixed(2)} · implicite ~
+                            {Number(main.odds) > 1 ? Math.round(100 / Number(main.odds)) : '—'} %
                           </span>
-                          <Badge color="gold">{main.probabilityPct}% estimé</Badge>
                           <Badge color="muted">Risque {main.riskLevel}</Badge>
                         </div>
                         <p className="mt-2 text-[0.7rem] leading-relaxed text-gray-300">
@@ -1976,11 +1979,11 @@ export default function Analyse() {
                                 {selection.selection}
                               </span>
                               <span className="block truncate font-mono text-[0.48rem] uppercase tracking-wide text-gray-500">
-                                {selection.market} · {selection.probabilityPct}% · risque {selection.riskLevel}
+                                {selection.market} · cote 1xBet ~{Number(selection.odds).toFixed(2)} · risque {selection.riskLevel}
                               </span>
                             </span>
-                            <span className="flex-shrink-0 font-mono text-[0.6rem] font-bold text-accent-green">
-                              {Number(selection.odds).toFixed(2)}
+                            <span className="flex-shrink-0 font-mono text-[0.72rem] font-bold text-accent-green">
+                              {selection.probabilityPct} %
                             </span>
                           </button>
                         ))}
@@ -2054,6 +2057,8 @@ export default function Analyse() {
                 <div className="mt-3">
                   <ProAiAnalysisReport
                     report={proAi.report}
+                    prediction={result}
+                    bettorProfile={bettorProfile}
                     loading={proAi.loading}
                     error={proAi.error}
                     review={postMatchReview}
@@ -2366,11 +2371,16 @@ function TopPicks({ result, onAdd }) {
                 style={{ background: level.color }}
               />
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[0.76rem] font-medium text-white">
-                  {pick.selection}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center rounded-full border border-accent-green/40 bg-accent-green/15 px-2 py-0.5 font-mono text-[0.62rem] font-bold text-accent-green">
+                    {pct(pick.p)} %
+                  </span>
+                  <span className="truncate text-[0.76rem] font-medium text-white">
+                    {pick.selection}
+                  </span>
                 </div>
-                <div className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
-                  {pick.market}
+                <div className="mt-0.5 font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
+                  {pick.market} · cote 1xBet ~{calibrateOdd(pick.p).toFixed(2)}
                 </div>
                 <div className="font-mono text-[0.46rem] text-gray-600">
                   {(() => {
@@ -2389,10 +2399,6 @@ function TopPicks({ result, onAdd }) {
                   })()}
                 </div>
               </div>
-              <span className="font-mono text-[0.72rem] font-bold text-white">{pct(pick.p)}</span>
-              <span className="w-11 text-right font-mono text-[0.7rem] text-accent-green">
-                {calibrateOdd(pick.p).toFixed(2)}
-              </span>
               <button
                 onClick={() => onAdd(pick)}
                 className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md border border-white/10 text-gray-400 transition hover:border-accent-red/40 hover:text-white"

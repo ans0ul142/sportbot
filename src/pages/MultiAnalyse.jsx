@@ -72,7 +72,7 @@ export default function MultiAnalyse() {
       '',
       ...coupon.picks.map(
         (pick) =>
-          `• ${pick.home} – ${pick.away}${pick.competition || pick.leagueName ? ` (${pick.competition || pick.leagueName})` : ''} : ${pick.selection} (${pick.market}) @ ${frNumber(pick.odds)}`,
+          `• ${pick.home} – ${pick.away}${pick.competition || pick.leagueName ? ` (${pick.competition || pick.leagueName})` : ''} : ${pick.selection} (${pick.market}) — ${Math.round((Number(pick.probability) || 0) * 100)} % @ ${frNumber(pick.odds)}`,
       ),
       '',
       `Cote totale : ${frNumber(coupon.totalOdds)} · ${coupon.count}/${MAX_MULTI_MATCHES} matchs`,
@@ -162,12 +162,15 @@ export default function MultiAnalyse() {
                       {entry.match.leagueName} · {entry.match.kickoff}
                     </span>
                   </span>
-                  <span className="text-right">
-                    <span className="block text-[0.62rem] text-gray-300">
+                  <span className="flex flex-shrink-0 flex-col items-end gap-0.5">
+                    <span className="inline-flex items-center rounded-full border border-accent-green/40 bg-accent-green/15 px-2 py-0.5 font-mono text-[0.62rem] font-bold text-accent-green">
+                      {Math.round((Number(entry.best.probability) || 0) * 100)} %
+                    </span>
+                    <span className="block max-w-[140px] truncate text-[0.62rem] text-gray-300">
                       {entry.best.selection}
                     </span>
-                    <span className="font-mono text-[0.62rem] text-accent-green">
-                      {frNumber(entry.best.odds)}
+                    <span className="font-mono text-[0.5rem] text-gray-500">
+                      cote 1xBet ~{frNumber(entry.best.odds)}
                     </span>
                   </span>
                 </button>
