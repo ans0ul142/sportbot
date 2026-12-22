@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T07:33:49.384Z",
+  "generatedAt": "2026-12-22T08:46:53.769Z",
   "combos": [
     {
       "historyId": "2026-12-22|football-safe-duo",
@@ -2084,7 +2084,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-21T18:11:46.728Z",
-      "settledAt": "2026-12-22T07:33:49.388Z"
+      "settledAt": "2026-12-22T08:46:53.771Z"
     },
     {
       "historyId": "2026-12-21|football-equilibre-trio",
@@ -2138,8 +2138,9 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "1-1",
+            "expected": "Oui"
           }
         },
         {
@@ -2220,7 +2221,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-21T18:11:46.728Z",
-      "settledAt": "2026-12-22T07:33:49.389Z"
+      "settledAt": "2026-12-22T08:46:53.772Z"
     },
     {
       "historyId": "2026-12-21|football-value-pick",
@@ -3366,14 +3367,15 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "1-1",
+            "expected": "Oui"
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-22T08:46:53.772Z"
     },
     {
       "historyId": "2026-12-21|football-safe",
@@ -3473,7 +3475,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": "2026-12-22T07:33:49.389Z"
+      "settledAt": "2026-12-22T08:46:53.772Z"
     },
     {
       "historyId": "2026-12-21|football-equilibre",
@@ -3917,7 +3919,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": "2026-12-22T07:33:49.390Z"
+      "settledAt": "2026-12-22T08:46:53.772Z"
     },
     {
       "historyId": "2026-12-21|football-combine-ia",
@@ -9280,7 +9282,8 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "1-1",
+            "reason": "Statistiques post-match indisponibles."
           }
         },
         {
@@ -10746,7 +10749,8 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "1-1",
+            "reason": "Score à la mi-temps indisponible."
           }
         },
         {
@@ -10984,7 +10988,7 @@
       ],
       "status": "won",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-22T07:33:49.391Z"
+      "settledAt": "2026-12-22T08:46:53.773Z"
     },
     {
       "historyId": "2026-12-20|football-safe",
@@ -11084,7 +11088,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-22T07:33:49.391Z"
+      "settledAt": "2026-12-22T08:46:53.773Z"
     },
     {
       "historyId": "2026-12-20|football-equilibre",
@@ -11356,7 +11360,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-22T07:33:49.391Z"
+      "settledAt": "2026-12-22T08:46:53.773Z"
     },
     {
       "historyId": "2026-12-20|football-daily-combo",
@@ -11532,7 +11536,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-22T07:33:49.391Z"
+      "settledAt": "2026-12-22T08:46:53.773Z"
     },
     {
       "historyId": "2026-12-20|football-combine-ia",
@@ -11670,7 +11674,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-22T07:33:49.391Z"
+      "settledAt": "2026-12-22T08:46:53.773Z"
     },
     {
       "historyId": "2026-12-20|football-coupon-fun",
@@ -11762,8 +11766,9 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "2",
+            "expected": "< 2.5"
           }
         },
         {
@@ -11807,7 +11812,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-22T07:33:49.391Z"
+      "settledAt": "2026-12-22T08:46:53.773Z"
     },
     {
       "historyId": "2026-12-20|football-total-match",
@@ -11907,7 +11912,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-22T07:33:49.391Z"
+      "settledAt": "2026-12-22T08:46:53.773Z"
     },
     {
       "historyId": "2026-12-20|basketball-ultra-safe",
@@ -15844,7 +15849,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.336Z",
-      "settledAt": "2026-12-22T07:33:49.392Z"
+      "settledAt": "2026-12-22T08:46:53.773Z"
     },
     {
       "historyId": "2026-12-20|football-strategie-fun",
@@ -16900,7 +16905,8 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "1-1",
+            "reason": "Statistiques post-match indisponibles."
           }
         },
         {
@@ -18720,7 +18726,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-22T07:33:49.392Z"
+      "settledAt": "2026-12-22T08:46:53.774Z"
     },
     {
       "historyId": "2026-12-19|football-equilibre",
@@ -18992,7 +18998,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-22T07:33:49.392Z"
+      "settledAt": "2026-12-22T08:46:53.774Z"
     },
     {
       "historyId": "2026-12-19|football-daily-combo",
@@ -19167,7 +19173,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-22T07:33:49.392Z"
+      "settledAt": "2026-12-22T08:46:53.774Z"
     },
     {
       "historyId": "2026-12-19|football-combine-ia",
@@ -19305,7 +19311,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-22T07:33:49.392Z"
+      "settledAt": "2026-12-22T08:46:53.774Z"
     },
     {
       "historyId": "2026-12-19|football-coupon-fun",
@@ -19442,7 +19448,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-22T07:33:49.392Z"
+      "settledAt": "2026-12-22T08:46:53.774Z"
     },
     {
       "historyId": "2026-12-19|football-total-match",
@@ -19542,7 +19548,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-22T07:33:49.392Z"
+      "settledAt": "2026-12-22T08:46:53.774Z"
     },
     {
       "historyId": "2026-12-19|basketball-ultra-safe",
@@ -23478,7 +23484,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": "2026-12-22T07:33:49.393Z"
+      "settledAt": "2026-12-22T08:46:53.774Z"
     },
     {
       "historyId": "2026-12-19|football-strategie-fun",
@@ -23717,7 +23723,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": "2026-12-22T07:33:49.393Z"
+      "settledAt": "2026-12-22T08:46:53.774Z"
     },
     {
       "historyId": "2026-12-19|strategie-rule-4.1",
@@ -25994,7 +26000,8 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "3-1",
+            "reason": "Statistiques post-match indisponibles."
           }
         },
         {
@@ -26251,8 +26258,9 @@
           "baseOdds": 1.45,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "3-1",
+            "expected": "TR < 3,5 buts"
           }
         },
         {
@@ -26430,7 +26438,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": "2026-12-22T07:33:49.393Z"
+      "settledAt": "2026-12-22T08:46:53.774Z"
     },
     {
       "historyId": "2026-12-19|strategie-rule-1.2",
@@ -26667,7 +26675,7 @@
       ],
       "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": "2026-12-22T07:33:49.393Z"
+      "settledAt": "2026-12-22T08:46:53.774Z"
     }
   ]
 }

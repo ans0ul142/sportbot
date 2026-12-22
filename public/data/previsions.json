@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T07:33:44.575Z",
+  "generatedAt": "2026-12-22T08:46:51.962Z",
   "season": "2026-27",
   "source": "openfootball+espn+thesportsdb",
   "leagues": {
@@ -320,16 +320,16 @@
           "kickoffISO": "2026-12-26T15:00:00",
           "probs": {
             "home": 0.24675319946468863,
-            "draw": 0.24750401151935758,
-            "away": 0.5057427890159544,
-            "over25": 0.6099676653431217,
-            "btts": 0.6209714149329068
+            "draw": 0.2475040115193576,
+            "away": 0.5057427890159542,
+            "over25": 0.6099676653431215,
+            "btts": 0.6209714149329066
           },
           "expected": null,
           "expectedGoals": {
             "homeGoals": 1.2706675531102647,
-            "awayGoals": 1.8812427491692878,
-            "totalGoals": 3.1519103022795525,
+            "awayGoals": 1.8812427491692874,
+            "totalGoals": 3.151910302279552,
             "homeShots": 12.601514754874552,
             "awayShots": 13.958624023332325,
             "homeShotsOnTarget": 4.284515016657348,
@@ -548,8 +548,8 @@
           "country": "",
           "kickoffISO": "2026-12-27T14:00:00",
           "probs": {
-            "home": 0.26061616874106386,
-            "draw": 0.25414819100456193,
+            "home": 0.2606161687410638,
+            "draw": 0.2541481910045619,
             "away": 0.4852356402543734,
             "over25": 0.5944827549015399,
             "btts": 0.6141379240576587
@@ -557,8 +557,8 @@
           "expected": null,
           "expectedGoals": {
             "homeGoals": 1.2788894438516425,
-            "awayGoals": 1.801072892076884,
-            "totalGoals": 3.0799623359285264,
+            "awayGoals": 1.8010728920768841,
+            "totalGoals": 3.079962335928527,
             "homeShots": 10,
             "awayShots": 13.958624023332325,
             "homeShotsOnTarget": 3.4000000000000004,
@@ -941,14 +941,14 @@
           "probs": {
             "home": 0.5299698805568627,
             "draw": 0.2270243077990763,
-            "away": 0.24300581164406118,
+            "away": 0.24300581164406126,
             "over25": 0.6880077898298996,
-            "btts": 0.6770732856158452
+            "btts": 0.6770732856158453
           },
           "expected": null,
           "expectedGoals": {
             "homeGoals": 2.132537511965586,
-            "awayGoals": 1.4158652236584148,
+            "awayGoals": 1.415865223658415,
             "totalGoals": 3.548402735624001,
             "homeShots": 13.771481789115416,
             "awayShots": 10.656220439028296,
@@ -1400,17 +1400,17 @@
           "country": "",
           "kickoffISO": "2027-01-03T00:00:00",
           "probs": {
-            "home": 0.41570906446672595,
+            "home": 0.415709064466726,
             "draw": 0.25685897466167174,
-            "away": 0.32743196087160187,
-            "over25": 0.6158230205948699,
-            "btts": 0.6430145888495992
+            "away": 0.3274319608716017,
+            "over25": 0.6158230205948698,
+            "btts": 0.6430145888495991
           },
           "expected": null,
           "expectedGoals": {
-            "homeGoals": 1.6929807064720368,
+            "homeGoals": 1.6929807064720372,
             "awayGoals": 1.4866260886064346,
-            "totalGoals": 3.179606795078471,
+            "totalGoals": 3.179606795078472,
             "homeShots": 13.818461673701854,
             "awayShots": 12.70236478137824,
             "homeShotsOnTarget": 4.698276969058631,
@@ -2024,17 +2024,17 @@
           "country": "",
           "kickoffISO": "2027-01-03T00:00:00",
           "probs": {
-            "home": 0.2505165626416364,
-            "draw": 0.24057738229752054,
+            "home": 0.25051656264163635,
+            "draw": 0.2405773822975205,
             "away": 0.508906055060843,
-            "over25": 0.6404487314009436,
-            "btts": 0.6446159063858133
+            "over25": 0.6404487314009437,
+            "btts": 0.6446159063858135
           },
           "expected": null,
           "expectedGoals": {
             "homeGoals": 1.3387220506543454,
-            "awayGoals": 1.9606693013256544,
-            "totalGoals": 3.2993913519799998,
+            "awayGoals": 1.9606693013256549,
+            "totalGoals": 3.29939135198,
             "homeShots": 13.050300471069983,
             "awayShots": 13.958624023332325,
             "homeShotsOnTarget": 4.4371021601637946,
@@ -2186,9 +2186,9 @@
           },
           "expected": null,
           "expectedGoals": {
-            "homeGoals": 0.9896111996427837,
+            "homeGoals": 0.9896111996427835,
             "awayGoals": 1.3229369240033624,
-            "totalGoals": 2.3125481236461463,
+            "totalGoals": 2.312548123646146,
             "homeShots": 10.656220439028296,
             "awayShots": 13.050300471069983,
             "homeShotsOnTarget": 3.623114949269621,
@@ -2577,7 +2577,7 @@
             "awayGoals": 2.0772728169623274,
             "totalGoals": 4.024845978417113,
             "homeShots": 13.294247547165948,
-            "awayShots": 14.598075564554245,
+            "awayShots": 14.598075564554247,
             "homeShotsOnTarget": 4.520044166036423,
             "awayShotsOnTarget": 4.963345691948444,
             "homeCorners": 5.28800179301813,
@@ -2713,7 +2713,7 @@
           "country": "",
           "kickoffISO": "2027-01-09T00:00:00",
           "probs": {
-            "home": 0.5100254157168728,
+            "home": 0.5100254157168727,
             "draw": 0.23399810572610072,
             "away": 0.25597647855702604,
             "over25": 0.6709474909425647,
@@ -2722,7 +2722,7 @@
           "expected": null,
           "expectedGoals": {
             "homeGoals": 2.040204019334961,
-            "awayGoals": 1.4158652236584148,
+            "awayGoals": 1.415865223658415,
             "totalGoals": 3.456069242993376,
             "homeShots": 14.235551638484173,
             "awayShots": 15.559092829421834,
@@ -3401,16 +3401,16 @@
           "probs": {
             "home": 0.5829609542146236,
             "draw": 0.2307828327863911,
-            "away": 0.18625621299898493,
-            "over25": 0.6093868491027634,
-            "btts": 0.59131815852913
+            "away": 0.1862562129989849,
+            "over25": 0.6093868491027632,
+            "btts": 0.5913181585291298
           },
           "expected": null,
           "expectedGoals": {
-            "homeGoals": 2.0515384243254204,
-            "awayGoals": 1.0976498344721684,
-            "totalGoals": 3.149188258797589,
-            "homeShots": 14.598075564554245,
+            "homeGoals": 2.05153842432542,
+            "awayGoals": 1.0976498344721681,
+            "totalGoals": 3.1491882587975883,
+            "homeShots": 14.598075564554247,
             "awayShots": 11.76951031902054,
             "homeShotsOnTarget": 4.963345691948444,
             "awayShotsOnTarget": 4.001633508466984,
@@ -3473,15 +3473,15 @@
           "country": "",
           "kickoffISO": "2027-01-02T00:00:00",
           "probs": {
-            "home": 0.48136026936714127,
-            "draw": 0.24835570656884204,
+            "home": 0.4813602693671414,
+            "draw": 0.2483557065688421,
             "away": 0.2702840240640166,
-            "over25": 0.6239729740121944,
-            "btts": 0.6385213239938443
+            "over25": 0.6239729740121946,
+            "btts": 0.6385213239938444
           },
           "expected": null,
           "expectedGoals": {
-            "homeGoals": 1.859308391349722,
+            "homeGoals": 1.8593083913497221,
             "awayGoals": 1.3593401940365648,
             "totalGoals": 3.218648585386287,
             "homeShots": 12.294918463022107,
@@ -3865,9 +3865,9 @@
             "awayGoals": 2.105778032180477,
             "totalGoals": 3.2800748134236613,
             "homeShots": 11.60811078776065,
-            "awayShots": 14.732135468383204,
+            "awayShots": 14.7321354683832,
             "homeShotsOnTarget": 3.946757667838621,
-            "awayShotsOnTarget": 5.00892605925029,
+            "awayShotsOnTarget": 5.008926059250288,
             "homeCorners": 4.674596437325029,
             "awayCorners": 5.805489101161392,
             "homeFouls": 11.5,
@@ -4179,14 +4179,14 @@
           "kickoffISO": "2026-12-22T18:45:00.000Z",
           "probs": {
             "home": 0.6430038972249705,
-            "draw": 0.2554426448154755,
+            "draw": 0.2554426448154756,
             "away": 0.10155345795955335,
             "over25": 0.3720609953633796,
-            "btts": 0.3396246041490946
+            "btts": 0.33962460414909457
           },
           "expected": null,
           "expectedGoals": {
-            "homeGoals": 1.6594086603718974,
+            "homeGoals": 1.6594086603718972,
             "awayGoals": 0.5211246860767876,
             "totalGoals": 2.180533346448685,
             "homeShots": 13.148323588560656,
@@ -4300,7 +4300,7 @@
         }
       ],
       "source": "espn+thesportsdb",
-      "error": "TheSportsDB tennis 2026-12-21 : HTTP 429"
+      "error": null
     }
   },
   "bySport": {
@@ -4623,16 +4623,16 @@
               "kickoffISO": "2026-12-26T15:00:00",
               "probs": {
                 "home": 0.24675319946468863,
-                "draw": 0.24750401151935758,
-                "away": 0.5057427890159544,
-                "over25": 0.6099676653431217,
-                "btts": 0.6209714149329068
+                "draw": 0.2475040115193576,
+                "away": 0.5057427890159542,
+                "over25": 0.6099676653431215,
+                "btts": 0.6209714149329066
               },
               "expected": null,
               "expectedGoals": {
                 "homeGoals": 1.2706675531102647,
-                "awayGoals": 1.8812427491692878,
-                "totalGoals": 3.1519103022795525,
+                "awayGoals": 1.8812427491692874,
+                "totalGoals": 3.151910302279552,
                 "homeShots": 12.601514754874552,
                 "awayShots": 13.958624023332325,
                 "homeShotsOnTarget": 4.284515016657348,
@@ -4851,8 +4851,8 @@
               "country": "",
               "kickoffISO": "2026-12-27T14:00:00",
               "probs": {
-                "home": 0.26061616874106386,
-                "draw": 0.25414819100456193,
+                "home": 0.2606161687410638,
+                "draw": 0.2541481910045619,
                 "away": 0.4852356402543734,
                 "over25": 0.5944827549015399,
                 "btts": 0.6141379240576587
@@ -4860,8 +4860,8 @@
               "expected": null,
               "expectedGoals": {
                 "homeGoals": 1.2788894438516425,
-                "awayGoals": 1.801072892076884,
-                "totalGoals": 3.0799623359285264,
+                "awayGoals": 1.8010728920768841,
+                "totalGoals": 3.079962335928527,
                 "homeShots": 10,
                 "awayShots": 13.958624023332325,
                 "homeShotsOnTarget": 3.4000000000000004,
@@ -5244,14 +5244,14 @@
               "probs": {
                 "home": 0.5299698805568627,
                 "draw": 0.2270243077990763,
-                "away": 0.24300581164406118,
+                "away": 0.24300581164406126,
                 "over25": 0.6880077898298996,
-                "btts": 0.6770732856158452
+                "btts": 0.6770732856158453
               },
               "expected": null,
               "expectedGoals": {
                 "homeGoals": 2.132537511965586,
-                "awayGoals": 1.4158652236584148,
+                "awayGoals": 1.415865223658415,
                 "totalGoals": 3.548402735624001,
                 "homeShots": 13.771481789115416,
                 "awayShots": 10.656220439028296,
@@ -5703,17 +5703,17 @@
               "country": "",
               "kickoffISO": "2027-01-03T00:00:00",
               "probs": {
-                "home": 0.41570906446672595,
+                "home": 0.415709064466726,
                 "draw": 0.25685897466167174,
-                "away": 0.32743196087160187,
-                "over25": 0.6158230205948699,
-                "btts": 0.6430145888495992
+                "away": 0.3274319608716017,
+                "over25": 0.6158230205948698,
+                "btts": 0.6430145888495991
               },
               "expected": null,
               "expectedGoals": {
-                "homeGoals": 1.6929807064720368,
+                "homeGoals": 1.6929807064720372,
                 "awayGoals": 1.4866260886064346,
-                "totalGoals": 3.179606795078471,
+                "totalGoals": 3.179606795078472,
                 "homeShots": 13.818461673701854,
                 "awayShots": 12.70236478137824,
                 "homeShotsOnTarget": 4.698276969058631,
@@ -6327,17 +6327,17 @@
               "country": "",
               "kickoffISO": "2027-01-03T00:00:00",
               "probs": {
-                "home": 0.2505165626416364,
-                "draw": 0.24057738229752054,
+                "home": 0.25051656264163635,
+                "draw": 0.2405773822975205,
                 "away": 0.508906055060843,
-                "over25": 0.6404487314009436,
-                "btts": 0.6446159063858133
+                "over25": 0.6404487314009437,
+                "btts": 0.6446159063858135
               },
               "expected": null,
               "expectedGoals": {
                 "homeGoals": 1.3387220506543454,
-                "awayGoals": 1.9606693013256544,
-                "totalGoals": 3.2993913519799998,
+                "awayGoals": 1.9606693013256549,
+                "totalGoals": 3.29939135198,
                 "homeShots": 13.050300471069983,
                 "awayShots": 13.958624023332325,
                 "homeShotsOnTarget": 4.4371021601637946,
@@ -6489,9 +6489,9 @@
               },
               "expected": null,
               "expectedGoals": {
-                "homeGoals": 0.9896111996427837,
+                "homeGoals": 0.9896111996427835,
                 "awayGoals": 1.3229369240033624,
-                "totalGoals": 2.3125481236461463,
+                "totalGoals": 2.312548123646146,
                 "homeShots": 10.656220439028296,
                 "awayShots": 13.050300471069983,
                 "homeShotsOnTarget": 3.623114949269621,
@@ -6880,7 +6880,7 @@
                 "awayGoals": 2.0772728169623274,
                 "totalGoals": 4.024845978417113,
                 "homeShots": 13.294247547165948,
-                "awayShots": 14.598075564554245,
+                "awayShots": 14.598075564554247,
                 "homeShotsOnTarget": 4.520044166036423,
                 "awayShotsOnTarget": 4.963345691948444,
                 "homeCorners": 5.28800179301813,
@@ -7016,7 +7016,7 @@
               "country": "",
               "kickoffISO": "2027-01-09T00:00:00",
               "probs": {
-                "home": 0.5100254157168728,
+                "home": 0.5100254157168727,
                 "draw": 0.23399810572610072,
                 "away": 0.25597647855702604,
                 "over25": 0.6709474909425647,
@@ -7025,7 +7025,7 @@
               "expected": null,
               "expectedGoals": {
                 "homeGoals": 2.040204019334961,
-                "awayGoals": 1.4158652236584148,
+                "awayGoals": 1.415865223658415,
                 "totalGoals": 3.456069242993376,
                 "homeShots": 14.235551638484173,
                 "awayShots": 15.559092829421834,
@@ -7704,16 +7704,16 @@
               "probs": {
                 "home": 0.5829609542146236,
                 "draw": 0.2307828327863911,
-                "away": 0.18625621299898493,
-                "over25": 0.6093868491027634,
-                "btts": 0.59131815852913
+                "away": 0.1862562129989849,
+                "over25": 0.6093868491027632,
+                "btts": 0.5913181585291298
               },
               "expected": null,
               "expectedGoals": {
-                "homeGoals": 2.0515384243254204,
-                "awayGoals": 1.0976498344721684,
-                "totalGoals": 3.149188258797589,
-                "homeShots": 14.598075564554245,
+                "homeGoals": 2.05153842432542,
+                "awayGoals": 1.0976498344721681,
+                "totalGoals": 3.1491882587975883,
+                "homeShots": 14.598075564554247,
                 "awayShots": 11.76951031902054,
                 "homeShotsOnTarget": 4.963345691948444,
                 "awayShotsOnTarget": 4.001633508466984,
@@ -7776,15 +7776,15 @@
               "country": "",
               "kickoffISO": "2027-01-02T00:00:00",
               "probs": {
-                "home": 0.48136026936714127,
-                "draw": 0.24835570656884204,
+                "home": 0.4813602693671414,
+                "draw": 0.2483557065688421,
                 "away": 0.2702840240640166,
-                "over25": 0.6239729740121944,
-                "btts": 0.6385213239938443
+                "over25": 0.6239729740121946,
+                "btts": 0.6385213239938444
               },
               "expected": null,
               "expectedGoals": {
-                "homeGoals": 1.859308391349722,
+                "homeGoals": 1.8593083913497221,
                 "awayGoals": 1.3593401940365648,
                 "totalGoals": 3.218648585386287,
                 "homeShots": 12.294918463022107,
@@ -8168,9 +8168,9 @@
                 "awayGoals": 2.105778032180477,
                 "totalGoals": 3.2800748134236613,
                 "homeShots": 11.60811078776065,
-                "awayShots": 14.732135468383204,
+                "awayShots": 14.7321354683832,
                 "homeShotsOnTarget": 3.946757667838621,
-                "awayShotsOnTarget": 5.00892605925029,
+                "awayShotsOnTarget": 5.008926059250288,
                 "homeCorners": 4.674596437325029,
                 "awayCorners": 5.805489101161392,
                 "homeFouls": 11.5,
@@ -8482,14 +8482,14 @@
               "kickoffISO": "2026-12-22T18:45:00.000Z",
               "probs": {
                 "home": 0.6430038972249705,
-                "draw": 0.2554426448154755,
+                "draw": 0.2554426448154756,
                 "away": 0.10155345795955335,
                 "over25": 0.3720609953633796,
-                "btts": 0.3396246041490946
+                "btts": 0.33962460414909457
               },
               "expected": null,
               "expectedGoals": {
-                "homeGoals": 1.6594086603718974,
+                "homeGoals": 1.6594086603718972,
                 "awayGoals": 0.5211246860767876,
                 "totalGoals": 2.180533346448685,
                 "homeShots": 13.148323588560656,
@@ -8603,7 +8603,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "TheSportsDB tennis 2026-12-21 : HTTP 429"
+          "error": null
         }
       },
       "totals": {
@@ -9163,7 +9163,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "TheSportsDB tennis 2026-12-21 : HTTP 429"
+          "error": null
         }
       },
       "totals": {
@@ -9371,7 +9371,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "TheSportsDB tennis 2026-12-21 : HTTP 429"
+          "error": null
         }
       },
       "totals": {
@@ -10107,7 +10107,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "TheSportsDB tennis 2026-12-21 : HTTP 429"
+          "error": null
         }
       },
       "totals": {
@@ -10136,7 +10136,7 @@
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 90,
-      "probability": 0.8054612928354351,
+      "probability": 0.8054612928354352,
       "probabilityPct": 81,
       "totalOdds": 1.24,
       "status": "pending",
@@ -10147,12 +10147,12 @@
         {
           "matchId": "espn-football-401885363",
           "market": "Double chance",
-          "selection": "1X — domicile ou nul",
+          "selection": "1X",
           "odds": 1.11,
           "confidence": 90,
           "status": "pending",
-          "probability": 0.898446542040446,
-          "valueGap": 0.3184465420404461,
+          "probability": 0.8984465420404462,
+          "valueGap": 0.3184465420404462,
           "home": "Braga",
           "away": "Académico de Viseu",
           "kickoff": "18:45",
@@ -10170,16 +10170,16 @@
             "consensus": 1.2,
             "probability": 90,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.270Z",
-            "observedTime": "07:33",
-            "explanation": "1X — domicile ou nul retenu car la probabilité IA de 90 % offre une cote de marché de 1.11.",
+            "observedAt": "2026-12-22T08:46:53.062Z",
+            "observedTime": "08:46",
+            "explanation": "1X retenu car la probabilité IA de 90 % offre une cote de marché de 1.11.",
             "marketLabel": "Double chance"
           }
         },
         {
           "matchId": "of-2027-01-09-Borussia_Mönchengladbach-FC_Bayern_München",
           "market": "Double chance",
-          "selection": "X2 — extérieur ou nul",
+          "selection": "X2",
           "odds": 1.12,
           "confidence": 90,
           "status": "pending",
@@ -10202,9 +10202,9 @@
             "consensus": 1.2,
             "probability": 90,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.271Z",
-            "observedTime": "07:33",
-            "explanation": "X2 — extérieur ou nul retenu car la probabilité IA de 90 % offre une cote de marché de 1.12.",
+            "observedAt": "2026-12-22T08:46:53.063Z",
+            "observedTime": "08:46",
+            "explanation": "X2 retenu car la probabilité IA de 90 % offre une cote de marché de 1.12.",
             "marketLabel": "Double chance"
           }
         }
@@ -10227,8 +10227,8 @@
       "picks": [
         {
           "matchId": "espn-football-401885358",
-          "market": "Over/Under 2.5",
-          "selection": "Moins de 2,5 buts",
+          "market": "Total",
+          "selection": "Moins de (2.5)",
           "odds": 1.16,
           "confidence": 87,
           "status": "pending",
@@ -10251,16 +10251,16 @@
             "consensus": 1.23,
             "probability": 87,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.285Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 2,5 buts retenu car la probabilité IA de 87 % offre une cote de marché de 1.16.",
-            "marketLabel": "Over/Under 2.5"
+            "observedAt": "2026-12-22T08:46:53.070Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (2.5) retenu car la probabilité IA de 87 % offre une cote de marché de 1.16.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "tsdb-2478183",
-          "market": "Over/Under 2.5",
-          "selection": "Plus de 2,5 buts",
+          "market": "Total",
+          "selection": "Plus de (2.5)",
           "odds": 1.16,
           "confidence": 86,
           "status": "pending",
@@ -10283,16 +10283,16 @@
             "consensus": 1.23,
             "probability": 86,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.285Z",
-            "observedTime": "07:33",
-            "explanation": "Plus de 2,5 buts retenu car la probabilité IA de 86 % offre une cote de marché de 1.16.",
-            "marketLabel": "Over/Under 2.5"
+            "observedAt": "2026-12-22T08:46:53.070Z",
+            "observedTime": "08:46",
+            "explanation": "Plus de (2.5) retenu car la probabilité IA de 86 % offre une cote de marché de 1.16.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "tsdb-2513053",
-          "market": "Over/Under 2.5",
-          "selection": "Moins de 2,5 buts",
+          "market": "Total",
+          "selection": "Moins de (2.5)",
           "odds": 1.24,
           "confidence": 80,
           "status": "pending",
@@ -10315,10 +10315,10 @@
             "consensus": 1.28,
             "probability": 80,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.285Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 2,5 buts retenu car la probabilité IA de 80 % offre une cote de marché de 1.24.",
-            "marketLabel": "Over/Under 2.5"
+            "observedAt": "2026-12-22T08:46:53.070Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (2.5) retenu car la probabilité IA de 80 % offre une cote de marché de 1.24.",
+            "marketLabel": "Total"
           }
         }
       ]
@@ -10341,7 +10341,7 @@
         {
           "matchId": "of-2027-01-09-SV_Werder_Bremen-1._FC_Union_Berlin",
           "market": "Double chance",
-          "selection": "1X — domicile ou nul",
+          "selection": "1X",
           "odds": 1.18,
           "confidence": 85,
           "status": "pending",
@@ -10364,16 +10364,16 @@
             "consensus": 1.24,
             "probability": 85,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.299Z",
-            "observedTime": "07:33",
-            "explanation": "1X — domicile ou nul retenu car la probabilité IA de 85 % offre une cote de marché de 1.18.",
+            "observedAt": "2026-12-22T08:46:53.079Z",
+            "observedTime": "08:46",
+            "explanation": "1X retenu car la probabilité IA de 85 % offre une cote de marché de 1.18.",
             "marketLabel": "Double chance"
           }
         },
         {
           "matchId": "tsdb-2513817",
           "market": "Double chance",
-          "selection": "1X — domicile ou nul",
+          "selection": "1X",
           "odds": 1.19,
           "confidence": 84,
           "status": "pending",
@@ -10396,9 +10396,9 @@
             "consensus": 1.25,
             "probability": 84,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.299Z",
-            "observedTime": "07:33",
-            "explanation": "1X — domicile ou nul retenu car la probabilité IA de 84 % offre une cote de marché de 1.19.",
+            "observedAt": "2026-12-22T08:46:53.079Z",
+            "observedTime": "08:46",
+            "explanation": "1X retenu car la probabilité IA de 84 % offre une cote de marché de 1.19.",
             "marketLabel": "Double chance"
           }
         }
@@ -10421,8 +10421,8 @@
       "picks": [
         {
           "matchId": "espn-basketball-401909794",
-          "market": "Total points",
-          "selection": "Moins de 232.5 pts",
+          "market": "Total",
+          "selection": "Moins de (232.5)",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -10445,16 +10445,16 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.315Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-22T08:46:53.088Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "espn-basketball-401910169",
-          "market": "Total points",
-          "selection": "Moins de 232.5 pts",
+          "market": "Total",
+          "selection": "Moins de (232.5)",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -10477,10 +10477,10 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.315Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-22T08:46:53.088Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
+            "marketLabel": "Total"
           }
         }
       ]
@@ -10502,8 +10502,8 @@
       "picks": [
         {
           "matchId": "espn-basketball-401910170",
-          "market": "Total points",
-          "selection": "Moins de 232.5 pts",
+          "market": "Total",
+          "selection": "Moins de (232.5)",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -10526,16 +10526,16 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.323Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-22T08:46:53.094Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "espn-basketball-401910171",
-          "market": "Total points",
-          "selection": "Moins de 232.5 pts",
+          "market": "Total",
+          "selection": "Moins de (232.5)",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -10558,16 +10558,16 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.323Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-22T08:46:53.094Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "espn-basketball-401916295",
-          "market": "Total points",
-          "selection": "Moins de 232.5 pts",
+          "market": "Total",
+          "selection": "Moins de (232.5)",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -10590,10 +10590,10 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.324Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-22T08:46:53.095Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
+            "marketLabel": "Total"
           }
         }
       ]
@@ -10615,8 +10615,8 @@
       "picks": [
         {
           "matchId": "espn-basketball-401920578",
-          "market": "Total points",
-          "selection": "Moins de 232.5 pts",
+          "market": "Total",
+          "selection": "Moins de (232.5)",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -10639,16 +10639,16 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.330Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-22T08:46:53.102Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "espn-basketball-401921807",
-          "market": "Total points",
-          "selection": "Moins de 232.5 pts",
+          "market": "Total",
+          "selection": "Moins de (232.5)",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -10671,10 +10671,10 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.330Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 232.5 pts retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-22T08:46:53.102Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
+            "marketLabel": "Total"
           }
         }
       ]
@@ -10696,8 +10696,8 @@
       "picks": [
         {
           "matchId": "tsdb-2553051",
-          "market": "Total points",
-          "selection": "Plus de 173.5 pts",
+          "market": "Total",
+          "selection": "Plus de (173.5)",
           "odds": 1.21,
           "confidence": 83,
           "status": "pending",
@@ -10720,16 +10720,16 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.335Z",
-            "observedTime": "07:33",
-            "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-22T08:46:53.105Z",
+            "observedTime": "08:46",
+            "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "tsdb-2553052",
-          "market": "Total points",
-          "selection": "Plus de 173.5 pts",
+          "market": "Total",
+          "selection": "Plus de (173.5)",
           "odds": 1.21,
           "confidence": 83,
           "status": "pending",
@@ -10752,10 +10752,10 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.336Z",
-            "observedTime": "07:33",
-            "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-22T08:46:53.105Z",
+            "observedTime": "08:46",
+            "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
+            "marketLabel": "Total"
           }
         }
       ]
@@ -10777,8 +10777,8 @@
       "picks": [
         {
           "matchId": "tsdb-2553053",
-          "market": "Total points",
-          "selection": "Plus de 173.5 pts",
+          "market": "Total",
+          "selection": "Plus de (173.5)",
           "odds": 1.21,
           "confidence": 83,
           "status": "pending",
@@ -10801,16 +10801,16 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.338Z",
-            "observedTime": "07:33",
-            "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-22T08:46:53.106Z",
+            "observedTime": "08:46",
+            "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "tsdb-2553054",
-          "market": "Total points",
-          "selection": "Plus de 173.5 pts",
+          "market": "Total",
+          "selection": "Plus de (173.5)",
           "odds": 1.21,
           "confidence": 83,
           "status": "pending",
@@ -10833,16 +10833,16 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.338Z",
-            "observedTime": "07:33",
-            "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-22T08:46:53.106Z",
+            "observedTime": "08:46",
+            "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "tsdb-2553996",
-          "market": "Total points",
-          "selection": "Plus de 173.5 pts",
+          "market": "Total",
+          "selection": "Plus de (173.5)",
           "odds": 1.21,
           "confidence": 83,
           "status": "pending",
@@ -10865,10 +10865,10 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.338Z",
-            "observedTime": "07:33",
-            "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-22T08:46:53.106Z",
+            "observedTime": "08:46",
+            "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
+            "marketLabel": "Total"
           }
         }
       ]
@@ -10879,10 +10879,10 @@
       "label": "VALUE PICK",
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
-      "confidence": 79,
-      "probability": 0.6207212446086003,
-      "probabilityPct": 62,
-      "totalOdds": 1.61,
+      "confidence": 76,
+      "probability": 0.5689944742245503,
+      "probabilityPct": 57,
+      "totalOdds": 1.75,
       "status": "pending",
       "stake": 1500,
       "generated": true,
@@ -10890,8 +10890,8 @@
       "picks": [
         {
           "matchId": "tsdb-2558092",
-          "market": "Total points",
-          "selection": "Plus de 173.5 pts",
+          "market": "Total",
+          "selection": "Plus de (173.5)",
           "odds": 1.21,
           "confidence": 83,
           "status": "pending",
@@ -10914,21 +10914,21 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.340Z",
-            "observedTime": "07:33",
-            "explanation": "Plus de 173.5 pts retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
-            "marketLabel": "Total points"
+            "observedAt": "2026-12-22T08:46:53.107Z",
+            "observedTime": "08:46",
+            "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "tsdb-2553051",
-          "market": "Total sets",
-          "selection": "Plus de 3.5 sets",
-          "odds": 1.33,
-          "confidence": 75,
+          "market": "Handicap",
+          "selection": "2",
+          "odds": 1.45,
+          "confidence": 69,
           "status": "pending",
-          "probability": 0.75,
-          "valueGap": 0.19999999999999996,
+          "probability": 0.6875,
+          "valueGap": 0.13749999999999996,
           "home": "SWD Powervolleys Düren",
           "away": "TV Rottenburg",
           "kickoff": "18:00",
@@ -10941,15 +10941,15 @@
           "competition": "German 1. Bundesliga",
           "oddsComparison": {
             "oneXBet": 1.45,
-            "betclic": 1.23,
-            "market": 1.33,
-            "consensus": 1.34,
-            "probability": 75,
+            "betclic": 1.35,
+            "market": 1.45,
+            "consensus": 1.42,
+            "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.340Z",
-            "observedTime": "07:33",
-            "explanation": "Plus de 3.5 sets retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
-            "marketLabel": "Total sets"
+            "observedAt": "2026-12-22T08:46:53.107Z",
+            "observedTime": "08:46",
+            "explanation": "2 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
+            "marketLabel": "Handicap"
           }
         }
       ]
@@ -10971,8 +10971,8 @@
       "picks": [
         {
           "matchId": "tennis-demo-t1",
-          "market": "Total jeux",
-          "selection": "Moins de 29.5 jeux",
+          "market": "Total",
+          "selection": "Moins de (29.5)",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -10995,16 +10995,16 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.344Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 29.5 jeux retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
-            "marketLabel": "Total jeux"
+            "observedAt": "2026-12-22T08:46:53.109Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "tennis-demo-t2",
-          "market": "Total jeux",
-          "selection": "Moins de 29.5 jeux",
+          "market": "Total",
+          "selection": "Moins de (29.5)",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -11027,10 +11027,10 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.344Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 29.5 jeux retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
-            "marketLabel": "Total jeux"
+            "observedAt": "2026-12-22T08:46:53.109Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
+            "marketLabel": "Total"
           }
         }
       ]
@@ -11052,8 +11052,8 @@
       "picks": [
         {
           "matchId": "tennis-demo-t3",
-          "market": "Total jeux",
-          "selection": "Moins de 29.5 jeux",
+          "market": "Total",
+          "selection": "Moins de (29.5)",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -11076,16 +11076,16 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.346Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 29.5 jeux retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
-            "marketLabel": "Total jeux"
+            "observedAt": "2026-12-22T08:46:53.110Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "tennis-demo-t4",
-          "market": "Total jeux",
-          "selection": "Moins de 29.5 jeux",
+          "market": "Total",
+          "selection": "Moins de (29.5)",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -11108,16 +11108,16 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.346Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 29.5 jeux retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
-            "marketLabel": "Total jeux"
+            "observedAt": "2026-12-22T08:46:53.110Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "tennis-demo-t5",
-          "market": "Total jeux",
-          "selection": "Moins de 29.5 jeux",
+          "market": "Total",
+          "selection": "Moins de (29.5)",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -11140,10 +11140,10 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.346Z",
-            "observedTime": "07:33",
-            "explanation": "Moins de 29.5 jeux retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
-            "marketLabel": "Total jeux"
+            "observedAt": "2026-12-22T08:46:53.110Z",
+            "observedTime": "08:46",
+            "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
+            "marketLabel": "Total"
           }
         }
       ]
@@ -11165,8 +11165,8 @@
       "picks": [
         {
           "matchId": "tennis-demo-t1",
-          "market": "Handicap sets",
-          "selection": "Carlos Alcaraz remporte au moins un set (+1,5 sets)",
+          "market": "Handicap",
+          "selection": "+1.5",
           "odds": 1.33,
           "confidence": 75,
           "status": "pending",
@@ -11189,16 +11189,16 @@
             "consensus": 1.34,
             "probability": 75,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.348Z",
-            "observedTime": "07:33",
-            "explanation": "Carlos Alcaraz remporte au moins un set (+1,5 sets) retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
-            "marketLabel": "Handicap sets"
+            "observedAt": "2026-12-22T08:46:53.111Z",
+            "observedTime": "08:46",
+            "explanation": "+1.5 retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
+            "marketLabel": "Handicap"
           }
         },
         {
           "matchId": "tennis-demo-t2",
-          "market": "Handicap sets",
-          "selection": "Daniil Medvedev remporte au moins un set (+1,5 sets)",
+          "market": "Handicap",
+          "selection": "+1.5",
           "odds": 1.33,
           "confidence": 75,
           "status": "pending",
@@ -11221,10 +11221,10 @@
             "consensus": 1.34,
             "probability": 75,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.348Z",
-            "observedTime": "07:33",
-            "explanation": "Daniil Medvedev remporte au moins un set (+1,5 sets) retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
-            "marketLabel": "Handicap sets"
+            "observedAt": "2026-12-22T08:46:53.111Z",
+            "observedTime": "08:46",
+            "explanation": "+1.5 retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
+            "marketLabel": "Handicap"
           }
         }
       ]
@@ -11246,8 +11246,8 @@
       "picks": [
         {
           "matchId": "espn-hockey-401892983",
-          "market": "Total buts",
-          "selection": "Les deux équipes marquent (Oui)",
+          "market": "Total",
+          "selection": "Oui",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
@@ -11270,16 +11270,16 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.368Z",
-            "observedTime": "07:33",
-            "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
-            "marketLabel": "Total buts"
+            "observedAt": "2026-12-22T08:46:53.122Z",
+            "observedTime": "08:46",
+            "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "espn-hockey-401892984",
-          "market": "Total buts",
-          "selection": "Les deux équipes marquent (Oui)",
+          "market": "Total",
+          "selection": "Oui",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
@@ -11302,10 +11302,10 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.368Z",
-            "observedTime": "07:33",
-            "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
-            "marketLabel": "Total buts"
+            "observedAt": "2026-12-22T08:46:53.122Z",
+            "observedTime": "08:46",
+            "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
+            "marketLabel": "Total"
           }
         }
       ]
@@ -11327,8 +11327,8 @@
       "picks": [
         {
           "matchId": "espn-hockey-401892985",
-          "market": "Total buts",
-          "selection": "Les deux équipes marquent (Oui)",
+          "market": "Total",
+          "selection": "Oui",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
@@ -11351,16 +11351,16 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.376Z",
-            "observedTime": "07:33",
-            "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
-            "marketLabel": "Total buts"
+            "observedAt": "2026-12-22T08:46:53.126Z",
+            "observedTime": "08:46",
+            "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "espn-hockey-401892986",
-          "market": "Total buts",
-          "selection": "Les deux équipes marquent (Oui)",
+          "market": "Total",
+          "selection": "Oui",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
@@ -11383,16 +11383,16 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.377Z",
-            "observedTime": "07:33",
-            "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
-            "marketLabel": "Total buts"
+            "observedAt": "2026-12-22T08:46:53.126Z",
+            "observedTime": "08:46",
+            "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "espn-hockey-401892987",
-          "market": "Total buts",
-          "selection": "Les deux équipes marquent (Oui)",
+          "market": "Total",
+          "selection": "Oui",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
@@ -11415,10 +11415,10 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.377Z",
-            "observedTime": "07:33",
-            "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
-            "marketLabel": "Total buts"
+            "observedAt": "2026-12-22T08:46:53.126Z",
+            "observedTime": "08:46",
+            "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
+            "marketLabel": "Total"
           }
         }
       ]
@@ -11440,8 +11440,8 @@
       "picks": [
         {
           "matchId": "espn-hockey-401892988",
-          "market": "Total buts",
-          "selection": "Les deux équipes marquent (Oui)",
+          "market": "Total",
+          "selection": "Oui",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
@@ -11464,16 +11464,16 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.385Z",
-            "observedTime": "07:33",
-            "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
-            "marketLabel": "Total buts"
+            "observedAt": "2026-12-22T08:46:53.131Z",
+            "observedTime": "08:46",
+            "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
+            "marketLabel": "Total"
           }
         },
         {
           "matchId": "espn-hockey-401892989",
-          "market": "Total buts",
-          "selection": "Les deux équipes marquent (Oui)",
+          "market": "Total",
+          "selection": "Oui",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
@@ -11496,16 +11496,16 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-22T07:33:46.386Z",
-            "observedTime": "07:33",
-            "explanation": "Les deux équipes marquent (Oui) retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
-            "marketLabel": "Total buts"
+            "observedAt": "2026-12-22T08:46:53.131Z",
+            "observedTime": "08:46",
+            "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
+            "marketLabel": "Total"
           }
         }
       ]
     }
   ],
-  "combosGeneratedAt": "2026-12-22T07:33:44.575Z",
+  "combosGeneratedAt": "2026-12-22T08:46:51.962Z",
   "teamStats": {
     "aston villa": {
       "team": "Aston Villa FC",
@@ -13598,5 +13598,5 @@
       "source": "estimate"
     }
   },
-  "durationMs": 1814
+  "durationMs": 1171
 }
