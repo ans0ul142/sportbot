@@ -13,6 +13,7 @@ import { frNumber } from '../lib/format.js'
 import { formatKickoffInUserTimezone } from '../lib/timezone.js'
 import { sportById } from '../data/sports.js'
 import TicketMatchRow from './TicketMatchRow.jsx'
+import { shortMarketName, shortSelection } from '../lib/marketLabels.js'
 
 const money = (value) => `${new Intl.NumberFormat('fr-FR').format(Math.round(Number(value) || 0))} FCFA`
 
@@ -117,6 +118,13 @@ export default function LaMontanteCard({
     ? formatKickoffInUserTimezone(active.kickoffISO || active.kickoff_iso)
     : ''
   const activeSport = sportById(active?.sport || 'football')
+  const activeMarket = shortMarketName(active?.market || '')
+  const activeSelection = shortSelection({
+    market: active?.market || '',
+    selection: active?.selection || '',
+    home: active?.homeTeam || active?.home || '',
+    away: active?.awayTeam || active?.away || '',
+  })
 
   const handleCopy = async () => {
     if (!active) return
@@ -204,7 +212,7 @@ export default function LaMontanteCard({
                     {probabilityPct} %
                   </span>
                   <span className="text-[0.8rem] font-semibold text-white">
-                    {active.market} : {active.selection}
+                    {activeMarket} : {activeSelection}
                   </span>
                   <span className="font-mono text-[0.56rem] text-gray-500">
                     cote 1xBet ~{frNumber(odds, 2)} · implicite ~

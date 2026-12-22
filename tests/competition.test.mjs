@@ -107,7 +107,7 @@ test('tickets 1xBet et partages affichent la compétition entre parenthèses', (
     totalOdds: 1.8,
     picks: [pick],
   })
-  assert.match(share, /Arsenal – Brentford \(Premier League\) : Victoire Arsenal/)
+  assert.match(share, /Arsenal – Brentford \(Premier League\) : V1/)
 
   const safe50Share = buildSafe50ShareText({
     id: 'safe-50',
@@ -117,7 +117,7 @@ test('tickets 1xBet et partages affichent la compétition entre parenthèses', (
       { ...pick, market: 'Total buts', selection: 'Moins de (4.5) buts', odds: 1.25 },
     ],
   })
-  assert.match(safe50Share, /Arsenal – Brentford \(Premier League\) \| Moins de \(4\.5\) buts/)
+  assert.match(safe50Share, /Arsenal – Brentford \(Premier League\) \| Moins de \(4\.5\)/)
 })
 
 test('UI : compétition rendue sur toutes les cartes et historiques', async () => {

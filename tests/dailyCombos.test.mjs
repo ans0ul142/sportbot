@@ -230,9 +230,9 @@ test('candidatesFromPrediction : marchés détaillés + repli football avec over
     assert.ok(candidate.p > 0 && candidate.p < 1)
     assert.equal(candidate.odds, Number((1 / candidate.p).toFixed(2)))
   }
-  assert.ok(candidates.some((candidate) => candidate.selection === 'Plus de 1,5 buts'))
-  assert.ok(candidates.some((candidate) => candidate.selection === 'Plus de 2,5 buts'))
-  assert.ok(candidates.some((candidate) => /1X/.test(candidate.selection)))
+  assert.ok(candidates.some((candidate) => candidate.selection === 'Plus de (1.5)'))
+  assert.ok(candidates.some((candidate) => candidate.selection === 'Plus de (2.5)'))
+  assert.ok(candidates.some((candidate) => /^1X$/.test(candidate.selection)))
   assert.deepEqual(candidatesFromPrediction(null), [])
   assert.deepEqual(candidatesFromPrediction({ home: 'A', away: 'B' }), [])
 })

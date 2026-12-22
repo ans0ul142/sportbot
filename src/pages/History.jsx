@@ -18,6 +18,7 @@ import { fetchUserAnalyses } from '../lib/analysisStorage'
 import { isCurrentDailyCombo } from '../lib/previsions'
 import { loadSingleSurePickState, syncSingleSurePickLifecycle } from '../lib/singleSurePick'
 import { useWorldMatches } from '../hooks/useWorldMatches'
+import { shortMarketName } from '../lib/marketLabels'
 import LaMontanteCard from '../components/LaMontanteCard'
 import {
   autoVerifyPendingCombos,
@@ -685,7 +686,7 @@ function HistoryCombo({ combo, onStatus, onDelete }) {
                   title={evaluation.detail || ''}
                 >
                   {won ? '✓' : '✗'}{' '}
-                  {pick.marketLabel || pick.market || 'Marché'}
+                  {shortMarketName(pick.marketLabel || pick.market || 'Marché')}
                 </span>
               )
             })}

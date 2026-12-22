@@ -36,6 +36,11 @@ test('TicketMatchRow : encoches, pointillés, pilule cote + marché et couleurs 
   assert.match(ticket, /×/)
   assert.match(ticket, /IA \{aiScore\}\/100/)
   assert.match(ticket, /competitionOf\(pick\)/)
+  assert.match(ticket, /shortMarketName/)
+  assert.match(ticket, /shortSelection/)
+  assert.match(ticket, /shortMarketName\(rawMarket\)/)
+  assert.doesNotMatch(ticket, /\{rawSelection\}/)
+  assert.doesNotMatch(ticket, /— domicile ou nul|— Victoire domicile|Plus de \d[,.]\d+ buts/)
 })
 
 test('TicketMatchRow est utilisé par tous les combinés (Dashboard, détail, Stratégie, Pronos, Multi, Historique)', async () => {

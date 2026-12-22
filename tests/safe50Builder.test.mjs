@@ -3,10 +3,20 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
 import { buildSafe50Combo } from '../src/lib/safe50Builder.js'
+import { shortMarketLine } from '../src/lib/marketLabels.js'
 import { archiveCombos, evaluateCombo, evaluateSelection } from '../src/lib/comboHistory.js'
 import { strategyRuleId } from '../src/lib/historyFilters.js'
 
 const NOW = Date.parse('2026-12-17T10:00:00Z')
+
+test('Safe 50 : libellés de marché nettoyés (aucun commentaire descriptif)', () => {
+  assert.equal(shortMarketLine({ market: 'Double chance', selection: '1X — domicile ou nul' }), 'Double chance : 1X')
+  assert.equal(shortMarketLine({ market: 'Double chance', selection: '12 — pas de nul' }), 'Double chance : 12')
+  assert.equal(shortMarketLine({ market: 'Double chance', selection: 'X2 — extérieur ou nul' }), 'Double chance : X2')
+  assert.equal(shortMarketLine({ market: '1X2', selection: 'V1 — Victoire domicile' }), '1X2 : V1')
+  assert.equal(shortMarketLine({ market: 'Total', selection: '(1.5) Plus de' }), 'Total : Plus de (1.5)')
+  assert.equal(shortMarketLine({ market: 'Les deux équipes marquent', selection: 'Oui' }), 'BTTS : Oui')
+})
 
 const match = ({
   id,
@@ -23,6 +33,12 @@ const match = ({
   leagueName: 'Ligue test',
   kickoffISO: new Date(NOW + hours * 3600 * 1000).toISOString(),
   status,
+  country: 'France',
+  markets: [
+    { market: '1X2', selection: 'V1', probability: 0.92 },
+    { market: 'Double chance', selection: '1X', probability: 0.95 },
+    { market: 'Total', selection: 'Plus de (1.5)', probability: 0.9 },
+  ],
 })
 
 test('Safe 50 : fenêtres 48 h football / 72 h autres sports', () => {
@@ -56,7 +72,7 @@ test('Safe 50 : cotes 1.10–1.30, marchés autorisés et choix le plus sûr', (
   assert.equal(combo.sport, 'strategie-1xbet')
   assert.equal(combo.ruleId, 'safe-50')
   for (const pick of combo.picks) {
-    assert.ok(['1N2', 'Double chance', 'Total buts', 'Total points'].includes(pick.market))
+    assert.ok(['1X2', 'Double chance', 'Total', 'BTTS', '1re MT', 'Handicap'].includes(pick.market))
     assert.ok(pick.odds >= 1.1 && pick.odds <= 1.3, `cote hors bornes : ${pick.odds}`)
     assert.ok(pick.probability > 0 && pick.probability < 1)
     assert.ok(pick.successRate >= 0 && pick.successRate <= 100)
@@ -72,7 +88,7 @@ test('Safe 50 : cotes 1.10–1.30, marchés autorisés et choix le plus sûr', (
   // éligibles (1N2 / Double chance / Total). Un ticket 1N2 ou DC doit avoir
   // une probabilité au moins égale à sa cote inversée.
   for (const pick of combo.picks) {
-    assert.ok(Math.abs(pick.odds - 1 / (pick.probability * 1.045)) < 0.02)
+    assert.ok(Math.abs(pick.odds - 1.045 / pick.probability) < 0.02)
   }
 
   const restricted = buildSafe50Combo([match({ id: 'c' })], {
@@ -129,7 +145,7 @@ test('Safe 50 : marque sport strategie-1xbet et intègre l’historique', () => 
     {
       ...archived,
       picks: [
-        { ...archived.picks[0], market: 'Total buts', selection: 'Moins de (3.5) buts' },
+        { ...archived.picks[0], market: 'Total', selection: 'Moins de (3.5)' },
       ],
     },
     { hist: result },
@@ -156,7 +172,7 @@ test('pages : Safe 50 déplacé dans Pronos, Stratégie dédiée aux 14 règles'
   assert.doesNotMatch(strategie, /safe50Builder/)
 
   // Mega Safe 50 vit désormais dans « Mes pronos sur mesure ».
-  assert.match(pronos, /import \{ buildSafe50Combo, loadSafe50Matches \} from '\.\.\/lib\/safe50Builder'/)
+  assert.match(pronos, /import \{ buildSafe50Combo, loadSafe50Matches, rebuildSafe50Combo \} from '\.\.\/lib\/safe50Builder'/)
   assert.match(pronos, /from '\.\.\/lib\/share'/)
   assert.match(pronos, /copyText/)
   assert.match(pronos, /formatTicketFor1xBet/)
@@ -169,9 +185,9 @@ test('pages : Safe 50 déplacé dans Pronos, Stratégie dédiée aux 14 règles'
   assert.match(pronos, /buildSafe50Combo\(/)
   assert.match(pronos, /loadSafe50Matches\(/)
   assert.match(pronos, /Combiné Sécurisé 50/)
-  assert.match(pronos, /Générer Combiné 50 \(1\.10–1\.30\)/)
-  assert.match(pronos, /Multi-sport \(5 disciplines, 2j Foot \/ 3j autres\)/)
-  assert.match(pronos, /Discipline sélectionnée uniquement/)
+  assert.match(pronos, /Générer Combiné 50 · Discipline active/)
+  assert.match(pronos, /Générer Combiné 50 · Multi-Discipline/)
+  assert.match(pronos, /scope.*single|Discipline active/)
   assert.match(pronos, /Copier ticket 1xBet/)
   assert.match(pronos, /Enregistrer dans l'historique/)
   assert.match(pronos, /sport: 'strategie-1xbet'/)

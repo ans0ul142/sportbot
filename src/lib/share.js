@@ -8,6 +8,7 @@ import { leagueById } from '../data/leagues.js'
 import { competitionOf } from './pickCompetition.js'
 import { formatKickoffInUserTimezone } from './timezone.js'
 import { probabilityLabel } from './probability.js'
+import { shortSelection } from './marketLabels.js'
 export { probabilityLabel }
 
 export const SHARE_BASE_URL = 'https://sportbot-nine.vercel.app'
@@ -49,6 +50,9 @@ function matchDisplay(pick) {
 
 function sideOf(pick, selection) {
   const text = String(selection || '').toLowerCase()
+  if (/^v1$/.test(text)) return 'home'
+  if (/^v2$/.test(text)) return 'away'
+  if (/^(x|n)$/.test(text)) return 'draw'
   if (/nul/.test(text) && !/au moins/.test(text)) return 'draw'
   if (pick.home && text.includes(String(pick.home).toLowerCase())) return 'home'
   if (pick.away && text.includes(String(pick.away).toLowerCase())) return 'away'
@@ -102,7 +106,7 @@ export function formatTicketFor1xBet(combo) {
       else if (/12|pas de nul/i.test(selection)) term = '12'
       else if (/x2|extérieur ou nul/i.test(selection)) term = 'X2'
     } else if (/total|over\/under|buts|points/i.test(market)) {
-      term = /moins/i.test(selection) ? selection.replace(/Buts?/i, 'buts') : selection
+      term = shortSelection({ market: pick.market || pick.marketLabel || '', selection, home, away })
     } else if (/deux équipes|btts/i.test(market)) {
       term = /non|ne marque/i.test(selection) ? 'Non' : 'Oui'
     } else if (/touches/.test(market)) {
@@ -183,7 +187,7 @@ export function buildComboShareText(combo, { ref = null, origin = SHARE_BASE_URL
   } else {
     for (const pick of combo.picks || []) {
       lines.push(
-        `• ${matchDisplay(pick)} : ${pick.selection || '—'}${probabilityLabel(pick) ? ` (${probabilityLabel(pick)})` : ''} @ ${pick.odds || '—'}`,
+        `• ${matchDisplay(pick)} : ${shortSelection({ market: pick.market || pick.marketLabel || '', selection: pick.selection || '', home: pick.home || '', away: pick.away || '' }) || '—'}${probabilityLabel(pick) ? ` (${probabilityLabel(pick)})` : ''} @ ${pick.odds || '—'}`,
       )
     }
     lines.push('', `Cote totale : ${combo.totalOdds || '—'}`)

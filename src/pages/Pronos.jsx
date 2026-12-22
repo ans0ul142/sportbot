@@ -18,7 +18,9 @@ import {
   formatTicketFor1xBet,
   openShare,
 } from '../lib/share'
-import { buildSafe50Combo, loadSafe50Matches } from '../lib/safe50Builder'
+import { buildSafe50Combo, loadSafe50Matches, rebuildSafe50Combo } from '../lib/safe50Builder'
+import { deepFilterSafe50WithAI } from '../lib/aiAdvisor'
+import { shortSelection } from '../lib/marketLabels'
 import { matches } from '../data/matches'
 import { leagueById } from '../data/leagues'
 import { DEFAULT_SPORT, sportById } from '../data/sports'
@@ -256,8 +258,8 @@ export default function Pronos() {
       await saveGeneratedCombo({
         combo: target,
         sport: 'strategie-1xbet',
-        aiAdvice: `Combiné Sécurisé 50 généré sur mesure (cotes 1.10–1.30) — ${target.scopeLabel || 'Multi-sport'}.`,
-        providerUsed: 'Moteur Mega Safe 50',
+        aiAdvice: '',
+        providerUsed: 'Moteur Safe 50 + filtre IA silencieux',
         userId: user?.id,
       })
       setSafe50Save({ saving: false, saved: true, error: null })
@@ -271,40 +273,60 @@ export default function Pronos() {
     }
   }
 
-  /** Charge les matchs 2 j Foot / 3 j autres sports, construit et archive le ticket. */
-  const generateSafe50 = async () => {
+  /** Charge les matchs, construit le ticket, filtre les pièges en silence et l'archive. */
+  const generateSafe50 = async (scope = safe50Scope || 'multi') => {
     if (safe50State.loading) return
+    setSafe50Scope(scope)
     setSafe50State({ loading: true, error: null })
     setSafe50Save({ saving: false, saved: false, error: null })
     setSafe50Copied(false)
     try {
       const pool = await loadSafe50Matches()
-      const scoped = safe50Scope === 'sport' ? pool.filter((match) => match.sport === sportId) : pool
-      const combo = buildSafe50Combo(scoped)
-      const next = {
-        ...combo,
-        scope: safe50Scope,
-        scopeLabel:
-          safe50Scope === 'sport'
-            ? `Discipline sélectionnée : ${sport?.name || sportId}`
-            : 'Multi-sport (5 disciplines)',
-        label:
-          safe50Scope === 'sport'
-            ? `COMBINÉ SÉCURISÉ 50 · ${sport?.name || sportId}`
-            : combo.label,
+      const scoped = scope === 'single' ? pool.filter((match) => match.sport === sportId) : pool
+      const base = buildSafe50Combo(scoped, {
+        scope,
+        sport: scope === 'single' ? sportId : null,
+      })
+      let picks = base.picks
+      if (picks.length) {
+        try {
+          const filtered = await deepFilterSafe50WithAI(picks, {
+            scope,
+            sport: scope === 'single' ? sportId : null,
+          })
+          if (Array.isArray(filtered) && filtered.length) picks = filtered
+        } catch {
+          /* filtre IA silencieux indisponible : on conserve le pré-filtre */
+        }
       }
+      const next = rebuildSafe50Combo(
+        {
+          ...base,
+          scope,
+          scopeLabel:
+            scope === 'single'
+              ? `Discipline active : ${sport?.name || sportId}`
+              : 'Multi-discipline (5 sports)',
+          label:
+            scope === 'single'
+              ? `COMBINÉ SÉCURISÉ 50 · ${sport?.name || sportId}`
+              : base.label,
+        },
+        picks,
+      )
       setSafe50(next)
       if (!next.picks.length) {
         setSafe50State({
           loading: false,
           error:
-            safe50Scope === 'sport'
-              ? `Aucune sélection 1.10–1.30 pour ${sport?.name || sportId} sur la fenêtre 2 j / 3 j.`
-              : 'Aucune sélection 1.10–1.30 trouvée sur la fenêtre 2 j / 3 j.',
+            scope === 'single'
+              ? `Aucune sélection 1.10–1.30 / ≥ 85 % pour ${sport?.name || sportId}.`
+              : 'Aucune sélection 1.10–1.30 / ≥ 85 % trouvée sur la fenêtre.',
         })
         return
       }
       setSafe50State({ loading: false, error: null })
+      // L'IA a déjà filtré et ordonné les candidats ; aucun commentaire n'est affiché.
       await persistSafe50(next)
     } catch (error) {
       setSafe50State({
@@ -498,55 +520,42 @@ export default function Pronos() {
               Combiné Sécurisé 50 (1.10–1.30)
             </h2>
             <p className="mt-0.5 max-w-2xl text-[0.68rem] leading-relaxed text-gray-500">
-              Une sélection par match, parmi 1N2, Total de buts / points et Double chance :
-              l’issue la plus probable dont la cote 1xBet reste entre 1.10 et 1.30.
-              Fenêtre 2 jours pour le football (J, J+1) et 3 jours pour les autres sports
-              (J, J+1, J+2).
+              Une seule sélection par match — la plus probable — parmi tous les marchés
+              disponibles (1X2, Double Chance, Totaux, BTTS, 1re MT, handicaps) : cote 1xBet
+              strictement entre 1.10 et 1.30, probabilité cible ≥ 90 % (repli ≥ 85 % si moins
+              de 10 matchs atteignent 90 %). Filtre IA silencieux : aucun commentaire sur le ticket.
+              Fenêtre 2 jours football / 3 jours autres disciplines.
             </p>
           </div>
           <Badge color="gold">1.10–1.30</Badge>
         </div>
 
-        <div className="mt-3 grid gap-1.5 sm:grid-cols-2">
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <button
-            onClick={() => setSafe50Scope('multi')}
-            className={`rounded-lg border px-2.5 py-2 text-left font-mono text-[0.54rem] uppercase tracking-wide transition ${
-              safe50Scope === 'multi'
-                ? 'border-accent-gold/50 bg-accent-gold/10 text-white'
-                : 'border-white/10 text-gray-500 hover:text-white'
-            }`}
+            type="button"
+            onClick={() => generateSafe50('single')}
+            disabled={safe50State.loading}
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-accent-gold/45 bg-accent-gold/10 px-3.5 py-2.5 font-mono text-[0.56rem] uppercase tracking-[0.06em] text-accent-gold transition hover:bg-accent-gold/15 disabled:opacity-50"
           >
-            Multi-sport (5 disciplines, 2j Foot / 3j autres)
-            <span className="mt-0.5 block text-[0.5rem] normal-case tracking-normal text-gray-500">
-              Tous les matchs des 5 disciplines
-            </span>
+            <ShieldCheck className="h-3.5 w-3.5" />
+            {safe50State.loading && safe50Scope === 'single'
+              ? 'Chargement…'
+              : 'Générer Combiné 50 · Discipline active'}
           </button>
           <button
-            onClick={() => setSafe50Scope('sport')}
-            className={`rounded-lg border px-2.5 py-2 text-left font-mono text-[0.54rem] uppercase tracking-wide transition ${
-              safe50Scope === 'sport'
-                ? 'border-accent-gold/50 bg-accent-gold/10 text-white'
-                : 'border-white/10 text-gray-500 hover:text-white'
-            }`}
+            type="button"
+            onClick={() => generateSafe50('multi')}
+            disabled={safe50State.loading}
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-accent-green/40 bg-accent-green/[0.07] px-3.5 py-2.5 font-mono text-[0.56rem] uppercase tracking-[0.06em] text-accent-green transition hover:bg-accent-green/10 disabled:opacity-50"
           >
-            Discipline sélectionnée uniquement : {sport?.name || sportId}
-            <span className="mt-0.5 block text-[0.5rem] normal-case tracking-normal text-gray-500">
-              Périmètre limité au sport actif ci-dessus
-            </span>
+            <ShieldCheck className="h-3.5 w-3.5" />
+            {safe50State.loading && safe50Scope === 'multi'
+              ? 'Chargement…'
+              : 'Générer Combiné 50 · Multi-Discipline'}
           </button>
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <button
-            onClick={generateSafe50}
-            disabled={safe50State.loading}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-accent-gold/40 bg-accent-gold/10 px-3.5 py-2.5 font-mono text-[0.58rem] uppercase tracking-[0.08em] text-accent-gold transition hover:bg-accent-gold/15 disabled:opacity-50"
-          >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            {safe50State.loading
-              ? 'Chargement des matchs 2 j / 3 j…'
-              : 'Générer Combiné 50 (1.10–1.30)'}
-          </button>
           {safe50Save.saving && (
             <span className="font-mono text-[0.52rem] uppercase tracking-[0.08em] text-gray-500">
               Sauvegarde automatique…
@@ -637,7 +646,6 @@ export default function Pronos() {
 
             <div className="mt-3 overflow-hidden rounded-xl border border-[#1e2433]">
               {safe50.picks.map((pick, index) => {
-                const pickSport = sportById(pick.sport)
                 return (
                   <TicketMatchRow
                     key={pick.matchId}
@@ -645,16 +653,7 @@ export default function Pronos() {
                     sport={pick.sport}
                     onRemove={() => removeSafe50Pick(pick.matchId)}
                     showSeparator={index < safe50.picks.length - 1}
-                  >
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <Badge color="muted">
-                        {pickSport?.emoji} {pickSport?.name || pick.sport}
-                      </Badge>
-                      <Badge color="gold">
-                        {Math.round(Number(pick.probability) * 100)}% probabilité
-                      </Badge>
-                    </div>
-                  </TicketMatchRow>
+                  />
                 )
               })}
             </div>

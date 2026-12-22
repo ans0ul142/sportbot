@@ -40,9 +40,9 @@ function selectionSide(selection, home, away) {
   if (/nul|draw/.test(text) && !/au moins|mi-temps/.test(text)) return 'draw'
   if (home && text.includes(String(home).toLowerCase())) return 'home'
   if (away && text.includes(String(away).toLowerCase())) return 'away'
-  if (/équipe 1|equipe 1|victoire domicile|domicile gagne|^1$/.test(text)) return 'home'
-  if (/équipe 2|equipe 2|victoire extérieur|victoire exterieur|extérieur gagne|exterieur gagne|^2$/.test(text)) return 'away'
-  if (/^x$/.test(text)) return 'draw'
+  if (/^v1$|équipe 1|equipe 1|victoire domicile|domicile gagne|^1$/.test(text)) return 'home'
+  if (/^v2$|équipe 2|equipe 2|victoire extérieur|victoire exterieur|extérieur gagne|exterieur gagne|^2$/.test(text)) return 'away'
+  if (/^(x|n|nul|draw)$/.test(text)) return 'draw'
   return null
 }
 
@@ -296,6 +296,17 @@ export function evaluateSelection(pick, rawResult) {
       actual: `${result.halfHome}-${result.halfAway}`,
       expected: `1 ${relation} 2`,
     }
+  }
+
+  // 1re mi-temps (V1 / X / V2).
+  if (
+    /1re mt|mi-temps|half/.test(market.toLowerCase()) &&
+    !/score dans chaque/.test(market.toLowerCase())
+  ) {
+    if (!halfAvailable) return { status: 'pending', reason: 'Score à la mi-temps indisponible.' }
+    if (!side) return { status: 'pending', reason: 'Issue mi-temps illisible.' }
+    const actual = result.halfHome > result.halfAway ? 'home' : result.halfHome < result.halfAway ? 'away' : 'draw'
+    return { status: actual === side ? 'won' : 'lost', actual: `${result.halfHome}-${result.halfAway}`, expected: side }
   }
 
   // Total buts / points.

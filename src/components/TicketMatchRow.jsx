@@ -5,6 +5,7 @@ import { competitionOf } from '../lib/pickCompetition.js'
 import { formatOdds } from '../lib/format.js'
 import { formatKickoffCardDate } from '../lib/timezone.js'
 import { probabilityPctOf, oneXBetOddOf } from '../lib/probability.js'
+import { shortMarketName, shortSelection } from '../lib/marketLabels.js'
 import TeamCrest from './TeamCrest.jsx'
 
 const shortCompetition = (competition = '') => {
@@ -86,8 +87,15 @@ export default function TicketMatchRow({
     pick?.kickoff ||
     ''
   const dateLabel = formatKickoffCardDate(kickoffISO) || '—'
-  const market = pick?.marketLabel || pick?.ruleLabel || pick?.market || 'Marché'
-  const selection = pick?.selection || pick?.tip || ''
+  const rawMarket = pick?.marketLabel || pick?.ruleLabel || pick?.market || 'Marché'
+  const rawSelection = pick?.selection || pick?.tip || ''
+  const market = shortMarketName(rawMarket)
+  const selection = shortSelection({
+    market: rawMarket,
+    selection: rawSelection,
+    home,
+    away,
+  })
   const rawScore = Number(pick?.aiScore ?? pick?.ai_score ?? pick?.confidenceScore)
   const aiScore = Number.isFinite(rawScore) && rawScore > 0 ? Math.round(rawScore) : null
   const status = evaluation?.status || pick?.status

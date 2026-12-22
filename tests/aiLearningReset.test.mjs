@@ -268,13 +268,13 @@ test('marketWeights : taux réels par marché et pondération légère des combi
 
   const baseline = generateDailyCombos({ football }, staticCombos)
   const weighted = generateDailyCombos({ football }, staticCombos, {
-    marketWeights: { 'Double chance': 0.5, '1X2': 1.5, 'Over/Under 1.5': 1.2 },
+    marketWeights: { 'Double chance': 0.5, '1X2': 1.5, Total: 1.2 },
   })
   const baseValue = baseline.find((combo) => combo.id === 'football-value-pick')
   const weightedValue = weighted.find((combo) => combo.id === 'football-value-pick')
   assert.ok(baseValue.picks.length > 0 && weightedValue.picks.length > 0)
   assert.notEqual(baseValue.picks[0].market, weightedValue.picks[0].market)
-  assert.ok(['1X2', 'Over/Under 1.5'].includes(weightedValue.picks[0].market))
+  assert.ok(['1X2', 'Total'].includes(weightedValue.picks[0].market))
 })
 
 test('migration + Edge Function : reset admin, notes d’apprentissage et injection learning_context', async () => {

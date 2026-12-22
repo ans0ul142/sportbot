@@ -749,6 +749,75 @@ Réponds strictement en JSON :
       });
     }
 
+    // CAS 1bis : filtre IA silencieux du Combiné Sécurisé 50.
+    // L'IA élimine les matchs pièges et ordonne les candidats ; seuls les IDs
+    // et l'ordre sont renvoyés, aucun commentaire n'est affiché sur le ticket.
+    if (action === "filter_safe50_events") {
+      const rawCandidates = Array.isArray(body.candidates) ? body.candidates : [];
+      if (rawCandidates.length === 0 || rawCandidates.length > 50) {
+        return new Response(
+          JSON.stringify({ error: "candidates doit contenir entre 1 et 50 sélections" }),
+          { status: 400, headers: { ...cors, "Content-Type": "application/json" } },
+        );
+      }
+      const inputIds = rawCandidates
+        .map((candidate: any) => String(candidate?.match_id || candidate?.matchId || candidate?.id || ""))
+        .filter(Boolean);
+      const scope = String(body.scope || "multi");
+      const sport = String(body.sport || "");
+      const systemPrompt = `Tu es un analyste sportif senior chargé de sécuriser un Combiné Sécurisé 50 (cotes 1.10–1.30, probabilité cible >= 90 %).
+Périmètre : ${scope === "single" ? `discipline ${sport || "active"}` : "multi-discipline (5 sports)"}.
+Analyse en profondeur chaque candidat fourni : enjeu réel de la rencontre, dynamique récente, calendrier et rotation probable, derby/opposition indécise, absences ou compositions, risque de match piège.
+Élimine sans hésiter tout match piège (keep=false). Classe les matchs retenus du plus solide au moins solide (rank 1 = plus solide).
+Réponds STRICTEMENT en JSON, sans texte autour :
+{"selections":[{"match_id":"identifiant fourni","keep":true,"rank":1}]}
+N'ajoute aucun commentaire, aucune justification : seuls match_id, keep et rank sont attendus.`;
+      let aiResponse: any = null;
+      try {
+        aiResponse = await callLLMWithFallback(systemPrompt, {
+          candidates: rawCandidates,
+          scope,
+          sport,
+          consigne: "Filtrer les pièges et classer les plus solides. Aucun commentaire retourné.",
+        });
+      } catch {
+        aiResponse = null;
+      }
+      let rawSelections: any[] = [];
+      if (aiResponse?.result && typeof aiResponse.result === "object") {
+        const source = (aiResponse.result as any).selections;
+        if (Array.isArray(source)) rawSelections = source;
+      }
+      rawSelections = rawSelections
+        .filter((item: any) => item && typeof item === "object")
+        .sort((a: any, b: any) => {
+          const ra = Number.isFinite(Number(a.rank)) ? Number(a.rank) : 999;
+          const rb = Number.isFinite(Number(b.rank)) ? Number(b.rank) : 999;
+          return ra - rb;
+        });
+      const selected: string[] = [];
+      for (const item of rawSelections) {
+        if (item.keep === false) continue;
+        const id = String(item.match_id || item.matchId || item.id || "");
+        if (!id || !inputIds.includes(id) || selected.includes(id)) continue;
+        selected.push(id);
+      }
+      const orderedIds = selected.length ? selected : inputIds;
+      return new Response(
+        JSON.stringify({
+          action,
+          selections: orderedIds.map((match_id: string, index: number) => ({
+            match_id,
+            rank: index + 1,
+          })),
+          excluded: inputIds.filter((id: string) => !orderedIds.includes(id)),
+          filtered: selected.length > 0,
+          provider_used: aiResponse?.provider || "Repli local",
+        }),
+        { headers: { ...cors, "Content-Type": "application/json" } },
+      );
+    }
+
     // CAS 2 : génération d'un combiné ou radar des 3 meilleures opportunités.
     if (["generate_combo", "scan_matches"].includes(action)) {
       let systemPrompt =

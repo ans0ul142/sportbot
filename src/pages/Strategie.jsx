@@ -26,6 +26,7 @@ import { verifyStrategyMatchWithAI } from '../lib/aiAdvisor'
 import { useAuth } from '../lib/auth'
 import { frNumber } from '../lib/format'
 import { competitionOf } from '../lib/pickCompetition.js'
+import { shortSelection } from '../lib/marketLabels.js'
 import { Badge } from '../components/ui'
 
 const CATEGORY_TITLES = {
@@ -545,7 +546,7 @@ export default function Strategie({ embedded = false }) {
                                           </div>
                                           <div className="mt-0.5 font-mono text-[0.5rem] text-gray-500">
                                             <span className="font-bold text-accent-green">{pick.successRate} %</span>{' '}
-                                            · {pick.selection} · cote 1xBet ~{frNumber(pick.odds)}
+                                            · {shortSelection({ market: pick.market || pick.ruleLabel || '', selection: pick.selection, home: pick.home, away: pick.away })} · cote 1xBet ~{frNumber(pick.odds)}
                                             {pick.competition || pick.leagueName ? ` · ${pick.competition || pick.leagueName}` : ''}
                                           </div>
                                         </div>

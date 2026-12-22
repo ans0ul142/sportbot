@@ -44,7 +44,7 @@ const COMBO = {
 test('ticket 1xBet : terminologie V1/V2, Oui/Non et marché spécial', () => {
   const ticket = formatTicketFor1xBet(COMBO)
   assert.match(ticket, /V1/)
-  assert.match(ticket, /Plus de 2,5 buts/)
+  assert.match(ticket, /Plus de \(2\.5\)/)
   assert.match(ticket, /Touches : V1/)
   assert.match(ticket, /18\+/)
   assert.ok(ticket.includes(BET_WARNING))

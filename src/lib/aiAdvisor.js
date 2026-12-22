@@ -649,6 +649,61 @@ export async function analyzeLiveMatchWithAI(match) {
 }
 
 /**
+ * Filtre IA silencieux du Combiné Sécurisé 50.
+ * Envoie les candidats pré-filtrés à l'Edge Function, récupère uniquement
+ * les identifiants retenus + leur ordre, et ne renvoie jamais de commentaire.
+ * En cas d'échec IA, renvoie la liste pré-filtrée telle quelle (aucun blocage).
+ */
+export async function deepFilterSafe50WithAI(
+  candidates = [],
+  { scope = 'multi', sport = null } = {},
+) {
+  const list = Array.isArray(candidates) ? candidates.slice(0, 50) : []
+  if (!list.length) return []
+  const byId = new Map(
+    list.map((candidate) => [String(candidate.matchId || candidate.match_id || candidate.id || ''), candidate]),
+  )
+  const payload = list.map((candidate) => ({
+    match_id: String(candidate.matchId || candidate.match_id || candidate.id || ''),
+    home: candidate.home || '',
+    away: candidate.away || '',
+    sport: candidate.sport || 'football',
+    competition: candidate.competition || candidate.leagueName || '',
+    market: candidate.market || '',
+    selection: candidate.selection || '',
+    probability: Math.round((Number(candidate.probability) || 0) * 1000) / 1000,
+    odds: Number(candidate.odds) || 0,
+    kickoffISO: candidate.kickoffISO || '',
+  }))
+  try {
+    const data = await invokeAdvisor({
+      action: 'filter_safe50_events',
+      candidates: payload,
+      scope,
+      sport,
+      strategy: {
+        name: 'safe-50',
+        rules:
+          'Filtrer les matchs pièges (enjeu, dynamique, rotation, derby) et classer les sélections les plus solides. Aucun commentaire affiché.',
+      },
+    })
+    const selections = Array.isArray(data?.selections) ? data.selections : []
+    const ordered = []
+    const seen = new Set()
+    for (const item of selections) {
+      const id = String(item?.match_id || item?.matchId || item?.id || '')
+      if (!id || seen.has(id) || !byId.has(id)) continue
+      if (item?.keep === false) continue
+      seen.add(id)
+      ordered.push(byId.get(id))
+    }
+    return ordered.length ? ordered : list
+  } catch {
+    return list
+  }
+}
+
+/**
  * Radar IA : scanne jusqu'à 12 matchs visibles et renvoie les 3 meilleures
  * opportunités individuelles du jour, avec leurs cotes calibrées 1xBet.
  */

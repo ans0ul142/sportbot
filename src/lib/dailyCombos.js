@@ -19,6 +19,7 @@
 import { SPORT_IDS } from '../data/sports.js'
 import { buildOddsComparison } from './odds.js'
 import { marketTypeKey } from './comboHistory.js'
+import { shortMarketName, shortSelection } from './marketLabels.js'
 
 const round2 = (value) => Math.round(Number(value) * 100) / 100
 const pct = (value) => Math.round(Math.max(0, Math.min(1, Number(value) || 0)) * 100)
@@ -85,9 +86,9 @@ export function minProbabilityFor(sport, familyId) {
 function safeDuoPreference(sport, candidate) {
   const text = `${candidate.market} ${candidate.selection}`
   if (sport === 'football') {
-    return /double chance|plus de 1[.,]5|over 1[.,]5/i.test(text) ? 1 : 0
+    return /double chance|plus de \(?1[.,]5\)?|over 1[.,]5/i.test(text) ? 1 : 0
   }
-  return /1x2|vainqueur|winner|moneyline|total|points|jeux|sets|buts|over|plus de/i.test(text)
+  return /1x2|vainqueur|winner|moneyline|total|points|jeux|sets|buts|over|plus de|\b(v1|v2|x)\b/i.test(text)
     ? 1
     : 0
 }
@@ -121,9 +122,17 @@ export function candidatesFromPrediction(prediction) {
   const add = (market, selection, probability, kind) => {
     const p = Number(probability)
     if (!Number.isFinite(p) || p <= 0.02 || p >= 0.98) return
-    const label = String(selection || '').trim()
-    if (!label) return
-    const key = `${matchId}|${market}|${label}`
+    const rawLabel = String(selection || '').trim()
+    if (!rawLabel) return
+    const shortM = shortMarketName(market)
+    const shortS = shortSelection({
+      market,
+      selection: rawLabel,
+      home: prediction.home,
+      away: prediction.away,
+    })
+    if (!shortS || shortS === '—') return
+    const key = `${matchId}|${shortM}|${shortS}`
     if (seen.has(key)) return
     seen.add(key)
     candidates.push({
@@ -138,8 +147,8 @@ export function candidatesFromPrediction(prediction) {
       leagueId: prediction.leagueId || null,
       leagueName: prediction.leagueName || '',
       country: prediction.country || '',
-      market,
-      selection: label,
+      market: shortM,
+      selection: shortS,
       p,
       odds: fairOdds(p),
       confidence: pct(p),
@@ -173,34 +182,34 @@ export function candidatesFromPrediction(prediction) {
   // 2. Repli sur les probabilités du moteur football.
   const probs = prediction.probs || {}
   if (Number.isFinite(Number(probs.home))) {
-    add('1X2', prediction.home, probs.home, 'winner')
-    add('1X2', 'Match nul', probs.draw, 'winner')
-    add('1X2', prediction.away, probs.away, 'winner')
+    add('1X2', 'V1', probs.home, 'winner')
+    add('1X2', 'X', probs.draw, 'winner')
+    add('1X2', 'V2', probs.away, 'winner')
     const home = Number(probs.home)
     const draw = Number(probs.draw)
     const away = Number(probs.away)
     if (Number.isFinite(home) && Number.isFinite(draw) && draw > 0.01) {
-      add('Double chance', '1X — domicile ou nul', home + draw, 'winner')
-      add('Double chance', '12 — pas de nul', home + away, 'winner')
+      add('Double chance', '1X', home + draw, 'winner')
+      add('Double chance', '12', home + away, 'winner')
     }
     if (Number.isFinite(draw) && Number.isFinite(away) && draw > 0.01) {
-      add('Double chance', 'X2 — extérieur ou nul', draw + away, 'winner')
+      add('Double chance', 'X2', draw + away, 'winner')
     }
   }
-  for (const [key, market, overLabel, underLabel] of [
-    ['over15', 'Over/Under 1.5', 'Plus de 1,5 buts', 'Moins de 1,5 buts'],
-    ['over25', 'Over/Under 2.5', 'Plus de 2,5 buts', 'Moins de 2,5 buts'],
-    ['over35', 'Over/Under 3.5', 'Plus de 3,5 buts', 'Moins de 3,5 buts'],
+  for (const [key, line] of [
+    ['over15', '1.5'],
+    ['over25', '2.5'],
+    ['over35', '3.5'],
   ]) {
     const value = Number(probs[key])
     if (Number.isFinite(value)) {
-      add(market, overLabel, value, 'total')
-      add(market, underLabel, 1 - value, 'total')
+      add('Total', `Plus de (${line})`, value, 'total')
+      add('Total', `Moins de (${line})`, 1 - value, 'total')
     }
   }
   if (Number.isFinite(Number(probs.btts))) {
-    add('Les deux équipes marquent', 'Oui', probs.btts, 'both')
-    add('Les deux équipes marquent', 'Non', 1 - Number(probs.btts), 'both')
+    add('BTTS', 'Oui', probs.btts, 'both')
+    add('BTTS', 'Non', 1 - Number(probs.btts), 'both')
   }
   return candidates
 }

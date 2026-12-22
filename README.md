@@ -25,7 +25,7 @@ La barre mobile et la sidebar desktop ont **5 onglets** dans l’ordre : Combin�
 | Détail combiné | `/combines/:id` | Sélections détaillées, mise, gain potentiel |
 | Matchs | `/dashboard/matchs` | **Calendriers réels + probabilités calculées** (1N2, +2,5, confiance) ; mode démo avec cotes |
 | Live | `/dashboard/live` | Scores, stats, opportunités IA temps réel |
-| Pronos | `/dashboard/pronos` | Générateur de combiné personnalisé + **Combiné Sécurisé 50 (1.10–1.30)** multi-sport ou par discipline (fenêtre 2 j foot / 3 j autres sports), sauvegarde automatique et copie 1xBet |
+| Pronos | `/dashboard/pronos` | Générateur de combiné personnalisé + **Combiné Sécurisé 50 (1.10–1.30)** : un seul pari par match, tous marchés, probabilité cible 90 % (repli 85 %), filtre IA silencieux, boutons **Discipline active** et **Multi-Discipline**, sauvegarde automatique et copie 1xBet |
 | Panier | `/basket` | Composition du coupon, mise, gain potentiel |
 | Profil | `/dashboard/profil` | Compte, abonnement, préférences |
 | Abonnement | `/abonnement` | Formules + Mobile Money (simulé) |
@@ -72,7 +72,8 @@ les marchés affichés changent avec le sport choisi.
 - **7 profils immédiats** : la carte de recommandation dans Analyse se met à jour dès le changement de profil (pari principal, sélections filtrées, cotes 1xBet calibrées, risque) et le rapport Pro/les value bets suivent le profil actif.
 - **Historique dynamique** : `buildLiveDynamicHistory` fusionne archives + combinés du jour (formats courants uniquement) + tickets personnels, évalue les sélections sur les matchs terminés, bascule immédiatement `won`/`lost`, persiste `user_combos` et enregistre les leçons ; bouton « Actualiser les scores », **bilan détaillé par marché (X / N)**, **bannière Telegram**, onglet **Suivi LA MONTANTE**.
 - **Actualisation globale J-1 + J + J+1** : `worldDates(..., includeYesterday)` et `fetchWorldMatches({ days: 3, includeYesterday: true })` ramènent les matchs de la veille pour résoudre les scores ; `useWorldMatches` rafraîchit toutes les **45 s** (onglet visible) et au retour focus/visibility ; `lastUpdatedAt` / `isRefreshing` pilotent Dashboard et History sans rechargement. `syncSingleSurePickLifecycle` interroge `fetchWorldResultsForDates` sur la date exacte si le palier actif dépasse **2 h 30** sans score.
-- **Cartes de sélection 3 zones** : [TicketMatchRow.jsx](src/components/TicketMatchRow.jsx) — en-tête `Discipline · Pays · Compétition` + `DD.MM.YYYY (HH:mm)` + pilule compétition, confrontation centrée avec écussons/initiales et score + détail mi-temps/périodes (ou `VS · À venir`), cartouche `#0b0d13` probabilité en pilule verte + marché complet sans troncature + cote 1xBet + ligne `Statut : Gain / Perte / En cours`. Utilisée par tous les combinés et l’historique LA MONTANTE.
+- **Cartes de sélection 3 zones** : [TicketMatchRow.jsx](src/components/TicketMatchRow.jsx) — en-tête `Discipline · Pays · Compétition` + `DD.MM.YYYY (HH:mm)` + pilule compétition, confrontation centrée avec écussons/initiales et score + détail mi-temps/périodes (ou `VS · À venir`), cartouche `#0b0d13` probabilité en pilule verte + **libellé de marché court** (`Double chance : 1X`, `1X2 : V1`, `Total : Plus de (1.5)`, `BTTS : Oui`) sans troncature + cote 1xBet + ligne `Statut : Gain / Perte / En cours`. Utilisée par tous les combinés et l’historique LA MONTANTE.
+- **Combiné Sécurisé 50** (`safe50Builder.js`, Pronos) : évalue **tous les marchés** (1X2, Double chance, Totaux buts/points/sets, BTTS, 1re MT, handicaps multi-sport), une seule sélection par match, cote 1xBet **1.10–1.30**, probabilité **≥ 90 %** (repli ≥ 85 % si moins de 10 matchs à 90 %), plafond 50, modes **Discipline active** (`scope: single`) et **Multi-Discipline** (`scope: multi`). Le filtre IA `filter_safe50_events` élimine les matchs pièges et classe les candidats **sans afficher aucun commentaire** sur le ticket ; en cas d’indisponibilité IA, le pré-filtre est conservé.
 - **LA MONTANTE multi-sport** : 1 match parmi les **5 disciplines** (football, basketball, tennis, volleyball, hockey), cote 1xBet 1.48–1.65, issue la plus probable toutes disciplines confondues, badge de discipline, renouvellement automatique, leçon post-match, archive `public.single_sure_picks`, historique + courbe de bankroll témoin (base 10 000 FCFA, mise 1 000 FCFA).
 - **Seuils par discipline** : football 74 / 66 / 60 % ; basketball, tennis, volley, hockey 64 / 58 / 55 % ; fenêtre de génération **3 jours** (2j football, 3j autres sports) ; un seul match qualifié autorise un ticket à 1 sélection (jamais de liste vide). Repli 3j → 2j automatique si la source est muette. Le tennis hors saison (0 fixture réelle dans la fenêtre) reçoit un repli **démo explicite** `source: demo` pour alimenter la discipline.
 - **Analyseur en 4 onglets** : Synthèse (verdict, barres 1N2, pari principal du profil, **Probabilité Sportbot % vs Implicite 1xBet %**, cote repère, + Panier), Marchés, Scénarios, Bilan (X / N marchés validés) ; restauration cloud PC/Android/iPhone via `result_payload`.
@@ -296,7 +297,7 @@ d'inscription redirige vers `/abonnement` dès que le mode n'est pas `demo`, pou
 npm test
 ```
 
-**300 tests, aucune requête réseau**, en moins de deux secondes : moteur de
+**311 tests, aucune requête réseau**, en moins de deux secondes : moteur de
 prédiction (probabilités 1N2, bornes de confiance, arbitre, derby, absences,
 déterminisme), couche réseau (normalisation des fournisseurs, saison courante),
 statistiques d'équipe et prévisions, **modèle multi-sport** (marchés attendus par

@@ -13,6 +13,7 @@ import { buildOddsComparison } from '../lib/odds'
 import OddsComparisonNote from '../components/OddsComparisonNote'
 import TicketMatchRow from '../components/TicketMatchRow'
 import { frNumber } from '../lib/format'
+import { shortSelection } from '../lib/marketLabels'
 import { Badge } from '../components/ui'
 
 export default function MultiAnalyse() {
@@ -72,7 +73,7 @@ export default function MultiAnalyse() {
       '',
       ...coupon.picks.map(
         (pick) =>
-          `• ${pick.home} – ${pick.away}${pick.competition || pick.leagueName ? ` (${pick.competition || pick.leagueName})` : ''} : ${pick.selection} (${pick.market}) — ${Math.round((Number(pick.probability) || 0) * 100)} % @ ${frNumber(pick.odds)}`,
+          `• ${pick.home} – ${pick.away}${pick.competition || pick.leagueName ? ` (${pick.competition || pick.leagueName})` : ''} : ${shortSelection({ market: pick.market, selection: pick.selection, home: pick.home, away: pick.away })} (${pick.market}) — ${Math.round((Number(pick.probability) || 0) * 100)} % @ ${frNumber(pick.odds)}`,
       ),
       '',
       `Cote totale : ${frNumber(coupon.totalOdds)} · ${coupon.count}/${MAX_MULTI_MATCHES} matchs`,
@@ -167,7 +168,7 @@ export default function MultiAnalyse() {
                       {Math.round((Number(entry.best.probability) || 0) * 100)} %
                     </span>
                     <span className="block max-w-[140px] truncate text-[0.62rem] text-gray-300">
-                      {entry.best.selection}
+                      {shortSelection({ market: entry.best.market, selection: entry.best.selection, home: entry.match.home, away: entry.match.away })}
                     </span>
                     <span className="font-mono text-[0.5rem] text-gray-500">
                       cote 1xBet ~{frNumber(entry.best.odds)}
