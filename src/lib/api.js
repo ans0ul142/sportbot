@@ -15,7 +15,10 @@
  */
 import { SPORT_IDS } from '../data/sports.js'
 
-const CACHE_PREFIX = 'sportbot:api:v1:'
+const CACHE_PREFIX = 'sportbot:api:v2:'
+const LEGACY_CACHE_PREFIX = 'sportbot:api:v1:'
+// Cache dédié aux matchs du monde : versionné pour invalider les anciens états.
+const WORLD_CACHE_PREFIX = 'sportbot:world_v3:'
 const META_KEY = 'sportbot:api:meta'
 const TTL_MS = 15 * 60 * 1000
 const TIMEOUT_MS = 9000
@@ -134,9 +137,9 @@ export function currentSeason(date = new Date()) {
 
 /* ------------------------------------------------------------------ cache */
 
-function readCache(key) {
+function readCache(key, prefix = CACHE_PREFIX) {
   try {
-    const raw = localStorage.getItem(CACHE_PREFIX + key)
+    const raw = localStorage.getItem(prefix + key)
     if (!raw) return null
     const entry = JSON.parse(raw)
     if (!entry || typeof entry.at !== 'number') return null
@@ -146,21 +149,51 @@ function readCache(key) {
   }
 }
 
-function writeCache(key, payload, source) {
+function writeCache(key, payload, source, prefix = CACHE_PREFIX) {
   try {
-    localStorage.setItem(CACHE_PREFIX + key, JSON.stringify({ at: Date.now(), payload }))
+    localStorage.setItem(prefix + key, JSON.stringify({ at: Date.now(), payload }))
     localStorage.setItem(META_KEY, JSON.stringify({ at: Date.now(), source, key }))
   } catch {
     /* quota ou stockage désactivé : on continue sans cache */
   }
 }
 
+/**
+ * Purge les anciennes versions du cache (clés `sportbot:world_*` et
+ * `sportbot:api:v1:*`) au démarrage. La version courante est
+ * `sportbot:world_v3:*` ; les états d'avant (matchs bloqués en upcoming/live)
+ * ne doivent jamais être relus.
+ */
+export function purgeLegacyWorldCaches() {
+  worldMemoryCache.clear()
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith('sportbot:world_') && !key.startsWith(WORLD_CACHE_PREFIX)) {
+        localStorage.removeItem(key)
+      } else if (key.startsWith(LEGACY_CACHE_PREFIX)) {
+        localStorage.removeItem(key)
+      }
+    }
+  } catch {
+    /* stockage indisponible : rien à purger */
+  }
+}
+
+// Purge immédiate à l'import du module (démarrage de l'application).
+purgeLegacyWorldCaches()
+
 export function clearApiCache() {
   worldMemoryCache.clear()
   try {
-    Object.keys(localStorage)
-      .filter((k) => k.startsWith(CACHE_PREFIX))
-      .forEach((k) => localStorage.removeItem(k))
+    for (const key of Object.keys(localStorage)) {
+      if (
+        key.startsWith(CACHE_PREFIX) ||
+        key.startsWith(WORLD_CACHE_PREFIX) ||
+        key.startsWith(LEGACY_CACHE_PREFIX)
+      ) {
+        localStorage.removeItem(key)
+      }
+    }
     localStorage.removeItem(META_KEY)
   } catch {
     /* ignore */
@@ -420,7 +453,10 @@ export function selectRelevantFixtures(matches, limit = 12) {
  * ========================================================================== */
 
 export const WORLD_REQUEST_BUDGET = 120
-export const WORLD_CACHE_TTL = 6 * 60 * 60 * 1000
+// Cache court : les scores doivent pouvoir se rafraîchir en moins de 2 minutes.
+export const WORLD_CACHE_TTL = 2 * 60 * 1000
+export const WORLD_MATCH_STALE_MS = 2 * 60 * 60 * 1000
+export const WORLD_MATCH_EXPIRY_MS = 2.5 * 60 * 60 * 1000
 const WORLD_MAX_MATCHES = 800
 const WORLD_BUDGET_KEY = 'sportbot:api:world-budget'
 let worldBudgetMemory = null
@@ -1059,14 +1095,17 @@ export async function fetchWorldFixtures({
     footballDays === null ? (includeYesterday ? 3 : 2) : footballDays
   const footballDates = new Set(dayList.slice(0, Math.max(1, Number(resolvedFootballDays) || 2)))
   const cacheKey = `world:${dayList.join('_')}`
-  const stale = worldMemoryCache.get(cacheKey)?.payload || readCache(cacheKey)?.payload || null
+  const stale =
+    worldMemoryCache.get(cacheKey)?.payload ||
+    readCache(cacheKey, WORLD_CACHE_PREFIX)?.payload ||
+    null
 
   if (!force) {
     const memory = worldMemoryCache.get(cacheKey)
     if (memory && Date.now() - memory.at < WORLD_CACHE_TTL) {
       return { ...memory.payload, cached: true }
     }
-    const cached = readCache(cacheKey)
+    const cached = readCache(cacheKey, WORLD_CACHE_PREFIX)
     if (cached && Date.now() - cached.at < WORLD_CACHE_TTL) {
       worldMemoryCache.set(cacheKey, { at: cached.at, payload: cached.payload })
       return { ...cached.payload, cached: true }
@@ -1165,7 +1204,7 @@ export async function fetchWorldFixtures({
 
   if (matches.length) {
     worldMemoryCache.set(cacheKey, { at: Date.now(), payload })
-    writeCache(cacheKey, payload, payload.source)
+    writeCache(cacheKey, payload, payload.source, WORLD_CACHE_PREFIX)
     writeWorldBudget(budgetDay, budgetUsed + tracker.used)
     return { ...payload, cached: false }
   }
@@ -1232,12 +1271,185 @@ export async function fetchWorldResultsForDates(dates = []) {
   }
 }
 
+/** Dates dont les résultats finaux doivent être fusionnés : J-1 et J. */
+export function resultDatesFor(now = new Date()) {
+  const current = now instanceof Date ? now : new Date(now)
+  return [dateKey(new Date(current.getTime() - 864e5)), dateKey(current)]
+}
+
+const teamPairKey = (home, away) =>
+  `${String(home || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()}|${String(away || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()}`
+
+/**
+ * Fusionne les résultats finaux (J-1/J) dans le flux et neutralise les matchs
+ * bloqués : passé > 2 h sans score → live/stale (jamais « À venir ») ; passé
+ * > 2 h 30 sans score final → finished/expired (jamais en attente).
+ * Fonction pure, testable sans réseau.
+ */
+export function applyWorldResultsAndExpiry(
+  matches = [],
+  results = [],
+  { now = Date.now(), staleMs = WORLD_MATCH_STALE_MS, expiryMs = WORLD_MATCH_EXPIRY_MS } = {},
+) {
+  const resultList = Array.isArray(results) ? results : results?.matches || []
+  const finishedResults = resultList.filter(
+    (result) =>
+      result &&
+      result.status === 'finished' &&
+      result.score &&
+      Number.isFinite(Number(result.score.home)) &&
+      Number.isFinite(Number(result.score.away)),
+  )
+  const byId = new Map()
+  const byPair = new Map()
+  for (const result of finishedResults) {
+    if (result.id) byId.set(String(result.id), result)
+    const pair = teamPairKey(result.home, result.away)
+    if (pair) {
+      byPair.set(pair, result)
+      const day = dateKey(new Date(result.kickoffISO || result.date || now))
+      byPair.set(`${pair}|${day}`, result)
+    }
+  }
+
+  const seenResultIds = new Set()
+  const merged = []
+  for (const match of matches || []) {
+    if (!match) continue
+    let next = { ...match }
+    const pair = teamPairKey(next.home, next.away)
+    const day = next.kickoffISO || next.date ? dateKey(new Date(next.kickoffISO || next.date)) : ''
+    const result =
+      (next.id ? byId.get(String(next.id)) : null) ||
+      byPair.get(`${pair}|${day}`) ||
+      byPair.get(pair) ||
+      null
+
+    if (result) {
+      seenResultIds.add(String(result.id || ''))
+      next = {
+        ...next,
+        status: 'finished',
+        score: { home: Number(result.score.home), away: Number(result.score.away) },
+        halfScore: result.halfScore || result.halftimeScore || next.halfScore || null,
+        halftimeScore: result.halfScore || result.halftimeScore || next.halfScore || next.halftimeScore || null,
+        final: true,
+        expired: false,
+        resolvedAt: Date.now(),
+      }
+    } else if (next.status === 'finished') {
+      next.halftimeScore = next.halfScore || next.halftimeScore || null
+    }
+
+    const kickoff = Date.parse(next.kickoffISO || next.date || '')
+    if (next.status !== 'finished' && Number.isFinite(kickoff)) {
+      const age = now - kickoff
+      if (age > expiryMs) {
+        next = {
+          ...next,
+          status: 'finished',
+          expired: !next.score,
+          final: Boolean(next.score),
+          score: next.score || null,
+          halfScore: next.halfScore || null,
+          halftimeScore: next.halfScore || next.halftimeScore || null,
+        }
+      } else if (age > staleMs && next.status === 'upcoming') {
+        next = { ...next, status: 'live', stale: true }
+      }
+    }
+    next.halftimeScore = next.halfScore || next.halftimeScore || null
+    merged.push(next)
+  }
+
+  // Ajoute les résultats finaux J-1/J absents du flux (ex. match de la veille
+  // que le scoreboard ne renvoie plus).
+  for (const result of finishedResults) {
+    if (result.id && seenResultIds.has(String(result.id))) continue
+    if (!result.id) {
+      const pair = teamPairKey(result.home, result.away)
+      if (merged.some((match) => teamPairKey(match.home, match.away) === pair)) continue
+    }
+    const day = dateKey(new Date(result.kickoffISO || result.date || now))
+    if (merged.some((match) => match.id && String(match.id) === String(result.id))) continue
+    merged.push({
+      ...result,
+      sport: result.sport || 'football',
+      status: 'finished',
+      score: { home: Number(result.score.home), away: Number(result.score.away) },
+      halfScore: result.halfScore || result.halftimeScore || null,
+      halftimeScore: result.halfScore || result.halftimeScore || null,
+      final: true,
+      expired: false,
+      resolvedAt: Date.now(),
+    })
+    if (result.id) seenResultIds.add(String(result.id))
+  }
+
+  const deduped = dedupeWorldMatches(merged)
+  const sorted = sortWorldFixtures(deduped).slice(0, WORLD_MAX_MATCHES)
+  const bySport = Object.fromEntries(
+    SPORT_IDS.map((sport) => [sport, sorted.filter((match) => match.sport === sport)]),
+  )
+  return {
+    matches: sorted,
+    bySport,
+    merged: finishedResults.length,
+    resolved: sorted.filter((match) => match.final).length,
+    expired: sorted.filter((match) => match.expired).length,
+    resultDates: [...new Set(finishedResults.map((result) => dateKey(new Date(result.kickoffISO || result.date || now))))],
+  }
+}
+
+const feedNeedsResults = (matches, now = Date.now()) => {
+  const targets = new Set(resultDatesFor(new Date(now)))
+  return (matches || []).some((match) => {
+    const kickoff = Date.parse(match?.kickoffISO || match?.date || '')
+    if (!Number.isFinite(kickoff)) return false
+    if (!targets.has(dateKey(new Date(kickoff)))) return false
+    return match.status !== 'finished' || !match.score
+  })
+}
+
+/**
+ * Chaque appel à fetchWorldMatches fusionne les scores finaux J-1/J avant de
+ * renvoyer le flux (sauf flux sans aucun match daté sur J-1/J, ex. tests).
+ */
+export async function finalizeWorldMatches(
+  data = {},
+  { now = Date.now(), fetchResults = fetchWorldResultsForDates, forceResults = false } = {},
+) {
+  const base = { matches: data.matches || [], bySport: data.bySport || {}, ...data }
+  let results = []
+  const needs = forceResults || feedNeedsResults(base.matches, now)
+  if (needs) {
+    try {
+      const response = await fetchResults(resultDatesFor(new Date(now)))
+      results = Array.isArray(response) ? response : response?.matches || []
+    } catch {
+      results = []
+    }
+  }
+  const resolved = applyWorldResultsAndExpiry(base.matches, results, { now })
+  return {
+    ...base,
+    matches: resolved.matches,
+    bySport: resolved.bySport,
+    resultsMerged: resolved.merged,
+    resolvedCount: resolved.resolved,
+    expiredCount: resolved.expired,
+    resultsDates: resultDatesFor(new Date(now)),
+    finalizedAt: Date.now(),
+  }
+}
+
 export async function fetchWorldMatches({
   force = false,
   days = 3,
   includeYesterday = true,
 } = {}) {
   const safeDays = Math.max(2, Math.min(3, Number(days) || 3))
+  let data = null
   try {
     const query = new URLSearchParams()
     if (force) query.set('refresh', String(Date.now()))
@@ -1249,16 +1461,15 @@ export async function fetchWorldMatches({
     })
     const contentType = response.headers.get('content-type') || ''
     if (response.ok && contentType.includes('json')) {
-      const data = await response.json()
-      if (Array.isArray(data?.matches) && data.matches.length > 0) {
-        return { ...data, via: 'server' }
-      }
-      // 3 jours demandés mais source muette : tentative 2 jours côté serveur.
-      if (safeDays > 2) {
+      const json = await response.json()
+      if (Array.isArray(json?.matches) && json.matches.length > 0) {
+        data = { ...json, via: 'server' }
+      } else if (safeDays > 2) {
+        // 3 jours demandés mais source muette : tentative 2 jours côté serveur.
         try {
           const narrow = await fetchWorldMatches({ force, days: 2, includeYesterday })
           if (Array.isArray(narrow?.matches) && narrow.matches.length > 0) {
-            return { ...narrow, via: narrow.via || 'server', fallbackDays: 3 }
+            data = { ...narrow, via: narrow.via || 'server', fallbackDays: 3 }
           }
         } catch {
           /* repli client ci-dessous */
@@ -1269,29 +1480,35 @@ export async function fetchWorldMatches({
     /* proxy absent (dev/preview) : repli client */
   }
 
-  const fallback = await fetchWorldFixtures({
-    force,
-    dates: worldDates(new Date(), safeDays, includeYesterday),
-    includeYesterday,
-  })
-  if (Array.isArray(fallback?.matches) && fallback.matches.length > 0) {
-    return { ...fallback, via: 'client' }
-  }
-  if (safeDays > 2) {
-    try {
-      const narrow = await fetchWorldFixtures({
-        force,
-        dates: worldDates(new Date(), 2, includeYesterday),
-        includeYesterday,
-      })
-      if (Array.isArray(narrow?.matches) && narrow.matches.length > 0) {
-        return { ...narrow, via: 'client', fallbackDays: 3 }
+  if (!data) {
+    const fallback = await fetchWorldFixtures({
+      force,
+      dates: worldDates(new Date(), safeDays, includeYesterday),
+      includeYesterday,
+    })
+    if (Array.isArray(fallback?.matches) && fallback.matches.length > 0) {
+      data = { ...fallback, via: 'client' }
+    } else if (safeDays > 2) {
+      try {
+        const narrow = await fetchWorldFixtures({
+          force,
+          dates: worldDates(new Date(), 2, includeYesterday),
+          includeYesterday,
+        })
+        data =
+          Array.isArray(narrow?.matches) && narrow.matches.length > 0
+            ? { ...narrow, via: 'client', fallbackDays: 3 }
+            : { ...fallback, via: 'client' }
+      } catch {
+        data = { ...fallback, via: 'client' }
       }
-    } catch {
-      /* conserve le résultat vide */
+    } else {
+      data = { ...fallback, via: 'client' }
     }
   }
-  return { ...fallback, via: 'client' }
+
+  // Dernier verrou : scores finaux J-1/J fusionnés et matchs expirés marqués.
+  return finalizeWorldMatches(data)
 }
 
 /**

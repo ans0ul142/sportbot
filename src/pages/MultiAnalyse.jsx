@@ -14,17 +14,21 @@ import OddsComparisonNote from '../components/OddsComparisonNote'
 import TicketMatchRow from '../components/TicketMatchRow'
 import { frNumber } from '../lib/format'
 import { shortSelection } from '../lib/marketLabels'
+import { isFutureUpcomingMatch } from '../lib/matchFreshness.js'
 import { Badge } from '../components/ui'
 
 export default function MultiAnalyse() {
-  const { matches: worldMatches, loading: worldLoading } = useWorldMatches()
+  const { matches: worldMatches, loading: worldLoading, lastUpdatedAt } = useWorldMatches({
+    days: 3,
+    includeYesterday: true,
+  })
   const [selected, setSelected] = useState([])
   const [copied, setCopied] = useState(false)
 
   const entries = useMemo(
     () =>
       (worldMatches || [])
-        .filter((match) => match.sport === 'football' && match.status !== 'finished')
+        .filter((match) => match.sport === 'football' && isFutureUpcomingMatch(match))
         .map((match) => {
           const analysis = analyzeWorldMatch(match)
           if (!analysis) return null
@@ -35,15 +39,16 @@ export default function MultiAnalyse() {
           }
         })
         .filter(Boolean),
-    [worldMatches],
+    [worldMatches, lastUpdatedAt],
   )
 
   const eligible = useMemo(() => entries.filter((entry) => entry.best), [entries])
 
   useEffect(() => {
-    if (!eligible.length) return
+    // Retire immédiatement les matchs commencés/terminés de la sélection.
     setSelected((current) => {
-      if (current.length) return current
+      const valid = current.filter((id) => eligible.some((entry) => entry.match.id === id))
+      if (valid.length) return valid.length === current.length ? current : valid
       return eligible.slice(0, MAX_MULTI_MATCHES).map((entry) => entry.match.id)
     })
   }, [eligible])

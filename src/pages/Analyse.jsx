@@ -473,7 +473,7 @@ export default function Analyse() {
   const {
     matches: worldRemote,
     loading: worldLoading,
-  } = useWorldMatches()
+  } = useWorldMatches({ days: 3, includeYesterday: true })
   const [worldInjected, setWorldInjected] = useState([])
   const [worldSelection, setWorldSelection] = useState('')
   const [continent, setContinent] = useState(CONTINENT_ALL)

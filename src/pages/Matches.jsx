@@ -20,9 +20,10 @@ import { DEFAULT_SPORT, sportById } from '../data/sports'
 import {
   LEAGUE_SOURCES,
   fetchLeagueFixtures,
-  fetchWorldMatches,
   supportsLiveFixtures,
 } from '../lib/api'
+import { useWorldMatches } from '../hooks/useWorldMatches'
+import { isFutureUpcomingMatch, matchKickoffMs } from '../lib/matchFreshness.js'
 import { ageInHours, leaguePredictions, loadPrevisions } from '../lib/previsions'
 import { scanTopMatchesWithAI } from '../lib/aiAdvisor'
 import { useBasket } from '../lib/basket'
@@ -183,9 +184,20 @@ export default function Matches() {
   const [statusTab, setStatusTab] = useState('all')
   const [radar, setRadar] = useState({ loading: false, data: null, error: null })
 
+  const {
+    matches: worldMatches,
+    loading: worldLoading,
+    error: worldError,
+    lastUpdatedAt,
+    isRefreshing: worldRefreshing,
+    reload: reloadWorld,
+  } = useWorldMatches({ days: 3, includeYesterday: true })
+
   const sport = sportById(sportId)
   const liveSupported = supportsLiveFixtures(sportId)
   const effectiveMode = liveSupported ? mode : 'demo'
+  // Tous les onglets partagent le même flux J-1 + J + J+1 (scores finaux fusionnés).
+  const usingWorld = effectiveMode === 'live' && leagueId === 'world'
 
   const sportLeagues = useMemo(() => leagues.filter((l) => l.sport === sportId), [sportId])
   const liveLeagues = useMemo(() => connectedLeaguesFor(sportId), [sportId])
@@ -244,23 +256,9 @@ export default function Matches() {
 
       setLoading(true)
 
-      // 0. Mode monde : toutes les compétitions du jour + demain (5 sports).
+      // 0. Mode monde : le flux unifié useWorldMatches (J-1 + J + J+1) alimente
+      // l'onglet ; aucun fetch isolé ici.
       if (leagueId === 'world') {
-        const result = await fetchWorldMatches({ force })
-        const items = (result.bySport?.[sportId] || []).map((match) => ({
-          ...match,
-          sport: match.sport || sportId,
-        }))
-        setData({
-          items,
-          source: 'world',
-          error:
-            items.length > 0
-              ? null
-              : result.error || `Aucun match mondial ${sport?.name?.toLowerCase() || ''} sur ces deux jours.`,
-          generatedAt: result.fetchedAt,
-          cached: result.cached,
-        })
         setLoading(false)
         return
       }
@@ -304,6 +302,29 @@ export default function Matches() {
     load(false)
   }, [effectiveMode, load])
 
+  const worldItems = useMemo(
+    () =>
+      (worldMatches || [])
+        .filter((match) => match.sport === sportId)
+        .map((match) => ({ ...match, sport: match.sport || sportId })),
+    [worldMatches, sportId],
+  )
+
+  // Le hook est la source unique de vérité pour le flux monde ; chaque
+  // rafraîchissement (45 s, pageshow, focus, visibilité) met à jour l'onglet.
+  useEffect(() => {
+    if (!usingWorld) return
+    setData({
+      items: worldItems,
+      source: 'world',
+      error: worldError || null,
+      generatedAt: lastUpdatedAt,
+      cached: false,
+    })
+  }, [usingWorld, worldItems, worldError, lastUpdatedAt])
+
+  const busy = usingWorld ? worldLoading || worldRefreshing : loading
+
   const sportDemoMatches = useMemo(
     () => demoMatches.filter((m) => m.sport === sportId && m.status !== 'finished'),
     [sportId],
@@ -318,15 +339,16 @@ export default function Matches() {
   )
 
   const liveFailed =
-    effectiveMode === 'live' && !loading && (Boolean(data.error) || data.items.length === 0)
+    effectiveMode === 'live' && !busy && (Boolean(data.error) || data.items.length === 0)
   const fallbackMatches = liveFailed ? (demoList.length ? demoList : sportDemoMatches) : []
   const showFallback = fallbackMatches.length > 0
 
   // Base affichée (données réelles, repli démo ou mode démo).
   const baseMatches = useMemo(() => {
     if (effectiveMode === 'demo') return demoList
+    if (usingWorld) return data.items
     return showFallback ? fallbackMatches : data.items
-  }, [effectiveMode, demoList, showFallback, fallbackMatches, data.items])
+  }, [effectiveMode, usingWorld, demoList, showFallback, fallbackMatches, data.items])
 
   const countryCounts = useMemo(() => {
     const counts = new Map()
@@ -360,13 +382,34 @@ export default function Matches() {
     [baseMatches, query, countryFilter, competitionFilter],
   )
 
-  const visibleMatches = useMemo(
-    () =>
-      statusTab === 'all'
-        ? filteredMatches
-        : filteredMatches.filter((match) => match.status === statusTab),
-    [filteredMatches, statusTab],
-  )
+  const visibleMatches = useMemo(() => {
+    const now = Date.now()
+    if (statusTab === 'upcoming') {
+      // Les matchs d'hier (21 déc.) ne doivent JAMAIS apparaître ici.
+      return filteredMatches.filter((match) => isFutureUpcomingMatch(match, now))
+    }
+    if (statusTab === 'live') {
+      return filteredMatches.filter((match) => match.status === 'live')
+    }
+    if (statusTab === 'finished') {
+      return filteredMatches.filter((match) => match.status === 'finished')
+    }
+    // Tous : direct + à venir en priorité, puis terminés récents avec score.
+    const list = filteredMatches.filter(
+      (match) =>
+        match.status === 'live' ||
+        isFutureUpcomingMatch(match, now) ||
+        match.status === 'finished',
+    )
+    const priority = (match) => (match.status === 'live' ? 0 : match.status === 'upcoming' ? 1 : 2)
+    return [...list].sort((a, b) => {
+      const diff = priority(a) - priority(b)
+      if (diff) return diff
+      const ta = matchKickoffMs(a) || 0
+      const tb = matchKickoffMs(b) || 0
+      return a.status === 'finished' ? tb - ta : ta - tb
+    })
+  }, [filteredMatches, statusTab, lastUpdatedAt])
 
   const groups = useMemo(() => groupMatches(visibleMatches, groupBy), [visibleMatches, groupBy])
 
@@ -469,11 +512,11 @@ export default function Matches() {
           </span>
 
           <button
-            onClick={() => load(true)}
-            disabled={loading}
+            onClick={() => (usingWorld ? reloadWorld() : load(true))}
+            disabled={busy}
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-300 transition hover:bg-white/5 disabled:opacity-40"
           >
-            <RefreshCw className={`h-3 w-3 ${loading ? 'animate-spin' : ''}`} /> Actualiser
+            <RefreshCw className={`h-3 w-3 ${busy ? 'animate-spin' : ''}`} /> Actualiser
           </button>
           <button
             onClick={runRadar}

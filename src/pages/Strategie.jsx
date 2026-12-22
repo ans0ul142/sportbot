@@ -27,6 +27,7 @@ import { useAuth } from '../lib/auth'
 import { frNumber } from '../lib/format'
 import { competitionOf } from '../lib/pickCompetition.js'
 import { shortSelection } from '../lib/marketLabels.js'
+import { isFutureUpcomingMatch } from '../lib/matchFreshness.js'
 import { Badge } from '../components/ui'
 
 const CATEGORY_TITLES = {
@@ -94,7 +95,10 @@ const calcAverage = (picks) =>
 
 export default function Strategie({ embedded = false }) {
   const { user } = useAuth()
-  const { matches: worldMatches, loading: worldLoading } = useWorldMatches()
+  const { matches: worldMatches, loading: worldLoading, lastUpdatedAt } = useWorldMatches({
+    days: 3,
+    includeYesterday: true,
+  })
   const [strategyHistory, setStrategyHistory] = useState([])
   const [strategyStats, setStrategyStats] = useState({
     total: 0,
@@ -149,15 +153,28 @@ export default function Strategie({ embedded = false }) {
     setCustomCopied(false)
   }, [selectedPicks])
 
-  const board = useMemo(
-    () =>
-      buildStrategyBoard(
-        (worldMatches || []).filter(
-          (match) => match.sport === 'football' && match.status !== 'finished',
-        ),
+  const board = useMemo(() => {
+    const now = Date.now()
+    return buildStrategyBoard(
+      (worldMatches || []).filter(
+        (match) => match.sport === 'football' && isFutureUpcomingMatch(match, now),
       ),
-    [worldMatches],
-  )
+    )
+  }, [worldMatches, lastUpdatedAt])
+
+  // Un match qui commence ou passe à finished disparaît immédiatement des
+  // sélections du constructeur (aucun match déjà commencé proposé).
+  useEffect(() => {
+    const now = Date.now()
+    setSelectedPicks((current) =>
+      current.filter((pick) => {
+        const match = (worldMatches || []).find(
+          (item) => String(item.id) === String(pick.matchId),
+        )
+        return isFutureUpcomingMatch(match, now)
+      }),
+    )
+  }, [worldMatches, lastUpdatedAt])
 
   const boardGroups = useMemo(() => {
     const byCode = new Map((board.groups || []).map((group) => [group.code, group]))

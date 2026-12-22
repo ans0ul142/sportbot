@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Calculator, RefreshCw, Sparkles, Zap } from 'lucide-react'
 import { analyzeLiveMatchWithAI } from '../lib/aiAdvisor'
 import { useWorldMatches } from '../hooks/useWorldMatches'
+import { isFutureUpcomingMatch } from '../lib/matchFreshness.js'
 import { frNumber } from '../lib/format'
 import { SPORTS, sportById } from '../data/sports'
 import TeamCrest from '../components/TeamCrest'
@@ -133,7 +134,7 @@ export default function Live({ embedded = false }) {
     error: worldError,
     via: worldVia,
     reload,
-  } = useWorldMatches()
+  } = useWorldMatches({ days: 3, includeYesterday: true, intervalMs: 30000 })
   const [sportFilter, setSportFilter] = useState('all')
 
   const bySport = useMemo(
@@ -143,7 +144,14 @@ export default function Live({ embedded = false }) {
   )
   const liveMatches = useMemo(() => bySport.filter((match) => match.status === 'live'), [bySport])
   const nextMatches = useMemo(
-    () => bySport.filter((match) => match.status === 'upcoming').slice(0, 6),
+    () =>
+      bySport
+        .filter((match) => isFutureUpcomingMatch(match))
+        .sort(
+          (a, b) =>
+            Date.parse(a.kickoffISO || a.date || '') - Date.parse(b.kickoffISO || b.date || ''),
+        )
+        .slice(0, 6),
     [bySport],
   )
 
@@ -190,7 +198,7 @@ export default function Live({ embedded = false }) {
             {worldVia === 'server' ? 'Proxy /api' : 'Direct'}
           </span>
           <button
-            onClick={reload}
+            onClick={() => reload()}
             disabled={worldLoading}
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-300 transition hover:bg-white/5 disabled:opacity-40"
           >

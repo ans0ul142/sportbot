@@ -5,11 +5,18 @@
  *   · ESPN Scoreboard (football agrégé, NBA/NCAA, ATP/WTA, NHL)
  *   · TheSportsDB (les 5 sports, dont volleyball et ligues nationales)
  *
- * Cache CDN : 180 s, stale-while-revalidate 300 s.
+ * Cache CDN court : 30 s, stale-while-revalidate 30 s. Les scores finaux
+ * J-1/J sont fusionnés à chaque requête avant la réponse.
  *
  * Exemple : /api/world-fixtures?sport=football&status=upcoming
  */
-import { fetchWorldFixtures, worldDates } from '../src/lib/api.js'
+import {
+  applyWorldResultsAndExpiry,
+  fetchWorldFixtures,
+  fetchWorldResultsForDates,
+  resultDatesFor,
+  worldDates,
+} from '../src/lib/api.js'
 
 export default async function handler(req, res) {
   const sport = typeof req.query?.sport === 'string' ? req.query.sport : null
@@ -43,6 +50,29 @@ export default async function handler(req, res) {
         /* conserve le résultat 3 jours */
       }
     }
+    // Fusion systématique des résultats finaux de J-1 et J (ESPN/TheSportsDB)
+    // avant tout filtrage : un match de la veille ne doit jamais être renvoyé
+    // en upcoming/live sans score final.
+    const now = Date.now()
+    let results = []
+    try {
+      const response = await fetchWorldResultsForDates(resultDatesFor(new Date(now)))
+      results = response?.matches || []
+    } catch {
+      results = []
+    }
+    const resolved = applyWorldResultsAndExpiry(world.matches || [], results, { now })
+    if (resolved.matches.length) {
+      world = {
+        ...world,
+        matches: resolved.matches,
+        bySport: resolved.bySport,
+        resultsMerged: resolved.merged,
+        resolvedCount: resolved.resolved,
+        expiredCount: resolved.expired,
+      }
+    }
+
     let matches = world.matches
 
     if (sport && allowedSports.includes(sport)) {
@@ -56,8 +86,9 @@ export default async function handler(req, res) {
     }
 
     res.setHeader('Content-Type', 'application/json; charset=utf-8')
-    res.setHeader('Cache-Control', 's-maxage=180, stale-while-revalidate=300')
-    res.setHeader('CDN-Cache-Control', 's-maxage=180, stale-while-revalidate=300')
+    res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=30')
+    res.setHeader('CDN-Cache-Control', 's-maxage=30, stale-while-revalidate=30')
+    res.setHeader('Vercel-CDN-Cache-Control', 's-maxage=30, stale-while-revalidate=30')
     // Les détails techniques ESPN/TheSportsDB restent côté serveur : le client
     // ne reçoit qu'une indication courte et exploitable.
     const { error: _technicalError, ...safeWorld } = world

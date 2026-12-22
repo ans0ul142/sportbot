@@ -120,8 +120,11 @@ export default function TicketMatchRow({
   const selectionStatus = String(status || '').toLowerCase()
   const isWon = selectionStatus === 'won'
   const isLost = selectionStatus === 'lost'
+  const isExpired = selectionStatus === 'expired' || Boolean(pick?.expired)
+  const isVoid = selectionStatus === 'void' || selectionStatus === 'cancelled'
   const isLive = Boolean(pick?.isLive) || LIVE_RE.test(matchStatusRaw)
   const isFinished =
+    isExpired ||
     FINISHED_RE.test(matchStatusRaw) ||
     (!isLive && (isWon || isLost)) ||
     (Boolean(score) && !isLive && !/upcoming|scheduled|ns/i.test(matchStatusRaw))
@@ -154,13 +157,23 @@ export default function TicketMatchRow({
     if (half) detailText = `(${half.home}:${half.away})`
   }
 
-  const showStatus = isWon || isLost || isLive || isFinished
-  const statusText = isWon ? 'Gain' : isLost ? 'Perte' : 'En cours'
+  const showStatus = isWon || isLost || isLive || isFinished || isExpired || isVoid
+  const statusText = isWon
+    ? 'Gain'
+    : isLost
+      ? 'Perte'
+      : isExpired
+        ? 'Expiré'
+        : isVoid
+          ? 'Annulé'
+          : 'En cours'
   const statusClass = isWon
     ? 'text-accent-green font-bold'
     : isLost
       ? 'text-red-400 font-bold'
-      : 'text-amber-400'
+      : isExpired || isVoid
+        ? 'text-slate-400 font-bold'
+        : 'text-amber-400'
 
   return (
     <div

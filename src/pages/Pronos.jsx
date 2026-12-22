@@ -21,6 +21,8 @@ import {
 import { buildSafe50Combo, loadSafe50Matches, rebuildSafe50Combo } from '../lib/safe50Builder'
 import { deepFilterSafe50WithAI } from '../lib/aiAdvisor'
 import { shortSelection } from '../lib/marketLabels'
+import { useWorldMatches } from '../hooks/useWorldMatches'
+import { isFutureUpcomingMatch } from '../lib/matchFreshness.js'
 import { matches } from '../data/matches'
 import { leagueById } from '../data/leagues'
 import { DEFAULT_SPORT, sportById } from '../data/sports'
@@ -86,8 +88,14 @@ function candidatesFor(match) {
 function buildFootballCombo(profile = 'equilibre', seed = 0) {
   const rule = PROFILES[profile] || PROFILES.equilibre
 
-  const pool = matches
-    .filter((m) => m.sport === 'football' && m.status !== 'finished')
+  const now = Date.now()
+  const pool = matches.filter((m) => {
+    if (m.sport !== 'football' || m.status !== 'upcoming') return false
+    const kickoff = Date.parse(m.kickoffISO || m.date || '')
+    // Les fixtures de démo sans date ISO restent disponibles ; dès qu'une date
+    // existe, le match doit être strictement futur.
+    return !Number.isFinite(kickoff) || isFutureUpcomingMatch(m, now)
+  })
     .map((match) => {
       const best = candidatesFor(match)
         .filter((c) => c.prob >= rule.threshold)
@@ -130,8 +138,12 @@ function buildFootballCombo(profile = 'equilibre', seed = 0) {
 function buildMarketCombo(sportId, profile = 'equilibre', seed = 0) {
   const rule = PROFILES[profile] || PROFILES.equilibre
 
-  const entries = matches
-    .filter((m) => m.sport === sportId && m.status !== 'finished')
+  const now = Date.now()
+  const entries = matches.filter((m) => {
+    if (m.sport !== sportId || m.status !== 'upcoming') return false
+    const kickoff = Date.parse(m.kickoffISO || m.date || '')
+    return !Number.isFinite(kickoff) || isFutureUpcomingMatch(m, now)
+  })
     .flatMap((match) => (match.markets || []).map((market) => ({ match, ...market })))
     .filter((entry) => entry.probability >= rule.threshold)
     .sort(
@@ -200,6 +212,10 @@ function buildCombo(sportId, profile, seed) {
 
 export default function Pronos() {
   const { onboarding, user } = useAuth()
+  const { matches: worldMatches, lastUpdatedAt } = useWorldMatches({
+    days: 3,
+    includeYesterday: true,
+  })
   const [sportId, setSportId] = useState(onboarding.sport || DEFAULT_SPORT)
   const [seed, setSeed] = useState(0)
   const profile = onboarding.profile || 'equilibre'
@@ -212,6 +228,20 @@ export default function Pronos() {
   const [safe50Save, setSafe50Save] = useState({ saving: false, saved: false, error: null })
   const [safe50Copied, setSafe50Copied] = useState(false)
   const safe50SavedKeys = useRef(new Set())
+
+  // Dès que le flux mondial se met à jour, retire les sélections dont le match
+  // a commencé/terminé (Pronos ne propose jamais un match déjà lancé).
+  useEffect(() => {
+    setSafe50((current) => {
+      if (!current) return current
+      const kept = current.picks.filter((pick) => {
+        const kickoff = Date.parse(pick.kickoffISO || pick.date || '')
+        return !Number.isFinite(kickoff) || kickoff > Date.now()
+      })
+      if (kept.length === current.picks.length) return current
+      return rebuildSafe50Combo(current, kept)
+    })
+  }, [lastUpdatedAt])
 
   /** Sauvegarde automatique du combiné généré dans user_combos. */
   const persistCombo = async (nextCombo, nextSportId, nextSeed) => {
@@ -281,7 +311,7 @@ export default function Pronos() {
     setSafe50Save({ saving: false, saved: false, error: null })
     setSafe50Copied(false)
     try {
-      const pool = await loadSafe50Matches()
+      const pool = worldMatches?.length ? worldMatches : await loadSafe50Matches()
       const scoped = scope === 'single' ? pool.filter((match) => match.sport === sportId) : pool
       const base = buildSafe50Combo(scoped, {
         scope,

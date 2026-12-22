@@ -11,7 +11,7 @@ import { useWorldMatches } from '../hooks/useWorldMatches'
 import { syncSingleSurePickLifecycle } from '../lib/singleSurePick'
 import LaMontanteCard from '../components/LaMontanteCard'
 import { generateDailyCombos } from '../lib/dailyCombos'
-import { marketWeightsFromHistory } from '../lib/comboHistory'
+import { buildLiveDynamicHistory, marketWeightsFromHistory } from '../lib/comboHistory'
 import { analyzeWorldMatch } from '../lib/strategyBoard'
 import { normalizeTeamName } from '../lib/predictions'
 import CouponCard from '../components/CouponCard'
@@ -101,7 +101,7 @@ export default function Dashboard() {
     lastUpdatedAt,
     isRefreshing,
     reload: reloadWorld,
-  } = useWorldMatches()
+  } = useWorldMatches({ days: 3, includeYesterday: true })
   const [sportId, setSportId] = useState(DEFAULT_SPORT)
   const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
@@ -149,7 +149,26 @@ export default function Dashboard() {
       // Plus aucun remplissage statique : seuls les formats réellement qualifiés
       // par les matchs du jour sont publiés (3 formats courts par discipline).
       const generated = generateDailyCombos(merged, [], { marketWeights })
-      setCatalog(generated)
+      // Mise à jour immédiate des combinés du jour dès qu'un match passe à
+      // finished (scores J-1/J fusionnés par useWorldMatches).
+      let evaluated = generated
+      try {
+        const liveHistory = buildLiveDynamicHistory({
+          archivedCombos: historyData?.combos || [],
+          todayCombos: generated,
+          userCombos: [],
+          finishedMatches: nextWorldMatches.filter((match) => match.status === 'finished'),
+        })
+        const byId = new Map(
+          (liveHistory.combos || [])
+            .filter((combo) => generated.some((item) => item.id === combo.id))
+            .map((combo) => [combo.id, combo]),
+        )
+        evaluated = generated.map((combo) => byId.get(combo.id) || combo)
+      } catch {
+        evaluated = generated
+      }
+      setCatalog(evaluated)
       await loadMontante([
         ...nextWorldMatches,
         ...montanteMatchesFromPredictions(merged),
@@ -272,6 +291,7 @@ export default function Dashboard() {
           state={montante}
           loading={montante.loading}
           onRefresh={refreshAll}
+          lastUpdatedAt={lastUpdatedAt}
           onAdd={(pick) =>
             pick &&
             addToBasket({

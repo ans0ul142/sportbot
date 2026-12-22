@@ -599,6 +599,25 @@ export async function syncSingleSurePickLifecycle(matches, options = {}) {
       if (persist) {
         await persistRemote([resolved])
       }
+    } else if (overdue && !hasFinalScore) {
+      // Match passé depuis > 2h30 et toujours aucun score (source muette,
+      // match expiré ou hors fenêtre) : on archive le palier comme « expiré »
+      // pour ne jamais bloquer LA MONTANTE, puis on passe au palier suivant.
+      resolved = {
+        ...activePick,
+        status: 'expired',
+        expired: true,
+        finalScore: null,
+        final_score: null,
+        resolvedAt: now.toISOString(),
+        resolved_at: now.toISOString(),
+      }
+      history = mergeHistory(history, [resolved])
+      activePick = null
+      changed = true
+      if (persist) {
+        await persistRemote([resolved])
+      }
     }
   }
 

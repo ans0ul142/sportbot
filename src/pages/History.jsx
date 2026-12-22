@@ -49,7 +49,7 @@ export default function History({ embedded = false }) {
     isRefreshing,
     error: worldErrorHook,
     reload: reloadWorld,
-  } = useWorldMatches()
+  } = useWorldMatches({ days: 3, includeYesterday: true })
   const [searchParams] = useSearchParams()
   const [history, setHistory] = useState({ combos: [], generatedAt: null, loading: true })
   const [status, setStatus] = useState(() => {
@@ -528,6 +528,7 @@ export default function History({ embedded = false }) {
             historyOnly
             state={montante}
             loading={montante.loading}
+            lastUpdatedAt={lastUpdatedAt}
           />
         </div>
       ) : status === 'analyses' ? (

@@ -3,6 +3,7 @@ import { fetchWorldMatches } from '../lib/api.js'
 
 /** Fenêtre globale : J-1 + J + J+1 ; rafraîchissement auto toutes les 45 s. */
 export const AUTO_REFRESH_MS = 45 * 1000
+export const WORLD_MATCHES_UPDATED_EVENT = 'sportbot:world-matches-updated'
 const CACHE_TTL = AUTO_REFRESH_MS
 
 const EMPTY = {
@@ -34,6 +35,24 @@ const broadcast = (data) => {
   }
   cache = { at: Date.now(), data: payload }
   for (const listener of subscribers) listener(payload)
+  // Événement global : LaMontanteCard, History, Dashboard et tout abonné
+  // peuvent réagir immédiatement dès qu'un match passe à finished.
+  if (typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') {
+    try {
+      window.dispatchEvent(
+        new CustomEvent(WORLD_MATCHES_UPDATED_EVENT, {
+          detail: {
+            matches: payload.matches,
+            bySport: payload.bySport,
+            lastUpdatedAt: payload.lastUpdatedAt,
+            error: payload.error,
+          },
+        }),
+      )
+    } catch {
+      /* CustomEvent indisponible : l'état partagé reste la source */
+    }
+  }
 }
 
 const loadWorld = async ({ force = false, days = 3, includeYesterday = true } = {}) => {
@@ -57,14 +76,26 @@ const loadWorld = async ({ force = false, days = 3, includeYesterday = true } = 
 }
 
 /**
+ * Abonnement au flux mondial partagé (hors React) : reçoit chaque mise à jour
+ * de cache, y compris quand un match passe à finished.
+ */
+export function subscribeWorldMatches(listener) {
+  if (typeof listener !== 'function') return () => {}
+  subscribers.add(listener)
+  if (cache) listener(cache.data)
+  return () => subscribers.delete(listener)
+}
+
+/**
  * Charge les matchs mondiaux (J-1 + J + J+1) et les rafraîchit automatiquement
- * toutes les 45 s tant que l'onglet est visible. Un retour sur l'onglet
- * (visibilitychange / focus) déclenche aussi une actualisation.
+ * toutes les 45 s (30 s pour Live via `intervalMs`) tant que l'onglet est
+ * visible. Un retour sur l'application (visibilitychange, focus, pageshow —
+ * indispensable sur iPhone/Android PWA) déclenche un `reload({ silent: true })`.
  *
  * `lastUpdatedAt` et `isRefreshing` permettent à Dashboard, LA MONTANTE et
  * History de se mettre à jour sans rechargement manuel de la page.
  */
-export function useWorldMatches({ enabled = true } = {}) {
+export function useWorldMatches({ enabled = true, intervalMs = AUTO_REFRESH_MS } = {}) {
   const [state, setState] = useState(() =>
     cache
       ? {
@@ -76,6 +107,48 @@ export function useWorldMatches({ enabled = true } = {}) {
       : { ...EMPTY, loading: enabled },
   )
   const alive = useRef(true)
+  const busy = useRef(false)
+
+  const reload = useCallback(async ({ silent = false } = {}) => {
+    if (busy.current) return null
+    busy.current = true
+    if (!silent && alive.current) {
+      setState((current) => ({
+        ...current,
+        loading: true,
+        isRefreshing: true,
+        error: null,
+      }))
+    }
+    try {
+      const data = await loadWorld({ force: true })
+      if (alive.current) {
+        setState((current) => ({
+          ...current,
+          ...data,
+          loading: false,
+          isRefreshing: false,
+          error: null,
+          lastUpdatedAt: Date.now(),
+        }))
+      }
+      return data
+    } catch (error) {
+      if (alive.current) {
+        setState((current) => ({
+          ...current,
+          loading: false,
+          isRefreshing: false,
+          error: silent
+            ? current.error
+            : error?.message || 'Matchs mondiaux indisponibles.',
+        }))
+      }
+      return null
+    } finally {
+      busy.current = false
+    }
+  }, [])
 
   useEffect(() => {
     alive.current = true
@@ -86,7 +159,6 @@ export function useWorldMatches({ enabled = true } = {}) {
       }
     }
 
-    let refreshing = false
     const listener = (data) => {
       if (alive.current) {
         setState((current) => ({
@@ -126,48 +198,37 @@ export function useWorldMatches({ enabled = true } = {}) {
     }
     initial()
 
-    const refresh = async () => {
-      if (refreshing) return
-      if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return
-      refreshing = true
-      if (alive.current) setState((current) => ({ ...current, isRefreshing: true }))
-      try {
-        const data = await loadWorld({ force: true })
-        if (alive.current) {
-          setState((current) => ({
-            ...current,
-            ...data,
-            loading: false,
-            isRefreshing: false,
-            lastUpdatedAt: Date.now(),
-          }))
-        }
-      } catch (error) {
-        if (alive.current) {
-          setState((current) => ({
-            ...current,
-            isRefreshing: false,
-            error: error?.message || 'Matchs mondiaux indisponibles.',
-          }))
-        }
-      } finally {
-        refreshing = false
+    const safeInterval = Math.max(10 * 1000, Number(intervalMs) || AUTO_REFRESH_MS)
+    const onTick = () => {
+      if (typeof document === 'undefined' || document.visibilityState === 'visible') {
+        reload({ silent: true })
       }
+    }
+    const onVisibility = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
+        reload({ silent: true })
+      }
+    }
+    const onFocus = () => {
+      // Ne pas relancer un onglet caché ; `!== 'visible'` couvre les états
+      // intermédiaires de Safari/Chrome mobiles.
+      const hidden = typeof document !== 'undefined' && document.visibilityState !== 'visible'
+      if (!hidden) reload({ silent: true })
+    }
+    // iOS/Android PWA : pageshow est le seul événement fiable au retour arrière
+    // ou après mise en veille (bfcache).
+    const onPageShow = () => {
+      reload({ silent: true })
     }
 
     const timer =
-      typeof window !== 'undefined' ? window.setInterval(refresh, AUTO_REFRESH_MS) : null
-    const onVisibility = () => {
-      if (typeof document !== 'undefined' && document.visibilityState === 'visible') refresh()
-    }
-    const onFocus = () => {
-      if (typeof document === 'undefined' || document.visibilityState !== 'hidden') refresh()
-    }
+      typeof window !== 'undefined' ? window.setInterval(onTick, safeInterval) : null
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', onVisibility)
     }
     if (typeof window !== 'undefined') {
       window.addEventListener('focus', onFocus)
+      window.addEventListener('pageshow', onPageShow)
     }
 
     return () => {
@@ -179,36 +240,10 @@ export function useWorldMatches({ enabled = true } = {}) {
       }
       if (typeof window !== 'undefined') {
         window.removeEventListener('focus', onFocus)
+        window.removeEventListener('pageshow', onPageShow)
       }
     }
-  }, [enabled])
-
-  const reload = useCallback(async () => {
-    setState((current) => ({ ...current, loading: true, isRefreshing: true, error: null }))
-    try {
-      const data = await loadWorld({ force: true })
-      if (alive.current) {
-        setState((current) => ({
-          ...current,
-          ...data,
-          loading: false,
-          isRefreshing: false,
-          lastUpdatedAt: Date.now(),
-        }))
-      }
-      return data
-    } catch (error) {
-      if (alive.current) {
-        setState((current) => ({
-          ...current,
-          loading: false,
-          isRefreshing: false,
-          error: error?.message || 'Matchs mondiaux indisponibles.',
-        }))
-      }
-      return null
-    }
-  }, [])
+  }, [enabled, intervalMs, reload])
 
   return {
     ...state,

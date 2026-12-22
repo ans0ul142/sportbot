@@ -97,6 +97,7 @@ export default function LaMontanteCard({
   historyOnly = false,
   onAdd = null,
   onRefresh = null,
+  lastUpdatedAt = null,
   className = '',
 }) {
   const [copied, setCopied] = useState(false)
@@ -139,6 +140,7 @@ export default function LaMontanteCard({
     <section
       className={`overflow-hidden rounded-2xl border border-accent-gold/25 bg-gradient-to-br from-[#1b1710] via-[#131620] to-[#0d0f15] ${className}`}
       data-la-montante="true"
+      data-last-updated={lastUpdatedAt || ''}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-accent-gold/15 px-4 py-3">
         <div className="flex flex-wrap items-center gap-2">
