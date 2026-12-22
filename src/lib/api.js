@@ -631,10 +631,14 @@ export function dateKey(date = new Date()) {
 }
 
 /** Aujourd'hui + demain, au format demandé par les API. */
-export function worldDates(now = new Date(), days = 2) {
-  const count = Math.max(1, Math.min(3, Number(days) || 2))
-  return Array.from({ length: count }, (_, index) =>
-    dateKey(new Date(now.getTime() + index * 864e5)),
+export function worldDates(now = new Date(), days = 2, includeYesterday = false) {
+  const count = Math.max(1, Math.min(4, Number(days) || 2))
+  // J-1 + J + J+1 : la veille sert à résoudre les scores des matchs terminés,
+  // tandis que les nouveaux pronostics filtrent status !== finished et kickoff > now.
+  const total = includeYesterday ? Math.max(3, count) : count
+  const start = includeYesterday ? -1 : 0
+  return Array.from({ length: total }, (_, index) =>
+    dateKey(new Date(now.getTime() + (start + index) * 864e5)),
   )
 }
 
@@ -1036,17 +1040,24 @@ async function fetchWorldSportsDb(date, sport) {
  * Résultat mis en cache 6 h (mémoire + localStorage), budget de 30 requêtes.
  */
 export async function fetchWorldFixtures({
-  dates = worldDates(),
+  dates = null,
   force = false,
   limit = WORLD_MAX_MATCHES,
-  footballDays = 2,
+  footballDays = null,
   otherDays = 3,
+  includeYesterday = true,
 } = {}) {
-  const dayList = (Array.isArray(dates) && dates.length ? dates : worldDates()).slice(
+  const baseDates =
+    Array.isArray(dates) && dates.length
+      ? dates
+      : worldDates(new Date(), 3, includeYesterday)
+  const dayList = baseDates.slice(
     0,
-    Math.max(1, Math.min(3, Number(otherDays) || 3)),
+    Math.max(1, Math.min(4, Number(otherDays) || 3)),
   )
-  const footballDates = new Set(dayList.slice(0, Math.max(1, Number(footballDays) || 2)))
+  const resolvedFootballDays =
+    footballDays === null ? (includeYesterday ? 3 : 2) : footballDays
+  const footballDates = new Set(dayList.slice(0, Math.max(1, Number(resolvedFootballDays) || 2)))
   const cacheKey = `world:${dayList.join('_')}`
   const stale = worldMemoryCache.get(cacheKey)?.payload || readCache(cacheKey)?.payload || null
 
@@ -1221,12 +1232,17 @@ export async function fetchWorldResultsForDates(dates = []) {
   }
 }
 
-export async function fetchWorldMatches({ force = false, days = 2 } = {}) {
-  const safeDays = Math.max(2, Math.min(3, Number(days) || 2))
+export async function fetchWorldMatches({
+  force = false,
+  days = 3,
+  includeYesterday = true,
+} = {}) {
+  const safeDays = Math.max(2, Math.min(3, Number(days) || 3))
   try {
     const query = new URLSearchParams()
     if (force) query.set('refresh', String(Date.now()))
     if (safeDays > 2) query.set('days', String(safeDays))
+    if (!includeYesterday) query.set('includeYesterday', '0')
     const suffix = query.toString()
     const response = await fetch(`/api/world-fixtures${suffix ? `?${suffix}` : ''}`, {
       headers: { Accept: 'application/json' },
@@ -1240,7 +1256,7 @@ export async function fetchWorldMatches({ force = false, days = 2 } = {}) {
       // 3 jours demandés mais source muette : tentative 2 jours côté serveur.
       if (safeDays > 2) {
         try {
-          const narrow = await fetchWorldMatches({ force, days: 2 })
+          const narrow = await fetchWorldMatches({ force, days: 2, includeYesterday })
           if (Array.isArray(narrow?.matches) && narrow.matches.length > 0) {
             return { ...narrow, via: narrow.via || 'server', fallbackDays: 3 }
           }
@@ -1255,7 +1271,8 @@ export async function fetchWorldMatches({ force = false, days = 2 } = {}) {
 
   const fallback = await fetchWorldFixtures({
     force,
-    dates: worldDates(new Date(), safeDays),
+    dates: worldDates(new Date(), safeDays, includeYesterday),
+    includeYesterday,
   })
   if (Array.isArray(fallback?.matches) && fallback.matches.length > 0) {
     return { ...fallback, via: 'client' }
@@ -1264,7 +1281,8 @@ export async function fetchWorldMatches({ force = false, days = 2 } = {}) {
     try {
       const narrow = await fetchWorldFixtures({
         force,
-        dates: worldDates(new Date(), 2),
+        dates: worldDates(new Date(), 2, includeYesterday),
+        includeYesterday,
       })
       if (Array.isArray(narrow?.matches) && narrow.matches.length > 0) {
         return { ...narrow, via: 'client', fallbackDays: 3 }

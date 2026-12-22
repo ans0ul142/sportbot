@@ -16,6 +16,7 @@ import { buildOddsComparison } from './odds.js'
 import { supabase } from './supabase.js'
 import { analyzeWorldMatch } from './strategyBoard.js'
 import { predictFixtureForSport } from './predictions.js'
+import { fetchWorldResultsForDates } from './api.js'
 
 export const MONTANTE_STORAGE_KEY = 'sportbot:la_montante_v1'
 export const MONTANTE_MIN_ODDS = 1.48
@@ -550,8 +551,38 @@ export async function syncSingleSurePickLifecycle(matches, options = {}) {
   let changed = false
 
   if (activePick) {
-    const match = findMatchForPick(activePick, input)
-    const outcome = evaluateSingleSurePick(activePick, match)
+    let match = findMatchForPick(activePick, input)
+    let outcome = evaluateSingleSurePick(activePick, match)
+
+    // J-1 + J + J+1 couvre normalement le match actif. Si le match a dépassé
+    // 2h30 sans score dans le flux principal (source muette / cache), on
+    // interroge explicitement les résultats sur la date exacte du match.
+    const kickoffRaw =
+      activePick.kickoffISO ||
+      activePick.kickoff_iso ||
+      match?.kickoffISO ||
+      match?.kickoff ||
+      ''
+    const kickoffMs = Date.parse(kickoffRaw)
+    const overdue =
+      Number.isFinite(kickoffMs) && now.getTime() - kickoffMs > 2.5 * 60 * 60 * 1000
+    const hasFinalScore = Boolean(match && isFinishedMatch(match) && scoreFromMatch(match))
+    if (overdue && !hasFinalScore) {
+      try {
+        const date = new Date(kickoffMs).toISOString().slice(0, 10)
+        const fetchResults = opts.fetchResults || fetchWorldResultsForDates
+        const result = await fetchResults([date])
+        const fetched = Array.isArray(result?.matches) ? result.matches : []
+        const resolvedMatch = findMatchForPick(activePick, fetched)
+        if (resolvedMatch) {
+          match = resolvedMatch
+          outcome = evaluateSingleSurePick(activePick, match)
+        }
+      } catch {
+        /* le flux principal reste la source de vérité */
+      }
+    }
+
     if (outcome.status === 'won' || outcome.status === 'lost') {
       resolved = {
         ...activePick,

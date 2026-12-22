@@ -14,7 +14,7 @@ import {
   telegramShareUrl,
   whatsappShareUrl,
 } from '../lib/share'
-import { buildOddsComparison } from '../lib/odds'
+import { buildOddsComparison, comboTotalOdds } from '../lib/odds'
 import OddsComparisonNote from './OddsComparisonNote'
 import TeamCrest from './TeamCrest'
 import TicketMatchRow from './TicketMatchRow'
@@ -140,7 +140,7 @@ export default function CouponCard({
             <span className="font-mono text-[0.62rem] text-gray-500">{combo.confidence}% conf.</span>
           )}
           <span className="font-archivo text-xl font-black leading-none text-accent-green">
-            {locked ? '??.??' : formatOdds(combo.totalOdds)}
+            {locked ? '??.??' : formatOdds(comboTotalOdds(combo))}
           </span>
         </div>
       </div>

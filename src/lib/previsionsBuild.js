@@ -26,6 +26,7 @@ export function compactPrediction(prediction) {
     away: prediction.away,
     leagueId: prediction.leagueId,
     leagueName: prediction.leagueName,
+    country: prediction.country || '',
     kickoffISO: prediction.kickoffISO,
     probs: prediction.probs,
     expected: prediction.expected || null,

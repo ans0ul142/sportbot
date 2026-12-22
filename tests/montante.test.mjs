@@ -280,6 +280,73 @@ test('cycle de vie : palier perdu, série remise à zéro, prochain palier séle
   assert.equal(state.stats.currentStreak, 0)
 })
 
+test('J-1 / source muette : plus de 2h30 sans score => fetchWorldResultsForDates sur la date exacte', async () => {
+  const activePick = {
+    matchId: 'm1',
+    stepNumber: 1,
+    sport: 'football',
+    market: '1X2',
+    selection: 'Victoire Home',
+    homeTeam: 'Home',
+    awayTeam: 'Away',
+    home: 'Home',
+    away: 'Away',
+    kickoffISO: '2026-12-21T08:00:00.000Z',
+    odds: 1.55,
+    probability: 0.62,
+    confidence: 92,
+    status: 'pending',
+  }
+  const calls = []
+  const fetchResults = async (dates) => {
+    calls.push(dates)
+    return {
+      matches: [
+        {
+          id: 'm1',
+          sport: 'football',
+          home: 'Home',
+          away: 'Away',
+          kickoffISO: '2026-12-21T08:00:00.000Z',
+          status: 'finished',
+          score: { home: 2, away: 1 },
+          halfScore: { home: 1, away: 0 },
+        },
+      ],
+    }
+  }
+  const state = await syncSingleSurePickLifecycle(
+    [
+      {
+        id: 'm2',
+        sport: 'football',
+        home: 'Home 2',
+        away: 'Away 2',
+        leagueName: 'League',
+        kickoffISO: '2026-12-22T20:00:00.000Z',
+        status: 'upcoming',
+        markets: [
+          { market: '1X2', selection: 'Victoire Home 2', probability: 0.64, odds: 1.49 },
+        ],
+      },
+    ],
+    {
+      activePick,
+      history: [],
+      now: new Date('2026-12-21T12:00:00.000Z'),
+      fetchResults,
+      recordLesson: async () => {},
+      persist: false,
+    },
+  )
+  assert.deepEqual(calls, [['2026-12-21']])
+  assert.equal(state.resolved?.status, 'won')
+  assert.equal(state.resolved?.finalScore, '2-1')
+  assert.equal(state.history.length, 1)
+  assert.equal(state.activePick?.matchId, 'm2')
+  assert.equal(state.activePick?.stepNumber, 2)
+})
+
 test('statistiques : X / N, série, cote moyenne et bankroll témoin', () => {
   const history = [
     { matchId: 'a', stepNumber: 1, status: 'won', odds: 1.6, probability: 0.62, confidence: 94 },
@@ -350,13 +417,14 @@ test('UI : carte LA MONTANTE, Dashboard et History branchés (historique en bas,
   assert.match(card, /Voir tout l’historique/)
   assert.match(card, /Évolution de la bankroll LA MONTANTE/)
   assert.match(card, /<svg/)
-  assert.match(card, /Gagné/)
-  assert.match(card, /Perdu/)
+  assert.match(card, /TicketMatchRow/)
+  assert.match(card, /data-montante-sport/)
 
   const dashboard = await read('src/pages/Dashboard.jsx')
   assert.match(dashboard, /LaMontanteCard/)
   assert.match(dashboard, /syncSingleSurePickLifecycle/)
-  assert.match(dashboard, /setInterval\(tick, 60000\)/)
+  assert.match(dashboard, /useWorldMatches/)
+  assert.match(dashboard, /lastUpdatedAt/)
   assert.match(dashboard, /<LaMontanteCard/)
   assert.match(dashboard, /data-la-montante|state=\{montante\}/)
 

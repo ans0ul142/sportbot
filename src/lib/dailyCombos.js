@@ -137,6 +137,7 @@ export function candidatesFromPrediction(prediction) {
       startTime: prediction.kickoffISO || '',
       leagueId: prediction.leagueId || null,
       leagueName: prediction.leagueName || '',
+      country: prediction.country || '',
       market,
       selection: label,
       p,
@@ -349,6 +350,7 @@ function makeCombo(sport, family, picks) {
     startTime: pick.startTime || pick.kickoffISO || pick.kickoff || '',
     leagueId: pick.leagueId,
     leagueName: pick.leagueName,
+    country: pick.country || '',
     competition: pick.competition || pick.leagueName || '',
     oddsComparison: buildOddsComparison({
       probability: pick.p,

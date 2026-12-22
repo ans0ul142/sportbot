@@ -107,6 +107,36 @@ const DATE_LIKE = /\d{4}-\d{2}-\d{2}|\d{4}\/\d{2}\/\d{2}|\d{1,2}:\d{2}/
  * Formate un horaire de match dans le fuseau de l'abonné.
  * Exemple : « Sam 19 déc · 15:00 ». Ne renvoie jamais « Invalid Date ».
  */
+/** Date + heure compacte pour les cartes de sélection : DD.MM.YYYY (HH:mm). */
+export function formatKickoffCardDate(rawDate, timeZone = getUserTimezone()) {
+  if (rawDate === null || rawDate === undefined || rawDate === '') return ''
+  if (typeof rawDate === 'string' && !DATE_LIKE.test(rawDate.trim())) return ''
+  const date = rawDate instanceof Date ? rawDate : new Date(rawDate)
+  if (Number.isNaN(date.getTime())) return ''
+  const tz = isValidTimezone(timeZone) ? timeZone : getUserTimezone()
+  try {
+    const parts = new Intl.DateTimeFormat('fr-FR', {
+      timeZone: tz,
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(date)
+    const value = (type) => parts.find((part) => part.type === type)?.value || ''
+    const day = value('day')
+    const month = value('month')
+    const year = value('year')
+    const hour = value('hour')
+    const minute = value('minute')
+    if (!day || !month || !year || !hour || !minute) return ''
+    return `${day}.${month}.${year} (${hour}:${minute})`
+  } catch {
+    return ''
+  }
+}
+
 export function formatKickoffInUserTimezone(rawDate, timeZone = getUserTimezone()) {
   if (rawDate === null || rawDate === undefined || rawDate === '') return ''
   if (typeof rawDate === 'string' && !DATE_LIKE.test(rawDate.trim())) return rawDate.trim()

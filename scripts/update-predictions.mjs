@@ -201,6 +201,7 @@ function buildWorldPrediction(fixture, sport, globalStatsMap) {
     return {
       ...prediction,
       sport,
+      country: fixture.country || '',
       teamStatsProfiles: {
         home: teamProfileSummary(
           normalizeTeamProfile({
@@ -222,10 +223,11 @@ function buildWorldPrediction(fixture, sport, globalStatsMap) {
     }
   }
 
-  return predictFixtureForSport(
+  const prediction = predictFixtureForSport(
     { ...fixture, stats: { home: {}, away: {} } },
     { sport },
   )
+  return prediction ? { ...prediction, country: fixture.country || '' } : null
 }
 
 /**
@@ -238,7 +240,7 @@ async function collectWorld(footballLeagues, sportLeagues, fullBySport, globalSt
   let world
   try {
     // Fenêtre 3 jours : football limité à 2 jours, autres sports sur 3 jours.
-    world = await fetchWorldFixtures({ force: true, dates: worldDates(new Date(), 3) })
+    world = await fetchWorldFixtures({ force: true, dates: worldDates(new Date(), 3, true) })
   } catch (error) {
     console.warn(`  ⚠ récupération mondiale impossible : ${error.message}`)
     world = { matches: [], bySport: {}, requests: 0, error: error.message }
@@ -249,8 +251,13 @@ async function collectWorld(footballLeagues, sportLeagues, fullBySport, globalSt
   )
 
   for (const sport of Object.keys(fullBySport)) {
+    const now = Date.now()
     const fixtures = (world.bySport?.[sport] || [])
-      .filter((fixture) => fixture.status !== 'finished')
+      .filter(
+        (fixture) =>
+          fixture.status !== 'finished' &&
+          (!fixture.kickoffISO || new Date(fixture.kickoffISO).getTime() > now),
+      )
       .slice(0, WORLD_MAX_PER_SPORT)
     const knownKeys = new Set(fullBySport[sport].map(predictionKey))
     const added = []

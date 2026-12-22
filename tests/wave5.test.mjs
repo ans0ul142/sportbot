@@ -23,13 +23,13 @@ test('TicketMatchRow : probabilité (%) en pilule principale, cote 1xBet en rep�
 
   const source = await read('src/components/TicketMatchRow.jsx')
   assert.match(source, /data-probability-pill="true"/)
-  assert.match(source, /cote 1xBet ~/)
+  assert.match(source, /Cote calibrée 1xBet|data-ticket-odds/)
   assert.match(source, /probabilityPctOf/)
   assert.match(source, /oneXBetOddOf/)
   assert.doesNotMatch(source, /bg-accent-red\/15/)
   // L'ancienne pilule de cote n'est plus la pilule principale.
   const pillIndex = source.indexOf('data-probability-pill')
-  const oddsIndex = source.indexOf('cote 1xBet ~')
+  const oddsIndex = source.indexOf('data-ticket-odds')
   assert.ok(pillIndex > 0 && oddsIndex > pillIndex)
 })
 
@@ -140,15 +140,21 @@ test('Épuration : MyCombi supprimé des données et du dashboard, zéro remplis
 
 test('fenêtre 3 jours : Dashboard, History et script de prévisions', async () => {
   const dashboard = await read('src/pages/Dashboard.jsx')
-  assert.match(dashboard, /fetchWorldMatches\(\{ force, days: 3 \}\)/)
-  assert.match(dashboard, /fetchWorldMatches\(\{ force: true, days: 3 \}\)/)
+  assert.match(dashboard, /useWorldMatches/)
+  assert.doesNotMatch(dashboard, /fetchWorldMatches/)
   const history = await read('src/pages/History.jsx')
-  assert.match(history, /fetchWorldMatches\(\{ force: refreshKey > 0, days: 3 \}\)/)
+  assert.match(history, /useWorldMatches/)
+  assert.doesNotMatch(history, /fetchWorldMatches/)
+  const hook = await read('src/hooks/useWorldMatches.js')
+  assert.match(hook, /AUTO_REFRESH_MS = 45 \* 1000/)
+  assert.match(hook, /visibilitychange/)
+  assert.match(hook, /lastUpdatedAt/)
+  assert.match(hook, /isRefreshing/)
   const script = await read('scripts/update-predictions.mjs')
-  assert.match(script, /worldDates\(new Date\(\), 3\)/)
-  assert.match(script, /fetchWorldFixtures\(\{ force: true, dates: worldDates\(new Date\(\), 3\) \}\)/)
+  assert.match(script, /worldDates\(new Date\(\), 3, true\)/)
   const api = await read('src/lib/api.js')
-  assert.match(api, /fallbackDays: 3/)
+  assert.match(api, /includeYesterday = true/)
+  assert.match(api, /worldDates\(now = new Date\(\), days = 2, includeYesterday = false\)/)
 })
 
 test('MultiAnalyse et Pronos : pourcentage visible dans les sélections', async () => {

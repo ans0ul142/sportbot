@@ -580,6 +580,15 @@ export function buildLiveDynamicHistory({
       )
       return {
         ...pick,
+        // Données de match pour la carte structurée (score central, détail
+        // mi-temps/périodes, pays et écussons) — sans écraser le statut de la
+        // sélection.
+        matchStatus: 'finished',
+        score: result.score,
+        halfScore: result.halfScore || null,
+        country: pick.country || result.country || null,
+        homeBadge: pick.homeBadge || result.homeBadge || result.homeLogo || null,
+        awayBadge: pick.awayBadge || result.awayBadge || result.awayLogo || null,
         evaluation: {
           status: evaluation.status,
           actual: `${result.score.home}-${result.score.away}`,

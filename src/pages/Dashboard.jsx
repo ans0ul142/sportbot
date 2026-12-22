@@ -6,8 +6,8 @@ import { DEFAULT_SPORT, SPORTS, sportById } from '../data/sports'
 import { useAuth } from '../lib/auth'
 import { hasFullAccess } from '../lib/supabase'
 import { loadPrevisions } from '../lib/previsions'
-import { fetchWorldMatches } from '../lib/api'
 import { useBasket } from '../lib/basket'
+import { useWorldMatches } from '../hooks/useWorldMatches'
 import { syncSingleSurePickLifecycle } from '../lib/singleSurePick'
 import LaMontanteCard from '../components/LaMontanteCard'
 import { generateDailyCombos } from '../lib/dailyCombos'
@@ -54,6 +54,7 @@ function mergeWorldFootball(bySport, worldMatches) {
   const added = []
   for (const match of worldMatches || []) {
     if (match.sport !== 'football' || match.status === 'finished') continue
+    if (match.kickoffISO && new Date(match.kickoffISO).getTime() <= Date.now()) continue
     if (added.length >= 60) break
     const key = `${normalizeTeamName(match.home)}|${normalizeTeamName(match.away)}|${String(
       match.kickoffISO || '',
@@ -95,13 +96,18 @@ function montanteMatchesFromPredictions(bySport) {
 export default function Dashboard() {
   const { user } = useAuth()
   const { add: addToBasket } = useBasket()
+  const {
+    matches: worldMatches,
+    lastUpdatedAt,
+    isRefreshing,
+    reload: reloadWorld,
+  } = useWorldMatches()
   const [sportId, setSportId] = useState(DEFAULT_SPORT)
   const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
   // Repli instantané sur les combinés statiques, remplacés dès que le fichier
   // du jour (`previsions.json`) expose les 67 combinés générés.
   const [catalog, setCatalog] = useState([])
-  const [worldMatches, setWorldMatches] = useState([])
   const [montante, setMontante] = useState({
     loading: true,
     activePick: null,
@@ -124,16 +130,16 @@ export default function Dashboard() {
   const refreshCatalog = async ({ force = false } = {}) => {
     setRefreshing(true)
     try {
-      const [previsionsResult, worldResult, historyResult] = await Promise.allSettled([
+      const [previsionsResult, historyResult] = await Promise.allSettled([
         loadPrevisions({ force }),
-        fetchWorldMatches({ force, days: 3 }),
         fetch('/data/history.json', { cache: 'no-cache' }).then((response) =>
           response.ok ? response.json() : { combos: [] },
         ),
       ])
       const previsions = previsionsResult.status === 'fulfilled' ? previsionsResult.value : null
-      const nextWorldMatches =
-        worldResult.status === 'fulfilled' ? worldResult.value?.matches || [] : []
+      // Le hook useWorldMatches fournit J-1 + J + J+1 et se rafraîchit seul
+      // toutes les 45 s (plus de polling dupliqué dans Dashboard).
+      const nextWorldMatches = worldMatches || []
       const historyData =
         historyResult.status === 'fulfilled' ? historyResult.value : { combos: [] }
       const marketWeights = marketWeightsFromHistory(historyData?.combos || [])
@@ -144,7 +150,6 @@ export default function Dashboard() {
       // par les matchs du jour sont publiés (3 formats courts par discipline).
       const generated = generateDailyCombos(merged, [], { marketWeights })
       setCatalog(generated)
-      setWorldMatches(nextWorldMatches)
       await loadMontante([
         ...nextWorldMatches,
         ...montanteMatchesFromPredictions(merged),
@@ -157,31 +162,16 @@ export default function Dashboard() {
     }
   }
 
+  const refreshAll = async () => {
+    await Promise.all([reloadWorld(), refreshCatalog({ force: true })])
+  }
+
+  // Initial + à chaque mise à jour automatique du hook (45 s, retour d'onglet,
+  // focus) : le catalogue, les combinés et LA MONTANTE sont recalculés.
   useEffect(() => {
     refreshCatalog()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  // Renouvellement automatique : on vérifie périodiquement les scores et on
-  // résout le palier actif dès que son match passe à « finished ».
-  useEffect(() => {
-    let alive = true
-    const tick = async () => {
-      try {
-        const data = await fetchWorldMatches({ force: true, days: 3 })
-        if (!alive) return
-        const next = await syncSingleSurePickLifecycle(data?.matches || [])
-        if (alive) setMontante({ ...next, loading: false })
-      } catch {
-        /* prochain tick */
-      }
-    }
-    const timer = setInterval(tick, 60000)
-    return () => {
-      alive = false
-      clearInterval(timer)
-    }
-  }, [])
+  }, [lastUpdatedAt])
 
   const hasAccess = hasFullAccess(user)
   const sport = sportById(sportId)
@@ -244,11 +234,11 @@ export default function Dashboard() {
 
         <div className="flex flex-wrap items-center gap-2">
           <button
-            onClick={() => refreshCatalog({ force: true })}
-            disabled={refreshing}
+            onClick={refreshAll}
+            disabled={refreshing || isRefreshing}
             className="inline-flex items-center gap-1.5 rounded-xl border border-accent-gold/30 bg-accent-gold/[0.06] px-3 py-2.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-gold transition hover:bg-accent-gold/10 disabled:opacity-50"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${refreshing || isRefreshing ? 'animate-spin' : ''}`} />
             Actualiser les pronostics
           </button>
           <Link
@@ -281,7 +271,7 @@ export default function Dashboard() {
         <LaMontanteCard
           state={montante}
           loading={montante.loading}
-          onRefresh={() => refreshCatalog({ force: true })}
+          onRefresh={refreshAll}
           onAdd={(pick) =>
             pick &&
             addToBasket({

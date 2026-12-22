@@ -20,11 +20,14 @@ export default async function handler(req, res) {
   const allowedStatuses = ['live', 'upcoming', 'finished']
   const requestedDays = Number(req.query?.days)
   const days = requestedDays === 3 ? 3 : 2
+  // Par défaut : J-1 + J + J+1. `includeYesterday=0` permet de revenir à J/J+1.
+  const includeYesterday = req.query?.includeYesterday !== '0'
 
   try {
     let world = await fetchWorldFixtures({
       force,
-      dates: worldDates(new Date(), days),
+      dates: worldDates(new Date(), days, includeYesterday),
+      includeYesterday,
     })
     // Repli de sécurité : si la fenêtre 3 jours ne renvoie rien (source
     // momentanément muette), on tente la fenêtre 2 jours déjà éprouvée.
@@ -32,7 +35,8 @@ export default async function handler(req, res) {
       try {
         const narrow = await fetchWorldFixtures({
           force,
-          dates: worldDates(new Date(), 2),
+          dates: worldDates(new Date(), 2, includeYesterday),
+          includeYesterday,
         })
         if (narrow.matches?.length) world = { ...narrow, fallbackDays: 3 }
       } catch {

@@ -14,10 +14,10 @@ import {
   recordPostMatchLesson,
   recordPostMatchLessonWithAI,
 } from '../lib/aiAdvisor'
-import { fetchWorldMatches } from '../lib/api'
 import { fetchUserAnalyses } from '../lib/analysisStorage'
 import { isCurrentDailyCombo } from '../lib/previsions'
 import { loadSingleSurePickState, syncSingleSurePickLifecycle } from '../lib/singleSurePick'
+import { useWorldMatches } from '../hooks/useWorldMatches'
 import LaMontanteCard from '../components/LaMontanteCard'
 import {
   autoVerifyPendingCombos,
@@ -42,6 +42,13 @@ const STATUS_TABS = [
 
 export default function History({ embedded = false }) {
   const { user } = useAuth()
+  const {
+    matches: worldMatches,
+    lastUpdatedAt,
+    isRefreshing,
+    error: worldErrorHook,
+    reload: reloadWorld,
+  } = useWorldMatches()
   const [searchParams] = useSearchParams()
   const [history, setHistory] = useState({ combos: [], generatedAt: null, loading: true })
   const [status, setStatus] = useState(() => {
@@ -65,7 +72,7 @@ export default function History({ embedded = false }) {
     let alive = true
     const loadDynamic = async () => {
       setVerification((current) => ({ ...current, checking: true, updated: 0, error: null }))
-      const [historyResult, userResult, previsionsResult, worldResult, analysesResult, montanteResult] =
+      const [historyResult, userResult, previsionsResult, analysesResult, montanteResult] =
         await Promise.allSettled([
         fetch('/data/history.json', { cache: 'no-cache' }).then((response) =>
           response.ok ? response.json() : { combos: [] },
@@ -74,7 +81,6 @@ export default function History({ embedded = false }) {
         fetch('/data/previsions.json', { cache: 'no-cache' }).then((response) =>
           response.ok ? response.json() : { combos: [] },
         ),
-        fetchWorldMatches({ force: refreshKey > 0, days: 3 }),
         fetchUserAnalyses(user?.id, { limit: 50 }),
         loadSingleSurePickState(),
       ])
@@ -85,11 +91,8 @@ export default function History({ embedded = false }) {
       const todayCombos = Array.isArray(previsions?.combos)
         ? previsions.combos.filter(isCurrentDailyCombo)
         : []
-      const finishedMatches =
-        worldResult.status === 'fulfilled'
-          ? (worldResult.value?.matches || []).filter((match) => match?.status === 'finished')
-          : []
-      const worldError = worldResult.status === 'rejected'
+      const finishedMatches = (worldMatches || []).filter((match) => match?.status === 'finished')
+      const worldError = Boolean(worldErrorHook)
       const analysisList =
         analysesResult.status === 'fulfilled' && Array.isArray(analysesResult.value)
           ? analysesResult.value
@@ -98,9 +101,9 @@ export default function History({ embedded = false }) {
         montanteResult.status === 'fulfilled' && montanteResult.value
           ? montanteResult.value
           : { activePick: null, history: [] }
-      if (worldResult.status === 'fulfilled') {
+      if (Array.isArray(worldMatches) && worldMatches.length) {
         try {
-          montanteState = await syncSingleSurePickLifecycle(worldResult.value?.matches || [], {
+          montanteState = await syncSingleSurePickLifecycle(worldMatches, {
             state: montanteState,
           })
         } catch {
@@ -148,7 +151,7 @@ export default function History({ embedded = false }) {
     return () => {
       alive = false
     }
-  }, [user?.id, refreshKey])
+  }, [user?.id, refreshKey, lastUpdatedAt])
 
   useEffect(() => {
     if (searchParams.get('sport') === 'strategie-1xbet') setSport('strategie-1xbet')
@@ -485,11 +488,14 @@ export default function History({ embedded = false }) {
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button
           type="button"
-          onClick={() => setRefreshKey((key) => key + 1)}
-          disabled={verification.checking}
+          onClick={() => {
+            setRefreshKey((key) => key + 1)
+            reloadWorld()
+          }}
+          disabled={verification.checking || isRefreshing}
           className="inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/30 bg-accent-gold/[0.06] px-3 py-1.5 font-mono text-[0.54rem] uppercase tracking-wide text-accent-gold transition hover:bg-accent-gold/10 disabled:opacity-40"
         >
-          <RefreshCw className={`h-3 w-3 ${verification.checking ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`h-3 w-3 ${verification.checking || isRefreshing ? 'animate-spin' : ''}`} />
           Actualiser les scores
         </button>
         <span className="font-mono text-[0.5rem] uppercase tracking-wide text-gray-600">

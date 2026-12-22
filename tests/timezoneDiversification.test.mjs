@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises'
 import {
   COMMON_TIMEZONES,
   DEFAULT_TIMEZONE,
+  formatKickoffCardDate,
   formatKickoffInUserTimezone,
   getUserTimezone,
   setUserTimezone,
@@ -97,10 +98,9 @@ test('surcharge localStorage sportbot:timezone et repli automatique', () => {
 
 test('date/heure locale affichée dans TicketMatchRow, pickCompetition et share', async () => {
   const ticket = await read('src/components/TicketMatchRow.jsx')
-  assert.match(ticket, /formatKickoffInUserTimezone/)
-  assert.match(ticket, /kickoffLabel/)
-  assert.match(ticket, /· \{kickoffLabel\}/)
-  assert.match(ticket, /title=\{kickoffLabel\}/)
+  assert.match(ticket, /formatKickoffCardDate/)
+  assert.match(ticket, /data-ticket-date="true"/)
+  assert.match(ticket, /\{dateLabel\}/)
 
   const share = await read('src/lib/share.js')
   assert.match(share, /formatKickoffInUserTimezone/)

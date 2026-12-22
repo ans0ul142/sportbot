@@ -1,14 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  CheckCircle2,
-  Clock,
-  Copy,
-  Plus,
-  RefreshCw,
-  TrendingUp,
-  XCircle,
-} from 'lucide-react'
+import { Copy, Plus, RefreshCw, TrendingUp } from 'lucide-react'
 import {
   MONTANTE_MIN_ODDS,
   MONTANTE_MAX_ODDS,
@@ -20,14 +12,9 @@ import { copyText } from '../lib/share.js'
 import { frNumber } from '../lib/format.js'
 import { formatKickoffInUserTimezone } from '../lib/timezone.js'
 import { sportById } from '../data/sports.js'
+import TicketMatchRow from './TicketMatchRow.jsx'
 
 const money = (value) => `${new Intl.NumberFormat('fr-FR').format(Math.round(Number(value) || 0))} FCFA`
-
-const statusMeta = (status) => {
-  if (status === 'won') return { label: 'Gagné', color: 'text-accent-green', Icon: CheckCircle2 }
-  if (status === 'lost') return { label: 'Perdu', color: 'text-accent-red', Icon: XCircle }
-  return { label: 'En cours', color: 'text-accent-gold', Icon: Clock }
-}
 
 /** Mini-courbe SVG de l'évolution de la bankroll témoin. */
 function EvolutionCurve({ evolution = [] }) {
@@ -53,7 +40,7 @@ function EvolutionCurve({ evolution = [] }) {
   const last = points[points.length - 1]
   const positive = (Number(last?.bankroll) || 10000) >= 10000
   return (
-    <div className="relative mt-2 overflow-hidden rounded-lg border border-white/[0.06] bg-[#0b0c12] px-2 pb-1 pt-2">
+    <div className="relative mt-2 overflow-hidden rounded-lg border border-white/[0.06] bg-[#0b0d13] px-2 pb-1 pt-2">
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="h-[76px] w-full"
@@ -94,54 +81,6 @@ function EvolutionCurve({ evolution = [] }) {
         <span>Départ {money(points[0]?.bankroll ?? 10000)}</span>
         <span className={positive ? 'text-accent-green' : 'text-accent-red'}>
           {money(last?.bankroll ?? 10000)}
-        </span>
-      </div>
-    </div>
-  )
-}
-
-/** Ligne d'un palier archivé de LA MONTANTE. */
-function MontanteHistoryRow({ pick }) {
-  const meta = statusMeta(pick.status)
-  const Icon = meta.Icon
-  const kickoff = formatKickoffInUserTimezone(pick.kickoffISO || pick.kickoff_iso)
-  return (
-    <div
-      className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-white/[0.05] bg-white/[0.015] px-2.5 py-2"
-      data-montante-history-row="true"
-    >
-      <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] font-mono text-[0.58rem] font-bold text-accent-gold">
-        {pick.stepNumber || pick.step_number || '—'}
-      </span>
-      <span aria-hidden="true" title={sportById(pick.sport || 'football')?.name || ''}>
-        {sportById(pick.sport || 'football')?.emoji || '🏆'}
-      </span>
-      <div className="min-w-0 flex-1">
-        <div className="truncate text-[0.7rem] font-semibold text-white">
-          {pick.homeTeam || pick.home_team || pick.home || 'Domicile'} —{' '}
-          {pick.awayTeam || pick.away_team || pick.away || 'Extérieur'}
-        </div>
-        <div className="mt-0.5 truncate font-mono text-[0.48rem] uppercase tracking-wide text-gray-500">
-          {pick.market} · {pick.selection}
-          {kickoff ? ` · ${kickoff}` : ''}
-        </div>
-      </div>
-      <div className="flex flex-shrink-0 flex-wrap items-center justify-end gap-1.5">
-        <span className="font-mono text-[0.58rem] font-bold text-accent-green">
-          {pick.probabilityPct ?? Math.round((Number(pick.probability) || 0) * 100)} %
-        </span>
-        <span className="font-mono text-[0.5rem] text-gray-500">
-          cote 1xBet ~{frNumber(pick.odds, 2)}
-        </span>
-        {pick.final_score || pick.finalScore ? (
-          <span className="rounded-full border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[0.48rem] font-bold text-white">
-            {pick.final_score || pick.finalScore}
-          </span>
-        ) : null}
-        <span
-          className={`inline-flex items-center gap-1 font-mono text-[0.5rem] font-bold uppercase tracking-wide ${meta.color}`}
-        >
-          <Icon className="h-2.5 w-2.5" /> {meta.label}
         </span>
       </div>
     </div>
@@ -419,9 +358,38 @@ export default function LaMontanteCard({
             final.
           </p>
         ) : (
-          <div className="mt-2 space-y-1.5">
+          <div className="mt-2 space-y-2">
             {resolved.slice(0, 10).map((pick) => (
-              <MontanteHistoryRow key={pick.matchId || pick.match_id} pick={pick} />
+              <div
+                key={pick.matchId || pick.match_id}
+                className="overflow-hidden rounded-xl border border-white/[0.07]"
+              >
+                <div className="flex items-center justify-between bg-[#131620] px-3 pt-2">
+                  <span className="font-mono text-[0.46rem] uppercase tracking-[0.12em] text-accent-gold">
+                    Palier #{pick.stepNumber || pick.step_number || '—'}
+                  </span>
+                  <span className="font-mono text-[0.44rem] uppercase tracking-wide text-gray-600">
+                    {pick.competition || ''}
+                  </span>
+                </div>
+                <TicketMatchRow
+                  pick={{
+                    ...pick,
+                    home: pick.homeTeam || pick.home_team || pick.home,
+                    away: pick.awayTeam || pick.away_team || pick.away,
+                    market: pick.market,
+                    selection: pick.selection,
+                    kickoffISO: pick.kickoffISO || pick.kickoff_iso,
+                    matchStatus: 'finished',
+                    finalScore: pick.finalScore || pick.final_score,
+                    halfScore: pick.halfScore || pick.half_score || null,
+                    scoreDetail: pick.scoreDetail || pick.periods || null,
+                  }}
+                  sport={pick.sport || 'football'}
+                  evaluation={{ status: pick.status }}
+                  showSeparator={false}
+                />
+              </div>
             ))}
           </div>
         )}

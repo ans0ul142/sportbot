@@ -103,3 +103,11 @@ export function explainSelection({ market = '', selection = '', comparison } = {
   if (comparison?.explanation) return comparison.explanation
   return `${selection || market || 'Cette sélection'} est retenue pour sa probabilité et sa cote favorable dans le combiné.`
 }
+
+/** Cote totale exacte d'un combiné : produit des cotes des sélections. */
+export function comboTotalOdds(combo, fallback = 0) {
+  const picks = Array.isArray(combo?.picks) ? combo.picks : []
+  if (!picks.length) return Number(combo?.totalOdds ?? fallback) || 0
+  const product = picks.reduce((acc, pick) => acc * (Number(pick?.odds) || 1), 1)
+  return Number(product.toFixed(2))
+}
