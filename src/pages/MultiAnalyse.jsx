@@ -14,7 +14,7 @@ import { buildOddsComparison } from '../lib/odds'
 import OddsComparisonNote from '../components/OddsComparisonNote'
 import TicketMatchRow from '../components/TicketMatchRow'
 import { frNumber } from '../lib/format'
-import { shortSelection, displayLabel } from '../lib/marketLabels'
+import { shortMarketName, shortSelection, displayLabel } from '../lib/marketLabels'
 import { isFutureUpcomingMatch } from '../lib/matchFreshness.js'
 import { Badge } from '../components/ui'
 
@@ -168,8 +168,8 @@ export default function MultiAnalyse() {
                     <span className="inline-flex items-center rounded-full border border-accent-green/40 bg-accent-green/15 px-2 py-0.5 font-mono text-[0.62rem] font-bold text-accent-green">
                       {Math.round((Number(entry.best.probability) || 0) * 100)} %
                     </span>
-                    <span className="block max-w-[140px] truncate text-[0.62rem] text-gray-300">
-                      {shortSelection({ market: entry.best.market, selection: entry.best.selection, home: entry.match.home, away: entry.match.away })}
+                    <span className="block max-w-[170px] truncate text-[0.62rem] text-gray-300">
+                      {shortMarketName(entry.best.market)} : {shortSelection({ market: entry.best.market, selection: entry.best.selection, home: entry.match.home, away: entry.match.away })}
                     </span>
                     <span className="font-mono text-[0.5rem] text-gray-500">
                       cote 1xBet ~{frNumber(entry.best.odds)}
