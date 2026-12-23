@@ -60,6 +60,7 @@ test('tous les picks générés portent competition (dailyCombos, règles, Safe 
         leagueName: 'Serie A',
         kickoffISO: '2026-12-17T20:00:00Z',
         status: 'upcoming',
+        prediction: { sport: 'football', expectedGoals: { homeGoals: 2, awayGoals: 0.8 } },
       },
     ],
     { now: Date.parse('2026-12-17T10:00:00Z') },
@@ -138,7 +139,7 @@ test('UI : compétition rendue sur toutes les cartes et historiques', async () =
   assert.match(detail, /TicketMatchRow/)
   assert.match(strategie, /TicketMatchRow/)
   assert.doesNotMatch(strategie, /StrategyComboCard/)
-  assert.match(pronos, /competition: leagueById/)
+  assert.match(await readFile(new URL('../src/lib/realCandidates.js', import.meta.url), 'utf8'), /competition: match\.leagueName/)
   assert.match(pronos, /TicketMatchRow/)
   assert.match(multi, /TicketMatchRow/)
   assert.match(history, /TicketMatchRow/)

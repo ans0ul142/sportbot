@@ -173,14 +173,16 @@ test('aiAdvisor : actions explicites, filtrage des cotes et erreurs réseau', as
 
     const scan = await scanTopMatchesWithAI(
       [
-        { id: 'm1', home: 'Arsenal', away: 'Chelsea', sport: 'football', leagueName: 'PL' },
-        { id: 'm2', home: 'Real', away: 'Barca', sport: 'football', leagueName: 'Liga' },
+        { id: 'm1', home: 'Arsenal', away: 'Chelsea', sport: 'football', leagueName: 'PL', prediction: { sport: 'football', expectedGoals: { homeGoals: 2, awayGoals: 0.8 } } },
+        { id: 'm2', home: 'Real', away: 'Barca', sport: 'football', leagueName: 'Liga', prediction: { sport: 'football', expectedGoals: { homeGoals: 1.5, awayGoals: 1.4 } } },
+        { id: 'm3', home: 'Huntly', away: 'Formartine', sport: 'football', leagueName: 'Highland' },
       ],
       'Football',
     )
     const scanCall = calls.find((call) => call.body.action === 'scan_matches')
     assert.ok(scanCall)
-    assert.ok(scanCall.body.matches_list.length <= 12)
+    assert.deepEqual(scanCall.body.matches_list.map((item) => item.id), ['m1', 'm2'], 'sans vraies statistiques : exclu')
+    assert.ok(scan.suggestions.every((item) => item.confidence >= 60 && item.odds >= 1.1))
     assert.equal(scan.suggestions.length, 2)
     assert.equal(scan.suggestions[0].matchId, 'm1')
 

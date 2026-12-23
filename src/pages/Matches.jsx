@@ -26,6 +26,7 @@ import { useWorldMatches } from '../hooks/useWorldMatches'
 import { isFutureUpcomingMatch, matchKickoffMs } from '../lib/matchFreshness.js'
 import { ageInHours, leaguePredictions, loadPrevisions } from '../lib/previsions'
 import { scanTopMatchesWithAI } from '../lib/aiAdvisor'
+import { realMatches } from '../lib/realCandidates'
 import { useBasket } from '../lib/basket'
 import TeamCrest from '../components/TeamCrest'
 import SportSelector from '../components/SportSelector'
@@ -414,10 +415,12 @@ export default function Matches() {
   const groups = useMemo(() => groupMatches(visibleMatches, groupBy), [visibleMatches, groupBy])
 
   const runRadar = async () => {
-    if (radar.loading || visibleMatches.length === 0) return
+    if (radar.loading) return
     setRadar({ loading: true, data: null, error: null })
     try {
-      const data = await scanTopMatchesWithAI(visibleMatches, sport?.name || 'Multi-sport')
+      // Uniquement les matchs calculés sur de vraies statistiques.
+      const pool = realMatches(await loadPrevisions(), { sport: sportId })
+      const data = await scanTopMatchesWithAI(pool, sport?.name || 'Multi-sport')
       setRadar({ loading: false, data, error: null })
     } catch (error) {
       setRadar({
@@ -522,7 +525,7 @@ export default function Matches() {
           </button>
           <button
             onClick={runRadar}
-            disabled={radar.loading || visibleMatches.length === 0}
+            disabled={radar.loading}
             className="inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/30 bg-accent-gold/[0.06] px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-gold transition hover:bg-accent-gold/10 disabled:opacity-40"
           >
             <Sparkles className={`h-3 w-3 ${radar.loading ? 'animate-pulse' : ''}`} />

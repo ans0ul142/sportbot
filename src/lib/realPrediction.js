@@ -41,6 +41,7 @@ export function expandPrediction(prediction) {
     goals: { ...markets.goals, over35: null },
     halves: markets.halves,
     allScores: markets.allScores,
+    totals: markets.totals,
     corners: volumeLines(volumes.corners, 2),
     fouls: volumeLines(volumes.fouls, 4),
     shots: volumeLines(volumes.shots, 4),
