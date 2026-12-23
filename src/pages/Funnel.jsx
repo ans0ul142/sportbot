@@ -364,7 +364,7 @@ function StepHook({ coupon, sportId, onChangeSport }) {
 
       <div className="mt-4 flex items-center gap-2 text-[0.7rem] text-gray-500">
         <Sparkles className="h-3.5 w-3.5 text-accent-red" />
-        Jusqu’à 3 formats courts haute précision par sport, {SPORTS.length} disciplines couvertes chaque jour.
+        Jusqu’à 3 combinés par sport, publiés uniquement quand les vraies statistiques suffisent.
       </div>
     </div>
   )

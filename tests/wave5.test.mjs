@@ -86,7 +86,7 @@ test('History : bannière Telegram et onglet Suivi LA MONTANTE', async () => {
   const history = await read('src/pages/History.jsx')
   assert.match(history, /t\.me\/sportbotai/)
   assert.match(history, /Rejoins le canal Telegram/)
-  assert.match(history, /Suivi L'Escalier/)
+  assert.match(history, /Suivi Dôni Dôni/)
   assert.match(history, /LaMontanteCard/)
   assert.match(history, /historyOnly/)
 })

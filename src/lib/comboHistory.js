@@ -3,6 +3,7 @@
  * Module pur : reçoit les scores finaux (ESPN / TheSportsDB) et évalue chaque
  * sélection sans réseau.
  */
+import { canonicalTeamKey } from './footballTeams.js'
 import { normalizeTeamName } from './predictions.js'
 
 const finishedStatuses = new Set(['finished', 'post', 'ft', 'completed'])
@@ -12,6 +13,8 @@ const TEAM_ALIASES = [
   [/\bkoln\b/g, 'cologne'],
 ]
 function resultTeamKey(name) {
+  const canonical = canonicalTeamKey(name)
+  if (canonical) return canonical
   let key = normalizeTeamName(name)
   for (const [pattern, value] of TEAM_ALIASES) key = key.replace(pattern, value)
   const short = key.replace(/\b(\d+|sv|fsv)\b/g, ' ').replace(/\s+/g, ' ').trim()
@@ -31,7 +34,7 @@ function kickoffTime(item) {
   return null
 }
 
-const sourceOf = (id) => String(id || '').match(/^(espn|tsdb|of)-/)?.[1] || null
+const sourceOf = (id) => String(id || '').match(/^(espn|tsdb|of|fd)-/)?.[1] || null
 
 /** Même affiche à une autre date (aller-retour, séries NBA/NHL) → pas le même match. */
 function sameFixture(pick, result) {
@@ -688,13 +691,30 @@ export function updateHistory(history, results = {}, { now = new Date(), retenti
   return { generatedAt: now.toISOString(), combos: kept }
 }
 
-/** Ajoute les nouveaux combinés sans doublon historique. */
-export function appendHistory(history, combos, { date = new Date().toISOString().slice(0, 10) } = {}) {
+/**
+ * Ajoute les nouveaux combinés sans doublon. Si la tâche est relancée le même
+ * jour, un combiné dont aucun match n'a commencé est remplacé par sa nouvelle
+ * version ; dès le premier coup d'envoi, il ne change plus.
+ */
+export function appendHistory(
+  history,
+  combos,
+  { date = new Date().toISOString().slice(0, 10), now = new Date() } = {},
+) {
   const existing = Array.isArray(history?.combos) ? history.combos : []
-  const ids = new Set(existing.map((combo) => combo.historyId))
   const real = (combos || []).filter((combo) => !isDemoCombo(combo))
-  const additions = archiveCombos(real, { date }).filter((combo) => !ids.has(combo.historyId))
-  return { ...history, combos: [...additions, ...existing] }
+  const additions = new Map(archiveCombos(real, { date }).map((combo) => [combo.historyId, combo]))
+  const notStarted = (combo) =>
+    combo.status === 'pending' &&
+    combo.picks?.length > 0 &&
+    combo.picks.every((pick) => (kickoffTime(pick) ?? 0) > now.getTime())
+  const kept = existing.filter((combo) => {
+    if (!additions.has(combo.historyId)) return true
+    if (notStarted(combo)) return false
+    additions.delete(combo.historyId)
+    return true
+  })
+  return { ...history, combos: [...additions.values(), ...kept] }
 }
 
 /** Normalise un marché pour les statistiques de réussite réelle. */

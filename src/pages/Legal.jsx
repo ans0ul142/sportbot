@@ -18,7 +18,7 @@ const PAGES = {
         h: '1. Objet du service',
         p: [
           "Le service fournit des analyses statistiques et des pronostics sportifs à titre informatif. Il ne constitue ni une incitation à parier, ni une garantie de résultat.",
-          "Les pronostics couvrent cinq disciplines : football, basketball, volleyball, tennis et hockey sur glace. Chaque discipline dispose de ses propres marchés et de ses propres combinés.",
+          "Les pronostics couvrent cinq disciplines : football, basketball, volleyball, tennis et hockey sur glace. Des combinés ne sont publiés que pour les disciplines et les jours où les données disponibles sont suffisantes.",
           "Aucun gain n'est promis ni garanti. Les performances passées ne préjugent pas des performances futures.",
         ],
       },

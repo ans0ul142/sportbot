@@ -1279,6 +1279,43 @@ export async function fetchWorldResultsForDates(
   }
 }
 
+/** Scores finaux d'une ligue ESPN pour un jour (AAAA-MM-JJ), pré-saison exclue. */
+export async function fetchEspnDay({ sport, path, date }) {
+  const data = await fetchJson(`${ESPN_BASE}/${path}/scoreboard?dates=${date.replace(/-/g, '')}`)
+  return (data?.events || [])
+    .filter((event) => Number(event.season?.type) !== 1)
+    .map((event) => normalizeEspnEvent(event, { sport, path, name: path }))
+    .filter((match) => match?.score && match.status === 'finished' && match.completed !== false && match.kickoffISO)
+    .map((match) => ({ id: match.id, date: match.kickoffISO, home: match.home, away: match.away, hg: match.score.home, ag: match.score.away }))
+}
+
+/**
+ * Complète les scores d'une saison jour par jour. `days` garde ce qui est déjà
+ * connu ; les 3 derniers jours sont toujours relus (matchs de nuit, corrections).
+ */
+export async function updateEspnSeason({ sport, path, from, to, days = {} }) {
+  const wanted = []
+  for (let at = Date.parse(from); at <= Date.parse(to); at += 864e5) {
+    const date = new Date(at).toISOString().slice(0, 10)
+    if (!days[date] || Date.parse(to) - at <= 3 * 864e5) wanted.push(date)
+  }
+  const next = Object.fromEntries(Object.entries(days).filter(([date]) => date >= from))
+  const failed = []
+  for (let start = 0; start < wanted.length; start += 6) {
+    await Promise.all(
+      wanted.slice(start, start + 6).map(async (date) => {
+        try {
+          next[date] = await fetchEspnDay({ sport, path, date })
+        } catch (error) {
+          failed.push(`${date} : ${error.message}`)
+        }
+      }),
+    )
+  }
+  const unique = new Map(Object.values(next).flat().map((match) => [match.id, match]))
+  return { days: next, failed, matches: [...unique.values()].sort((a, b) => a.date.localeCompare(b.date)) }
+}
+
 /** Dates dont les résultats finaux doivent être fusionnés : J-1 et J. */
 export function resultDatesFor(now = new Date()) {
   const current = now instanceof Date ? now : new Date(now)

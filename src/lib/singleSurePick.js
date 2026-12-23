@@ -138,24 +138,8 @@ export function buildSingleSurePickMarkets(match) {
 
   // 2) Modèle / moteur multi-sport : 1N2, double chance, totaux, BTTS, 1re MT,
   //    ou sections de marchés du sport (basket, tennis, volley, hockey).
-  let prediction = match.prediction || null
-  if (!prediction) {
-    try {
-      prediction =
-        match.sport && match.sport !== 'football'
-          ? predictFixtureForSport(
-              {
-                ...match,
-                id: matchIdOf(match),
-                stats: match.stats || { home: {}, away: {} },
-              },
-              { sport: match.sport },
-            )
-          : analyzeWorldMatch(match)?.prediction || null
-    } catch {
-      prediction = null
-    }
-  }
+  //    Sans prévision calculée sur de vraies données, le match est ignoré.
+  const prediction = match.prediction || null
   if (!prediction) return []
 
   const sport = match.sport || prediction.sport || 'football'
@@ -195,8 +179,18 @@ export function buildSingleSurePickMarkets(match) {
   }
 
   const probs = prediction.result || prediction.probs || {}
-  const dc = prediction.doubleChance || {}
-  const goals = prediction.goals || {}
+  const plus = (a, b) => (Number(a) > 0 && Number(b) > 0 ? Number(a) + Number(b) : null)
+  const dc = prediction.doubleChance || {
+    '1X': plus(probs.home, probs.draw),
+    '12': plus(probs.home, probs.away),
+    X2: plus(probs.draw, probs.away),
+  }
+  const goals = prediction.goals || {
+    over15: probs.over15 ?? null,
+    over25: probs.over25 ?? null,
+    over35: probs.over35 ?? null,
+    bttsYes: probs.btts ?? null,
+  }
   const halves = prediction.halves || {}
   const { home, away } = teamNamesOf(match)
   const winnerMarket = sport === 'football' ? '1N2' : 'Vainqueur'
@@ -329,11 +323,10 @@ export const formatSingleSurePick = (pick) => {
   const away = pick.awayTeam || pick.away || 'Extérieur'
   const probability = pick.probabilityPct ?? pct(pick.probability)
   return [
-    "L'Escalier — 1 match · cote repère 1.48–1.65",
+    "Dôni Dôni — 1 match · cote repère 1.48–1.65",
     `${home} — ${away}`,
     `${pick.market} : ${pick.selection}`,
     `Probabilité estimée : ${probability} % · cote 1xBet ~${Number(pick.odds).toFixed(2)}`,
-    `Solidité : ${pick.confidence ?? MONTANTE_TARGET_SOLIDITY} %+`,
   ].join('\n')
 }
 
@@ -509,7 +502,7 @@ const lessonFor = (pick, match, outcome) => ({
     selection: pick.selection,
     outcome: outcome.status,
     lessons: [
-      `L'Escalier palier #${pick.stepNumber || pick.step_number || 1} : ${outcome.status === 'won' ? 'validé' : 'perdu'} (${pick.selection} @ ${pick.odds})`,
+      `Dôni Dôni palier #${pick.stepNumber || pick.step_number || 1} : ${outcome.status === 'won' ? 'validé' : 'perdu'} (${pick.selection} @ ${pick.odds})`,
     ],
   },
   match: match || { home: pick.homeTeam, away: pick.awayTeam },

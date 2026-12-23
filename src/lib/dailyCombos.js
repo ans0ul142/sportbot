@@ -17,7 +17,7 @@
  *  Fonction pure : mêmes entrées → mêmes sorties (aucun réseau, aucun DOM).
  */
 import { SPORT_IDS } from '../data/sports.js'
-import { buildOddsComparison } from './odds.js'
+import { buildOddsComparison, oneXBetMarketMargin, referenceOdd } from './odds.js'
 import { marketTypeKey } from './comboHistory.js'
 import { shortMarketName, shortSelection } from './marketLabels.js'
 
@@ -346,13 +346,17 @@ function pickDistinct(
 
 /** Assemble un combiné à partir des sélections retenues. */
 function makeCombo(sport, family, picks) {
-  const mapped = picks.map((pick) => ({
+  const mapped = picks.map((pick) => {
+    // Cote repère réaliste (marge comprise) : celle affichée sur chaque ligne,
+    // et dont le produit donne la cote totale.
+    const odds = referenceOdd(pick.p, oneXBetMarketMargin(pick.market), { min: 1.01 })
+    return {
     matchId: pick.matchId,
     market: pick.market,
     selection: pick.selection,
     marketFull: pick.marketFull,
     selectionFull: pick.selectionFull,
-    odds: pick.odds,
+    odds,
     confidence: pick.confidence,
     status: 'pending',
     probability: pick.p,
@@ -369,14 +373,16 @@ function makeCombo(sport, family, picks) {
     competition: pick.competition || pick.leagueName || '',
     oddsComparison: buildOddsComparison({
       probability: pick.p,
-      marketOdd: pick.odds,
+      marketOdd: odds,
+      minOdds: 1.01,
       selected: pick.selection,
       market: pick.market,
       selection: pick.selection,
       source: 'Calibration marché',
       observedAt: new Date(),
     }),
-  }))
+    }
+  })
 
   const totalOdds = round2(mapped.reduce((acc, pick) => acc * pick.odds, 1))
   const confidence = Math.round(

@@ -5,15 +5,12 @@ import { matchById } from '../data/matches'
 import { DEFAULT_SPORT, SPORTS, sportById } from '../data/sports'
 import { useAuth } from '../lib/auth'
 import { hasFullAccess } from '../lib/supabase'
-import { loadPrevisions } from '../lib/previsions'
+import { combosFromPrevisions, fixturesForSport, loadPrevisions } from '../lib/previsions'
 import { useBasket } from '../lib/basket'
 import { useWorldMatches } from '../hooks/useWorldMatches'
 import { syncSingleSurePickLifecycle } from '../lib/singleSurePick'
 import LaMontanteCard from '../components/LaMontanteCard'
-import { generateDailyCombos } from '../lib/dailyCombos'
-import { buildLiveDynamicHistory, marketWeightsFromHistory, summarizeHistory } from '../lib/comboHistory'
-import { analyzeWorldMatch } from '../lib/strategyBoard'
-import { normalizeTeamName } from '../lib/predictions'
+import { buildLiveDynamicHistory, summarizeHistory } from '../lib/comboHistory'
 import CouponCard from '../components/CouponCard'
 import SportBackdrop from '../components/SportBackdrop'
 import SportSelector from '../components/SportSelector'
@@ -29,45 +26,9 @@ const TABS = [
   { id: 'value-pick', label: 'Pari Valeur' },
 ]
 
-/** Aplatit les prévisions du fichier et déduplique les matchs. */
+/** Aplatit les prévisions du fichier. */
 function predictionsFromPrevisions(previsions) {
-  const bySport = Object.fromEntries(SPORTS.map((sport) => [sport.id, []]))
-  for (const sport of SPORTS) {
-    const block = previsions?.bySport?.[sport.id]
-    if (!block?.leagues) continue
-    for (const league of Object.values(block.leagues)) {
-      for (const fixture of league?.fixtures || []) {
-        if (fixture?.home && fixture?.away) bySport[sport.id].push(fixture)
-      }
-    }
-  }
-  return bySport
-}
-
-function mergeWorldFootball(bySport, worldMatches) {
-  const football = bySport.football || []
-  const seen = new Set(
-    football.map(
-      (prediction) =>
-        `${normalizeTeamName(prediction.home)}|${normalizeTeamName(prediction.away)}|${String(
-          prediction.kickoffISO || '',
-        ).slice(0, 10)}`,
-    ),
-  )
-  const added = []
-  for (const match of worldMatches || []) {
-    if (match.sport !== 'football' || match.status === 'finished') continue
-    if (match.kickoffISO && new Date(match.kickoffISO).getTime() <= Date.now()) continue
-    if (added.length >= 60) break
-    const key = `${normalizeTeamName(match.home)}|${normalizeTeamName(match.away)}|${String(
-      match.kickoffISO || '',
-    ).slice(0, 10)}`
-    if (seen.has(key)) continue
-    seen.add(key)
-    const analysis = analyzeWorldMatch(match)
-    if (analysis?.prediction) added.push(analysis.prediction)
-  }
-  return { ...bySport, football: [...football, ...added] }
+  return Object.fromEntries(SPORTS.map((sport) => [sport.id, fixturesForSport(previsions, sport.id)]))
 }
 
 /** Convertit les prévisions (5 disciplines) en matchs exploitables par LA MONTANTE. */
@@ -80,6 +41,8 @@ function montanteMatchesFromPredictions(bySport) {
       const id = prediction.fixtureId || prediction.id || `${sport}-${prediction.home}-${prediction.away}`
       if (seen.has(id)) continue
       seen.add(id)
+      // Un palier doit se jouer bientôt : 4 jours au plus.
+      if (Date.parse(prediction.kickoffISO) - Date.now() > 4 * 864e5) continue
       out.push({
         id,
         sport: prediction.sport || sport,
@@ -147,20 +110,20 @@ export default function Dashboard() {
       const nextWorldMatches = worldMatches || []
       const historyData =
         historyResult.status === 'fulfilled' ? historyResult.value : { combos: [] }
-      const marketWeights = marketWeightsFromHistory(historyData?.combos || [])
       setHistorySummary(summarizeHistory(historyData?.combos || []))
 
-      const bySport = previsions ? predictionsFromPrevisions(previsions) : predictionsFromPrevisions(null)
-      const merged = mergeWorldFootball(bySport, nextWorldMatches)
-      // Plus aucun remplissage statique : seuls les formats réellement qualifiés
-      // par les matchs du jour sont publiés (3 formats courts par discipline).
-      const generated = generateDailyCombos(merged, [], { marketWeights })
+      const bySport = predictionsFromPrevisions(previsions)
+      // Exactement les combinés publiés cette nuit et suivis dans l'historique :
+      // rien n'est recalculé ici, aucun remplissage.
+      const generated = combosFromPrevisions(previsions) || []
       // Mise à jour immédiate des combinés du jour dès qu'un match passe à
       // finished (scores J-1/J fusionnés par useWorldMatches).
       let evaluated = generated
       try {
         const liveHistory = buildLiveDynamicHistory({
-          archivedCombos: historyData?.combos || [],
+          // Sans les archives : les identifiants se répètent chaque jour et un
+          // ancien combiné remplaçait celui du jour.
+          archivedCombos: [],
           todayCombos: generated,
           userCombos: [],
           finishedMatches: nextWorldMatches.filter((match) => match.status === 'finished'),
@@ -177,7 +140,7 @@ export default function Dashboard() {
       setCatalog(evaluated)
       await loadMontante([
         ...nextWorldMatches,
-        ...montanteMatchesFromPredictions(merged),
+        ...montanteMatchesFromPredictions(bySport),
       ])
       setLastRefresh(new Date())
     } catch {
@@ -454,7 +417,9 @@ export default function Dashboard() {
 
       {filtered.length === 0 && (
         <p className="mt-10 text-center text-sm text-gray-500">
-          Aucun combiné ne correspond à ce sport et ce filtre.
+          {sportCombos.length === 0
+            ? `Pas de combiné ${sport.name.toLowerCase()} aujourd’hui. On publie seulement quand les vraies statistiques sont suffisantes.`
+            : 'Aucun combiné ne correspond à ce filtre.'}
         </p>
       )}
 
