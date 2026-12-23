@@ -159,6 +159,7 @@ export function marketsFromMatrix(m) {
     },
     totals,
     topScores: exact.slice(0, 5),
+    allScores: exact,
   }
 }
 

@@ -64,7 +64,7 @@ import {
   findTeamProfile,
   profileToFormStats,
 } from '../lib/teamStats'
-import { HUB_TABS } from '../config/navigation'
+import { HUB_TABS, hubTabFor } from '../config/navigation'
 import {
   analyzeMatchWithSupabaseAI,
   buildLocalProAnalysisFallback,
@@ -79,6 +79,7 @@ import PageLoader from '../components/PageLoader'
 
 const Live = lazy(() => import('./Live'))
 const MultiAnalyse = lazy(() => import('./MultiAnalyse'))
+const MatchSheetHub = lazy(() => import('./MatchSheetHub'))
 
 /* ------------------------------------------------------------------ outils */
 
@@ -451,12 +452,7 @@ export default function Analyse() {
   const location = useLocation()
   const navigate = useNavigate()
   const initialSport = SPORT_FORMS[location.state?.sport] ? location.state.sport : 'football'
-  const [activeTab, setActiveTab] = useState(() => {
-    const fromQuery = new URLSearchParams(location.search).get('tab')
-    if (HUB_TABS.some((tab) => tab.id === fromQuery)) return fromQuery
-    if (HUB_TABS.some((tab) => tab.id === location.state?.tab)) return location.state.tab
-    return 'match'
-  })
+  const [activeTab, setActiveTab] = useState(() => hubTabFor(location.search, location.state))
   const [form, setForm] = useState(() => defaultForm(initialSport))
   const [result, setResult] = useState(null)
   const [dirty, setDirty] = useState(false)
@@ -619,20 +615,13 @@ export default function Analyse() {
   const sport = sportById(sportId)
 
   useEffect(() => {
-    const fromQuery = new URLSearchParams(location.search).get('tab')
-    const next = HUB_TABS.some((tab) => tab.id === fromQuery)
-      ? fromQuery
-      : HUB_TABS.some((tab) => tab.id === location.state?.tab)
-        ? location.state.tab
-        : 'match'
-    setActiveTab(next)
+    setActiveTab(hubTabFor(location.search, location.state))
   }, [location.search, location.state])
 
   const switchTab = (tab) => {
     setActiveTab(tab)
     const params = new URLSearchParams(location.search)
-    if (tab === 'match') params.delete('tab')
-    else params.set('tab', tab)
+    params.set('tab', tab)
     const query = params.toString()
     navigate(`/dashboard/analyse${query ? `?${query}` : ''}`, {
       replace: true,
@@ -1342,6 +1331,7 @@ export default function Analyse() {
         <HubTabs active={activeTab} onSelect={switchTab} />
         <div className="mt-4">
           <Suspense fallback={<PageLoader compact />}>
+            {activeTab === 'fiche' && <MatchSheetHub />}
             {activeTab === 'pro' && <MultiAnalyse />}
             {activeTab === 'live' && <Live embedded />}
           </Suspense>

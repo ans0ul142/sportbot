@@ -33,6 +33,12 @@ jobs:
           RESULT_LIMIT: 20
         run: npm run update:predictions
 
+      # Vrais résultats et statistiques football (fiches de match). Un échec
+      # garde les fichiers de la veille et ne bloque pas les prévisions.
+      - name: Mettre à jour les statistiques football
+        continue-on-error: true
+        run: npm run update:football
+
       - name: Vérifier le fichier généré
         run: |
           node --input-type=module -e "
@@ -49,7 +55,7 @@ jobs:
 
       - name: Committer si les fichiers ont changé
         run: |
-          git add public/data/previsions.json public/data/history.json
+          git add public/data/previsions.json public/data/history.json public/data/foot
           if git diff --cached --quiet; then
             echo "Aucun changement : rien à committer."
             exit 0
