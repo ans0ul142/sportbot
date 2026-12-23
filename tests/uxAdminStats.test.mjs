@@ -54,14 +54,14 @@ test('partage Safe 50 : résumé 1xBet tronqué à 15 matchs et liens WhatsApp /
     totalOdds: 9123.45,
     picks,
   }
-  const text = buildSafe50ShareText(combo, { origin: 'https://korokalkul.vercel.app' })
+  const text = buildSafe50ShareText(combo, { origin: 'https://koro-kalkul.vercel.app' })
   assert.match(text, /50 matchs · cote totale cumulée : 9123\.45/)
   assert.match(text, /Home 1 – Away 1/)
   assert.match(text, /Home 15 – Away 15/)
   assert.doesNotMatch(text, /Home 16 – Away 16/)
   assert.match(text, /… et 35 autres sélections/)
   assert.match(text, /Cote totale : 9123\.45/)
-  assert.match(text, /https:\/\/korokalkul\.vercel\.app\/dashboard\/pronos/)
+  assert.match(text, /https:\/\/koro-kalkul\.vercel\.app\/dashboard\/pronos/)
   assert.match(text, /^50 matchs/m)
 
   const links = buildSafe50ShareLinks(combo)
@@ -70,7 +70,7 @@ test('partage Safe 50 : résumé 1xBet tronqué à 15 matchs et liens WhatsApp /
   assert.match(decodeURIComponent(links.telegram), /dashboard\/pronos/)
   assert.match(decodeURIComponent(links.telegram), /… et 35 autres sélections/)
   assert.match(decodeURIComponent(links.whatsapp), /cote totale cumulée : 9123\.45/)
-  assert.equal(links.url, 'https://korokalkul.vercel.app/dashboard/pronos')
+  assert.equal(links.url, 'https://koro-kalkul.vercel.app/dashboard/pronos')
 })
 
 test('agrégats Admin : performance vérifiée, règles, disciplines, IA et revenus', () => {

@@ -16,7 +16,7 @@ export const site = {
   fullName: 'Kôrô Kalkul',
   tagline: 'Le grand frère qui calcule tes matchs',
   claim: "Des probabilités calculées, expliquées simplement. Bilan publié, échecs compris.",
-  shareUrl: 'https://korokalkul.vercel.app',
+  shareUrl: 'https://koro-kalkul.vercel.app',
   description:
     "Kôrô Kalkul calcule chaque jour des probabilités à partir des vrais résultats des équipes, et les explique simplement. Les cotes affichées sont des repères estimés, pas les cotes des bookmakers.",
   sportsLine: 'Football · Basketball · Volleyball · Tennis · Hockey sur glace',
