@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-import { paymentState } from '../src/lib/paymentStatus.js'
+import { functionErrorMessage, paymentState } from '../src/lib/paymentStatus.js'
 
 const now = Date.parse('2026-12-23T22:00:00Z')
 const tx = (status, minutes = 2) => ({ status, created_at: new Date(now - minutes * 6e4).toISOString() })
@@ -24,4 +24,11 @@ test('client Supabase : aucun en-tête refusé par les Edge Functions', () => {
   assert.doesNotMatch(readFileSync('src/lib/supabase.js', 'utf8'), /global:\s*\{\s*headers/)
   // Les en-têtes ajoutés par l'application doivent rester dans la liste autorisée.
   assert.match(readFileSync('supabase/functions/create-payment/index.ts', 'utf8'), /'authorization, x-client-info, apikey, content-type'/)
+})
+
+test('erreur de paiement : la vraie raison est affichée', async () => {
+  const answer = (body, status) => ({ message: 'Edge Function returned a non-2xx status code', context: new Response(body, { status }) })
+  assert.equal(await functionErrorMessage(answer('{"error":"Paiement en ligne indisponible : clé invalide"}', 502)), 'Paiement en ligne indisponible : clé invalide')
+  assert.match(await functionErrorMessage(answer('oups', 500)), /code 500/)
+  assert.match(await functionErrorMessage({ message: 'Failed to send a request to the Edge Function' }), /réseau/)
 })

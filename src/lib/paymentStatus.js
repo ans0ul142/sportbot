@@ -26,3 +26,15 @@ export async function fetchLastPayment(client, userId) {
   if (error) throw error
   return data
 }
+
+/**
+ * Raison donnée par la fonction de paiement. supabase-js la garde dans
+ * `error.context` et n'affiche sinon que « non-2xx status code ».
+ */
+export async function functionErrorMessage(error, fallback = 'Paiement en ligne indisponible.') {
+  const response = error?.context
+  if (typeof response?.clone !== 'function') return error?.message?.includes('Failed to send') ? 'Connexion impossible. Vérifie ton réseau.' : fallback
+  const body = await response.clone().json().catch(() => null)
+  const reason = body?.error || body?.message
+  return reason ? String(reason) : `${fallback} (code ${response.status})`
+}
