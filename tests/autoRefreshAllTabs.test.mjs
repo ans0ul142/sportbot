@@ -285,8 +285,8 @@ test('tous les onglets consomment le flux unifié J-1 + J + J+1', async () => {
   const multi = await read('src/pages/MultiAnalyse.jsx')
   assert.match(multi, /isFutureUpcomingMatch/)
   const pronos = await read('src/pages/Pronos.jsx')
-  assert.match(pronos, /isFutureUpcomingMatch/)
-  assert.match(pronos, /worldMatches\?\.length \? worldMatches : await loadSafe50Matches\(\)/)
+  // `realMatches` ne renvoie que des matchs futurs avec une vraie prévision.
+  assert.match(pronos, /realMatches\(previsions/)
   assert.match(pronos, /lastUpdatedAt/)
 })
 

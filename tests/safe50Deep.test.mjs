@@ -46,77 +46,42 @@ test('libellés courts : Double chance : 1X/12/X2, 1X2 : V1/X/V2, Total : Plus d
   assert.equal(shortMarketName('Over/Under 2.5'), 'Total')
 })
 
-test('Safe 50 : cotes 1.10–1.30, probabilité ≥ 90 %, un seul pari par match', () => {
+test('Safe 50 : cote réelle ≥ 1.10, probabilité ≥ 80 %, le plus sûr par match', () => {
   const matches = Array.from({ length: 12 }, (_, index) =>
     match(`m${index}`, {
       markets: [
-        { market: '1X2', selection: 'V1', probability: 0.91 },
+        { market: '1X2', selection: 'V1', probability: 0.84 },
+        // 96 % : cote réelle 1.01, sous le minimum de 1.10.
         { market: 'Double chance', selection: '1X', probability: 0.96 },
-        { market: 'BTTS', selection: 'Oui', probability: 0.9 },
+        { market: 'BTTS', selection: 'Oui', probability: 0.81 },
       ],
     }),
   )
   const combo = buildSafe50Combo(matches, { now: NOW, scope: 'multi' })
   assert.equal(combo.picks.length, 12)
   assert.equal(combo.count, 12)
-  assert.equal(combo.highProbabilityCount, 12)
-  assert.equal(combo.fallbackUsed, false)
   for (const pick of combo.picks) {
     assert.ok(pick.odds >= 1.1 && pick.odds <= 1.3, `cote hors plage ${pick.odds}`)
-    assert.ok(pick.probability >= 0.9)
-    assert.equal(pick.probability, 0.91)
-    assert.equal(pick.market, '1X2')
+    assert.equal(pick.probability, 0.84)
     assert.equal(pick.selection, 'V1')
-    assert.ok(Math.abs(pick.odds - safe50Odd(pick.probability)) < 0.011)
+    assert.ok(pick.odds < 1 / pick.probability, 'la marge baisse la cote')
+    assert.equal(pick.odds, safe50Odd(pick.probability))
   }
-  assert.equal(new Set(combo.picks.map((pick) => pick.matchId)).size, 12)
 })
 
-test('Safe 50 : repli ≥ 85 % si moins de 10 matchs atteignent 90 %, sinon 90 % strict', () => {
-  // 3 matchs à 91 % + 3 à 87 % : moins de 10 à 90 % → repli 85–90 %.
-  const mixed = [
-    ...Array.from({ length: 3 }, (_, i) =>
-      match(`high-${i}`, { markets: [{ market: '1X2', selection: 'V1', probability: 0.91 }] }),
-    ),
-    ...Array.from({ length: 3 }, (_, i) =>
-      match(`low-${i}`, { markets: [{ market: '1X2', selection: 'V1', probability: 0.87 }] }),
-    ),
-  ]
-  const fallback = buildSafe50Combo(mixed, { now: NOW })
-  assert.equal(fallback.highProbabilityCount, 3)
-  assert.equal(fallback.fallbackUsed, true)
-  assert.equal(fallback.picks.length, 6)
-  assert.ok(fallback.picks.some((pick) => pick.probability === 0.87))
-
-  // 10 matchs à 91 % : seuls les ≥ 90 % sont conservés, pas les 87 %.
-  const many = [
-    ...Array.from({ length: 10 }, (_, i) =>
-      match(`many-${i}`, { markets: [{ market: '1X2', selection: 'V1', probability: 0.91 }] }),
-    ),
-    ...Array.from({ length: 4 }, (_, i) =>
-      match(`fallback-${i}`, { markets: [{ market: '1X2', selection: 'V1', probability: 0.87 }] }),
-    ),
-  ]
-  const strict = buildSafe50Combo(many, { now: NOW })
-  assert.equal(strict.highProbabilityCount, 10)
-  assert.equal(strict.fallbackUsed, false)
-  assert.equal(strict.picks.length, 10)
-  assert.ok(strict.picks.every((pick) => pick.probability >= 0.9))
-
-  // Sous 85 % : jamais retenu.
-  const tooLow = buildSafe50Combo(
-    [match('too-low', { markets: [{ market: '1X2', selection: 'V1', probability: 0.84 }] })],
-    { now: NOW },
+test('Safe 50 : sous 80 %, jamais retenu', () => {
+  const pool = [0.86, 0.82, 0.79].map((probability, i) =>
+    match(`p-${i}`, { markets: [{ market: '1X2', selection: 'V1', probability }] }),
   )
-  assert.equal(tooLow.picks.length, 0)
+  assert.deepEqual(buildSafe50Combo(pool, { now: NOW }).picks.map((pick) => pick.probability), [0.86, 0.82])
 })
 
 test('Safe 50 : tous les marchés sont évalués (BTTS, 1re MT, Handicap, Totaux)', () => {
   const markets = [
-    ['btts', { market: 'BTTS', selection: 'Oui', probability: 0.92 }],
-    ['half', { market: '1re MT', selection: 'V1', probability: 0.92 }],
-    ['handicap', { market: 'Handicap', selection: 'Home -4,5', probability: 0.92 }],
-    ['total', { market: 'Total', selection: 'Plus de (1.5)', probability: 0.92 }],
+    ['btts', { market: 'BTTS', selection: 'Oui', probability: 0.85 }],
+    ['half', { market: '1re MT', selection: 'V1', probability: 0.85 }],
+    ['handicap', { market: 'Handicap', selection: 'Home -4,5', probability: 0.85 }],
+    ['total', { market: 'Total', selection: 'Plus de (1.5)', probability: 0.85 }],
   ]
   for (const [id, market] of markets) {
     const combo = buildSafe50Combo([match(id, { markets: [market] })], { now: NOW })
@@ -129,9 +94,9 @@ test('Safe 50 : tous les marchés sont évalués (BTTS, 1re MT, Handicap, Totaux
     [
       match('best', {
         markets: [
-          { market: 'BTTS', selection: 'Oui', probability: 0.86 },
-          { market: '1re MT', selection: 'V1', probability: 0.93 },
-          { market: '1X2', selection: 'V1', probability: 0.9 },
+          { market: 'BTTS', selection: 'Oui', probability: 0.81 },
+          { market: '1re MT', selection: 'V1', probability: 0.86 },
+          { market: '1X2', selection: 'V1', probability: 0.83 },
         ],
       }),
     ],
@@ -140,16 +105,16 @@ test('Safe 50 : tous les marchés sont évalués (BTTS, 1re MT, Handicap, Totaux
   assert.equal(best.picks.length, 1)
   assert.equal(best.picks[0].market, '1re MT')
   assert.equal(best.picks[0].selection, 'V1')
-  assert.equal(best.picks[0].probability, 0.93)
+  assert.equal(best.picks[0].probability, 0.86)
 })
 
 test('Safe 50 : modes single (discipline active) et multi (5 disciplines)', () => {
   const matches = [
-    match('foot', { sport: 'football', markets: [{ market: '1X2', selection: 'V1', probability: 0.92 }] }),
-    match('basket', { sport: 'basketball', markets: [{ market: '1X2', selection: 'V1', probability: 0.92 }] }),
-    match('tennis', { sport: 'tennis', markets: [{ market: '1X2', selection: 'V1', probability: 0.92 }] }),
-    match('volley', { sport: 'volleyball', markets: [{ market: '1X2', selection: 'V1', probability: 0.92 }] }),
-    match('hockey', { sport: 'hockey', markets: [{ market: '1X2', selection: 'V1', probability: 0.92 }] }),
+    match('foot', { sport: 'football', markets: [{ market: '1X2', selection: 'V1', probability: 0.85 }] }),
+    match('basket', { sport: 'basketball', markets: [{ market: '1X2', selection: 'V1', probability: 0.85 }] }),
+    match('tennis', { sport: 'tennis', markets: [{ market: '1X2', selection: 'V1', probability: 0.85 }] }),
+    match('volley', { sport: 'volleyball', markets: [{ market: '1X2', selection: 'V1', probability: 0.85 }] }),
+    match('hockey', { sport: 'hockey', markets: [{ market: '1X2', selection: 'V1', probability: 0.85 }] }),
   ]
   const basketball = buildSafe50Combo(matches, { now: NOW, scope: 'single', sport: 'basketball' })
   assert.equal(basketball.scope, 'single')
@@ -168,7 +133,7 @@ test('Safe 50 : 1 sélection maximum par match et plafond 50', () => {
   const matches = Array.from({ length: 58 }, (_, index) =>
     match(`cap-${index}`, {
       markets: [
-        { market: '1X2', selection: 'V1', probability: 0.92 },
+        { market: '1X2', selection: 'V1', probability: 0.85 },
         { market: 'Double chance', selection: '1X', probability: 0.97 },
       ],
     }),
@@ -177,20 +142,20 @@ test('Safe 50 : 1 sélection maximum par match et plafond 50', () => {
   assert.equal(combo.picks.length, 50)
   assert.equal(combo.maxPicks, 50)
   assert.equal(new Set(combo.picks.map((pick) => pick.matchId)).size, 50)
-  // Un match avec deux marchés à 92 % ne produit qu'une sélection.
+  // Un match avec deux marchés éligibles ne produit qu'une sélection.
   const one = buildSafe50Combo(
     [
       match('one', {
         markets: [
-          { market: '1X2', selection: 'V1', probability: 0.92 },
-          { market: 'Double chance', selection: '1X', probability: 0.94 },
+          { market: '1X2', selection: 'V1', probability: 0.85 },
+          { market: 'Double chance', selection: '1X', probability: 0.86 },
         ],
       }),
     ],
     { now: NOW },
   )
   assert.equal(one.picks.length, 1)
-  assert.equal(one.picks[0].probability, 0.94)
+  assert.equal(one.picks[0].probability, 0.86)
 })
 
 test('deepFilterSafe50WithAI : filtre + ordonne sans renvoyer de commentaire, repli silencieux', async () => {
@@ -280,8 +245,8 @@ test('Pronos : ticket Safe 50 sans bloc de commentaire (children retiré)', asyn
 test('rebuildSafe50Combo recalcule totalOdds après filtre IA silencieux', () => {
   const base = buildSafe50Combo(
     [
-      match('a', { markets: [{ market: '1X2', selection: 'V1', probability: 0.92 }] }),
-      match('b', { markets: [{ market: '1X2', selection: 'V1', probability: 0.91 }] }),
+      match('a', { markets: [{ market: '1X2', selection: 'V1', probability: 0.85 }] }),
+      match('b', { markets: [{ market: '1X2', selection: 'V1', probability: 0.84 }] }),
     ],
     { now: NOW },
   )

@@ -38,6 +38,9 @@ export function compactPrediction(prediction) {
     teamStats: prediction.teamStats || null,
     inputStats: prediction.inputStats || null,
     volumes: prediction.volumes || null,
+    source: prediction.source || null,
+    // Basket et hockey : lignes calculées avec l'écart réel mesuré.
+    markets: prediction.sport !== 'football' && prediction.source === 'espn' ? prediction.markets : null,
   }
 }
 

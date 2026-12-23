@@ -18,15 +18,13 @@ import {
   formatTicketFor1xBet,
   openShare,
 } from '../lib/share'
-import { buildSafe50Combo, loadSafe50Matches, rebuildSafe50Combo } from '../lib/safe50Builder'
+import { buildSafe50Combo, rebuildSafe50Combo } from '../lib/safe50Builder'
+import { buildCustomPicks, realMatches } from '../lib/realCandidates'
+import { usePrevisions } from '../hooks/usePrevisions'
 import { deepFilterSafe50WithAI } from '../lib/aiAdvisor'
 import { shortSelection } from '../lib/marketLabels'
 import { useWorldMatches } from '../hooks/useWorldMatches'
-import { isFutureUpcomingMatch } from '../lib/matchFreshness.js'
-import { matches } from '../data/matches'
-import { leagueById } from '../data/leagues'
 import { DEFAULT_SPORT, sportById } from '../data/sports'
-import { predictFromOdds } from '../lib/prediction'
 import { comboStyles } from '../data/combos'
 import SportSelector from '../components/SportSelector'
 import CouponCard from '../components/CouponCard'
@@ -34,152 +32,12 @@ import TicketMatchRow from '../components/TicketMatchRow'
 import { Badge, Button } from '../components/ui'
 import { frNumber } from '../lib/format'
 
-/**
- * Générateur local de combiné.
- *
- *  · Football : les λ sont déduites des cotes du marché (inversion), puis le
- *    modèle de Poisson produit les probabilités.
- *  · Autres sports : les marchés statistiques du jour (handicap, total, sets,
- *    jeux, période…) fournissent directement probabilité et cote cible.
- *
- * Le profil choisi pendant le tunnel détermine le nombre de sélections et le
- * seuil de probabilité.
- */
-
+/** Combiné personnalisé : le profil fixe le nombre de matchs, la probabilité
+ *  minimale et la cote visée par sélection. Vraies prévisions uniquement. */
 const PROFILES = {
   prudent: { picks: 2, threshold: 0.68, targetOdds: 1.35, label: 'PRUDENT', styleKey: 'ultra-safe' },
   equilibre: { picks: 3, threshold: 0.55, targetOdds: 1.7, label: 'ÉQUILIBRÉ', styleKey: 'equilibre' },
   audacieux: { picks: 4, threshold: 0.42, targetOdds: 2.1, label: 'AUDACIEUX', styleKey: 'agressif' },
-}
-
-/** Toutes les sélections possibles d'un match de football, avec leur probabilité. */
-function candidatesFor(match) {
-  const p = predictFromOdds({
-    home: match.home,
-    away: match.away,
-    competition: leagueById(match.leagueId)?.name || '',
-    odds: match.odds,
-  })
-  const dc = p.doubleChance
-  const g = p.goals
-
-  const list = [
-    { market: 'Double chance', selection: `1X — ${match.home} ou nul`, prob: dc['1X'] },
-    { market: 'Double chance', selection: `X2 — ${match.away} ou nul`, prob: dc.X2 },
-    { market: 'Double chance', selection: '12 — pas de nul', prob: dc['12'] },
-    { market: '1X2', selection: `Victoire ${match.home}`, prob: p.result.home },
-    { market: '1X2', selection: `Victoire ${match.away}`, prob: p.result.away },
-    { market: 'Buts', selection: 'Plus de 1,5 but', prob: g.over15 },
-    { market: 'Buts', selection: 'Moins de 3,5 buts', prob: 1 - g.over35 },
-    { market: 'Buts', selection: 'Plus de 2,5 buts', prob: g.over25 },
-    { market: 'Buts', selection: 'Moins de 2,5 buts', prob: 1 - g.over25 },
-    { market: 'BTTS', selection: 'Les deux équipes marquent', prob: g.bttsYes },
-    { market: 'BTTS', selection: 'Au moins une ne marque pas', prob: g.bttsNo },
-  ]
-
-  return list.filter((c) => c.prob >= 0.35)
-}
-
-/**
- * Combiné football (Poisson) : pour chaque match on retient la sélection dont la
- * cote équitable est la plus proche de la cote cible du profil, sous contrainte
- * de probabilité minimale. Un seul pari par match, puis on garde les N meilleurs.
- */
-function buildFootballCombo(profile = 'equilibre', seed = 0) {
-  const rule = PROFILES[profile] || PROFILES.equilibre
-
-  const now = Date.now()
-  const pool = matches.filter((m) => {
-    if (m.sport !== 'football' || m.status !== 'upcoming') return false
-    const kickoff = Date.parse(m.kickoffISO || m.date || '')
-    // Les fixtures de démo sans date ISO restent disponibles ; dès qu'une date
-    // existe, le match doit être strictement futur.
-    return !Number.isFinite(kickoff) || isFutureUpcomingMatch(m, now)
-  })
-    .map((match) => {
-      const best = candidatesFor(match)
-        .filter((c) => c.prob >= rule.threshold)
-        .sort(
-          (a, b) =>
-            Math.abs(1 / a.prob - rule.targetOdds) - Math.abs(1 / b.prob - rule.targetOdds),
-        )[0]
-      return best ? { match, pick: best } : null
-    })
-    .filter(Boolean)
-    .sort((a, b) => b.pick.prob - a.pick.prob)
-
-  // Rotation déterministe pour que « Régénérer » propose une autre combinaison.
-  const offset = pool.length ? seed % pool.length : 0
-  const rotated = [...pool.slice(offset), ...pool.slice(0, offset)]
-  const chosen = rotated.slice(0, rule.picks)
-
-  const picks = chosen.map((entry) => ({
-    matchId: entry.match.id,
-    home: entry.match.home,
-    away: entry.match.away,
-    kickoff: entry.match.kickoff || '',
-    leagueName: leagueById(entry.match.leagueId)?.name || '',
-    competition: leagueById(entry.match.leagueId)?.name || '',
-    market: entry.pick.market,
-    selection: entry.pick.selection,
-    odds: Number((1 / entry.pick.prob).toFixed(2)),
-    confidence: Math.round(entry.pick.prob * 100),
-    status: 'pending',
-    probability: entry.pick.prob,
-  }))
-
-  return finaliseCombo(picks, rule, 'football')
-}
-
-/**
- * Combiné multi-sport : sélectionne les marchés du jour les plus proches de la
- * cote cible du profil, sur des matchs distincts (pas de corrélation).
- */
-function buildMarketCombo(sportId, profile = 'equilibre', seed = 0) {
-  const rule = PROFILES[profile] || PROFILES.equilibre
-
-  const now = Date.now()
-  const entries = matches.filter((m) => {
-    if (m.sport !== sportId || m.status !== 'upcoming') return false
-    const kickoff = Date.parse(m.kickoffISO || m.date || '')
-    return !Number.isFinite(kickoff) || isFutureUpcomingMatch(m, now)
-  })
-    .flatMap((match) => (match.markets || []).map((market) => ({ match, ...market })))
-    .filter((entry) => entry.probability >= rule.threshold)
-    .sort(
-      (a, b) =>
-        Math.abs(1 / a.probability - rule.targetOdds) -
-        Math.abs(1 / b.probability - rule.targetOdds),
-    )
-
-  // Un seul marché par match, en tournant d'une génération à l'autre.
-  const offset = entries.length ? seed % entries.length : 0
-  const rotated = [...entries.slice(offset), ...entries.slice(0, offset)]
-  const used = new Set()
-  const chosen = []
-  for (const entry of rotated) {
-    if (chosen.length >= rule.picks) break
-    if (used.has(entry.match.id)) continue
-    used.add(entry.match.id)
-    chosen.push(entry)
-  }
-
-  const picks = chosen.map((entry) => ({
-    matchId: entry.match.id,
-    home: entry.match.home,
-    away: entry.match.away,
-    kickoff: entry.match.kickoff || '',
-    leagueName: leagueById(entry.match.leagueId)?.name || '',
-    competition: leagueById(entry.match.leagueId)?.name || '',
-    market: entry.market,
-    selection: entry.selection,
-    odds: Number((1 / entry.probability).toFixed(2)),
-    confidence: Math.round(entry.probability * 100),
-    status: 'pending',
-    probability: entry.probability,
-  }))
-
-  return finaliseCombo(picks, rule, sportId)
 }
 
 /** Assemble l'objet combiné consommé par CouponCard. */
@@ -204,22 +62,23 @@ function finaliseCombo(picks, rule, sportId) {
   }
 }
 
-function buildCombo(sportId, profile, seed) {
-  return sportId === 'football'
-    ? buildFootballCombo(profile, seed)
-    : buildMarketCombo(sportId, profile, seed)
+function buildCombo(previsions, sportId, profile, seed) {
+  const rule = PROFILES[profile] || PROFILES.equilibre
+  const picks = buildCustomPicks(realMatches(previsions, { sport: sportId, days: 5 }), rule, seed)
+  return finaliseCombo(picks, rule, sportId)
 }
 
 export default function Pronos() {
   const { onboarding, user } = useAuth()
-  const { matches: worldMatches, lastUpdatedAt } = useWorldMatches({
+  const { previsions, loading: previsionsLoading } = usePrevisions()
+  const { lastUpdatedAt } = useWorldMatches({
     days: 3,
     includeYesterday: true,
   })
   const [sportId, setSportId] = useState(onboarding.sport || DEFAULT_SPORT)
   const [seed, setSeed] = useState(0)
   const profile = onboarding.profile || 'equilibre'
-  const [combo, setCombo] = useState(() => buildCombo(onboarding.sport || DEFAULT_SPORT, profile, 0))
+  const [combo, setCombo] = useState(() => buildCombo(null, onboarding.sport || DEFAULT_SPORT, profile, 0))
   const [saveState, setSaveState] = useState({ saving: false, saved: false, error: null })
   const savedKeys = useRef(new Set())
   const [safe50Scope, setSafe50Scope] = useState('multi')
@@ -311,8 +170,7 @@ export default function Pronos() {
     setSafe50Save({ saving: false, saved: false, error: null })
     setSafe50Copied(false)
     try {
-      const pool = worldMatches?.length ? worldMatches : await loadSafe50Matches()
-      const scoped = scope === 'single' ? pool.filter((match) => match.sport === sportId) : pool
+      const scoped = realMatches(previsions, { sport: scope === 'single' ? sportId : null })
       const base = buildSafe50Combo(scoped, {
         scope,
         sport: scope === 'single' ? sportId : null,
@@ -336,7 +194,7 @@ export default function Pronos() {
           scopeLabel:
             scope === 'single'
               ? `Discipline active : ${sport?.name || sportId}`
-              : 'Multi-discipline (5 sports)',
+              : 'Tous les sports calculés',
           label:
             scope === 'single'
               ? `COMBINÉ SÉCURISÉ 50 · ${sport?.name || sportId}`
@@ -350,8 +208,8 @@ export default function Pronos() {
           loading: false,
           error:
             scope === 'single'
-              ? `Aucune sélection 1.10–1.30 / ≥ 85 % pour ${sport?.name || sportId}.`
-              : 'Aucune sélection 1.10–1.30 / ≥ 85 % trouvée sur la fenêtre.',
+              ? `Aucun pari assez sûr avec de vraies statistiques pour ${sport?.name || sportId} dans les 4 prochains jours.`
+              : 'Aucun pari assez sûr avec de vraies statistiques dans les 4 prochains jours.',
         })
         return
       }
@@ -370,20 +228,7 @@ export default function Pronos() {
     setSafe50((current) => {
       if (!current) return current
       const picks = current.picks.filter((pick) => pick.matchId !== matchId)
-      const totalOdds = picks.length
-        ? Math.round(picks.reduce((acc, pick) => acc * pick.odds, 1) * 100) / 100
-        : 0
-      return {
-        ...current,
-        picks,
-        count: picks.length,
-        totalOdds,
-        averageSuccessRate: picks.length
-          ? Math.round(
-              picks.reduce((acc, pick) => acc + (Number(pick.successRate) || 0), 0) / picks.length,
-            )
-          : 0,
-      }
+      return rebuildSafe50Combo(current, picks)
     })
     setSafe50Save({ saving: false, saved: false, error: null })
     setSafe50Copied(false)
@@ -402,7 +247,7 @@ export default function Pronos() {
   }
 
   const generateAICombo = async (nextSportId = sportId, nextSeed = seed) => {
-    const nextCombo = buildCombo(nextSportId, profile, nextSeed)
+    const nextCombo = buildCombo(previsions, nextSportId, profile, nextSeed)
     setSportId(nextSportId)
     setSeed(nextSeed)
     setCombo(nextCombo)
@@ -411,10 +256,10 @@ export default function Pronos() {
   }
 
   useEffect(() => {
-    // Le premier combiné affiché est lui aussi archivé dans l'historique.
-    void persistCombo(combo, sportId, seed)
+    // Premier combiné dès que les vraies prévisions sont chargées (et archivé).
+    if (previsions) void generateAICombo(sportId, 0)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [previsions])
 
   const changeSport = (id) => {
     void generateAICombo(id, 0)
@@ -446,9 +291,8 @@ export default function Pronos() {
         Mes pronos sur mesure
       </h1>
       <p className="mt-1 max-w-xl text-[0.8rem] text-gray-500">
-        {sportId === 'football'
-          ? "Le générateur part des cotes repères estimées, en déduit les buts attendus de chaque équipe, puis retient les sélections qui correspondent à ton profil."
-          : `Le générateur retient les marchés statistiques ${sport?.name.toLowerCase()} du jour (handicap, total, période…) les plus proches de la cote cible de ton profil.`}
+        Le générateur prend les vrais matchs des 5 prochains jours, calcule chaque pari à partir des
+        résultats de la saison, puis garde ceux qui correspondent à ton profil.
       </p>
 
       <div className="mt-5">
@@ -485,7 +329,15 @@ export default function Pronos() {
       </div>
 
       <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_300px]">
-        <CouponCard combo={combo} />
+        {combo.picks.length > 0 ? (
+          <CouponCard combo={combo} />
+        ) : (
+          <p className="card p-5 text-[0.88rem] leading-relaxed text-gray-300">
+            {previsionsLoading
+              ? 'Chargement des matchs…'
+              : `Pas assez de vraies statistiques en ${sport?.name.toLowerCase()} pour les 5 prochains jours. Choisis un autre sport : on préfère ne rien proposer plutôt qu’inventer.`}
+          </p>
+        )}
 
         <div className="space-y-3">
           <div className="card p-4">
@@ -493,21 +345,10 @@ export default function Pronos() {
               <Sparkles className="h-3 w-3 text-accent-red" /> Le calcul
             </div>
             <ul className="mt-3 space-y-2 text-[0.72rem] leading-relaxed text-gray-400">
-              {sportId === 'football' ? (
-                <>
-                  <li>· Cotes 1X2 converties en probabilités, marge du bookmaker retirée.</li>
-                  <li>· λ recherchés par inversion : le couple qui colle le mieux au marché.</li>
-                  <li>· Seuil de sélection : {Math.round(rule.threshold * 100)} % minimum.</li>
-                  <li>· Un seul pari par match, pour éviter les corrélations.</li>
-                </>
-              ) : (
-                <>
-                  <li>· Marchés du jour triés par proximité avec la cote cible ({frNumber(rule.targetOdds)}).</li>
-                  <li>· Probabilité minimale : {Math.round(rule.threshold * 100)} %.</li>
-                  <li>· Un seul marché par match, pour éviter les corrélations.</li>
-                  <li>· Cote retenue : la cote du marché quand elle est disponible.</li>
-                </>
-              )}
+              <li>· Probabilités calculées sur les vrais résultats des équipes.</li>
+              <li>· Probabilité minimale : {Math.round(rule.threshold * 100)} % par pari.</li>
+              <li>· Cote visée : {frNumber(rule.targetOdds)} par pari.</li>
+              <li>· Un seul pari par match.</li>
             </ul>
           </div>
 
@@ -516,7 +357,7 @@ export default function Pronos() {
               Probabilité du combiné
             </div>
             <div className="mt-1 font-archivo text-2xl font-black" style={{ color: style.accent }}>
-              {(combo.totalProb * 100).toFixed(1).replace('.', ',')} %
+              {combo.picks.length ? `${(combo.totalProb * 100).toFixed(1).replace('.', ',')} %` : '—'}
             </div>
             <p className="mt-1 text-[0.66rem] leading-relaxed text-gray-500">
               {combo.picks.length} sélection{combo.picks.length > 1 ? 's' : ''} indépendante
@@ -530,9 +371,8 @@ export default function Pronos() {
           </div>
 
           <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3 text-[0.66rem] leading-relaxed text-gray-500">
-            Générateur local : les cotes équitables (1/probabilité) ne sont pas des cotes de
-            bookmaker. Le modèle est décrit dans
-            <code className="mx-1 rounded bg-white/5 px-1 text-accent-red">MODELE.md</code>.
+            Les cotes sont des repères calculés, pas celles d’un bookmaker : vérifie la vraie cote avant
+            de valider.
           </div>
         </div>
       </div>
@@ -550,11 +390,10 @@ export default function Pronos() {
               Combiné Sécurisé 50 (1.10–1.30)
             </h2>
             <p className="mt-0.5 max-w-2xl text-[0.68rem] leading-relaxed text-gray-500">
-              Une seule sélection par match — la plus probable — parmi tous les marchés
-              disponibles (1X2, Double Chance, Totaux, BTTS, 1re MT, handicaps) : cote 1xBet
-              strictement entre 1.10 et 1.30, probabilité cible ≥ 90 % (repli ≥ 85 % si moins
-              de 10 matchs atteignent 90 %). Filtre IA silencieux : aucun commentaire sur le ticket.
-              Fenêtre 2 jours football / 3 jours autres disciplines.
+              Le pari le plus sûr de chaque match à cote repère d’au moins 1.10, avec 80 % de
+              probabilité minimum, calculé sur de vraies statistiques (4 prochains jours). Sur les
+              matchs déjà joués, ces paris ont gagné 83 % du temps, mais plus tu en combines, plus la
+              chance que tout passe baisse.
             </p>
           </div>
           <Badge color="gold">1.10–1.30</Badge>
@@ -636,6 +475,16 @@ export default function Pronos() {
                 </div>
               </div>
             </div>
+
+            <p className="mt-3 text-[0.8rem] leading-relaxed text-gray-300">
+              Chance que tout passe :{' '}
+              <strong className="text-white">
+                {safe50.allWinProbability >= 0.01
+                  ? `${Math.round(safe50.allWinProbability * 100)} %`
+                  : `environ 1 sur ${Math.round(1 / safe50.allWinProbability).toLocaleString('fr-FR')}`}
+              </strong>
+              . Retire des matchs pour l’augmenter.
+            </p>
 
             <div className="mt-3 flex flex-wrap gap-2">
               <button

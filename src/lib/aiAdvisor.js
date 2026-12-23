@@ -1,6 +1,6 @@
 import { SUPABASE_ANON_KEY, SUPABASE_URL, supabase } from './supabase.js'
 import { calibrateOdd } from './bettingStrategy.js'
-import { analyzeWorldMatch } from './strategyBoard.js'
+import { realCandidates } from './realCandidates.js'
 import { liveChances, liveMinute } from './realPrediction.js'
 import {
   buildLocalTeamsAnalysis,
@@ -436,27 +436,6 @@ export async function verifyStrategyMatchWithAI({
   }
 }
 
-const normalizeProbs = (match, prediction) => {
-  const raw = prediction?.probs || match?.probs || {}
-  const home = clamp(Number(raw.home) || 0.43, 0.05, 0.9)
-  const draw = clamp(Number(raw.draw) || 0.27, 0.05, 0.6)
-  const away = clamp(Number(raw.away) || 0.3, 0.05, 0.9)
-  const total = home + draw + away
-  return { home: home / total, draw: draw / total, away: away / total }
-}
-
-const predictionFor = (match) => {
-  if (match?.prediction?.probs) return match.prediction
-  if (match?.home && match?.away) {
-    try {
-      return analyzeWorldMatch(match)?.prediction || null
-    } catch {
-      return null
-    }
-  }
-  return null
-}
-
 /** Marchés du direct : vraie prévision + score + minute. Vide sans données. */
 function liveMarkets(match) {
   const chances = liveChances(match.prediction, match)
@@ -665,109 +644,109 @@ export async function deepFilterSafe50WithAI(
   }
 }
 
+/** Trois meilleurs paris calculés, si l'IA ne répond pas. */
+function localRadar(candidates) {
+  const suggestions = candidates
+    .map((entry) => ({ entry, market: entry.markets[0] }))
+    .sort((a, b) => b.market.probability - a.market.probability)
+    .slice(0, 3)
+    .map(({ entry, market }) => radarSuggestion(entry, market, ''))
+  return { provider: 'Calcul Kôrô', suggestions, advice: '' }
+}
+
+const radarSuggestion = (entry, market, reasoning) => ({
+  matchId: entry.id,
+  home: entry.home,
+  away: entry.away,
+  matchName: entry.name,
+  leagueName: entry.leagueName,
+  kickoff: entry.kickoff,
+  marketId: market.id,
+  market: market.market,
+  selection: market.selection,
+  label: market.label,
+  // Chiffres calculés : l'IA choisit et explique, sans rien chiffrer.
+  odds: market.odds,
+  confidence: market.probability,
+  reasoning,
+})
+
 /**
- * Radar IA : scanne jusqu'à 12 matchs visibles et renvoie les 3 meilleures
- * opportunités individuelles du jour, avec leurs cotes calibrées 1xBet.
+ * Radar : les 3 meilleures opportunités parmi les matchs ayant de vraies
+ * statistiques. Paris à 60 % ou plus, à cote repère >= 1.25.
  */
 export async function scanTopMatchesWithAI(matches, sportName = 'Multi-sport') {
-  requireAdvisor()
-  const pool = (matches || []).slice(0, 12)
-  if (pool.length === 0) throw new Error('Aucun match visible à scanner.')
+  const candidates = (matches || [])
+    .map((match) => {
+      const markets = realCandidates(match)
+        .filter((item) => item.probability >= 0.6 && item.odds >= 1.25)
+        .sort((a, b) => b.probability - a.probability)
+        .slice(0, 6)
+        .map((item) => {
+          const { market, selection } = item
+          return {
+            id: `${match.id}-${market}-${selection}`.toLowerCase().replace(/[^a-z0-9.]+/g, '-'),
+            market,
+            label: `${market} : ${selection}`,
+            selection,
+            odds: item.odds,
+            probability: Math.round(item.probability * 100),
+          }
+        })
+      return {
+        id: match.id,
+        name: `${match.home} vs ${match.away}`,
+        home: match.home,
+        away: match.away,
+        leagueName: match.leagueName || '',
+        kickoff: match.kickoff || '',
+        probability: markets[0]?.probability || 0,
+        markets,
+      }
+    })
+    .filter((entry) => entry.markets.length > 0)
+    .slice(0, 12)
+  if (!candidates.length) {
+    throw new Error('Aucun match avec assez de vraies statistiques pour ce sport dans les prochains jours.')
+  }
 
-  const candidates = pool.map((match) => {
-    const prediction = predictionFor(match)
-    const probs = normalizeProbs(match, prediction)
-    const home = match.home || 'Domicile'
-    const away = match.away || 'Extérieur'
-    const markets = [
-      {
-        id: `${match.id}-1x2-home`,
-        market: '1X2',
-        label: `Victoire ${home}`,
-        selection: home,
-        odds: calibrateOdd(probs.home, 0.045),
-        probability: Math.round(probs.home * 100),
+  let data = null
+  try {
+    requireAdvisor()
+    const response = await supabase.functions.invoke('sports-ai-advisor', {
+      body: {
+        action: 'scan_matches',
+        discipline: sportName || 'Multi-sport',
+        matches_list: candidates,
+        strategy: {
+          name: 'radar-top3',
+          rules:
+            'Sélectionner exactement les 3 meilleures opportunités individuelles parmi les marchés fournis. Une seule sélection par match. Ne modifier aucun chiffre.',
+        },
       },
-      {
-        id: `${match.id}-1x2-away`,
-        market: '1X2',
-        label: `Victoire ${away}`,
-        selection: away,
-        odds: calibrateOdd(probs.away, 0.045),
-        probability: Math.round(probs.away * 100),
-      },
-      {
-        id: `${match.id}-over25`,
-        market: 'Total buts 2.5',
-        label: 'Plus de 2,5 buts',
-        selection: 'Plus de 2,5 buts',
-        odds: calibrateOdd(0.52, 0.045),
-        probability: 52,
-      },
-      {
-        id: `${match.id}-btts`,
-        market: 'Les deux équipes marquent',
-        label: 'Les deux équipes marquent : Oui',
-        selection: 'Oui',
-        odds: calibrateOdd(0.56, 0.045),
-        probability: 56,
-      },
-    ]
-    return {
-      id: match.id,
-      name: `${home} vs ${away}`,
-      home,
-      away,
-      leagueName: match.leagueName || '',
-      kickoff: match.kickoff || '',
-      probability: Math.round(Math.max(probs.home, probs.draw, probs.away) * 100),
-      markets,
-    }
-  })
+    })
+    throwAdvisorError(response.error)
+    data = response.data
+  } catch {
+    return localRadar(candidates)
+  }
 
-  const { data, error } = await supabase.functions.invoke('sports-ai-advisor', {
-    body: {
-      action: 'scan_matches',
-      discipline: sportName || 'Multi-sport',
-      matches_list: candidates,
-      strategy: {
-        name: 'radar-top3',
-        rules:
-          'Sélectionner exactement les 3 meilleures opportunités individuelles parmi les marchés fournis. Une seule sélection par match, cotes 1xBet calibrées.',
-      },
-    },
-  })
-  throwAdvisorError(error)
-
-  const selections = data?.combo_data?.selections || data?.selections || []
   const suggestions = []
-  for (const selection of selections) {
+  const seen = new Set()
+  for (const selection of data?.combo_data?.selections || data?.selections || []) {
     const entry =
       candidates.find((candidate) => String(candidate.id) === String(selection.match_id)) ||
       candidates.find((candidate) => candidate.name === selection.match_name)
-    if (!entry) continue
+    if (!entry || seen.has(entry.id)) continue
+    seen.add(entry.id)
     const market =
       entry.markets.find((item) => item.id === selection.market_id) ||
-      entry.markets.find((item) => item.label === selection.selection) ||
+      entry.markets.find((item) => [item.label, item.selection].includes(selection.selection)) ||
       entry.markets[0]
-    suggestions.push({
-      matchId: entry.id,
-      home: entry.home,
-      away: entry.away,
-      matchName: entry.name,
-      leagueName: entry.leagueName,
-      kickoff: entry.kickoff,
-      marketId: market?.id,
-      market: market?.market || '1X2',
-      selection: selection.selection || market?.label || market?.selection,
-      label: selection.selection || market?.label || market?.selection,
-      odds: Number(selection.odds) || market?.odds || 1.45,
-      confidence: Number(selection.confidence) || market?.probability || 0,
-      reasoning: selection.reasoning || selection.reason || '',
-    })
+    suggestions.push(radarSuggestion(entry, market, selection.reasoning || selection.reason || ''))
     if (suggestions.length >= 3) break
   }
-
+  if (!suggestions.length) return localRadar(candidates)
   return {
     provider: data?.provider_used || 'IA',
     suggestions,

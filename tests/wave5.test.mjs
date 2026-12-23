@@ -164,5 +164,5 @@ test('MultiAnalyse et Pronos : pourcentage visible dans les sélections', async 
   assert.match(multi, /TicketMatchRow/)
   const pronos = await read('src/pages/Pronos.jsx')
   assert.match(pronos, /TicketMatchRow/)
-  assert.match(pronos, /probability: entry\.pick\.prob/)
+  assert.match(pronos, /buildCustomPicks/)
 })

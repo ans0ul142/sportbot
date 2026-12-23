@@ -35,19 +35,19 @@ const match = ({
   status,
   country: 'France',
   markets: [
-    { market: '1X2', selection: 'V1', probability: 0.92 },
+    { market: '1X2', selection: 'V1', probability: 0.81 },
     { market: 'Double chance', selection: '1X', probability: 0.95 },
-    { market: 'Total', selection: 'Plus de (1.5)', probability: 0.9 },
+    { market: 'Total', selection: 'Plus de (1.5)', probability: 0.85 },
   ],
 })
 
-test('Safe 50 : fenêtres 48 h football / 72 h autres sports', () => {
+test('Safe 50 : fenêtre de 4 jours, jamais un match commencé', () => {
   const combo = buildSafe50Combo(
     [
-      match({ id: 'foot-ok', hours: 47 }),
-      match({ id: 'foot-trop-tard', hours: 49 }),
+      match({ id: 'foot-ok', hours: 95 }),
+      match({ id: 'foot-trop-tard', hours: 97 }),
       match({ id: 'basket-ok', sport: 'basketball', hours: 71 }),
-      match({ id: 'basket-trop-tard', sport: 'basketball', hours: 73 }),
+      match({ id: 'basket-trop-tard', sport: 'basketball', hours: 97 }),
       match({ id: 'foot-fini', hours: 2, status: 'finished' }),
       match({ id: 'foot-live', hours: -1, status: 'live' }),
     ],
@@ -56,7 +56,7 @@ test('Safe 50 : fenêtres 48 h football / 72 h autres sports', () => {
   const ids = combo.picks.map((pick) => pick.matchId)
   assert.ok(ids.includes('foot-ok'))
   assert.ok(ids.includes('basket-ok'))
-  assert.ok(ids.includes('foot-live'))
+  assert.ok(!ids.includes('foot-live'))
   assert.ok(!ids.includes('foot-trop-tard'))
   assert.ok(!ids.includes('basket-trop-tard'))
   assert.ok(!ids.includes('foot-fini'))
@@ -88,16 +88,16 @@ test('Safe 50 : cotes 1.10–1.30, marchés autorisés et choix le plus sûr', (
   // éligibles (1N2 / Double chance / Total). Un ticket 1N2 ou DC doit avoir
   // une probabilité au moins égale à sa cote inversée.
   for (const pick of combo.picks) {
-    assert.ok(Math.abs(pick.odds - 1.045 / pick.probability) < 0.02)
+    assert.ok(Math.abs(pick.odds - 0.955 / pick.probability) < 0.02)
   }
 
   const restricted = buildSafe50Combo([match({ id: 'c' })], {
     now: NOW,
-    minOdds: 1.25,
+    minOdds: 1.15,
     maxOdds: 1.3,
   })
   for (const pick of restricted.picks) {
-    assert.ok(pick.odds >= 1.25 && pick.odds <= 1.3)
+    assert.ok(pick.odds >= 1.15 && pick.odds <= 1.3)
   }
 })
 
@@ -172,7 +172,7 @@ test('pages : Safe 50 déplacé dans Pronos, Stratégie dédiée aux 14 règles'
   assert.doesNotMatch(strategie, /safe50Builder/)
 
   // Mega Safe 50 vit désormais dans « Mes pronos sur mesure ».
-  assert.match(pronos, /import \{ buildSafe50Combo, loadSafe50Matches, rebuildSafe50Combo \} from '\.\.\/lib\/safe50Builder'/)
+  assert.match(pronos, /import \{ buildSafe50Combo, rebuildSafe50Combo \} from '\.\.\/lib\/safe50Builder'/)
   assert.match(pronos, /from '\.\.\/lib\/share'/)
   assert.match(pronos, /copyText/)
   assert.match(pronos, /formatTicketFor1xBet/)
@@ -183,7 +183,7 @@ test('pages : Safe 50 déplacé dans Pronos, Stratégie dédiée aux 14 règles'
   assert.match(pronos, /Partager Telegram/)
   assert.match(pronos, /saveGeneratedCombo/)
   assert.match(pronos, /buildSafe50Combo\(/)
-  assert.match(pronos, /loadSafe50Matches\(/)
+  assert.match(pronos, /realMatches\(/)
   assert.match(pronos, /Combiné Sécurisé 50/)
   assert.match(pronos, /Générer Combiné 50 · Discipline active/)
   assert.match(pronos, /Générer Combiné 50 · Multi-Discipline/)
@@ -199,5 +199,5 @@ test('pages : Safe 50 déplacé dans Pronos, Stratégie dédiée aux 14 règles'
   assert.match(builder, /maxPicks = 50/)
   assert.match(builder, /minOdds = 1\.1/)
   assert.match(builder, /maxOdds = 1\.3/)
-  assert.match(builder, /loadSafe50Matches/)
+  assert.match(builder, /realCandidates/)
 })

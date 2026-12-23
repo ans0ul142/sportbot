@@ -1,5 +1,6 @@
 import { supabase } from './supabase.js'
 import { evaluateSelection } from './comboHistory.js'
+import { canonicalTeamKey } from './footballTeams.js'
 
 const GUEST_KEY = 'sportbot:guest_id'
 export const LEGACY_LOCAL_COMBOS_KEY = 'sportbot:user_combos_local'
@@ -240,7 +241,8 @@ const teamKey = (value) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
 
-const pairKey = (home, away) => `${teamKey(home)}|${teamKey(away)}`
+const clubKey = (name) => canonicalTeamKey(name) || teamKey(name)
+const pairKey = (home, away) => `${clubKey(home)}|${clubKey(away)}`
 
 /**
  * Vérifie automatiquement les tickets personnels en attente à partir des
