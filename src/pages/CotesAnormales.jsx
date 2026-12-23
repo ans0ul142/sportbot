@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Check, HelpCircle, Pause, Play, Trash2, Volume2, VolumeX, X } from 'lucide-react'
 import { useOddsWatch } from '../hooks/useOddsWatch'
 import { BOOK_NAMES, alertChecks, alertVerdict, clockMinute, journalStats, settleOver } from '../lib/oddsDrops'
+import { checkOddsKey } from '../lib/inferSports'
 import { parseOdds } from '../lib/strategyOdds'
 import { frNumber } from '../lib/format'
 
@@ -142,6 +143,7 @@ function Action({ icon: Icon, pressed, children, onClick }) {
 
 function KeyForm({ hasKey, trialMatches, onSave }) {
   const [value, setValue] = useState('')
+  const [error, setError] = useState('')
   if (hasKey) {
     return (
       <p className="mt-3 flex flex-wrap items-center gap-x-3 text-[0.8rem] text-gray-400">
@@ -157,8 +159,10 @@ function KeyForm({ hasKey, trialMatches, onSave }) {
       className="mt-4 border-t border-white/10 pt-4"
       onSubmit={(event) => {
         event.preventDefault()
-        if (value.trim()) onSave(value)
+        const checked = checkOddsKey(value)
+        setError(checked.error)
         setValue('')
+        if (checked.key) onSave(checked.key)
       }}
     >
       <p className="text-[0.85rem] leading-relaxed text-gray-300">
@@ -185,6 +189,11 @@ function KeyForm({ hasKey, trialMatches, onSave }) {
           Enregistrer
         </button>
       </div>
+      {error && (
+        <p role="alert" className="mt-2 text-[0.85rem] font-medium text-accent-gold">
+          {error}
+        </p>
+      )}
     </form>
   )
 }
