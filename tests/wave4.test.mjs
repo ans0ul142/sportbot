@@ -182,7 +182,7 @@ test('aiAdvisor : actions explicites, filtrage des cotes et erreurs réseau', as
     const scanCall = calls.find((call) => call.body.action === 'scan_matches')
     assert.ok(scanCall)
     assert.deepEqual(scanCall.body.matches_list.map((item) => item.id), ['m1', 'm2'], 'sans vraies statistiques : exclu')
-    assert.ok(scan.suggestions.every((item) => item.confidence >= 60 && item.odds >= 1.1))
+    assert.ok(scan.suggestions.every((item) => item.confidence >= 60 && item.odds >= 1.25))
     assert.equal(scan.suggestions.length, 2)
     assert.equal(scan.suggestions[0].matchId, 'm1')
 

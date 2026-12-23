@@ -673,13 +673,13 @@ const radarSuggestion = (entry, market, reasoning) => ({
 
 /**
  * Radar : les 3 meilleures opportunités parmi les matchs ayant de vraies
- * statistiques. Paris entre 60 et 87 % de probabilité (cote repère >= 1.10).
+ * statistiques. Paris à 60 % ou plus, à cote repère >= 1.25.
  */
 export async function scanTopMatchesWithAI(matches, sportName = 'Multi-sport') {
   const candidates = (matches || [])
     .map((match) => {
       const markets = realCandidates(match)
-        .filter((item) => item.probability >= 0.6 && item.odds >= 1.1)
+        .filter((item) => item.probability >= 0.6 && item.odds >= 1.25)
         .sort((a, b) => b.probability - a.probability)
         .slice(0, 6)
         .map((item) => {

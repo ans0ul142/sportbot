@@ -746,7 +746,8 @@ export default function Matches() {
                           {suggestion.matchName}
                         </div>
                         <div className="mt-0.5 text-[0.74rem] font-semibold leading-snug text-white">
-                          {suggestion.selection}
+                          {suggestion.label}{' '}
+                          <span className="text-accent-green">{suggestion.confidence} %</span>
                         </div>
                         <div className="mt-1 flex items-center justify-between gap-2">
                           <span className="font-mono text-[0.72rem] font-bold text-accent-green">
