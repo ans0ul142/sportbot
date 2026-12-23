@@ -47,6 +47,7 @@ import {
   buildResultsMap,
   marketWeightsFromHistory,
   pendingResultDates,
+  sportsDbNeeds,
   updateHistory,
 } from '../src/lib/comboHistory.js'
 
@@ -437,8 +438,11 @@ async function main() {
 
   let historyFailure = null
   try {
+    // Les affiches viennent de consommer le quota par minute de TheSportsDB.
+    if (pendingDates.length) await new Promise((done) => setTimeout(done, RESULTS_PAUSE_MS * 6.5))
     const results = await fetchWorldResultsForDates(pendingDates, {
       pauseMs: RESULTS_PAUSE_MS,
+      sportsDbNeeds: sportsDbNeeds(history.combos),
     })
     history = updateHistory(history, buildResultsMap(results.matches), { now: new Date() })
     console.log(

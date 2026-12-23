@@ -1234,7 +1234,10 @@ export async function fetchWorldFixtures({
  * Résultats terminés pour l'historique : flux légers ESPN + TheSportsDB par date.
  * Utilisé par le script nocturne pour vérifier les combinés archivés.
  */
-export async function fetchWorldResultsForDates(dates = [], { pauseMs = 0 } = {}) {
+export async function fetchWorldResultsForDates(
+  dates = [],
+  { pauseMs = 0, sportsDbNeeds = null } = {},
+) {
   const unique = [...new Set((dates || []).filter(Boolean))].slice(0, 12)
   const matches = []
   const tracker = createBudgetTracker({ limit: WORLD_REQUEST_BUDGET })
@@ -1258,6 +1261,7 @@ export async function fetchWorldResultsForDates(dates = [], { pauseMs = 0 } = {}
         }
       }),
       ...SPORT_IDS.map(async (sport) => {
+        if (sportsDbNeeds && !sportsDbNeeds.has(`${date}|${sport}`)) return
         if (!tracker.take('TheSportsDB', sport, date)) return
         try {
           matches.push(...(await fetchWorldSportsDb(date, sport)))

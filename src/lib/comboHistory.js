@@ -21,7 +21,7 @@ const resultKey = (home, away) => `${resultTeamKey(home)}|${resultTeamKey(away)}
 
 const HOUR = 60 * 60 * 1000
 /** Écart toléré entre l'horaire annoncé et l'horaire réel d'une même affiche. */
-const SAME_FIXTURE_MS = 60 * HOUR
+const SAME_FIXTURE_MS = 36 * HOUR
 
 function kickoffTime(item) {
   for (const value of [item?.kickoffISO, item?.startTime, item?.date]) {
@@ -31,8 +31,13 @@ function kickoffTime(item) {
   return null
 }
 
+const sourceOf = (id) => String(id || '').match(/^(espn|tsdb|of)-/)?.[1] || null
+
 /** Même affiche à une autre date (aller-retour, séries NBA/NHL) → pas le même match. */
-function sameFixtureDate(pick, result) {
+function sameFixture(pick, result) {
+  // Même source mais identifiant différent : forcément un autre match.
+  const source = sourceOf(pick?.matchId)
+  if (source && source === sourceOf(result?.id) && String(pick.matchId) !== String(result.id)) return false
   const expected = kickoffTime(pick)
   const actual = kickoffTime(result)
   return expected === null || actual === null || Math.abs(expected - actual) <= SAME_FIXTURE_MS
@@ -58,7 +63,7 @@ function findResult(pick, results = {}) {
   if (pick?.matchId && results[pick.matchId]) return asCandidates(results[pick.matchId])[0]
   return (
     asCandidates(results[resultKey(pick?.home, pick?.away)]).find((item) =>
-      sameFixtureDate(pick, item),
+      sameFixture(pick, item),
     ) || null
   )
 }
@@ -89,6 +94,20 @@ export function pendingResultDates(combos = [], { now = new Date(), maxAgeDays =
     }
   }
   return [...days].sort().reverse().slice(0, limit)
+}
+
+/** Couples « date|sport » où TheSportsDB est la seule source du résultat attendu. */
+export function sportsDbNeeds(combos = []) {
+  const needs = new Set()
+  for (const combo of combos || []) {
+    for (const pick of combo?.picks || []) {
+      if (sourceOf(pick.matchId) !== 'tsdb' || (pick.matchStatus === 'finished' && pick.score)) continue
+      const kickoff = kickoffTime(pick)
+      if (kickoff === null) continue
+      needs.add(`${new Date(kickoff).toISOString().slice(0, 10)}|${pick.sport || comboSport(combo)}`)
+    }
+  }
+  return needs
 }
 
 /** Combiné entièrement joué depuis 3 jours sans résultat exploitable. */

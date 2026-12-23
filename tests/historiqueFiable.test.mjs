@@ -9,6 +9,7 @@ import {
   evaluateSelection,
   isUnverifiedCombo,
   pendingResultDates,
+  sportsDbNeeds,
   updateHistory,
 } from '../src/lib/comboHistory.js'
 import { fetchWorldResultsForDates, normalizeEspnEvent } from '../src/lib/api.js'
@@ -190,4 +191,33 @@ test('combinés du jour : le libellé complet (avec l’équipe) est conservé',
   const daily = generateDailyCombos({ hockey: [prediction, { ...prediction, id: 'h2', home: 'A', away: 'HC Sochi' }] }, [])
   const archived = appendHistory({ combos: [] }, daily, { date: '2026-12-23' }).combos
   for (const c of archived) for (const p of c.picks) assert.ok(p.selectionFull, 'selectionFull archivé')
+})
+
+test('deux matchs NBA à 3 jours d’écart : l’identifiant différent interdit le rapprochement', () => {
+  const nba = combo({
+    sport: 'basketball',
+    picks: [{ matchId: 'espn-basketball-2', home: 'Miami Heat', away: 'Chicago Bulls', market: 'Total', selection: 'Moins de (232.5)', kickoffISO: '2026-12-24T00:30:00Z' }],
+  })
+  const played = { id: 'espn-basketball-1', home: 'Miami Heat', away: 'Chicago Bulls', status: 'finished', kickoffISO: '2026-12-22T00:30:00Z', score: { home: 128, away: 122 } }
+  assert.equal(evaluateCombo(nba, buildResultsMap([played])).status, 'pending')
+  // Autre source, même affiche, mais match à venir bien après : refusé aussi.
+  assert.equal(evaluateCombo(nba, buildResultsMap([{ ...played, id: 'tsdb-7' }])).status, 'pending')
+})
+
+test('TheSportsDB : seuls les sports et dates utiles sont demandés', async () => {
+  const volley = combo({ sport: 'volleyball', picks: [{ ...combo().picks[0], matchId: 'tsdb-5', kickoffISO: '2026-12-20T18:00:00Z' }] })
+  const needs = sportsDbNeeds([combo(), volley])
+  assert.deepEqual([...needs], ['2026-12-20|volleyball'])
+  const original = globalThis.fetch
+  const urls = []
+  globalThis.fetch = async (url) => {
+    urls.push(decodeURIComponent(String(url)))
+    return new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } })
+  }
+  try {
+    await fetchWorldResultsForDates(['2026-12-20', '2026-12-19'], { sportsDbNeeds: needs })
+    assert.equal(urls.filter((url) => /eventsday/.test(url)).length, 1)
+  } finally {
+    globalThis.fetch = original
+  }
 })

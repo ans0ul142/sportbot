@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T11:11:42.763Z",
+  "generatedAt": "2026-12-23T08:42:53.514Z",
   "season": "2026-27",
   "source": "openfootball+espn+thesportsdb",
   "leagues": {
@@ -3779,201 +3779,6 @@
       "playedMatches": 0,
       "fixtures": [
         {
-          "fixtureId": "tsdb-2544304",
-          "sport": "football",
-          "home": "Pattani",
-          "away": "Chonburi",
-          "leagueId": "thesportsdb-football-4743",
-          "leagueName": "Thai Premier League",
-          "country": "Thailand",
-          "kickoffISO": "2026-12-24T11:00:00.000Z",
-          "probs": {
-            "home": 0.4449939835124869,
-            "draw": 0.23512166469563386,
-            "away": 0.31988435179187885,
-            "over25": 0.7018501741352775,
-            "btts": 0.7059122165157814
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.96857491679736,
-            "awayGoals": 1.6575545725790133,
-            "totalGoals": 3.6261294893763734,
-            "homeShots": 14.6875600934262,
-            "awayShots": 14.508139968956488,
-            "homeShotsOnTarget": 4.993770431764908,
-            "awayShotsOnTarget": 4.9327675894452065,
-            "homeCorners": 5.789517986716901,
-            "awayCorners": 5.725188012439223,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 37,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.81,
-              "goalsAgainst": 1.39
-            },
-            "away": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.77,
-              "goalsAgainst": 1.42
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.81,
-              "goalsAgainst": 1.39,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.77,
-              "goalsAgainst": 1.42,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "tsdb-2533345",
-          "sport": "football",
-          "home": "Teuta Durrës",
-          "away": "Egnatia",
-          "leagueId": "thesportsdb-football-4617",
-          "leagueName": "Albanian Superliga",
-          "country": "Albania",
-          "kickoffISO": "2026-12-24T17:30:00.000Z",
-          "probs": {
-            "home": 0.2060508817537175,
-            "draw": 0.20527628043556584,
-            "away": 0.588672837810717,
-            "over25": 0.7362488316139132,
-            "btts": 0.697470181989166
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 1.4134590986490623,
-            "awayGoals": 2.4187188133943205,
-            "totalGoals": 3.8321779120433828,
-            "homeShots": 12.34645001518422,
-            "awayShots": 15.430936886722534,
-            "homeShotsOnTarget": 4.197793005162635,
-            "awayShotsOnTarget": 5.2465185414856625,
-            "homeCorners": 4.944132324730442,
-            "awayCorners": 6.055300708194983,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 37,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.32,
-              "goalsAgainst": 1.97
-            },
-            "away": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.98,
-              "goalsAgainst": 1.3
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 1.32,
-              "goalsAgainst": 1.97,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.98,
-              "goalsAgainst": 1.3,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
-          "fixtureId": "tsdb-2533346",
-          "sport": "football",
-          "home": "Dinamo City",
-          "away": "Tirana",
-          "leagueId": "thesportsdb-football-4617",
-          "leagueName": "Albanian Superliga",
-          "country": "Albania",
-          "kickoffISO": "2026-12-24T17:30:00.000Z",
-          "probs": {
-            "home": 0.11811847849233373,
-            "draw": 0.239272165668707,
-            "away": 0.6426093558389598,
-            "over25": 0.45762980453803964,
-            "btts": 0.4209644768177933
-          },
-          "expected": null,
-          "expectedGoals": {
-            "homeGoals": 0.6686755550123181,
-            "awayGoals": 1.836960697109426,
-            "totalGoals": 2.5056362521217443,
-            "homeShots": 10,
-            "awayShots": 14.09764419193699,
-            "homeShotsOnTarget": 3.4000000000000004,
-            "awayShotsOnTarget": 4.793199025258577,
-            "homeCorners": 3.944053188733077,
-            "awayCorners": 5.577733510227169,
-            "homeFouls": 11.5,
-            "awayFouls": 11.5
-          },
-          "confidence": 39,
-          "marketsCount": null,
-          "teamStats": {
-            "home": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 0.84,
-              "goalsAgainst": 1.66
-            },
-            "away": {
-              "played": 8,
-              "last5": [],
-              "goalsFor": 1.68,
-              "goalsAgainst": 0.82
-            }
-          },
-          "inputStats": {
-            "home": {
-              "goalsFor": 0.84,
-              "goalsAgainst": 1.66,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            },
-            "away": {
-              "goalsFor": 1.68,
-              "goalsAgainst": 0.82,
-              "foulsCommitted": "",
-              "foulsWon": "",
-              "shots": "",
-              "corners": ""
-            }
-          }
-        },
-        {
           "fixtureId": "tsdb-2478180",
           "sport": "football",
           "home": "Huntly",
@@ -4170,7 +3975,7 @@
         }
       ],
       "source": "espn+thesportsdb",
-      "error": null
+      "error": "TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429"
     }
   },
   "bySport": {
@@ -7952,201 +7757,6 @@
           "playedMatches": 0,
           "fixtures": [
             {
-              "fixtureId": "tsdb-2544304",
-              "sport": "football",
-              "home": "Pattani",
-              "away": "Chonburi",
-              "leagueId": "thesportsdb-football-4743",
-              "leagueName": "Thai Premier League",
-              "country": "Thailand",
-              "kickoffISO": "2026-12-24T11:00:00.000Z",
-              "probs": {
-                "home": 0.4449939835124869,
-                "draw": 0.23512166469563386,
-                "away": 0.31988435179187885,
-                "over25": 0.7018501741352775,
-                "btts": 0.7059122165157814
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.96857491679736,
-                "awayGoals": 1.6575545725790133,
-                "totalGoals": 3.6261294893763734,
-                "homeShots": 14.6875600934262,
-                "awayShots": 14.508139968956488,
-                "homeShotsOnTarget": 4.993770431764908,
-                "awayShotsOnTarget": 4.9327675894452065,
-                "homeCorners": 5.789517986716901,
-                "awayCorners": 5.725188012439223,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 37,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.81,
-                  "goalsAgainst": 1.39
-                },
-                "away": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.77,
-                  "goalsAgainst": 1.42
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.81,
-                  "goalsAgainst": 1.39,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.77,
-                  "goalsAgainst": 1.42,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
-              "fixtureId": "tsdb-2533345",
-              "sport": "football",
-              "home": "Teuta Durrës",
-              "away": "Egnatia",
-              "leagueId": "thesportsdb-football-4617",
-              "leagueName": "Albanian Superliga",
-              "country": "Albania",
-              "kickoffISO": "2026-12-24T17:30:00.000Z",
-              "probs": {
-                "home": 0.2060508817537175,
-                "draw": 0.20527628043556584,
-                "away": 0.588672837810717,
-                "over25": 0.7362488316139132,
-                "btts": 0.697470181989166
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 1.4134590986490623,
-                "awayGoals": 2.4187188133943205,
-                "totalGoals": 3.8321779120433828,
-                "homeShots": 12.34645001518422,
-                "awayShots": 15.430936886722534,
-                "homeShotsOnTarget": 4.197793005162635,
-                "awayShotsOnTarget": 5.2465185414856625,
-                "homeCorners": 4.944132324730442,
-                "awayCorners": 6.055300708194983,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 37,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.32,
-                  "goalsAgainst": 1.97
-                },
-                "away": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.98,
-                  "goalsAgainst": 1.3
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 1.32,
-                  "goalsAgainst": 1.97,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.98,
-                  "goalsAgainst": 1.3,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
-              "fixtureId": "tsdb-2533346",
-              "sport": "football",
-              "home": "Dinamo City",
-              "away": "Tirana",
-              "leagueId": "thesportsdb-football-4617",
-              "leagueName": "Albanian Superliga",
-              "country": "Albania",
-              "kickoffISO": "2026-12-24T17:30:00.000Z",
-              "probs": {
-                "home": 0.11811847849233373,
-                "draw": 0.239272165668707,
-                "away": 0.6426093558389598,
-                "over25": 0.45762980453803964,
-                "btts": 0.4209644768177933
-              },
-              "expected": null,
-              "expectedGoals": {
-                "homeGoals": 0.6686755550123181,
-                "awayGoals": 1.836960697109426,
-                "totalGoals": 2.5056362521217443,
-                "homeShots": 10,
-                "awayShots": 14.09764419193699,
-                "homeShotsOnTarget": 3.4000000000000004,
-                "awayShotsOnTarget": 4.793199025258577,
-                "homeCorners": 3.944053188733077,
-                "awayCorners": 5.577733510227169,
-                "homeFouls": 11.5,
-                "awayFouls": 11.5
-              },
-              "confidence": 39,
-              "marketsCount": null,
-              "teamStats": {
-                "home": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 0.84,
-                  "goalsAgainst": 1.66
-                },
-                "away": {
-                  "played": 8,
-                  "last5": [],
-                  "goalsFor": 1.68,
-                  "goalsAgainst": 0.82
-                }
-              },
-              "inputStats": {
-                "home": {
-                  "goalsFor": 0.84,
-                  "goalsAgainst": 1.66,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                },
-                "away": {
-                  "goalsFor": 1.68,
-                  "goalsAgainst": 0.82,
-                  "foulsCommitted": "",
-                  "foulsWon": "",
-                  "shots": "",
-                  "corners": ""
-                }
-              }
-            },
-            {
               "fixtureId": "tsdb-2478180",
               "sport": "football",
               "home": "Huntly",
@@ -8343,11 +7953,11 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": null
+          "error": "TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429"
         }
       },
       "totals": {
-        "fixtures": 55,
+        "fixtures": 52,
         "leagues": 6
       }
     },
@@ -8902,46 +8512,14 @@
               "inputStats": null
             },
             {
-              "fixtureId": "tsdb-2487982",
+              "fixtureId": "tsdb-2487981",
               "sport": "basketball",
-              "home": "Adelaide 36ers",
-              "away": "Perth Wildcats",
+              "home": "Melbourne United",
+              "away": "Cairns Taipans",
               "leagueId": "thesportsdb-basketball-4434",
               "leagueName": "Australian NBL",
               "country": "Australia",
-              "kickoffISO": "2026-12-24T08:00:00.000Z",
-              "probs": {
-                "home": 0.622078818156972,
-                "draw": 0,
-                "away": 0.37792118184302803
-              },
-              "expected": {
-                "home": 113.8591666048048,
-                "away": 110.51036758701642,
-                "total": 224.36953419182123,
-                "unit": "points",
-                "label": "Points attendus",
-                "secondary": {
-                  "label": "Marge projetée",
-                  "value": 3.34879901778838,
-                  "unit": "pts"
-                }
-              },
-              "expectedGoals": null,
-              "confidence": 39,
-              "marketsCount": 17,
-              "teamStats": null,
-              "inputStats": null
-            },
-            {
-              "fixtureId": "tsdb-2560997",
-              "sport": "basketball",
-              "home": "KK Basket Živinice",
-              "away": "KK Primorje",
-              "leagueId": "thesportsdb-basketball-5706",
-              "leagueName": "Adriatic ABA League 2",
-              "country": "Bosnia and Herzegovina",
-              "kickoffISO": "2026-12-24T17:00:00.000Z",
+              "kickoffISO": "2026-12-23T09:00:00.000Z",
               "probs": {
                 "home": 0.622078818156972,
                 "draw": 0,
@@ -9028,46 +8606,14 @@
               "marketsCount": 17,
               "teamStats": null,
               "inputStats": null
-            },
-            {
-              "fixtureId": "tsdb-2560998",
-              "sport": "basketball",
-              "home": "KK Vojvodina",
-              "away": "KK Mornar Bar",
-              "leagueId": "thesportsdb-basketball-5706",
-              "leagueName": "Adriatic ABA League 2",
-              "country": "Serbia",
-              "kickoffISO": "2026-12-24T19:00:00.000Z",
-              "probs": {
-                "home": 0.622078818156972,
-                "draw": 0,
-                "away": 0.37792118184302803
-              },
-              "expected": {
-                "home": 113.8591666048048,
-                "away": 110.51036758701642,
-                "total": 224.36953419182123,
-                "unit": "points",
-                "label": "Points attendus",
-                "secondary": {
-                  "label": "Marge projetée",
-                  "value": 3.34879901778838,
-                  "unit": "pts"
-                }
-              },
-              "expectedGoals": null,
-              "confidence": 39,
-              "marketsCount": 17,
-              "teamStats": null,
-              "inputStats": null
             }
           ],
           "source": "espn+thesportsdb",
-          "error": null
+          "error": "TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429"
         }
       },
       "totals": {
-        "fixtures": 22,
+        "fixtures": 20,
         "leagues": 1
       }
     },
@@ -9172,46 +8718,14 @@
               "marketsCount": 17,
               "teamStats": null,
               "inputStats": null
-            },
-            {
-              "fixtureId": "tsdb-2557749",
-              "sport": "volleyball",
-              "home": "Fakel Novy Urengoy",
-              "away": "Kuzbass Kemerovo",
-              "leagueId": "thesportsdb-volleyball-4545",
-              "leagueName": "Russian Volleyball Super League",
-              "country": "Russie",
-              "kickoffISO": "2026-12-24T14:00:00.000Z",
-              "probs": {
-                "home": 0.5,
-                "draw": 0,
-                "away": 0.5
-              },
-              "expected": {
-                "home": 2.0625,
-                "away": 2.0625,
-                "total": 4.125,
-                "unit": "sets",
-                "label": "Sets attendus",
-                "secondary": {
-                  "label": "Points attendus",
-                  "value": 181.809375,
-                  "unit": "pts"
-                }
-              },
-              "expectedGoals": null,
-              "confidence": 40,
-              "marketsCount": 17,
-              "teamStats": null,
-              "inputStats": null
             }
           ],
           "source": "espn+thesportsdb",
-          "error": null
+          "error": "TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429"
         }
       },
       "totals": {
-        "fixtures": 4,
+        "fixtures": 3,
         "leagues": 1
       }
     },
@@ -9492,123 +9006,27 @@
               "marketsCount": 29,
               "teamStats": null,
               "inputStats": null
-            },
-            {
-              "fixtureId": "tsdb-2506961",
-              "sport": "hockey",
-              "home": "HC Lada Togliatti",
-              "away": "Avtomobilist Yekaterinburg",
-              "leagueId": "thesportsdb-hockey-4920",
-              "leagueName": "Russian KHL",
-              "country": "Russie",
-              "kickoffISO": "2026-12-24T15:00:00.000Z",
-              "probs": {
-                "home": 0.5550746527925747,
-                "draw": 0,
-                "away": 0.4449253472074256
-              },
-              "expected": {
-                "home": 3.24,
-                "away": 2.91,
-                "total": 6.15,
-                "unit": "buts",
-                "label": "Buts attendus",
-                "secondary": {
-                  "label": "Marge de buts",
-                  "value": 0.33000000000000007,
-                  "unit": "buts"
-                }
-              },
-              "expectedGoals": null,
-              "confidence": 40,
-              "marketsCount": 29,
-              "teamStats": null,
-              "inputStats": null
-            },
-            {
-              "fixtureId": "tsdb-2506962",
-              "sport": "hockey",
-              "home": "Lokomotiv Yaroslavl",
-              "away": "CSKA Moscow",
-              "leagueId": "thesportsdb-hockey-4920",
-              "leagueName": "Russian KHL",
-              "country": "Russie",
-              "kickoffISO": "2026-12-24T16:30:00.000Z",
-              "probs": {
-                "home": 0.5550746527925747,
-                "draw": 0,
-                "away": 0.4449253472074256
-              },
-              "expected": {
-                "home": 3.24,
-                "away": 2.91,
-                "total": 6.15,
-                "unit": "buts",
-                "label": "Buts attendus",
-                "secondary": {
-                  "label": "Marge de buts",
-                  "value": 0.33000000000000007,
-                  "unit": "buts"
-                }
-              },
-              "expectedGoals": null,
-              "confidence": 40,
-              "marketsCount": 29,
-              "teamStats": null,
-              "inputStats": null
-            },
-            {
-              "fixtureId": "tsdb-2506963",
-              "sport": "hockey",
-              "home": "Shanghai Dragons",
-              "away": "Dynamo Moscow",
-              "leagueId": "thesportsdb-hockey-4920",
-              "leagueName": "Russian KHL",
-              "country": "Russie",
-              "kickoffISO": "2026-12-24T16:30:00.000Z",
-              "probs": {
-                "home": 0.5550746527925747,
-                "draw": 0,
-                "away": 0.4449253472074256
-              },
-              "expected": {
-                "home": 3.24,
-                "away": 2.91,
-                "total": 6.15,
-                "unit": "buts",
-                "label": "Buts attendus",
-                "secondary": {
-                  "label": "Marge de buts",
-                  "value": 0.33000000000000007,
-                  "unit": "buts"
-                }
-              },
-              "expectedGoals": null,
-              "confidence": 40,
-              "marketsCount": 29,
-              "teamStats": null,
-              "inputStats": null
             }
           ],
           "source": "espn+thesportsdb",
-          "error": null
+          "error": "TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429"
         }
       },
       "totals": {
-        "fixtures": 6,
+        "fixtures": 3,
         "leagues": 1
       }
     }
   },
   "totals": {
-    "fixtures": 92,
+    "fixtures": 83,
     "leagues": 10,
     "bySport": {
-      "football": 55,
-      "basketball": 22,
-      "volleyball": 4,
+      "football": 52,
+      "basketball": 20,
+      "volleyball": 3,
       "tennis": 5,
-      "hockey": 6
+      "hockey": 3
     },
     "combos": 15
   },
@@ -9616,13 +9034,13 @@
     {
       "id": "football-safe-duo",
       "sport": "football",
-      "label": "Duo Kôrô",
+      "label": "SAFE DUO",
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
-      "confidence": 89,
-      "probability": 0.7906106787700996,
-      "probabilityPct": 79,
-      "totalOdds": 1.27,
+      "confidence": 88,
+      "probability": 0.7593339337329681,
+      "probabilityPct": 76,
+      "totalOdds": 1.32,
       "status": "pending",
       "stake": 3000,
       "generated": true,
@@ -9632,8 +9050,6 @@
           "matchId": "of-2027-01-09-Borussia_Mönchengladbach-FC_Bayern_München",
           "market": "Double chance",
           "selection": "X2",
-          "marketFull": "Double chance",
-          "selectionFull": "X2",
           "odds": 1.12,
           "confidence": 90,
           "status": "pending",
@@ -9656,43 +9072,41 @@
             "consensus": 1.2,
             "probability": 90,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.759Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.003Z",
+            "observedTime": "08:42",
             "explanation": "X2 retenu car la probabilité IA de 90 % offre une cote de marché de 1.12.",
             "marketLabel": "Double chance"
           }
         },
         {
-          "matchId": "tsdb-2533346",
+          "matchId": "of-2027-01-09-SV_Werder_Bremen-1._FC_Union_Berlin",
           "market": "Double chance",
-          "selection": "X2",
-          "marketFull": "Double chance",
-          "selectionFull": "X2",
-          "odds": 1.13,
-          "confidence": 88,
+          "selection": "1X",
+          "odds": 1.18,
+          "confidence": 85,
           "status": "pending",
-          "probability": 0.8818815215076669,
-          "valueGap": 0.3018815215076669,
-          "home": "Dinamo City",
-          "away": "Tirana",
-          "kickoff": "17:30",
-          "kickoffISO": "2026-12-24T17:30:00.000Z",
-          "date": "2026-12-24T17:30:00.000Z",
-          "startTime": "2026-12-24T17:30:00.000Z",
-          "leagueId": "thesportsdb-football-4617",
-          "leagueName": "Albanian Superliga",
-          "country": "Albania",
-          "competition": "Albanian Superliga",
+          "probability": 0.8469940803918183,
+          "valueGap": 0.2669940803918184,
+          "home": "SV Werder Bremen",
+          "away": "1. FC Union Berlin",
+          "kickoff": "00:00",
+          "kickoffISO": "2027-01-09T00:00:00",
+          "date": "2027-01-09T00:00:00",
+          "startTime": "2027-01-09T00:00:00",
+          "leagueId": "bundesliga",
+          "leagueName": "Bundesliga",
+          "country": "",
+          "competition": "Bundesliga",
           "oddsComparison": {
             "oneXBet": 1.45,
-            "betclic": 1.05,
-            "market": 1.13,
-            "consensus": 1.21,
-            "probability": 88,
+            "betclic": 1.09,
+            "market": 1.18,
+            "consensus": 1.24,
+            "probability": 85,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.760Z",
-            "observedTime": "11:11",
-            "explanation": "X2 retenu car la probabilité IA de 88 % offre une cote de marché de 1.13.",
+            "observedAt": "2026-12-23T08:42:55.003Z",
+            "observedTime": "08:42",
+            "explanation": "1X retenu car la probabilité IA de 85 % offre une cote de marché de 1.18.",
             "marketLabel": "Double chance"
           }
         }
@@ -9701,13 +9115,13 @@
     {
       "id": "football-equilibre-trio",
       "sport": "football",
-      "label": "Trio Kôrô",
+      "label": "ÉQUILIBRE TRIO",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
       "confidence": 81,
-      "probability": 0.5415389481430797,
-      "probabilityPct": 54,
-      "totalOdds": 1.84,
+      "probability": 0.5329074102193547,
+      "probabilityPct": 53,
+      "totalOdds": 1.87,
       "status": "pending",
       "stake": 2000,
       "generated": true,
@@ -9717,8 +9131,6 @@
           "matchId": "tsdb-2478183",
           "market": "Total",
           "selection": "Plus de (2.5)",
-          "marketFull": "Total",
-          "selectionFull": "Plus de (2.5)",
           "odds": 1.16,
           "confidence": 86,
           "status": "pending",
@@ -9741,8 +9153,8 @@
             "consensus": 1.23,
             "probability": 86,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.765Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.012Z",
+            "observedTime": "08:42",
             "explanation": "Plus de (2.5) retenu car la probabilité IA de 86 % offre une cote de marché de 1.16.",
             "marketLabel": "Total"
           }
@@ -9751,8 +9163,6 @@
           "matchId": "of-2027-01-13-1._FSV_Mainz_05-TSG_1899_Hoffenheim",
           "market": "Total",
           "selection": "Plus de (2.5)",
-          "marketFull": "Total",
-          "selectionFull": "Plus de (2.5)",
           "odds": 1.26,
           "confidence": 79,
           "status": "pending",
@@ -9775,43 +9185,41 @@
             "consensus": 1.29,
             "probability": 79,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.765Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.012Z",
+            "observedTime": "08:42",
             "explanation": "Plus de (2.5) retenu car la probabilité IA de 79 % offre une cote de marché de 1.26.",
             "marketLabel": "Total"
           }
         },
         {
-          "matchId": "of-2027-01-09-SV_Werder_Bremen-1._FC_Union_Berlin",
+          "matchId": "tsdb-2494704",
           "market": "Total",
           "selection": "Plus de (2.5)",
-          "marketFull": "Total",
-          "selectionFull": "Plus de (2.5)",
-          "odds": 1.26,
-          "confidence": 79,
+          "odds": 1.28,
+          "confidence": 78,
           "status": "pending",
-          "probability": 0.7925945370610649,
-          "valueGap": 0.2125945370610649,
-          "home": "SV Werder Bremen",
-          "away": "1. FC Union Berlin",
-          "kickoff": "00:00",
-          "kickoffISO": "2027-01-09T00:00:00",
-          "date": "2027-01-09T00:00:00",
-          "startTime": "2027-01-09T00:00:00",
-          "leagueId": "bundesliga",
-          "leagueName": "Bundesliga",
-          "country": "",
-          "competition": "Bundesliga",
+          "probability": 0.7799614479208683,
+          "valueGap": 0.19996144792086834,
+          "home": "Ross County",
+          "away": "Montrose",
+          "kickoff": "19:45",
+          "kickoffISO": "2026-12-23T19:45:00.000Z",
+          "date": "2026-12-23T19:45:00.000Z",
+          "startTime": "2026-12-23T19:45:00.000Z",
+          "leagueId": "thesportsdb-football-4669",
+          "leagueName": "Scottish League 1",
+          "country": "Écosse",
+          "competition": "Scottish League 1",
           "oddsComparison": {
             "oneXBet": 1.45,
-            "betclic": 1.17,
-            "market": 1.26,
-            "consensus": 1.29,
-            "probability": 79,
+            "betclic": 1.19,
+            "market": 1.28,
+            "consensus": 1.31,
+            "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.765Z",
-            "observedTime": "11:11",
-            "explanation": "Plus de (2.5) retenu car la probabilité IA de 79 % offre une cote de marché de 1.26.",
+            "observedAt": "2026-12-23T08:42:55.013Z",
+            "observedTime": "08:42",
+            "explanation": "Plus de (2.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.28.",
             "marketLabel": "Total"
           }
         }
@@ -9820,7 +9228,7 @@
     {
       "id": "football-value-pick",
       "sport": "football",
-      "label": "Pari Valeur",
+      "label": "VALUE PICK",
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "confidence": 84,
@@ -9836,8 +9244,6 @@
           "matchId": "of-2027-01-09-Hamburger_SV-Bayer_04_Leverkusen",
           "market": "Double chance",
           "selection": "X2",
-          "marketFull": "Double chance",
-          "selectionFull": "X2",
           "odds": 1.19,
           "confidence": 84,
           "status": "pending",
@@ -9860,8 +9266,8 @@
             "consensus": 1.25,
             "probability": 84,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.771Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.021Z",
+            "observedTime": "08:42",
             "explanation": "X2 retenu car la probabilité IA de 84 % offre une cote de marché de 1.19.",
             "marketLabel": "Double chance"
           }
@@ -9870,8 +9276,6 @@
           "matchId": "of-2027-01-03-Cagliari_Calcio-Genoa_CFC",
           "market": "Double chance",
           "selection": "1X",
-          "marketFull": "Double chance",
-          "selectionFull": "1X",
           "odds": 1.19,
           "confidence": 84,
           "status": "pending",
@@ -9894,8 +9298,8 @@
             "consensus": 1.25,
             "probability": 84,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.771Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.021Z",
+            "observedTime": "08:42",
             "explanation": "1X retenu car la probabilité IA de 84 % offre une cote de marché de 1.19.",
             "marketLabel": "Double chance"
           }
@@ -9905,7 +9309,7 @@
     {
       "id": "basketball-safe-duo",
       "sport": "basketball",
-      "label": "Duo Kôrô",
+      "label": "SAFE DUO",
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 76,
@@ -9921,8 +9325,6 @@
           "matchId": "espn-basketball-401910172",
           "market": "Total",
           "selection": "Moins de (232.5)",
-          "marketFull": "Total points",
-          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -9945,8 +9347,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.779Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.030Z",
+            "observedTime": "08:42",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9955,8 +9357,6 @@
           "matchId": "espn-basketball-401910173",
           "market": "Total",
           "selection": "Moins de (232.5)",
-          "marketFull": "Total points",
-          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -9979,8 +9379,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.779Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.030Z",
+            "observedTime": "08:42",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9990,7 +9390,7 @@
     {
       "id": "basketball-equilibre-trio",
       "sport": "basketball",
-      "label": "Trio Kôrô",
+      "label": "ÉQUILIBRE TRIO",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
       "confidence": 76,
@@ -10006,8 +9406,6 @@
           "matchId": "espn-basketball-401910174",
           "market": "Total",
           "selection": "Moins de (232.5)",
-          "marketFull": "Total points",
-          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -10030,8 +9428,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.787Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.035Z",
+            "observedTime": "08:42",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -10040,8 +9438,6 @@
           "matchId": "espn-basketball-401910175",
           "market": "Total",
           "selection": "Moins de (232.5)",
-          "marketFull": "Total points",
-          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -10064,8 +9460,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.788Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.035Z",
+            "observedTime": "08:42",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -10074,8 +9470,6 @@
           "matchId": "espn-basketball-401910176",
           "market": "Total",
           "selection": "Moins de (232.5)",
-          "marketFull": "Total points",
-          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -10098,8 +9492,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.788Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.035Z",
+            "observedTime": "08:42",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -10109,7 +9503,7 @@
     {
       "id": "basketball-value-pick",
       "sport": "basketball",
-      "label": "Pari Valeur",
+      "label": "VALUE PICK",
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "confidence": 76,
@@ -10125,8 +9519,6 @@
           "matchId": "espn-basketball-401910177",
           "market": "Total",
           "selection": "Moins de (232.5)",
-          "marketFull": "Total points",
-          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -10149,8 +9541,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.792Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.038Z",
+            "observedTime": "08:42",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -10159,8 +9551,6 @@
           "matchId": "espn-basketball-401910178",
           "market": "Total",
           "selection": "Moins de (232.5)",
-          "marketFull": "Total points",
-          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -10183,8 +9573,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.793Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.038Z",
+            "observedTime": "08:42",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -10194,7 +9584,7 @@
     {
       "id": "volleyball-safe-duo",
       "sport": "volleyball",
-      "label": "Duo Kôrô",
+      "label": "SAFE DUO",
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 83,
@@ -10210,8 +9600,6 @@
           "matchId": "tsdb-2553053",
           "market": "Total",
           "selection": "Plus de (173.5)",
-          "marketFull": "Total points",
-          "selectionFull": "Plus de 173.5 pts",
           "odds": 1.21,
           "confidence": 83,
           "status": "pending",
@@ -10234,8 +9622,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.794Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.039Z",
+            "observedTime": "08:42",
             "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total"
           }
@@ -10244,8 +9632,6 @@
           "matchId": "tsdb-2553054",
           "market": "Total",
           "selection": "Plus de (173.5)",
-          "marketFull": "Total points",
-          "selectionFull": "Plus de 173.5 pts",
           "odds": 1.21,
           "confidence": 83,
           "status": "pending",
@@ -10268,8 +9654,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.794Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.039Z",
+            "observedTime": "08:42",
             "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total"
           }
@@ -10279,58 +9665,22 @@
     {
       "id": "volleyball-equilibre-trio",
       "sport": "volleyball",
-      "label": "Trio Kôrô",
+      "label": "ÉQUILIBRE TRIO",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
-      "confidence": 78,
-      "probability": 0.47091594428810535,
-      "probabilityPct": 47,
-      "totalOdds": 2.12,
+      "confidence": 74,
+      "probability": 0.39118370102937833,
+      "probabilityPct": 39,
+      "totalOdds": 2.54,
       "status": "pending",
       "stake": 2000,
       "generated": true,
       "fallback": false,
       "picks": [
         {
-          "matchId": "tsdb-2557749",
-          "market": "Total",
-          "selection": "Plus de (173.5)",
-          "marketFull": "Total points",
-          "selectionFull": "Plus de 173.5 pts",
-          "odds": 1.21,
-          "confidence": 83,
-          "status": "pending",
-          "probability": 0.8276283261448004,
-          "valueGap": 0.2776283261448004,
-          "home": "Fakel Novy Urengoy",
-          "away": "Kuzbass Kemerovo",
-          "kickoff": "14:00",
-          "kickoffISO": "2026-12-24T14:00:00.000Z",
-          "date": "2026-12-24T14:00:00.000Z",
-          "startTime": "2026-12-24T14:00:00.000Z",
-          "leagueId": "thesportsdb-volleyball-4545",
-          "leagueName": "Russian Volleyball Super League",
-          "country": "Russie",
-          "competition": "Russian Volleyball Super League",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.12,
-            "market": 1.21,
-            "consensus": 1.26,
-            "probability": 83,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.795Z",
-            "observedTime": "11:11",
-            "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
-            "marketLabel": "Total"
-          }
-        },
-        {
           "matchId": "tsdb-2558092",
           "market": "Total",
           "selection": "Plus de (173.5)",
-          "marketFull": "Total points",
-          "selectionFull": "Plus de 173.5 pts",
           "odds": 1.21,
           "confidence": 83,
           "status": "pending",
@@ -10353,8 +9703,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.795Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.039Z",
+            "observedTime": "08:42",
             "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total"
           }
@@ -10363,8 +9713,6 @@
           "matchId": "tsdb-2553053",
           "market": "Handicap",
           "selection": "2",
-          "marketFull": "Handicap",
-          "selectionFull": "Berlin Recycling Volleys remporte au moins 2 sets (+1.5)",
           "odds": 1.45,
           "confidence": 69,
           "status": "pending",
@@ -10387,35 +9735,16 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.795Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.039Z",
+            "observedTime": "08:42",
             "explanation": "2 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
-        }
-      ]
-    },
-    {
-      "id": "volleyball-value-pick",
-      "sport": "volleyball",
-      "label": "Pari Valeur",
-      "styleKey": "value-pick",
-      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
-      "confidence": 69,
-      "probability": 0.47265625,
-      "probabilityPct": 47,
-      "totalOdds": 2.1,
-      "status": "pending",
-      "stake": 1500,
-      "generated": true,
-      "fallback": false,
-      "picks": [
+        },
         {
           "matchId": "tsdb-2553054",
           "market": "Handicap",
           "selection": "2",
-          "marketFull": "Handicap",
-          "selectionFull": "VfB Friedrichshafen remporte au moins 2 sets (+1.5)",
           "odds": 1.45,
           "confidence": 69,
           "status": "pending",
@@ -10438,33 +9767,48 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.796Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.039Z",
+            "observedTime": "08:42",
             "explanation": "2 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "volleyball-value-pick",
+      "sport": "volleyball",
+      "label": "VALUE PICK",
+      "styleKey": "value-pick",
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "confidence": 69,
+      "probability": 0.6875,
+      "probabilityPct": 69,
+      "totalOdds": 1.45,
+      "status": "pending",
+      "stake": 1500,
+      "generated": true,
+      "fallback": false,
+      "picks": [
         {
-          "matchId": "tsdb-2557749",
+          "matchId": "tsdb-2558092",
           "market": "Handicap",
           "selection": "2",
-          "marketFull": "Handicap",
-          "selectionFull": "Kuzbass Kemerovo remporte au moins 2 sets (+1.5)",
           "odds": 1.45,
           "confidence": 69,
           "status": "pending",
           "probability": 0.6875,
           "valueGap": 0.13749999999999996,
-          "home": "Fakel Novy Urengoy",
-          "away": "Kuzbass Kemerovo",
-          "kickoff": "14:00",
-          "kickoffISO": "2026-12-24T14:00:00.000Z",
-          "date": "2026-12-24T14:00:00.000Z",
-          "startTime": "2026-12-24T14:00:00.000Z",
-          "leagueId": "thesportsdb-volleyball-4545",
-          "leagueName": "Russian Volleyball Super League",
-          "country": "Russie",
-          "competition": "Russian Volleyball Super League",
+          "home": "Tectum Achel",
+          "away": "Knack Roeselare",
+          "kickoff": "19:30",
+          "kickoffISO": "2026-12-23T19:30:00.000Z",
+          "date": "2026-12-23T19:30:00.000Z",
+          "startTime": "2026-12-23T19:30:00.000Z",
+          "leagueId": "thesportsdb-volleyball-5617",
+          "leagueName": "Volleyliga Belgium",
+          "country": "Belgique",
+          "competition": "Volleyliga Belgium",
           "oddsComparison": {
             "oneXBet": 1.45,
             "betclic": 1.35,
@@ -10472,8 +9816,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.796Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.039Z",
+            "observedTime": "08:42",
             "explanation": "2 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -10483,7 +9827,7 @@
     {
       "id": "tennis-safe-duo",
       "sport": "tennis",
-      "label": "Duo Kôrô",
+      "label": "SAFE DUO",
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 78,
@@ -10499,8 +9843,6 @@
           "matchId": "tennis-demo-t1",
           "market": "Total",
           "selection": "Moins de (29.5)",
-          "marketFull": "Total jeux",
-          "selectionFull": "Moins de 29.5 jeux",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -10523,8 +9865,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.798Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.040Z",
+            "observedTime": "08:42",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -10533,8 +9875,6 @@
           "matchId": "tennis-demo-t2",
           "market": "Total",
           "selection": "Moins de (29.5)",
-          "marketFull": "Total jeux",
-          "selectionFull": "Moins de 29.5 jeux",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -10557,8 +9897,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.798Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.040Z",
+            "observedTime": "08:42",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -10568,7 +9908,7 @@
     {
       "id": "tennis-equilibre-trio",
       "sport": "tennis",
-      "label": "Trio Kôrô",
+      "label": "ÉQUILIBRE TRIO",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
       "confidence": 78,
@@ -10584,8 +9924,6 @@
           "matchId": "tennis-demo-t3",
           "market": "Total",
           "selection": "Moins de (29.5)",
-          "marketFull": "Total jeux",
-          "selectionFull": "Moins de 29.5 jeux",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -10608,8 +9946,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.798Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.041Z",
+            "observedTime": "08:42",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -10618,8 +9956,6 @@
           "matchId": "tennis-demo-t4",
           "market": "Total",
           "selection": "Moins de (29.5)",
-          "marketFull": "Total jeux",
-          "selectionFull": "Moins de 29.5 jeux",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -10642,8 +9978,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.799Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.041Z",
+            "observedTime": "08:42",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -10652,8 +9988,6 @@
           "matchId": "tennis-demo-t5",
           "market": "Total",
           "selection": "Moins de (29.5)",
-          "marketFull": "Total jeux",
-          "selectionFull": "Moins de 29.5 jeux",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -10676,8 +10010,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.799Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.041Z",
+            "observedTime": "08:42",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -10687,7 +10021,7 @@
     {
       "id": "tennis-value-pick",
       "sport": "tennis",
-      "label": "Pari Valeur",
+      "label": "VALUE PICK",
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "confidence": 75,
@@ -10703,8 +10037,6 @@
           "matchId": "tennis-demo-t1",
           "market": "Handicap",
           "selection": "+1.5",
-          "marketFull": "Handicap sets",
-          "selectionFull": "Carlos Alcaraz remporte au moins un set (+1,5 sets)",
           "odds": 1.33,
           "confidence": 75,
           "status": "pending",
@@ -10727,8 +10059,8 @@
             "consensus": 1.34,
             "probability": 75,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.799Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.041Z",
+            "observedTime": "08:42",
             "explanation": "+1.5 retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
             "marketLabel": "Handicap"
           }
@@ -10737,8 +10069,6 @@
           "matchId": "tennis-demo-t2",
           "market": "Handicap",
           "selection": "+1.5",
-          "marketFull": "Handicap sets",
-          "selectionFull": "Daniil Medvedev remporte au moins un set (+1,5 sets)",
           "odds": 1.33,
           "confidence": 75,
           "status": "pending",
@@ -10761,8 +10091,8 @@
             "consensus": 1.34,
             "probability": 75,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.799Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.041Z",
+            "observedTime": "08:42",
             "explanation": "+1.5 retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
             "marketLabel": "Handicap"
           }
@@ -10772,7 +10102,7 @@
     {
       "id": "hockey-safe-duo",
       "sport": "hockey",
-      "label": "Duo Kôrô",
+      "label": "SAFE DUO",
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 91,
@@ -10788,8 +10118,6 @@
           "matchId": "tsdb-2506955",
           "market": "Total",
           "selection": "Oui",
-          "marketFull": "Total buts",
-          "selectionFull": "Les deux équipes marquent (Oui)",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
@@ -10812,8 +10140,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.802Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.042Z",
+            "observedTime": "08:42",
             "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total"
           }
@@ -10822,8 +10150,6 @@
           "matchId": "tsdb-2506956",
           "market": "Total",
           "selection": "Oui",
-          "marketFull": "Total buts",
-          "selectionFull": "Les deux équipes marquent (Oui)",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
@@ -10846,8 +10172,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.802Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.043Z",
+            "observedTime": "08:42",
             "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total"
           }
@@ -10857,13 +10183,13 @@
     {
       "id": "hockey-equilibre-trio",
       "sport": "hockey",
-      "label": "Trio Kôrô",
+      "label": "ÉQUILIBRE TRIO",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
-      "confidence": 91,
-      "probability": 0.755251680863695,
-      "probabilityPct": 76,
-      "totalOdds": 1.33,
+      "confidence": 76,
+      "probability": 0.43046142299638285,
+      "probabilityPct": 43,
+      "totalOdds": 2.31,
       "status": "pending",
       "stake": 2000,
       "generated": true,
@@ -10873,8 +10199,6 @@
           "matchId": "tsdb-2506957",
           "market": "Total",
           "selection": "Oui",
-          "marketFull": "Total buts",
-          "selectionFull": "Les deux équipes marquent (Oui)",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
@@ -10897,127 +10221,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.803Z",
-            "observedTime": "11:11",
-            "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
-            "marketLabel": "Total"
-          }
-        },
-        {
-          "matchId": "tsdb-2506961",
-          "market": "Total",
-          "selection": "Oui",
-          "marketFull": "Total buts",
-          "selectionFull": "Les deux équipes marquent (Oui)",
-          "odds": 1.1,
-          "confidence": 91,
-          "status": "pending",
-          "probability": 0.9106760185733282,
-          "valueGap": 0.3606760185733282,
-          "home": "HC Lada Togliatti",
-          "away": "Avtomobilist Yekaterinburg",
-          "kickoff": "15:00",
-          "kickoffISO": "2026-12-24T15:00:00.000Z",
-          "date": "2026-12-24T15:00:00.000Z",
-          "startTime": "2026-12-24T15:00:00.000Z",
-          "leagueId": "thesportsdb-hockey-4920",
-          "leagueName": "Russian KHL",
-          "country": "Russie",
-          "competition": "Russian KHL",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.02,
-            "market": 1.1,
-            "consensus": 1.19,
-            "probability": 91,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.803Z",
-            "observedTime": "11:11",
-            "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
-            "marketLabel": "Total"
-          }
-        },
-        {
-          "matchId": "tsdb-2506962",
-          "market": "Total",
-          "selection": "Oui",
-          "marketFull": "Total buts",
-          "selectionFull": "Les deux équipes marquent (Oui)",
-          "odds": 1.1,
-          "confidence": 91,
-          "status": "pending",
-          "probability": 0.9106760185733282,
-          "valueGap": 0.3606760185733282,
-          "home": "Lokomotiv Yaroslavl",
-          "away": "CSKA Moscow",
-          "kickoff": "16:30",
-          "kickoffISO": "2026-12-24T16:30:00.000Z",
-          "date": "2026-12-24T16:30:00.000Z",
-          "startTime": "2026-12-24T16:30:00.000Z",
-          "leagueId": "thesportsdb-hockey-4920",
-          "leagueName": "Russian KHL",
-          "country": "Russie",
-          "competition": "Russian KHL",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.02,
-            "market": 1.1,
-            "consensus": 1.19,
-            "probability": 91,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.803Z",
-            "observedTime": "11:11",
-            "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
-            "marketLabel": "Total"
-          }
-        }
-      ]
-    },
-    {
-      "id": "hockey-value-pick",
-      "sport": "hockey",
-      "label": "Pari Valeur",
-      "styleKey": "value-pick",
-      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
-      "confidence": 80,
-      "probability": 0.6261077342149315,
-      "probabilityPct": 63,
-      "totalOdds": 1.6,
-      "status": "pending",
-      "stake": 1500,
-      "generated": true,
-      "fallback": false,
-      "picks": [
-        {
-          "matchId": "tsdb-2506963",
-          "market": "Total",
-          "selection": "Oui",
-          "marketFull": "Total buts",
-          "selectionFull": "Les deux équipes marquent (Oui)",
-          "odds": 1.1,
-          "confidence": 91,
-          "status": "pending",
-          "probability": 0.9106760185733282,
-          "valueGap": 0.3606760185733282,
-          "home": "Shanghai Dragons",
-          "away": "Dynamo Moscow",
-          "kickoff": "16:30",
-          "kickoffISO": "2026-12-24T16:30:00.000Z",
-          "date": "2026-12-24T16:30:00.000Z",
-          "startTime": "2026-12-24T16:30:00.000Z",
-          "leagueId": "thesportsdb-hockey-4920",
-          "leagueName": "Russian KHL",
-          "country": "Russie",
-          "competition": "Russian KHL",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.02,
-            "market": 1.1,
-            "consensus": 1.19,
-            "probability": 91,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.805Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.043Z",
+            "observedTime": "08:42",
             "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total"
           }
@@ -11026,8 +10231,6 @@
           "matchId": "tsdb-2506955",
           "market": "Handicap",
           "selection": "+1.5",
-          "marketFull": "Handicap",
-          "selectionFull": "Ak Bars Kazan +1.5 (+1.5)",
           "odds": 1.45,
           "confidence": 69,
           "status": "pending",
@@ -11050,16 +10253,129 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:11:43.805Z",
-            "observedTime": "11:11",
+            "observedAt": "2026-12-23T08:42:55.043Z",
+            "observedTime": "08:42",
+            "explanation": "+1.5 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
+            "marketLabel": "Handicap"
+          }
+        },
+        {
+          "matchId": "tsdb-2506956",
+          "market": "Handicap",
+          "selection": "+1.5",
+          "odds": 1.45,
+          "confidence": 69,
+          "status": "pending",
+          "probability": 0.6875197341814232,
+          "valueGap": 0.13751973418142316,
+          "home": "Severstal Cherepovets",
+          "away": "Avangard Omsk",
+          "kickoff": "16:00",
+          "kickoffISO": "2026-12-23T16:00:00.000Z",
+          "date": "2026-12-23T16:00:00.000Z",
+          "startTime": "2026-12-23T16:00:00.000Z",
+          "leagueId": "thesportsdb-hockey-4920",
+          "leagueName": "Russian KHL",
+          "country": "Russie",
+          "competition": "Russian KHL",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.35,
+            "market": 1.45,
+            "consensus": 1.42,
+            "probability": 69,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-23T08:42:55.043Z",
+            "observedTime": "08:42",
             "explanation": "+1.5 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
         }
       ]
+    },
+    {
+      "id": "hockey-value-pick",
+      "sport": "hockey",
+      "label": "VALUE PICK",
+      "styleKey": "value-pick",
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "confidence": 66,
+      "probability": 0.4233574111555696,
+      "probabilityPct": 42,
+      "totalOdds": 2.35,
+      "status": "pending",
+      "stake": 1500,
+      "generated": true,
+      "fallback": false,
+      "picks": [
+        {
+          "matchId": "tsdb-2506957",
+          "market": "Handicap",
+          "selection": "+1.5",
+          "odds": 1.45,
+          "confidence": 69,
+          "status": "pending",
+          "probability": 0.6875197341814232,
+          "valueGap": 0.13751973418142316,
+          "home": "Dinamo Minsk",
+          "away": "HC Sochi",
+          "kickoff": "16:10",
+          "kickoffISO": "2026-12-23T16:10:00.000Z",
+          "date": "2026-12-23T16:10:00.000Z",
+          "startTime": "2026-12-23T16:10:00.000Z",
+          "leagueId": "thesportsdb-hockey-4920",
+          "leagueName": "Russian KHL",
+          "country": "Belarus",
+          "competition": "Russian KHL",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.35,
+            "market": 1.45,
+            "consensus": 1.42,
+            "probability": 69,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-23T08:42:55.044Z",
+            "observedTime": "08:42",
+            "explanation": "+1.5 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
+            "marketLabel": "Handicap"
+          }
+        },
+        {
+          "matchId": "tsdb-2506955",
+          "market": "Période",
+          "selection": "Plus de (1.5)",
+          "odds": 1.62,
+          "confidence": 62,
+          "status": "pending",
+          "probability": 0.6157749226785885,
+          "valueGap": 0.06577492267858842,
+          "home": "Barys Nur-Sultan",
+          "away": "Ak Bars Kazan",
+          "kickoff": "14:00",
+          "kickoffISO": "2026-12-23T14:00:00.000Z",
+          "date": "2026-12-23T14:00:00.000Z",
+          "startTime": "2026-12-23T14:00:00.000Z",
+          "leagueId": "thesportsdb-hockey-4920",
+          "leagueName": "Russian KHL",
+          "country": "Kazakhstan",
+          "competition": "Russian KHL",
+          "oddsComparison": {
+            "oneXBet": 1.55,
+            "betclic": 1.5,
+            "market": 1.62,
+            "consensus": 1.56,
+            "probability": 62,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-23T08:42:55.044Z",
+            "observedTime": "08:42",
+            "explanation": "Plus de (1.5) retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
+            "marketLabel": "Période"
+          }
+        }
+      ]
     }
   ],
-  "combosGeneratedAt": "2026-12-23T11:11:42.763Z",
+  "combosGeneratedAt": "2026-12-23T08:42:53.514Z",
   "teamStats": {
     "aston villa": {
       "team": "Aston Villa FC",
@@ -12847,120 +12163,6 @@
       "form": 50,
       "source": "previsions"
     },
-    "pattani": {
-      "team": "Pattani",
-      "played": 8,
-      "goalsFor": 1.81,
-      "goalsAgainst": 1.39,
-      "xg": 1.77,
-      "xga": 1.36,
-      "shots": 12.77,
-      "shotsOnTarget": 4.85,
-      "corners": 6.03,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.8,
-      "secondHalfGoals": 1.01,
-      "form": 50,
-      "source": "estimate"
-    },
-    "chonburi": {
-      "team": "Chonburi",
-      "played": 8,
-      "goalsFor": 1.77,
-      "goalsAgainst": 1.42,
-      "xg": 1.73,
-      "xga": 1.39,
-      "shots": 12.49,
-      "shotsOnTarget": 4.75,
-      "corners": 5.9,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.78,
-      "secondHalfGoals": 0.99,
-      "form": 50,
-      "source": "estimate"
-    },
-    "teuta durres": {
-      "team": "Teuta Durrës",
-      "played": 8,
-      "goalsFor": 1.32,
-      "goalsAgainst": 1.97,
-      "xg": 1.29,
-      "xga": 1.93,
-      "shots": 9.31,
-      "shotsOnTarget": 3.54,
-      "corners": 4.4,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.58,
-      "secondHalfGoals": 0.74,
-      "form": 50,
-      "source": "estimate"
-    },
-    "egnatia": {
-      "team": "Egnatia",
-      "played": 8,
-      "goalsFor": 1.98,
-      "goalsAgainst": 1.3,
-      "xg": 1.94,
-      "xga": 1.27,
-      "shots": 13.97,
-      "shotsOnTarget": 5.31,
-      "corners": 6.6,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.87,
-      "secondHalfGoals": 1.11,
-      "form": 50,
-      "source": "estimate"
-    },
-    "dinamo city": {
-      "team": "Dinamo City",
-      "played": 8,
-      "goalsFor": 0.84,
-      "goalsAgainst": 1.66,
-      "xg": 0.82,
-      "xga": 1.63,
-      "shots": 5.93,
-      "shotsOnTarget": 2.25,
-      "corners": 2.8,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.37,
-      "secondHalfGoals": 0.47,
-      "form": 50,
-      "source": "estimate"
-    },
-    "tirana": {
-      "team": "Tirana",
-      "played": 8,
-      "goalsFor": 1.68,
-      "goalsAgainst": 0.82,
-      "xg": 1.65,
-      "xga": 0.8,
-      "shots": 11.85,
-      "shotsOnTarget": 4.5,
-      "corners": 5.6,
-      "foulsCommitted": 12,
-      "foulsWon": 12,
-      "over25": 0.52,
-      "btts": 0.52,
-      "firstHalfGoals": 0.74,
-      "secondHalfGoals": 0.94,
-      "form": 50,
-      "source": "estimate"
-    },
     "huntly": {
       "team": "Huntly",
       "played": 8,
@@ -13076,5 +12278,5 @@
       "source": "estimate"
     }
   },
-  "durationMs": 1044
+  "durationMs": 1532
 }
