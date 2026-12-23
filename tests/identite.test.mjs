@@ -89,3 +89,11 @@ test('aucun ancien nom de produit affiché dans les pages', () => {
   }
   assert.deepEqual(bad, [])
 })
+
+test("inscription : ni compteur inventé ni faux coupon « validé »", () => {
+  const funnel = readFileSync('src/pages/Funnel.jsx', 'utf8')
+  assert.doesNotMatch(funnel, /22330|parieurs actifs/)
+  assert.doesNotMatch(funnel, /l'IA a validé/)
+  assert.doesNotMatch(funnel, /status: 'won'/)
+  assert.match(funnel, /Exemple de ticket/)
+})

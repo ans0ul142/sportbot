@@ -37,7 +37,10 @@ const PROFILES = [
 /** Compétitions proposées à l'étape 5, filtrées par le sport choisi. */
 const funnelLeagues = (sportId) => leagues.filter((l) => l.sport === sportId)
 
-/** Combiné de démonstration affiché dès la première étape (un par sport). */
+/**
+ * Ticket d'exemple affiché à la première étape (un par sport).
+ * Simple illustration du format : jamais présenté comme un résultat gagné.
+ */
 function useYesterdayCoupon(sportId) {
   return useMemo(() => {
     const base = comboById(sportId === 'football' ? 'equilibre' : `${sportId}-equilibre`)
@@ -45,8 +48,8 @@ function useYesterdayCoupon(sportId) {
     return {
       ...base,
       id: `demo-${sportId}`,
-      status: 'won',
-      picks: base.picks.map((pick) => ({ ...pick, status: 'won' })),
+      status: 'pending',
+      picks: base.picks.map((pick) => ({ ...pick, status: 'pending' })),
     }
   }, [sportId])
 }
@@ -328,21 +331,7 @@ function CtaButton({ children, onClick, disabled }) {
 /* ---------------------------------------------------------------- Étape 1 */
 
 function StepHook({ coupon, sportId, onChangeSport }) {
-  const [count, setCount] = useState(22330)
   const sport = sportById(sportId)
-
-  useEffect(() => {
-    const id = setInterval(() => setCount((c) => c + Math.floor(Math.random() * 3)), 4000)
-    return () => clearInterval(id)
-  }, [])
-
-  const yesterday = useMemo(() => {
-    const d = new Date(Date.now() - 864e5)
-    return d
-      .toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: 'short' })
-      .toUpperCase()
-      .replace(/\./g, '')
-  }, [])
 
   return (
     <div className="animate-fade-up">
@@ -362,17 +351,13 @@ function StepHook({ coupon, sportId, onChangeSport }) {
       </div>
 
       <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-accent-red/25 bg-accent-red/[0.07] px-3 py-1.5">
-        <LiveDot />
-        <span className="font-mono text-[0.72rem] font-bold text-white">
-          {count.toLocaleString('fr-FR')}
-        </span>
-        <span className="font-mono text-[0.6rem] uppercase tracking-wide text-gray-400">
-          parieurs actifs · CI/BJ/SN
+        <span className="font-mono text-[0.6rem] uppercase tracking-wide text-gray-300">
+          Bilan publié · échecs compris
         </span>
       </div>
 
       <p className="mt-5 text-[0.8rem] text-gray-400">
-        Hier soir ({yesterday}), en {sport?.name.toLowerCase()}, l'IA a validé :
+        Exemple de ticket en {sport?.name.toLowerCase()} (démonstration, pas un résultat réel) :
       </p>
 
       <div className="mt-3">{coupon && <CouponCard combo={coupon} />}</div>
