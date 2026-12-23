@@ -319,7 +319,7 @@ export default function ProAiAnalysisReport({
                 )}
                 {mainOddsValid && (
                   <span className="font-mono text-[0.56rem] text-gray-500">
-                    cote 1xBet ~{frNumber(mainOdds)}
+                    cote repère ~{frNumber(mainOdds)}
                   </span>
                 )}
               </div>
@@ -331,14 +331,14 @@ export default function ProAiAnalysisReport({
                   </span>
                 </span>
                 <span className="rounded-lg border border-white/[0.08] bg-black/20 px-2.5 py-1.5 font-mono text-[0.52rem] text-gray-300">
-                  Implicite 1xBet :{' '}
+                  Implicite :{' '}
                   <span className="font-bold text-accent-gold">
                     {implicitPct !== null ? `${implicitPct} %` : '—'}
                   </span>
                 </span>
                 {mainOddsValid && (
                   <span className="rounded-lg border border-accent-gold/25 bg-accent-gold/[0.06] px-2.5 py-1.5 font-mono text-[0.52rem] text-accent-gold">
-                    Cote repère 1xBet : {frNumber(mainOdds)}
+                    Cote repère : {frNumber(mainOdds)}
                   </span>
                 )}
               </div>
@@ -399,7 +399,7 @@ export default function ProAiAnalysisReport({
                 </span>
                 {mainOddsValid && (
                   <span className="font-mono text-[0.52rem] text-gray-500">
-                    cote 1xBet ~{frNumber(mainOdds)}
+                    cote repère ~{frNumber(mainOdds)}
                   </span>
                 )}
                 {data.selected_market_id && (
@@ -423,7 +423,7 @@ export default function ProAiAnalysisReport({
                   Value bets détectés
                 </span>
                 <span className="font-mono text-[0.46rem] text-gray-600">
-                  probabilité estimée · cote 1xBet en repère
+                  probabilité estimée · cote repère
                 </span>
               </div>
               <div className="mt-2 space-y-2">
@@ -451,7 +451,7 @@ export default function ProAiAnalysisReport({
                           <div className="mt-0.5 font-mono text-[0.5rem] uppercase tracking-wide text-slate-500">
                             {bet.market}
                             {Number.isFinite(betOdds) && betOdds > 1
-                              ? ` · cote 1xBet ~${frNumber(betOdds)}`
+                              ? ` · cote repère ~${frNumber(betOdds)}`
                               : ''}
                           </div>
                         )}

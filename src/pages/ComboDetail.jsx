@@ -16,8 +16,6 @@ import {
   telegramShareUrl,
   whatsappShareUrl,
 } from '../lib/share'
-import { buildOddsComparison } from '../lib/odds'
-import OddsComparisonNote from '../components/OddsComparisonNote'
 import CopyTicketButton from '../components/CopyTicketButton'
 import CouponCard from '../components/CouponCard'
 import TeamCrest from '../components/TeamCrest'
@@ -171,25 +169,7 @@ export default function ComboDetail() {
                   evaluation={{ status: pick.status }}
                   showSeparator={i < combo.picks.length - 1}
                 />
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1e2433] px-4 py-2.5">
-                  <div className="min-w-0 flex-1">
-                    {(() => {
-                      const comparison =
-                        pick.oddsComparison ||
-                        buildOddsComparison({
-                          probability: pick.probability || 1 / Number(pick.odds),
-                          marketOdd: pick.odds,
-                          market: pick.market,
-                          selection: pick.selection,
-                        })
-                      return (
-                        <OddsComparisonNote
-                          comparison={comparison}
-                          className="text-left text-[0.5rem]"
-                        />
-                      )
-                    })()}
-                  </div>
+                <div className="flex justify-end border-t border-[#1e2433] px-4 py-2.5">
                   <button
                     onClick={() =>
                       add({

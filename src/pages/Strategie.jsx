@@ -15,8 +15,6 @@ import { UNVERIFIED_CODES, parseOdds } from '../lib/strategyOdds'
 import { findRealPrediction, realFootballMatches } from '../lib/realPrediction'
 import { usePrevisions } from '../hooks/usePrevisions'
 import { copyText, formatTicketFor1xBet } from '../lib/share'
-import { buildOddsComparison } from '../lib/odds'
-import OddsComparisonNote from '../components/OddsComparisonNote'
 import TicketMatchRow from '../components/TicketMatchRow'
 import {
   deleteUserCombo,
@@ -359,14 +357,6 @@ export default function Strategie({ embedded = false }) {
       rule: 'manual',
       code: null,
       ruleLabel: `Ajout manuel · ${manualForm.market}`,
-      oddsComparison: buildOddsComparison({
-        probability: 0.5,
-        marketOdd: round2(odds),
-        market: manualForm.market,
-        selection,
-        source: 'Cote saisie manuellement',
-        observedAt: new Date(),
-      }),
       status: 'pending',
     }
     setSelectedPicks((current) => [
@@ -693,13 +683,6 @@ export default function Strategie({ embedded = false }) {
                             ? `Ta cote ${frNumber(pick.typedOdds)} · minimum ${frNumber(pick.minOdds)}`
                             : `Cote minimum ${frNumber(pick.minOdds)}, à vérifier sur 1xBet`}
                         </span>
-                      )}
-                      {pick.oddsComparison && (
-                        <OddsComparisonNote
-                          comparison={pick.oddsComparison}
-                          oneXBetOnly
-                          className="text-[0.48rem]"
-                        />
                       )}
                     </TicketMatchRow>
                   ))}

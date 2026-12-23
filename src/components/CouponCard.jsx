@@ -10,9 +10,8 @@ import {
   telegramShareUrl,
   whatsappShareUrl,
 } from '../lib/share'
-import { buildOddsComparison, comboTotalOdds } from '../lib/odds'
+import { comboTotalOdds } from '../lib/odds'
 import CopyTicketButton from './CopyTicketButton'
-import OddsComparisonNote from './OddsComparisonNote'
 import TeamCrest from './TeamCrest'
 import TicketMatchRow from './TicketMatchRow'
 import { formatOdds } from '../lib/format'

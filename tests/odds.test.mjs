@@ -4,7 +4,6 @@ import assert from 'node:assert/strict'
 import {
   BOOKMAKER_REFERENCES,
   buildOddsComparison,
-  formatOddsComparison,
   oneXBetMarketMargin,
   referenceOdd,
 } from '../src/lib/odds.js'
@@ -38,9 +37,6 @@ test('comparaison transparente avec source, heure et explication', () => {
   assert.equal(comparison.source, 'ESPN')
   assert.equal(comparison.observedTime, '20:10')
   assert.match(comparison.explanation, /Victoire Arsenal/)
-  assert.match(formatOddsComparison(comparison), /1xBet/)
-  assert.match(formatOddsComparison(comparison), /Betclic/)
-  assert.match(formatOddsComparison(comparison), /IA 64/)
 })
 
 test('cotes ESPN américaines et pickcenter', () => {

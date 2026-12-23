@@ -644,7 +644,7 @@ export default function Matches() {
 
           {radar.loading ? (
             <p className="mt-2 text-[0.7rem] text-gray-500">
-              Scan des {Math.min(visibleMatches.length, 12)} matchs visibles et calibrage 1xBet…
+              Scan des {Math.min(visibleMatches.length, 12)} matchs visibles …
             </p>
           ) : radar.error ? (
             <p className="mt-2 text-[0.72rem] leading-relaxed text-accent-gold">{radar.error}</p>
@@ -703,7 +703,7 @@ export default function Matches() {
                 </p>
               )}
               <p className="mt-2 font-mono text-[0.44rem] uppercase tracking-[0.08em] text-gray-600">
-                Cotes calibrées 1xBet (à vérifier sur votre coupon 1xBet avant validation)
+                Cotes repères : nos estimations, à vérifier sur ton coupon 1xBet.
               </p>
             </>
           ) : null}

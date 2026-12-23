@@ -10,8 +10,6 @@ import {
   buildMultiCoupon,
 } from '../lib/multiCoupon'
 import { openShare, telegramShareUrl, whatsappShareUrl, copyText } from '../lib/share'
-import { buildOddsComparison } from '../lib/odds'
-import OddsComparisonNote from '../components/OddsComparisonNote'
 import TicketMatchRow from '../components/TicketMatchRow'
 import { frNumber } from '../lib/format'
 import { shortMarketName, shortSelection, displayLabel } from '../lib/marketLabels'
@@ -165,7 +163,7 @@ export default function MultiAnalyse() {
                       {shortMarketName(entry.best.market)} : {shortSelection({ market: entry.best.market, selection: entry.best.selection, home: entry.match.home, away: entry.match.away })}
                     </span>
                     <span className="font-mono text-[0.5rem] text-gray-500">
-                      cote 1xBet ~{frNumber(entry.best.odds)}
+                      cote repère ~{frNumber(entry.best.odds)}
                     </span>
                   </span>
                 </button>

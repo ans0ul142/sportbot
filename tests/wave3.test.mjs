@@ -41,7 +41,7 @@ test('useWorldMatches centralise le cache et remplace les fetch dupliqués', asy
   }
 })
 
-test('OddsComparisonNote et copyText sont les seuls chemins UI', async () => {
+test('aucune cote de bookmaker inventée ; copyText seul chemin de copie', async () => {
   for (const file of [
     'src/components/CouponCard.jsx',
     'src/pages/ComboDetail.jsx',
@@ -50,8 +50,7 @@ test('OddsComparisonNote et copyText sont les seuls chemins UI', async () => {
     'src/pages/Analyse.jsx',
   ]) {
     const source = await read(file)
-    assert.match(source, /OddsComparisonNote/)
-    assert.doesNotMatch(source, /formatOddsComparison/)
+    assert.doesNotMatch(source, /OddsComparison|(1xBet|Betclic) ~/)
   }
 
   for (const file of [
