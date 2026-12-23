@@ -6,8 +6,119 @@
 import { normalizeTeamName } from './predictions.js'
 
 const finishedStatuses = new Set(['finished', 'post', 'ft', 'completed'])
-const resultKey = (home, away) =>
-  `${normalizeTeamName(home)}|${normalizeTeamName(away)}`
+/** Écritures différentes d'un même club selon les sources (OpenFootball / ESPN). */
+const TEAM_ALIASES = [
+  [/\bmunchen\b/g, 'munich'],
+  [/\bkoln\b/g, 'cologne'],
+]
+function resultTeamKey(name) {
+  let key = normalizeTeamName(name)
+  for (const [pattern, value] of TEAM_ALIASES) key = key.replace(pattern, value)
+  const short = key.replace(/\b(\d+|sv|fsv)\b/g, ' ').replace(/\s+/g, ' ').trim()
+  return short || key
+}
+const resultKey = (home, away) => `${resultTeamKey(home)}|${resultTeamKey(away)}`
+
+const HOUR = 60 * 60 * 1000
+/** Écart toléré entre l'horaire annoncé et l'horaire réel d'une même affiche. */
+const SAME_FIXTURE_MS = 36 * HOUR
+
+function kickoffTime(item) {
+  for (const value of [item?.kickoffISO, item?.startTime, item?.date]) {
+    const time = Date.parse(value || '')
+    if (Number.isFinite(time)) return time
+  }
+  return null
+}
+
+const sourceOf = (id) => String(id || '').match(/^(espn|tsdb|of)-/)?.[1] || null
+
+/** Même affiche à une autre date (aller-retour, séries NBA/NHL) → pas le même match. */
+function sameFixture(pick, result) {
+  // Même source mais identifiant différent : forcément un autre match.
+  const source = sourceOf(pick?.matchId)
+  if (source && source === sourceOf(result?.id) && String(pick.matchId) !== String(result.id)) return false
+  const expected = kickoffTime(pick)
+  const actual = kickoffTime(result)
+  return expected === null || actual === null || Math.abs(expected - actual) <= SAME_FIXTURE_MS
+}
+
+const asCandidates = (value) => (Array.isArray(value) ? value : value ? [value] : [])
+
+/** Index des résultats finaux : par identifiant, puis par affiche (toutes dates). */
+export function buildResultsMap(matches = []) {
+  const map = {}
+  for (const match of matches || []) {
+    if (!match || match.status !== 'finished' || match.completed === false) continue
+    if (asScore(match.score?.home ?? null) === null || asScore(match.score?.away ?? null) === null) continue
+    const record = { ...match, halfScore: match.halfScore || match.htScore || match.halftime || null }
+    const key = resultKey(match.home, match.away)
+    map[key] = [...asCandidates(map[key]), record]
+    if (match.id) map[match.id] = record
+  }
+  return map
+}
+
+function findResult(pick, results = {}) {
+  if (pick?.matchId && results[pick.matchId]) return asCandidates(results[pick.matchId])[0]
+  return (
+    asCandidates(results[resultKey(pick?.home, pick?.away)]).find((item) =>
+      sameFixture(pick, item),
+    ) || null
+  )
+}
+
+/** Match fictif de repli : jamais de résultat réel, donc jamais dans l'historique. */
+export const isDemoPick = (pick) =>
+  pick?.source === 'demo' || /(^|-)demo-/.test(String(pick?.matchId || ''))
+export const isDemoCombo = (combo) => (combo?.picks || []).some(isDemoPick)
+
+/**
+ * Dates (AAAA-MM-JJ) à interroger pour les sélections jouées sans résultat.
+ * On part de la date du match, pas de celle du combiné. ESPN classe les matchs
+ * américains de la nuit à la veille : on ajoute donc le jour précédent.
+ */
+export function pendingResultDates(combos = [], { now = new Date(), maxAgeDays = 10, limit = 10 } = {}) {
+  const days = new Set()
+  for (const combo of combos || []) {
+    for (const pick of combo?.picks || []) {
+      if (isDemoPick(pick) || (pick.matchStatus === 'finished' && pick.score)) continue
+      const kickoff = kickoffTime(pick)
+      if (kickoff === null) continue
+      const age = now.getTime() - kickoff
+      if (age < 2 * HOUR || age > maxAgeDays * 24 * HOUR) continue
+      days.add(new Date(kickoff).toISOString().slice(0, 10))
+      if (new Date(kickoff).getUTCHours() < 12) {
+        days.add(new Date(kickoff - 24 * HOUR).toISOString().slice(0, 10))
+      }
+    }
+  }
+  return [...days].sort().reverse().slice(0, limit)
+}
+
+/** Couples « date|sport » où TheSportsDB est la seule source du résultat attendu. */
+export function sportsDbNeeds(combos = []) {
+  const needs = new Set()
+  for (const combo of combos || []) {
+    for (const pick of combo?.picks || []) {
+      if (sourceOf(pick.matchId) !== 'tsdb' || (pick.matchStatus === 'finished' && pick.score)) continue
+      const kickoff = kickoffTime(pick)
+      if (kickoff === null) continue
+      needs.add(`${new Date(kickoff).toISOString().slice(0, 10)}|${pick.sport || comboSport(combo)}`)
+    }
+  }
+  return needs
+}
+
+/** Combiné entièrement joué depuis 3 jours sans résultat exploitable. */
+export function isUnverifiedCombo(combo, now = new Date()) {
+  if (!combo || combo.status !== 'pending' || !combo.picks?.length) return false
+  return combo.picks.every((pick) => {
+    if (['won', 'lost'].includes(pick.evaluation?.status)) return true
+    const kickoff = kickoffTime(pick)
+    return kickoff !== null && now.getTime() - kickoff > 72 * HOUR
+  })
+}
 
 const asScore = (value) => {
   const number = Number(value)
@@ -35,15 +146,42 @@ export function normalizeResult(result) {
   }
 }
 
+/** Équipe citée dans le texte ; la plus longue l'emporte (« Paris FC » / « Paris »). */
+function namedSide(text, home, away) {
+  const lower = String(text || '').toLowerCase()
+  const has = (name) => Boolean(name) && lower.includes(String(name).toLowerCase())
+  const inHome = has(home)
+  const inAway = has(away)
+  if (inHome && inAway) {
+    if (String(home).toLowerCase().includes(String(away).toLowerCase())) return 'home'
+    if (String(away).toLowerCase().includes(String(home).toLowerCase())) return 'away'
+    return null
+  }
+  return inHome ? 'home' : inAway ? 'away' : null
+}
+
 function selectionSide(selection, home, away) {
-  const text = String(selection || '').toLowerCase()
-  if (/nul|draw/.test(text) && !/au moins|mi-temps/.test(text)) return 'draw'
-  if (home && text.includes(String(home).toLowerCase())) return 'home'
-  if (away && text.includes(String(away).toLowerCase())) return 'away'
+  const text = String(selection || '').toLowerCase().trim()
+  if (/\b(nul|draw)\b/.test(text) && !/au moins|mi-temps/.test(text)) return 'draw'
+  const named = namedSide(text, home, away)
+  if (named) return named
   if (/^v1$|équipe 1|equipe 1|victoire domicile|domicile gagne|^1$/.test(text)) return 'home'
   if (/^v2$|équipe 2|equipe 2|victoire extérieur|victoire exterieur|extérieur gagne|exterieur gagne|^2$/.test(text)) return 'away'
   if (/^(x|n|nul|draw)$/.test(text)) return 'draw'
   return null
+}
+
+const SPORTS_WITH_SETS = new Set(['volleyball', 'tennis'])
+
+function pickSport(pick) {
+  const known = ['football', 'basketball', 'volleyball', 'tennis', 'hockey']
+  if (known.includes(pick?.sport)) return pick.sport
+  const fromId = String(pick?.matchId || '').match(/^(?:espn-)?(football|basketball|volleyball|tennis|hockey)-/)?.[1]
+  if (fromId) return fromId
+  const text = `${pick?.market || ''} ${pick?.selection || ''}`
+  if (/\b(pts|points)\b/i.test(text)) return 'basketball'
+  if (/\bjeux\b/i.test(text)) return 'tennis'
+  return 'football'
 }
 
 /** Décompose les mi-temps à partir du score final et du score à la pause. */
@@ -256,23 +394,42 @@ function evaluateStrategyRule(pick, result) {
 }
 
 /** Évalue une sélection face à un score final. */
-export function evaluateSelection(pick, rawResult) {
+export function evaluateSelection(rawPick, rawResult) {
   const result = normalizeResult(rawResult)
   if (!result || !result.finished || result.home === null || result.away === null) {
     return { status: 'pending', reason: 'Résultat non disponible ou match en cours.' }
   }
 
-  const strategyResult = evaluateStrategyRule(pick, result)
-  if (strategyResult) return strategyResult
+  // Le libellé court affiché (« +1.5 ») peut perdre l'équipe : on juge le complet.
+  const pick = {
+    ...rawPick,
+    market: rawPick?.marketFull || rawPick?.market,
+    selection: rawPick?.selectionFull || rawPick?.selection,
+  }
+  const sport = pickSport(pick)
+  if (sport === 'football') {
+    const strategyResult = evaluateStrategyRule(pick, result)
+    if (strategyResult) return strategyResult
+  }
 
   const home = result.home
   const away = result.away
   const total = home + away
-  const selection = String(pick?.selection || '')
-  const market = `${pick?.market || ''} ${pick?.ruleLabel || ''}`
+  const selection = String(pick.selection || '')
+  const market = `${pick.market || ''} ${pick.ruleLabel || ''}`
   const lower = selection.toLowerCase()
-  const side = selectionSide(selection, pick?.home, pick?.away)
+  const lowerMarket = market.toLowerCase()
+  const side = selectionSide(selection, pick.home, pick.away)
   const halfAvailable = result.halfHome !== null && result.halfAway !== null
+  const pending = (reason) => ({ status: 'pending', actual: `${home}-${away}`, reason })
+  const verdict = (won, actual, expected) => ({ status: won ? 'won' : 'lost', actual, expected })
+
+  if (/période|periode|1er set|tie-?break|quart-temps/.test(`${lowerMarket} ${lower}`)) {
+    return pending('Score par période indisponible.')
+  }
+  if (sport !== 'football' && /mi-temps|1re mt|half/.test(`${lowerMarket} ${lower}`)) {
+    return pending('Score à la mi-temps indisponible.')
+  }
 
   // Score dans chaque mi-temps (Règle 12).
   if (/score dans chaque|mi-temps.*[<>=]/.test(`${market} ${lower}`)) {
@@ -304,89 +461,156 @@ export function evaluateSelection(pick, rawResult) {
     !/score dans chaque/.test(market.toLowerCase())
   ) {
     if (!halfAvailable) return { status: 'pending', reason: 'Score à la mi-temps indisponible.' }
+    const halfLine = lower.match(/(plus|moins) de\s*\(?(\d+(?:[.,]\d+)?)/)
+    if (halfLine) {
+      const halfTotal = result.halfHome + result.halfAway
+      const line = Number(halfLine[2].replace(',', '.'))
+      return verdict(
+        halfLine[1] === 'plus' ? halfTotal > line : halfTotal < line,
+        `${result.halfHome}-${result.halfAway}`,
+        `1re MT ${halfLine[1] === 'plus' ? '>' : '<'} ${line}`,
+      )
+    }
     if (!side) return { status: 'pending', reason: 'Issue mi-temps illisible.' }
     const actual = result.halfHome > result.halfAway ? 'home' : result.halfHome < result.halfAway ? 'away' : 'draw'
     return { status: actual === side ? 'won' : 'lost', actual: `${result.halfHome}-${result.halfAway}`, expected: side }
   }
 
-  // Total buts / points.
-  if (/total|plus de|moins de|over\/under/.test(market.toLowerCase()) || /^plus de|^moins de/.test(lower)) {
-    const lineMatch = selection.match(/(\d+(?:[.,]\d+)?)/)
-    const line = Number(lineMatch?.[1]?.replace(',', '.') ?? 2.5)
-    if (!Number.isFinite(line)) return { status: 'pending', reason: 'Ligne totale illisible.' }
-    const isOver = /plus|over|\+/.test(lower)
-    const won = isOver ? total > line : total < line
-    return { status: won ? 'won' : 'lost', actual: String(total), expected: `${isOver ? '>' : '<'} ${line}` }
+  // Les deux équipes marquent (aussi sous « Total buts » au hockey).
+  const bttsText = /deux équipes|btts|au moins une équipe ne marque/.test(`${lowerMarket} ${lower}`)
+  const hockeyYesNo = sport === 'hockey' && /total/.test(lowerMarket) && /^(oui|non)$/.test(lower.trim())
+  if (bttsText || hockeyYesNo) {
+    const wantsYes = /oui|marquent/.test(lower) && !/ne marque|\bnon\b/.test(lower)
+    return verdict((home > 0 && away > 0) === wantsYes, `${home}-${away}`, wantsYes ? 'Oui' : 'Non')
   }
 
-  // BTTS.
-  if (/deux équipes|btts/.test(market.toLowerCase())) {
-    const btts = home > 0 && away > 0
-    const wantsYes = /oui|marquent/.test(lower) && !/ne marque/.test(lower)
-    return {
-      status: btts === wantsYes ? 'won' : 'lost',
-      actual: `${home}-${away}`,
-      expected: wantsYes ? 'Oui' : 'Non',
+  // Score exact : « 2-1 », ou « Équipe 3-1 » (sets, score vu du côté du vainqueur).
+  const exact = lower.match(/(\d+)\s*[-–]\s*(\d+)/)
+  if (exact && (/score exact/.test(`${lowerMarket} ${lower}`) || SPORTS_WITH_SETS.has(sport))) {
+    const [first, second] = [Number(exact[1]), Number(exact[2])]
+    if (SPORTS_WITH_SETS.has(sport)) {
+      if (side !== 'home' && side !== 'away') return pending('Équipe du score exact illisible.')
+      const [own, other] = side === 'home' ? [home, away] : [away, home]
+      return verdict(own === first && other === second, `${home}-${away}`, selection)
     }
+    return verdict(home === first && away === second, `${home}-${away}`, selection)
   }
 
-  // Double chance / 1X / 12 / X2.
-  if (/double chance|1x|12|x2|ou nul/.test(`${market} ${lower}`)) {
-    const actual =
-      home > away ? '1' : away > home ? '2' : 'X'
-    let wanted = side === 'home' ? '1' : side === 'away' ? '2' : 'X'
-    if (/1x|domicile ou nul/.test(lower)) wanted = '1X'
-    else if (/12|pas de nul/.test(lower)) wanted = '12'
-    else if (/x2|extérieur ou nul/.test(lower)) wanted = 'X2'
-    const won =
-      wanted === '1X'
-        ? home >= away
-        : wanted === '12'
-          ? home !== away
-          : wanted === 'X2'
-            ? away >= home
-            : wanted === actual
-    return { status: won ? 'won' : 'lost', actual, expected: wanted }
+  // Écart de points : « Équipe par 10 à 14 pts » / « Écart de 1 à 5 pts ».
+  const gap = lower.match(/(?:par|écart de|ecart de)\s+(\d+)\s*(?:à|a|-)\s*(\d+)/)
+  if (gap) {
+    const margin = side === 'home' ? home - away : side === 'away' ? away - home : Math.abs(home - away)
+    if (/\bpar\b/.test(lower) && side !== 'home' && side !== 'away') return pending('Équipe de l’écart illisible.')
+    return verdict(margin >= Number(gap[1]) && margin <= Number(gap[2]), String(margin), `${gap[1]} à ${gap[2]}`)
   }
 
-  // 1N2.
-  if (/1x2|1n2|résultat|resultat|vainqueur|issue|victoire/.test(market.toLowerCase())) {
-    const actual = home > away ? 'home' : away > home ? 'away' : 'draw'
-    if (!side) return { status: 'pending', reason: 'Issue 1N2 illisible.' }
-    return { status: actual === side ? 'won' : 'lost', actual, expected: side }
+  // Handicap : l'équipe et la ligne signée doivent être connues.
+  if (/handicap/.test(lowerMarket)) {
+    const line = [...lower.matchAll(/(?:^|[\s(])([+-]\d+(?:[.,]\d+)?)/g)].pop()?.[1]
+    if (!line || (side !== 'home' && side !== 'away')) return pending('Équipe ou ligne du handicap non précisée.')
+    if (SPORTS_WITH_SETS.has(sport) && (/jeux|points|pts/.test(`${lowerMarket} ${lower}`) || Math.abs(Number(line.replace(',', '.'))) > 3)) {
+      return pending('Score en jeux ou points indisponible.')
+    }
+    const value = (side === 'home' ? home - away : away - home) + Number(line.replace(',', '.'))
+    if (value === 0) return pending('Handicap remboursé (égalité sur la ligne).')
+    return verdict(value > 0, `${home}-${away}`, `${selection}`)
   }
 
-  // Score exact.
-  const exact = selection.match(/(\d+)\s*[-–]\s*(\d+)/)
-  if (/score exact/.test(market.toLowerCase()) && exact) {
-    const won = home === Number(exact[1]) && away === Number(exact[2])
-    return { status: won ? 'won' : 'lost', actual: `${home}-${away}`, expected: selection }
-  }
-
-  // Équipe +1,5 buts.
-  const teamLine = selection.match(/(?:plus de|\+)\s*(\d+[.,]\d+)/)
-  if (teamLine && /équipe|equipe|marque/.test(lower)) {
-    const line = Number(teamLine[1].replace(',', '.'))
+  // « Équipe plus de 108.5 pts », « Au moins une équipe +1,5 but ».
+  const teamLine = lower.match(/(plus de|moins de|\+)\s*\(?(\d+(?:[.,]\d+)?)/)
+  const oneTeam = /au moins une équipe|équipe.*marque|equipe.*marque/.test(lower)
+  if (teamLine && (oneTeam || side === 'home' || side === 'away')) {
+    if (SPORTS_WITH_SETS.has(sport)) return pending('Score en jeux ou points indisponible.')
+    const line = Number(teamLine[2].replace(',', '.'))
     const score = side === 'home' ? home : side === 'away' ? away : Math.max(home, away)
-    return { status: score > line ? 'won' : 'lost', actual: String(score), expected: `> ${line}` }
+    const isUnder = teamLine[1] === 'moins de'
+    return verdict(isUnder ? score < line : score > line, String(score), `${isUnder ? '<' : '>'} ${line}`)
   }
 
-  return { status: 'pending', reason: 'Marché non évaluable avec le score final.' }
+  // Total buts / points / sets.
+  if (/total|plus de|moins de|over\/under/.test(lowerMarket) || /^plus de|^moins de/.test(lower)) {
+    const lineMatch = selection.match(/(\d+(?:[.,]\d+)?)/)
+    const line = Number(lineMatch?.[1]?.replace(',', '.') ?? NaN)
+    if (!Number.isFinite(line)) return pending('Ligne totale illisible.')
+    // Volley / tennis : le score final public est en sets, pas en points ni en jeux.
+    if (SPORTS_WITH_SETS.has(sport) && (/jeux|points|pts/.test(`${lowerMarket} ${lower}`) || line > 5.5)) {
+      return pending('Score en jeux ou points indisponible.')
+    }
+    const isOver = /plus|over|\+/.test(lower)
+    return verdict(isOver ? total > line : total < line, String(total), `${isOver ? '>' : '<'} ${line}`)
+  }
+
+  // Double chance : 1X / 12 / X2, « Arsenal ou nul », « Pas de match nul ».
+  if (
+    /double chance/.test(lowerMarket) ||
+    /^(1x|12|x2)\b|\bou nul\b|pas de (match )?nul/.test(lower)
+  ) {
+    const named = namedSide(selection, pick.home, pick.away)
+    let wanted = null
+    if (/\b1x\b|domicile ou nul/.test(lower)) wanted = '1X'
+    else if (/\bx2\b|(extérieur|exterieur) ou nul/.test(lower)) wanted = 'X2'
+    else if (/pas de (match )?nul/.test(lower) || /^12\b/.test(lower)) wanted = '12'
+    else if (/\bou nul\b/.test(lower) && named) wanted = named === 'home' ? '1X' : 'X2'
+    if (!wanted) return pending('Double chance illisible.')
+    const actual = home > away ? '1' : away > home ? '2' : 'X'
+    return verdict(wanted.includes(actual), actual, wanted)
+  }
+
+  // 1N2 / vainqueur.
+  if (/1x2|1n2|résultat|resultat|vainqueur|issue|victoire/.test(lowerMarket)) {
+    const actual = home > away ? 'home' : away > home ? 'away' : 'draw'
+    if (!side) return pending('Issue 1N2 illisible.')
+    return verdict(actual === side, actual, side)
+  }
+
+  return pending('Marché non évaluable avec le score final.')
 }
 
-/** Évalue un combiné complet. */
+/** Sport à appliquer aux sélections (les tickets Stratégie sont du football). */
+const comboSport = (combo) => (combo?.sport === 'strategie-1xbet' ? 'football' : combo?.sport)
+
+/**
+ * Évalue un combiné complet. Un résultat déjà validé est conservé quand la
+ * source ne le fournit plus : l'historique n'avance que dans un sens.
+ */
 export function evaluateCombo(combo, results = {}) {
   const picks = (combo?.picks || []).map((pick) => {
-    const result =
-      results[pick.matchId] ||
-      results[resultKey(pick.home, pick.away)] ||
-      null
-    return { ...pick, evaluation: evaluateSelection(pick, result) }
+    const stored =
+      pick.matchStatus === 'finished' && pick.score
+        ? { status: 'finished', score: pick.score, halfScore: pick.halfScore || null }
+        : null
+    const result = findResult(pick, results) || stored
+    if (!result) {
+      return {
+        ...pick,
+        evaluation: ['won', 'lost'].includes(pick.evaluation?.status)
+          ? pick.evaluation
+          : evaluateSelection(pick, null),
+      }
+    }
+    const evaluation = evaluateSelection({ ...pick, sport: pick.sport || comboSport(combo) }, result)
+    const final = normalizeResult(result)
+    if (!final.finished || final.home === null || final.away === null) return { ...pick, evaluation }
+    return {
+      ...pick,
+      matchStatus: 'finished',
+      score: { home: final.home, away: final.away },
+      halfScore: result.halfScore || pick.halfScore || null,
+      evaluation,
+    }
   })
   const anyLost = picks.some((pick) => pick.evaluation.status === 'lost')
   const anyPending = picks.some((pick) => pick.evaluation.status === 'pending')
   const status = anyLost ? 'lost' : anyPending ? 'pending' : 'won'
-  return { ...combo, picks, status, settledAt: status === 'pending' ? null : new Date().toISOString() }
+  return {
+    ...combo,
+    picks,
+    status,
+    settledAt:
+      status === 'pending'
+        ? null
+        : (combo?.status === status && combo?.settledAt) || new Date().toISOString(),
+  }
 }
 
 export function archiveCombos(combos, { date = new Date().toISOString().slice(0, 10) } = {}) {
@@ -421,6 +645,8 @@ export function archiveCombos(combos, { date = new Date().toISOString().slice(0,
       competition: pick.competition || pick.leagueName || '',
       market: pick.market,
       selection: pick.selection,
+      marketFull: pick.marketFull || null,
+      selectionFull: pick.selectionFull || null,
       odds: pick.odds,
       confidence: pick.confidence ?? null,
       successRate: pick.successRate ?? null,
@@ -466,7 +692,8 @@ export function updateHistory(history, results = {}, { now = new Date(), retenti
 export function appendHistory(history, combos, { date = new Date().toISOString().slice(0, 10) } = {}) {
   const existing = Array.isArray(history?.combos) ? history.combos : []
   const ids = new Set(existing.map((combo) => combo.historyId))
-  const additions = archiveCombos(combos, { date }).filter((combo) => !ids.has(combo.historyId))
+  const real = (combos || []).filter((combo) => !isDemoCombo(combo))
+  const additions = archiveCombos(real, { date }).filter((combo) => !ids.has(combo.historyId))
   return { ...history, combos: [...additions, ...existing] }
 }
 
@@ -499,7 +726,7 @@ export function buildLiveDynamicHistory({
   const archivedIds = new Set()
   const archivedList = []
   for (const combo of archived) {
-    if (!combo) continue
+    if (!combo || isDemoCombo(combo)) continue
     const date = combo.date || ''
     const key = combo.historyId || `${date}|${combo.id || combo.label || ''}`
     if (byHistoryId.has(key)) continue
@@ -512,7 +739,7 @@ export function buildLiveDynamicHistory({
   const todayList = []
   const todayIds = new Set()
   for (const combo of today) {
-    if (!combo) continue
+    if (!combo || isDemoCombo(combo)) continue
     const date = combo.date || todayDate
     const key = combo.historyId || `${date}|${combo.id || combo.label || ''}`
     const idKey = `${date}|${combo.id || combo.label || ''}`
@@ -545,26 +772,7 @@ export function buildLiveDynamicHistory({
   }
 
   /* ---- Index des résultats finaux ---- */
-  const byId = new Map()
-  const byPair = new Map()
-  for (const match of finished) {
-    if (!match || match.status !== 'finished') continue
-    const home = Number(match.score?.home)
-    const away = Number(match.score?.away)
-    if (!Number.isFinite(home) || !Number.isFinite(away)) continue
-    const normalizedMatch = {
-      ...match,
-      status: 'finished',
-      score: { home, away },
-      halfScore: match.halfScore || match.htScore || match.halftime || null,
-    }
-    if (match.id) byId.set(String(match.id), normalizedMatch)
-    byPair.set(resultKey(match.home, match.away), normalizedMatch)
-  }
-  const findResult = (pick) => {
-    if (pick?.matchId && byId.has(String(pick.matchId))) return byId.get(String(pick.matchId))
-    return byPair.get(resultKey(pick?.home, pick?.away)) || null
-  }
+  const resultsMap = buildResultsMap(finished)
 
   const ordered = [...userList, ...todayList, ...archivedList]
   const changedUserCombos = []
@@ -574,7 +782,7 @@ export function buildLiveDynamicHistory({
   const evaluated = ordered.map((combo) => {
     const previousStatus = combo.status
     const picks = (combo.picks || []).map((pick) => {
-      const result = findResult(pick)
+      const result = findResult(pick, resultsMap)
       if (!result) {
         return {
           ...pick,
@@ -582,7 +790,12 @@ export function buildLiveDynamicHistory({
         }
       }
       const evaluation = evaluateSelection(
-        { ...pick, home: pick.home || result.home, away: pick.away || result.away },
+        {
+          ...pick,
+          sport: pick.sport || comboSport(combo),
+          home: pick.home || result.home,
+          away: pick.away || result.away,
+        },
         {
           status: 'finished',
           score: result.score,

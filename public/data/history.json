@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T08:42:57.341Z",
+  "generatedAt": "2026-12-23T11:17:22.477Z",
   "combos": [
     {
       "historyId": "2026-12-23|football-safe-duo",
@@ -1674,7 +1674,13 @@
             "status": "won",
             "actual": "1",
             "expected": "1X"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-09-Borussia_Mönchengladbach-FC_Bayern_München",
@@ -1773,7 +1779,13 @@
             "status": "lost",
             "actual": "4",
             "expected": "< 2.5"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2478183",
@@ -1845,9 +1857,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "3",
+            "expected": "< 2.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 2
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -2004,8 +2023,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "152",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 91,
+            "away": 61
+          },
+          "halfScore": {
+            "home": 46,
+            "away": 26
           }
         },
         {
@@ -2041,14 +2070,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "211",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 109,
+            "away": 102
+          },
+          "halfScore": {
+            "home": 29,
+            "away": 21
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-22T07:31:20.033Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.992Z"
     },
     {
       "historyId": "2026-12-22|basketball-equilibre-trio",
@@ -2102,8 +2141,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "244",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 117,
+            "away": 127
+          },
+          "halfScore": {
+            "home": 32,
+            "away": 32
           }
         },
         {
@@ -2139,8 +2188,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "246",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 118,
+            "away": 128
+          },
+          "halfScore": {
+            "home": 32,
+            "away": 34
           }
         },
         {
@@ -2176,14 +2235,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "153",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 92,
+            "away": 61
+          },
+          "halfScore": {
+            "home": 57,
+            "away": 34
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-22T07:31:20.033Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.992Z"
     },
     {
       "historyId": "2026-12-22|basketball-value-pick",
@@ -2274,8 +2343,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "157",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 91,
+            "away": 66
+          },
+          "halfScore": {
+            "home": 34,
+            "away": 42
           }
         }
       ],
@@ -2508,8 +2587,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "2-3",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -2997,8 +3083,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "1-2",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 1
           }
         },
         {
@@ -3034,14 +3130,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "5-2",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 2,
+            "away": 0
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-22T07:31:20.033Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.992Z"
     },
     {
       "historyId": "2026-12-22|hockey-equilibre-trio",
@@ -3095,8 +3201,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "3-2",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 0
           }
         },
         {
@@ -3132,8 +3248,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "3-4",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 4
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 1
           }
         },
         {
@@ -3169,14 +3295,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "4-3",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 3
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 1
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-22T07:31:20.033Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.992Z"
     },
     {
       "historyId": "2026-12-22|hockey-value-pick",
@@ -3230,8 +3366,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "6-3",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 6,
+            "away": 3
+          },
+          "halfScore": {
+            "home": 2,
+            "away": 1
           }
         },
         {
@@ -3267,14 +3413,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "2-3",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 1
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-22T07:31:20.033Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.992Z"
     },
     {
       "historyId": "2026-12-21|tennis-safe-duo",
@@ -3662,7 +3818,13 @@
             "status": "lost",
             "actual": "2",
             "expected": "1X"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401885363",
@@ -3700,7 +3862,13 @@
             "status": "won",
             "actual": "1",
             "expected": "1X"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -3759,9 +3927,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "1-1",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401885358",
@@ -3799,7 +3974,13 @@
             "status": "lost",
             "actual": "4",
             "expected": "< 2.5"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888220",
@@ -3837,7 +4018,13 @@
             "status": "lost",
             "actual": "0-1",
             "expected": "Oui"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -3936,7 +4123,13 @@
             "status": "won",
             "actual": "2",
             "expected": "X2"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 5
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -3995,8 +4188,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "157",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 109,
+            "away": 48
+          },
+          "halfScore": {
+            "home": 57,
+            "away": 25
           }
         },
         {
@@ -4032,14 +4235,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "172",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 117,
+            "away": 55
+          },
+          "halfScore": {
+            "home": 61,
+            "away": 33
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-21T18:11:46.728Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.992Z"
     },
     {
       "historyId": "2026-12-21|basketball-equilibre-trio",
@@ -4093,8 +4306,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "116",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 48,
+            "away": 68
+          },
+          "halfScore": {
+            "home": 28,
+            "away": 31
           }
         },
         {
@@ -4130,8 +4353,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "151",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 91,
+            "away": 60
+          },
+          "halfScore": {
+            "home": 40,
+            "away": 25
           }
         },
         {
@@ -4167,14 +4400,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "152",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 91,
+            "away": 61
+          },
+          "halfScore": {
+            "home": 46,
+            "away": 26
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-21T18:11:46.728Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.992Z"
     },
     {
       "historyId": "2026-12-21|basketball-value-pick",
@@ -4228,8 +4471,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "203",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 107,
+            "away": 96
+          },
+          "halfScore": {
+            "home": 27,
+            "away": 30
           }
         },
         {
@@ -4265,14 +4518,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "207",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 107,
+            "away": 100
+          },
+          "halfScore": {
+            "home": 31,
+            "away": 22
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-21T18:11:46.728Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.992Z"
     },
     {
       "historyId": "2026-12-21|volleyball-safe-duo",
@@ -4425,8 +4688,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "2-3",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2553051",
@@ -4559,9 +4829,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "5",
+            "expected": "> 3.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2553051",
@@ -4657,8 +4934,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "0-3",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 0
           }
         },
         {
@@ -4694,14 +4981,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "5-7",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 7
+          },
+          "halfScore": {
+            "home": 2,
+            "away": 3
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-21T18:11:46.728Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.992Z"
     },
     {
       "historyId": "2026-12-21|hockey-equilibre-trio",
@@ -4755,8 +5052,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "3-4",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 4
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 0
           }
         },
         {
@@ -4792,8 +5099,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "5-1",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 1
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 0
           }
         },
         {
@@ -4829,14 +5146,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "4-1",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 1
+          },
+          "halfScore": {
+            "home": 3,
+            "away": 0
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-21T18:11:46.728Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.992Z"
     },
     {
       "historyId": "2026-12-21|hockey-value-pick",
@@ -4890,9 +5217,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "4-2",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2480810",
@@ -4927,14 +5261,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "5-2",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 2
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-21T18:11:46.728Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.482Z"
     },
     {
       "historyId": "2026-12-21|football-ultra-safe",
@@ -4988,14 +5329,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "1-1",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.482Z"
     },
     {
       "historyId": "2026-12-21|football-safe",
@@ -5051,8 +5399,14 @@
           "evaluation": {
             "status": "lost",
             "actual": "2",
-            "expected": "X"
-          }
+            "expected": "1X"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888220",
@@ -5090,7 +5444,13 @@
             "status": "lost",
             "actual": "0-1",
             "expected": "Oui"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -5152,7 +5512,13 @@
             "status": "won",
             "actual": "away",
             "expected": "away"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 5
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-03-Udinese_Calcio-Atalanta_BC",
@@ -5423,7 +5789,13 @@
             "status": "lost",
             "actual": "home",
             "expected": "away"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-09-Borussia_Mönchengladbach-FC_Bayern_München",
@@ -5498,7 +5870,13 @@
             "status": "won",
             "actual": "4",
             "expected": "> 2.5"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401900903",
@@ -5536,7 +5914,13 @@
             "status": "lost",
             "actual": "draw",
             "expected": "away"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 4
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -5963,14 +6347,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "157",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 109,
+            "away": 48
+          },
+          "halfScore": {
+            "home": 57,
+            "away": 25
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.993Z"
     },
     {
       "historyId": "2026-12-21|basketball-safe",
@@ -6024,8 +6418,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "172",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 117,
+            "away": 55
+          },
+          "halfScore": {
+            "home": 61,
+            "away": 33
           }
         },
         {
@@ -6061,14 +6465,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "116",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 48,
+            "away": 68
+          },
+          "halfScore": {
+            "home": 28,
+            "away": 31
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.993Z"
     },
     {
       "historyId": "2026-12-21|basketball-equilibre",
@@ -6122,8 +6536,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "60",
+            "expected": "> 108.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 91,
+            "away": 60
+          },
+          "halfScore": {
+            "home": 40,
+            "away": 25
           }
         },
         {
@@ -6159,8 +6583,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "61",
+            "expected": "> 108.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 91,
+            "away": 61
+          },
+          "halfScore": {
+            "home": 46,
+            "away": 26
           }
         },
         {
@@ -6196,14 +6630,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "96",
+            "expected": "> 108.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 107,
+            "away": 96
+          },
+          "halfScore": {
+            "home": 27,
+            "away": 30
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.993Z"
     },
     {
       "historyId": "2026-12-21|basketball-agressif",
@@ -6258,7 +6702,17 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "107-100",
+            "reason": "Score à la mi-temps indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 107,
+            "away": 100
+          },
+          "halfScore": {
+            "home": 31,
+            "away": 22
           }
         },
         {
@@ -6295,7 +6749,17 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "136-103",
+            "reason": "Score à la mi-temps indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 136,
+            "away": 103
+          },
+          "halfScore": {
+            "home": 38,
+            "away": 24
           }
         },
         {
@@ -6332,7 +6796,17 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "112-95",
+            "reason": "Score à la mi-temps indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 112,
+            "away": 95
+          },
+          "halfScore": {
+            "home": 32,
+            "away": 26
           }
         }
       ],
@@ -6392,8 +6866,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "6",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 128,
+            "away": 122
+          },
+          "halfScore": {
+            "home": 40,
+            "away": 28
           }
         },
         {
@@ -6429,8 +6913,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "-6",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 113,
+            "away": 119
+          },
+          "halfScore": {
+            "home": 26,
+            "away": 34
           }
         },
         {
@@ -6466,8 +6960,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "-12",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 90,
+            "away": 102
+          },
+          "halfScore": {
+            "home": 26,
+            "away": 30
           }
         },
         {
@@ -6503,14 +7007,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "15",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 118,
+            "away": 103
+          },
+          "halfScore": {
+            "home": 31,
+            "away": 19
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.994Z"
     },
     {
       "historyId": "2026-12-21|basketball-combine-ia",
@@ -6564,9 +7078,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "154",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 73,
+            "away": 81
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2515646",
@@ -6601,9 +7122,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "161",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 84,
+            "away": 77
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2564134",
@@ -6638,14 +7166,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "158",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 78,
+            "away": 80
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.482Z"
     },
     {
       "historyId": "2026-12-21|basketball-coupon-fun",
@@ -6699,9 +7234,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "-4",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 86,
+            "away": 90
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-basketball-401906777",
@@ -6736,8 +7278,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "61",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 109,
+            "away": 48
+          },
+          "halfScore": {
+            "home": 57,
+            "away": 25
           }
         },
         {
@@ -6773,14 +7325,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "62",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 117,
+            "away": 55
+          },
+          "halfScore": {
+            "home": 61,
+            "away": 33
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.994Z"
     },
     {
       "historyId": "2026-12-21|basketball-total-match",
@@ -6834,8 +7396,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "207",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 107,
+            "away": 100
+          },
+          "halfScore": {
+            "home": 31,
+            "away": 22
           }
         },
         {
@@ -6871,14 +7443,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "239",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 136,
+            "away": 103
+          },
+          "halfScore": {
+            "home": 38,
+            "away": 24
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.994Z"
     },
     {
       "historyId": "2026-12-21|volleyball-ultra-safe",
@@ -7031,8 +7613,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "2-3",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -7091,9 +7680,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "3",
+            "expected": "< 4.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557747",
@@ -7128,9 +7724,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "5",
+            "expected": "< 4.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557748",
@@ -7165,14 +7768,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "4",
+            "expected": "< 4.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.482Z"
     },
     {
       "historyId": "2026-12-21|volleyball-agressif",
@@ -7227,8 +7837,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "0-3",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557747",
@@ -7264,8 +7881,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "2-3",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557748",
@@ -7301,8 +7925,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "3-1",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -7435,9 +8066,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "2-3",
+            "expected": "ChKS Chełm 3-0 (3-0)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557746",
@@ -7472,14 +8110,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "0-3",
+            "expected": "Nova 3-0 (3-0)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.483Z"
     },
     {
       "historyId": "2026-12-21|volleyball-combine-ia",
@@ -7533,9 +8178,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "away",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557746",
@@ -7570,9 +8222,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "away",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557747",
@@ -7607,14 +8266,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "away",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.483Z"
     },
     {
       "historyId": "2026-12-21|volleyball-coupon-fun",
@@ -8690,14 +9356,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "0-3",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 0
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.994Z"
     },
     {
       "historyId": "2026-12-21|hockey-safe",
@@ -8751,8 +9427,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "5-7",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 7
+          },
+          "halfScore": {
+            "home": 2,
+            "away": 3
           }
         },
         {
@@ -8788,14 +9474,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "3-4",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 4
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 0
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.994Z"
     },
     {
       "historyId": "2026-12-21|hockey-equilibre",
@@ -8849,8 +9545,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "6",
+            "expected": "< 6.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 1
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 0
           }
         },
         {
@@ -8886,8 +9592,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "5",
+            "expected": "< 6.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 1
+          },
+          "halfScore": {
+            "home": 3,
+            "away": 0
           }
         },
         {
@@ -8923,14 +9639,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "6",
+            "expected": "< 6.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 2
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.483Z"
     },
     {
       "historyId": "2026-12-21|hockey-agressif",
@@ -8984,9 +9707,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "home",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2480811",
@@ -9021,9 +9751,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "home",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2480812",
@@ -9058,14 +9795,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "away",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 4
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.483Z"
     },
     {
       "historyId": "2026-12-21|hockey-daily-combo",
@@ -9119,9 +9863,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "2-4",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2506950",
@@ -9156,9 +9907,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "5-1",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-hockey-401892978",
@@ -9193,8 +9951,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "0-3",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 0
           }
         },
         {
@@ -9230,14 +9998,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "5-7",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 7
+          },
+          "halfScore": {
+            "home": 2,
+            "away": 3
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.994Z"
     },
     {
       "historyId": "2026-12-21|hockey-combine-ia",
@@ -9291,9 +10069,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "2-4",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2506950",
@@ -9328,9 +10113,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "5-1",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2480811",
@@ -9365,14 +10157,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "2-1",
+            "expected": "Litvinov +1.5 (+1.5)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.483Z"
     },
     {
       "historyId": "2026-12-21|hockey-coupon-fun",
@@ -9426,9 +10225,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "2-4",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-hockey-401892979",
@@ -9464,7 +10270,17 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "5-7",
+            "reason": "Score par période indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 7
+          },
+          "halfScore": {
+            "home": 2,
+            "away": 3
           }
         },
         {
@@ -9501,13 +10317,23 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "4-1",
+            "reason": "Score par période indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 1
+          },
+          "halfScore": {
+            "home": 3,
+            "away": 0
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-21T08:47:41.497Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.483Z"
     },
     {
       "historyId": "2026-12-21|hockey-total-match",
@@ -9707,7 +10533,13 @@
             "status": "won",
             "actual": "0-2",
             "expected": "TR > 1,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2026-12-26-Tottenham_Hotspur_FC-AFC_Bournemouth",
@@ -10161,7 +10993,13 @@
             "status": "pending",
             "actual": "3-4",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-09-Borussia_Mönchengladbach-FC_Bayern_München",
@@ -10248,7 +11086,13 @@
             "status": "pending",
             "actual": "4-4",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-09-SV_Werder_Bremen-1._FC_Union_Berlin",
@@ -10335,7 +11179,13 @@
             "status": "pending",
             "actual": "2-5",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 5
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -10446,7 +11296,13 @@
             "status": "pending",
             "actual": "3-2",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-03-RCD_Espanyol_de_Barcelona-FC_Barcelona",
@@ -10905,8 +11761,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "1-1",
+            "reason": "Statistiques post-match indisponibles."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-09-TSG_1899_Hoffenheim-SV_07_Elversberg",
@@ -11145,7 +12008,13 @@
             "status": "pending",
             "actual": "0-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401900900",
@@ -11188,7 +12057,13 @@
             "status": "pending",
             "actual": "0-4",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-03-FC_Internazionale_Milano-US_Sassuolo_Calcio",
@@ -11382,7 +12257,13 @@
             "status": "won",
             "actual": "0-2",
             "expected": "TR > 1,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-03-Levante_UD-Valencia_CF",
@@ -11625,7 +12506,13 @@
             "status": "pending",
             "actual": "3-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2513053",
@@ -11670,8 +12557,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "1-2",
+            "reason": "Score à la mi-temps indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-03-Bologna_FC_1909-Juventus_FC",
@@ -12372,8 +13266,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "1-1",
+            "reason": "Score à la mi-temps indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888220",
@@ -12416,7 +13317,13 @@
             "status": "pending",
             "actual": "0-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401900900",
@@ -12459,7 +13366,13 @@
             "status": "pending",
             "actual": "0-4",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-09-SV_Werder_Bremen-1._FC_Union_Berlin",
@@ -12604,8 +13517,14 @@
           "evaluation": {
             "status": "won",
             "actual": "X",
-            "expected": "X"
-          }
+            "expected": "1X"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         }
       ],
       "status": "won",
@@ -12664,10 +13583,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "lost",
+            "status": "won",
             "actual": "1",
-            "expected": "X"
-          }
+            "expected": "1X"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888215",
@@ -12705,12 +13630,18 @@
             "status": "won",
             "actual": "3",
             "expected": "> 2.5"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 0
+          },
+          "halfScore": null
         }
       ],
-      "status": "lost",
+      "status": "won",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": "2026-12-23T08:42:57.343Z"
+      "settledAt": "2026-12-23T11:15:46.994Z"
     },
     {
       "historyId": "2026-12-20|football-equilibre",
@@ -12840,8 +13771,14 @@
           "evaluation": {
             "status": "won",
             "actual": "X",
-            "expected": "X"
-          }
+            "expected": "1X"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -12902,8 +13839,14 @@
           "evaluation": {
             "status": "lost",
             "actual": "2",
-            "expected": "X"
-          }
+            "expected": "1X"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-03-FC_Internazionale_Milano-US_Sassuolo_Calcio",
@@ -13039,7 +13982,13 @@
             "status": "lost",
             "actual": "draw",
             "expected": "away"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401885362",
@@ -13077,7 +14026,13 @@
             "status": "won",
             "actual": "away",
             "expected": "away"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401875504",
@@ -13115,7 +14070,13 @@
             "status": "lost",
             "actual": "away",
             "expected": "home"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932155",
@@ -13153,7 +14114,13 @@
             "status": "won",
             "actual": "home",
             "expected": "home"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -13212,10 +14179,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "lost",
+            "status": "won",
             "actual": "2",
-            "expected": "X"
-          }
+            "expected": "X2"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932097",
@@ -13252,8 +14225,14 @@
           "evaluation": {
             "status": "lost",
             "actual": "2",
-            "expected": "X"
-          }
+            "expected": "1X"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888220",
@@ -13291,7 +14270,13 @@
             "status": "lost",
             "actual": "1",
             "expected": "> 2.5"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -13353,7 +14338,13 @@
             "status": "lost",
             "actual": "home",
             "expected": "away"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2493864",
@@ -13388,9 +14379,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "2",
+            "expected": "< 2.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401900903",
@@ -13428,7 +14426,13 @@
             "status": "lost",
             "actual": "draw",
             "expected": "away"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 4
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -13490,7 +14494,13 @@
             "status": "won",
             "actual": "5",
             "expected": "> 2.5"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401878908",
@@ -13528,7 +14538,13 @@
             "status": "lost",
             "actual": "4",
             "expected": "< 2.5"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -13587,14 +14603,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "95",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 62,
+            "away": 33
+          },
+          "halfScore": {
+            "home": 25,
+            "away": 18
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|basketball-safe",
@@ -13648,8 +14674,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "151",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 70,
+            "away": 81
+          },
+          "halfScore": {
+            "home": 35,
+            "away": 48
           }
         },
         {
@@ -13685,14 +14721,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "207",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 105,
+            "away": 102
+          },
+          "halfScore": {
+            "home": 28,
+            "away": 33
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|basketball-equilibre",
@@ -13746,8 +14792,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "home",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 108,
+            "away": 106
+          },
+          "halfScore": {
+            "home": 29,
+            "away": 32
           }
         },
         {
@@ -13783,8 +14839,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "away",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 96,
+            "away": 105
+          },
+          "halfScore": {
+            "home": 23,
+            "away": 22
           }
         },
         {
@@ -13820,14 +14886,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "home",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 119,
+            "away": 115
+          },
+          "halfScore": {
+            "home": 25,
+            "away": 33
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|basketball-agressif",
@@ -13881,8 +14957,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "12",
+            "expected": "0 à 4"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 119,
+            "away": 107
+          },
+          "halfScore": {
+            "home": 36,
+            "away": 23
           }
         },
         {
@@ -13918,8 +15004,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "10",
+            "expected": "0 à 4"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 110,
+            "away": 120
+          },
+          "halfScore": {
+            "home": 24,
+            "away": 29
           }
         },
         {
@@ -13955,14 +15051,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "13",
+            "expected": "0 à 4"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 96,
+            "away": 109
+          },
+          "halfScore": {
+            "home": 28,
+            "away": 28
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|basketball-daily-combo",
@@ -14016,8 +15122,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "3",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 118,
+            "away": 115
+          },
+          "halfScore": {
+            "home": 33,
+            "away": 37
           }
         },
         {
@@ -14053,8 +15169,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "-15",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 101,
+            "away": 116
+          },
+          "halfScore": {
+            "home": 25,
+            "away": 21
           }
         },
         {
@@ -14090,8 +15216,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "-8",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 124,
+            "away": 132
+          },
+          "halfScore": {
+            "home": 35,
+            "away": 38
           }
         },
         {
@@ -14127,14 +15263,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "-12",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 66,
+            "away": 78
+          },
+          "halfScore": {
+            "home": 36,
+            "away": 45
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|basketball-combine-ia",
@@ -14188,8 +15334,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "214",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 108,
+            "away": 106
+          },
+          "halfScore": {
+            "home": 29,
+            "away": 32
           }
         },
         {
@@ -14225,8 +15381,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "201",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 96,
+            "away": 105
+          },
+          "halfScore": {
+            "home": 23,
+            "away": 22
           }
         },
         {
@@ -14262,14 +15428,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "234",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 119,
+            "away": 115
+          },
+          "halfScore": {
+            "home": 25,
+            "away": 33
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|basketball-coupon-fun",
@@ -14323,8 +15499,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "3",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 105,
+            "away": 102
+          },
+          "halfScore": {
+            "home": 28,
+            "away": 33
           }
         },
         {
@@ -14360,8 +15546,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "-12",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 91,
+            "away": 103
+          },
+          "halfScore": {
+            "home": 45,
+            "away": 55
           }
         },
         {
@@ -14397,14 +15593,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "42",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 99,
+            "away": 57
+          },
+          "halfScore": {
+            "home": 50,
+            "away": 31
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|basketball-total-match",
@@ -14458,8 +15664,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "226",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 119,
+            "away": 107
+          },
+          "halfScore": {
+            "home": 36,
+            "away": 23
           }
         },
         {
@@ -14495,14 +15711,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "230",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 110,
+            "away": 120
+          },
+          "halfScore": {
+            "home": 24,
+            "away": 29
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|volleyball-ultra-safe",
@@ -14557,8 +15783,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "0-3",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -14618,8 +15851,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "1-3",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2553523",
@@ -14655,8 +15895,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "3-2",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -14715,9 +15962,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "3",
+            "expected": "< 4.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557747",
@@ -14752,9 +16006,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "5",
+            "expected": "< 4.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557748",
@@ -14789,14 +16050,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "4",
+            "expected": "< 4.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.485Z"
     },
     {
       "historyId": "2026-12-20|volleyball-agressif",
@@ -14851,8 +16119,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "0-3",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557747",
@@ -14888,8 +16163,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "2-3",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557748",
@@ -14925,8 +16207,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "3-1",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -14985,9 +16274,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "0-3",
+            "expected": "Netzhoppers KW 3-0 (3-0)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2553050",
@@ -15022,9 +16318,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "1-3",
+            "expected": "SV Warnemünde 3-0 (3-0)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2553523",
@@ -15059,9 +16362,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "3-2",
+            "expected": "WWK Volleys München 3-0 (3-0)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557746",
@@ -15096,14 +16406,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "0-3",
+            "expected": "Nova 3-0 (3-0)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.485Z"
     },
     {
       "historyId": "2026-12-20|volleyball-combine-ia",
@@ -15157,9 +16474,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "home",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557746",
@@ -15194,9 +16518,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "away",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2557747",
@@ -15231,14 +16562,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "away",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.335Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.485Z"
     },
     {
       "historyId": "2026-12-20|volleyball-coupon-fun",
@@ -16314,14 +17652,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "2-5",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 5
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 2
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-20T07:58:53.336Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|hockey-safe",
@@ -16375,8 +17723,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "1-4",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 4
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 2
           }
         },
         {
@@ -16412,14 +17770,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "4-1",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 1
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 0
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-20T07:58:53.336Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|hockey-equilibre",
@@ -16474,7 +17842,17 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "5-2",
+            "reason": "Score par période indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 1
           }
         },
         {
@@ -16511,7 +17889,17 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "3-5",
+            "reason": "Score par période indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 5
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 2
           }
         },
         {
@@ -16548,7 +17936,17 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "2-3",
+            "reason": "Score par période indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 0
           }
         }
       ],
@@ -16608,8 +18006,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "home",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 3
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 1
           }
         },
         {
@@ -16645,8 +18053,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "home",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 0
           }
         },
         {
@@ -16682,14 +18100,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "home",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 4
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 2
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-20T07:58:53.336Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|hockey-daily-combo",
@@ -16743,8 +18171,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "0-3",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 0
           }
         },
         {
@@ -16780,9 +18218,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "5-2",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2480803",
@@ -16817,9 +18262,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "4-3",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2480804",
@@ -16854,14 +18306,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "1-4",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 4
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.336Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|hockey-combine-ia",
@@ -16915,8 +18374,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "0-3",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 0
           }
         },
         {
@@ -16952,9 +18421,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "5-2",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2480803",
@@ -16989,14 +18465,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "4-3",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 3
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.336Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|hockey-coupon-fun",
@@ -17050,9 +18533,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "2-4",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2480804",
@@ -17087,9 +18577,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "1-4",
+            "expected": "Non"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2506950",
@@ -17124,14 +18621,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "5-1",
+            "expected": "Non"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-20T07:58:53.336Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.485Z"
     },
     {
       "historyId": "2026-12-20|hockey-total-match",
@@ -17185,8 +18689,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "4-3",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 3
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 1
           }
         },
         {
@@ -17222,14 +18736,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "3-2",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 0
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-20T07:58:53.336Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.995Z"
     },
     {
       "historyId": "2026-12-20|football-strategie-safe",
@@ -17292,7 +18816,13 @@
             "status": "won",
             "actual": "0-2",
             "expected": "TR > 1,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401900900",
@@ -17336,7 +18866,13 @@
             "status": "won",
             "actual": "0-4",
             "expected": "TR > 1,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401878907",
@@ -17379,7 +18915,13 @@
             "status": "lost",
             "actual": "3-2",
             "expected": "TR < 3,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401882766",
@@ -17422,7 +18964,13 @@
             "status": "pending",
             "actual": "2-0",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888362",
@@ -17465,7 +19013,13 @@
             "status": "pending",
             "actual": "2-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -17618,7 +19172,13 @@
             "status": "pending",
             "actual": "1-0",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401875505",
@@ -17661,7 +19221,13 @@
             "status": "pending",
             "actual": "1-0",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2026-12-26-Tottenham_Hotspur_FC-AFC_Bournemouth",
@@ -17777,7 +19343,13 @@
             "status": "pending",
             "actual": "2-2",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932099",
@@ -17821,7 +19393,13 @@
             "status": "pending",
             "actual": "3-1",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401885359",
@@ -17865,7 +19443,13 @@
             "status": "pending",
             "actual": "1-1",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401885362",
@@ -17909,7 +19493,13 @@
             "status": "pending",
             "actual": "3-4",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-09-Borussia_Mönchengladbach-FC_Bayern_München",
@@ -18020,7 +19610,13 @@
             "status": "pending",
             "actual": "0-0",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401875045",
@@ -18064,7 +19660,13 @@
             "status": "pending",
             "actual": "0-2",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401901984",
@@ -18106,8 +19708,7 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "actual": "0-0",
-            "reason": "Statistiques post-match indisponibles."
+            "reason": "Résultat non disponible ou match en cours."
           }
         },
         {
@@ -18152,7 +19753,13 @@
             "status": "pending",
             "actual": "0-2",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932155",
@@ -18196,7 +19803,13 @@
             "status": "pending",
             "actual": "1-0",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -18526,8 +20139,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "1-1",
+            "reason": "Statistiques post-match indisponibles."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401875509",
@@ -18571,7 +20191,13 @@
             "status": "pending",
             "actual": "1-4",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401874777",
@@ -18615,7 +20241,13 @@
             "status": "pending",
             "actual": "2-2",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888215",
@@ -18659,7 +20291,13 @@
             "status": "pending",
             "actual": "3-0",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-09-TSG_1899_Hoffenheim-SV_07_Elversberg",
@@ -18769,7 +20407,13 @@
             "status": "pending",
             "actual": "2-0",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888214",
@@ -18812,7 +20456,13 @@
             "status": "pending",
             "actual": "1-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932151",
@@ -18855,7 +20505,13 @@
             "status": "pending",
             "actual": "0-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401878304",
@@ -18898,7 +20554,13 @@
             "status": "pending",
             "actual": "4-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888220",
@@ -18941,7 +20603,13 @@
             "status": "pending",
             "actual": "0-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -19009,7 +20677,13 @@
             "status": "won",
             "actual": "0-2",
             "expected": "TR > 1,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401900900",
@@ -19053,7 +20727,13 @@
             "status": "won",
             "actual": "0-4",
             "expected": "TR > 1,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401882766",
@@ -19097,7 +20777,13 @@
             "status": "won",
             "actual": "2-0",
             "expected": "TR > 1,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888362",
@@ -19141,7 +20827,13 @@
             "status": "won",
             "actual": "2-1",
             "expected": "TR > 1,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-09-SV_Werder_Bremen-1._FC_Union_Berlin",
@@ -19255,7 +20947,13 @@
             "status": "pending",
             "actual": "2-2",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401874785",
@@ -19302,7 +21000,13 @@
             "status": "pending",
             "actual": "1-0",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401885361",
@@ -19349,7 +21053,13 @@
             "status": "pending",
             "actual": "1-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-03-Bologna_FC_1909-Juventus_FC",
@@ -19550,7 +21260,13 @@
             "status": "pending",
             "actual": "1-0",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932097",
@@ -19593,7 +21309,13 @@
             "status": "pending",
             "actual": "1-3",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401901981",
@@ -19636,7 +21358,13 @@
             "status": "pending",
             "actual": "1-0",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401900903",
@@ -19679,7 +21407,13 @@
             "status": "pending",
             "actual": "4-4",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 4
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -19830,7 +21564,13 @@
             "status": "pending",
             "actual": "2-0",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888214",
@@ -19873,7 +21613,13 @@
             "status": "pending",
             "actual": "1-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932151",
@@ -19916,7 +21662,13 @@
             "status": "pending",
             "actual": "0-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -20302,8 +22054,14 @@
           "evaluation": {
             "status": "won",
             "actual": "X",
-            "expected": "X"
-          }
+            "expected": "1X"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401880077",
@@ -20338,15 +22096,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "lost",
+            "status": "won",
             "actual": "1",
-            "expected": "X"
-          }
+            "expected": "1X"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
-      "status": "lost",
+      "status": "won",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-23T08:42:57.344Z"
+      "settledAt": "2026-12-23T11:15:46.996Z"
     },
     {
       "historyId": "2026-12-19|football-equilibre",
@@ -20477,7 +22241,13 @@
             "status": "won",
             "actual": "1-4",
             "expected": "Oui"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 4
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -20573,9 +22343,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "5",
+            "expected": "> 2.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932151",
@@ -20612,8 +22389,14 @@
           "evaluation": {
             "status": "lost",
             "actual": "2",
-            "expected": "X"
-          }
+            "expected": "1X"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -20712,7 +22495,13 @@
             "status": "lost",
             "actual": "draw",
             "expected": "home"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401880079",
@@ -20750,7 +22539,13 @@
             "status": "lost",
             "actual": "home",
             "expected": "away"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932115",
@@ -20788,7 +22583,13 @@
             "status": "lost",
             "actual": "draw",
             "expected": "away"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -20847,10 +22648,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "lost",
+            "status": "won",
             "actual": "2",
-            "expected": "X"
-          }
+            "expected": "X2"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401878303",
@@ -20887,8 +22694,14 @@
           "evaluation": {
             "status": "won",
             "actual": "X",
-            "expected": "X"
-          }
+            "expected": "X2"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401875504",
@@ -20923,15 +22736,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "lost",
+            "status": "won",
             "actual": "2",
-            "expected": "X"
-          }
+            "expected": "X2"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 2
+          },
+          "halfScore": null
         }
       ],
-      "status": "lost",
+      "status": "won",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": "2026-12-23T08:42:57.344Z"
+      "settledAt": "2026-12-23T11:15:46.996Z"
     },
     {
       "historyId": "2026-12-19|football-coupon-fun",
@@ -21025,7 +22844,13 @@
             "status": "lost",
             "actual": "away",
             "expected": "home"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932155",
@@ -21063,7 +22888,13 @@
             "status": "won",
             "actual": "home",
             "expected": "home"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -21125,7 +22956,13 @@
             "status": "lost",
             "actual": "2",
             "expected": "> 2.5"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401884698",
@@ -21163,7 +23000,13 @@
             "status": "won",
             "actual": "5",
             "expected": "> 2.5"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -21222,14 +23065,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "95",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 62,
+            "away": 33
+          },
+          "halfScore": {
+            "home": 25,
+            "away": 18
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.996Z"
     },
     {
       "historyId": "2026-12-19|basketball-safe",
@@ -21283,8 +23136,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "151",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 70,
+            "away": 81
+          },
+          "halfScore": {
+            "home": 35,
+            "away": 48
           }
         },
         {
@@ -21320,14 +23183,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "152",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 69,
+            "away": 83
+          },
+          "halfScore": {
+            "home": 38,
+            "away": 40
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.996Z"
     },
     {
       "historyId": "2026-12-19|basketball-equilibre",
@@ -21381,8 +23254,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "home",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 81,
+            "away": 72
+          },
+          "halfScore": {
+            "home": 44,
+            "away": 37
           }
         },
         {
@@ -21418,8 +23301,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "away",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 82,
+            "away": 90
+          },
+          "halfScore": {
+            "home": 34,
+            "away": 40
           }
         },
         {
@@ -21455,14 +23348,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "away",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 108,
+            "away": 119
+          },
+          "halfScore": {
+            "home": 20,
+            "away": 26
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.996Z"
     },
     {
       "historyId": "2026-12-19|basketball-agressif",
@@ -21516,8 +23419,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "8",
+            "expected": "0 à 4"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 99,
+            "away": 91
+          },
+          "halfScore": {
+            "home": 18,
+            "away": 22
           }
         },
         {
@@ -21553,8 +23466,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "21",
+            "expected": "0 à 4"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 128,
+            "away": 107
+          },
+          "halfScore": {
+            "home": 33,
+            "away": 19
           }
         },
         {
@@ -21590,14 +23513,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "8",
+            "expected": "0 à 4"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 106,
+            "away": 114
+          },
+          "halfScore": {
+            "home": 34,
+            "away": 26
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.996Z"
     },
     {
       "historyId": "2026-12-19|basketball-daily-combo",
@@ -21651,8 +23584,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "3",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 105,
+            "away": 102
+          },
+          "halfScore": {
+            "home": 28,
+            "away": 33
           }
         },
         {
@@ -21688,8 +23631,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "2",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 108,
+            "away": 106
+          },
+          "halfScore": {
+            "home": 29,
+            "away": 32
           }
         },
         {
@@ -21725,8 +23678,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "-9",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 96,
+            "away": 105
+          },
+          "halfScore": {
+            "home": 23,
+            "away": 22
           }
         },
         {
@@ -21762,14 +23725,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "4",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 119,
+            "away": 115
+          },
+          "halfScore": {
+            "home": 25,
+            "away": 33
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.996Z"
     },
     {
       "historyId": "2026-12-19|basketball-combine-ia",
@@ -21958,8 +23931,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "29",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 62,
+            "away": 33
+          },
+          "halfScore": {
+            "home": 25,
+            "away": 18
           }
         },
         {
@@ -21995,8 +23978,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "-11",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 70,
+            "away": 81
+          },
+          "halfScore": {
+            "home": 35,
+            "away": 48
           }
         },
         {
@@ -22032,14 +24025,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "-14",
+            "expected": "10 à 14"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 69,
+            "away": 83
+          },
+          "halfScore": {
+            "home": 38,
+            "away": 40
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.996Z"
     },
     {
       "historyId": "2026-12-19|basketball-total-match",
@@ -22093,8 +24096,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "153",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 81,
+            "away": 72
+          },
+          "halfScore": {
+            "home": 44,
+            "away": 37
           }
         },
         {
@@ -22130,14 +24143,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "172",
+            "expected": "< 232.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 82,
+            "away": 90
+          },
+          "halfScore": {
+            "home": 34,
+            "away": 40
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.996Z"
     },
     {
       "historyId": "2026-12-19|volleyball-ultra-safe",
@@ -22253,8 +24276,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "0-3",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2553050",
@@ -22290,8 +24320,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "1-3",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 3
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -22387,9 +24424,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "5",
+            "expected": "< 4.5"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2553991",
@@ -22429,9 +24473,9 @@
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.486Z"
     },
     {
       "historyId": "2026-12-19|volleyball-agressif",
@@ -22523,8 +24567,15 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "actual": "3-2",
+            "reason": "Score en jeux ou points indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2553991",
@@ -22657,9 +24708,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "0-3",
+            "expected": "Netzhoppers KW 3-0 (3-0)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2553050",
@@ -22694,9 +24752,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "1-3",
+            "expected": "SV Warnemünde 3-0 (3-0)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2553522",
@@ -22736,9 +24801,9 @@
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.810Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.486Z"
     },
     {
       "historyId": "2026-12-19|volleyball-combine-ia",
@@ -22792,9 +24857,16 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "away",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "tsdb-2553522",
@@ -22866,14 +24938,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "won",
+            "actual": "home",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.486Z"
     },
     {
       "historyId": "2026-12-19|volleyball-coupon-fun",
@@ -23949,14 +26028,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "2-5",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 5
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 2
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.997Z"
     },
     {
       "historyId": "2026-12-19|hockey-safe",
@@ -24010,8 +26099,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "5-2",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 2,
+            "away": 1
           }
         },
         {
@@ -24047,14 +26146,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "4-1",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 1
+          },
+          "halfScore": {
+            "home": 3,
+            "away": 0
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.997Z"
     },
     {
       "historyId": "2026-12-19|hockey-equilibre",
@@ -24109,7 +26218,17 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "3-2",
+            "reason": "Score par période indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 0
           }
         },
         {
@@ -24146,7 +26265,17 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "1-5",
+            "reason": "Score par période indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 5
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 2
           }
         },
         {
@@ -24183,7 +26312,17 @@
           "status": "pending",
           "evaluation": {
             "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "actual": "2-5",
+            "reason": "Score par période indisponible."
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 5
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 0
           }
         }
       ],
@@ -24243,8 +26382,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "home",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 6,
+            "away": 5
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 2
           }
         },
         {
@@ -24280,8 +26429,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "away",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 4
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 2
           }
         },
         {
@@ -24317,14 +26476,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "home",
+            "expected": "home"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 1
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.997Z"
     },
     {
       "historyId": "2026-12-19|hockey-daily-combo",
@@ -24378,8 +26547,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "1-2",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 1
           }
         },
         {
@@ -24415,8 +26594,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "1-4",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 4
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 2
           }
         },
         {
@@ -24452,8 +26641,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "4-1",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 1
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 0
           }
         },
         {
@@ -24489,14 +26688,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "lost",
+            "actual": "5-2",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 5,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 1
           }
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.997Z"
     },
     {
       "historyId": "2026-12-19|hockey-combine-ia",
@@ -24550,8 +26759,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "3-4",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 4
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 2
           }
         },
         {
@@ -24587,8 +26806,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "4-2",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 1
           }
         },
         {
@@ -24624,14 +26853,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "1-2",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 1
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.997Z"
     },
     {
       "historyId": "2026-12-19|hockey-coupon-fun",
@@ -24759,14 +26998,21 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
-          }
+            "status": "lost",
+            "actual": "4-3",
+            "expected": "Score exact 4-2 (EX)"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 3
+          },
+          "halfScore": null
         }
       ],
-      "status": "pending",
+      "status": "lost",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:17:22.486Z"
     },
     {
       "historyId": "2026-12-19|hockey-total-match",
@@ -24820,8 +27066,18 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "1-4",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 4
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 2
           }
         },
         {
@@ -24857,14 +27113,24 @@
           "baseOdds": null,
           "status": "pending",
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "4-1",
+            "expected": "Oui"
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 1
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 0
           }
         }
       ],
-      "status": "pending",
+      "status": "won",
       "archivedAt": "2026-12-19T07:48:55.811Z",
-      "settledAt": null
+      "settledAt": "2026-12-23T11:15:46.997Z"
     },
     {
       "historyId": "2026-12-19|football-strategie-safe",
@@ -24970,7 +27236,13 @@
             "status": "won",
             "actual": "1-1",
             "expected": "TR > 1,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401875510",
@@ -25013,7 +27285,13 @@
             "status": "won",
             "actual": "0-0",
             "expected": "TR < 3,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401878908",
@@ -25056,7 +27334,13 @@
             "status": "lost",
             "actual": "2-2",
             "expected": "TR < 3,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401878304",
@@ -25099,7 +27383,13 @@
             "status": "pending",
             "actual": "4-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -25210,7 +27500,13 @@
             "status": "won",
             "actual": "1-4",
             "expected": "TR > 1,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401884695",
@@ -25253,7 +27549,13 @@
             "status": "lost",
             "actual": "2-2",
             "expected": "TR < 3,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401880080",
@@ -25296,7 +27598,13 @@
             "status": "won",
             "actual": "1-1",
             "expected": "TR < 3,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-09-Borussia_Mönchengladbach-FC_Bayern_München",
@@ -25449,7 +27757,13 @@
             "status": "pending",
             "actual": "3-3",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401880077",
@@ -25493,7 +27807,13 @@
             "status": "pending",
             "actual": "2-1",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932116",
@@ -25580,7 +27900,13 @@
             "status": "pending",
             "actual": "2-2",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -25648,7 +27974,13 @@
             "status": "pending",
             "actual": "3-2",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401878913",
@@ -25692,7 +28024,13 @@
             "status": "pending",
             "actual": "3-3",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932099",
@@ -25736,7 +28074,13 @@
             "status": "pending",
             "actual": "3-1",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401885366",
@@ -25780,7 +28124,13 @@
             "status": "pending",
             "actual": "0-1",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2026-12-20-FC_Barcelona-Real_Sociedad_de_Fútbol",
@@ -25896,7 +28246,13 @@
             "status": "pending",
             "actual": "3-0",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2026-12-19-Brighton_&_Hove_Albion_FC-Ipswich_Town_FC",
@@ -25945,7 +28301,13 @@
             "status": "pending",
             "actual": "4-0",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2026-12-19-Nottingham_Forest_FC-Everton_FC",
@@ -25994,7 +28356,13 @@
             "status": "pending",
             "actual": "2-1",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2026-12-19-Brentford_FC-Newcastle_United_FC",
@@ -26043,7 +28411,13 @@
             "status": "pending",
             "actual": "1-4",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2026-12-19-Manchester_City_FC-Hull_City_AFC",
@@ -26092,7 +28466,13 @@
             "status": "pending",
             "actual": "2-1",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -26160,7 +28540,13 @@
             "status": "pending",
             "actual": "1-4",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 4
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932098",
@@ -26247,7 +28633,13 @@
             "status": "pending",
             "actual": "1-3",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401874777",
@@ -26291,7 +28683,13 @@
             "status": "pending",
             "actual": "2-2",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888215",
@@ -26335,7 +28733,13 @@
             "status": "pending",
             "actual": "3-0",
             "reason": "Statistiques post-match indisponibles."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 0
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -26402,7 +28806,13 @@
             "status": "pending",
             "actual": "1-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401901979",
@@ -26445,7 +28855,13 @@
             "status": "pending",
             "actual": "2-0",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888214",
@@ -26488,7 +28904,13 @@
             "status": "pending",
             "actual": "1-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401932151",
@@ -26531,7 +28953,13 @@
             "status": "pending",
             "actual": "0-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401884698",
@@ -26574,7 +29002,13 @@
             "status": "pending",
             "actual": "4-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -26642,7 +29076,13 @@
             "status": "won",
             "actual": "1-1",
             "expected": "TR > 1,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401878304",
@@ -26686,7 +29126,13 @@
             "status": "won",
             "actual": "4-1",
             "expected": "TR > 1,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401877500",
@@ -26816,7 +29262,13 @@
             "status": "won",
             "actual": "3-0",
             "expected": "TR > 1,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 0
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -26887,7 +29339,13 @@
             "status": "pending",
             "actual": "0-0",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401878908",
@@ -26934,7 +29392,13 @@
             "status": "pending",
             "actual": "2-2",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401884695",
@@ -26981,7 +29445,13 @@
             "status": "pending",
             "actual": "2-2",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401901983",
@@ -27074,7 +29544,13 @@
             "status": "pending",
             "actual": "1-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -27141,7 +29617,13 @@
             "status": "pending",
             "actual": "0-2",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401877503",
@@ -27226,7 +29708,13 @@
             "status": "pending",
             "actual": "1-2",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401875507",
@@ -27269,7 +29757,13 @@
             "status": "pending",
             "actual": "0-0",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401882766",
@@ -27312,7 +29806,13 @@
             "status": "pending",
             "actual": "2-0",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 0
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -27379,7 +29879,13 @@
             "status": "pending",
             "actual": "2-3",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401888362",
@@ -27422,7 +29928,13 @@
             "status": "pending",
             "actual": "2-1",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "of-2027-01-09-SV_Werder_Bremen-1._FC_Union_Berlin",
@@ -27549,7 +30061,13 @@
             "status": "pending",
             "actual": "1-0",
             "reason": "Score à la mi-temps indisponible."
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "halfScore": null
         }
       ],
       "status": "pending",
@@ -27922,7 +30440,13 @@
             "status": "lost",
             "actual": "2-2",
             "expected": "TR < 3,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401880085",
@@ -27965,7 +30489,13 @@
             "status": "won",
             "actual": "1-1",
             "expected": "TR < 3,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401878907",
@@ -28008,7 +30538,13 @@
             "status": "lost",
             "actual": "3-2",
             "expected": "TR < 3,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401875510",
@@ -28051,7 +30587,13 @@
             "status": "won",
             "actual": "0-0",
             "expected": "TR < 3,5 buts"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",
@@ -28202,7 +30744,13 @@
             "status": "lost",
             "actual": "0-3",
             "expected": "BTTS"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 0,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401878912",
@@ -28245,7 +30793,13 @@
             "status": "won",
             "actual": "2-3",
             "expected": "BTTS"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "halfScore": null
         },
         {
           "matchId": "espn-football-401882760",
@@ -28288,7 +30842,13 @@
             "status": "won",
             "actual": "1-3",
             "expected": "BTTS"
-          }
+          },
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 3
+          },
+          "halfScore": null
         }
       ],
       "status": "lost",

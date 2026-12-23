@@ -97,3 +97,17 @@ test("inscription : ni compteur inventé ni faux coupon « validé »", () => {
   assert.doesNotMatch(funnel, /status: 'won'/)
   assert.match(funnel, /Exemple de ticket/)
 })
+
+test('icônes : chaque fichier déclaré existe, PNG aux bonnes dimensions', () => {
+  const pngSize = (f) => {
+    const b = readFileSync(f)
+    assert.equal(b.toString('latin1', 1, 4), 'PNG', f)
+    return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`
+  }
+  for (const i of manifest.icons) {
+    if (i.type === 'image/png') assert.equal(pngSize(`public${i.src}`), i.sizes)
+    else assert.ok(readFileSync(`public${i.src}`, 'utf8').startsWith('<svg'))
+  }
+  const apple = html.match(/rel="apple-touch-icon"[^>]*href="([^"]+)"/)[1]
+  assert.equal(pngSize(`public${apple}`), '180x180')
+})

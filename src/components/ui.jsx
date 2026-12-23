@@ -7,14 +7,15 @@ export function LogoMark({ size = 28, className = '' }) {
     <svg
       width={size}
       height={size}
-      viewBox="0 0 74 74"
+      viewBox="76 74 362 362"
       className={className}
       aria-hidden="true"
       focusable="false"
     >
-      <circle cx="37" cy="37" r="32.9" fill="none" stroke="#e8b53b" strokeWidth="4" />
-      <path d="M19 45 L28 33 L37 45" fill="none" stroke="#e8b53b" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M37 45 L46 33 L55 45" fill="none" stroke="#2bb673" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="93" y="314" width="76" height="104" rx="20" fill="#e8b53b" />
+      <rect x="199" y="246" width="76" height="172" rx="20" fill="#e8b53b" />
+      <rect x="305" y="210" width="76" height="208" rx="20" fill="#2bb673" />
+      <path d="M287 160 L343 114 L399 160" fill="none" stroke="#2bb673" strokeWidth="40" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

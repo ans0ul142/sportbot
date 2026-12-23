@@ -44,7 +44,10 @@ import { generateDailyCombos } from '../src/lib/dailyCombos.js'
 import { matchesBySport } from '../src/data/matches.js'
 import {
   appendHistory,
+  buildResultsMap,
   marketWeightsFromHistory,
+  pendingResultDates,
+  sportsDbNeeds,
   updateHistory,
 } from '../src/lib/comboHistory.js'
 
@@ -67,6 +70,10 @@ const SEASON = process.env.SEASON || currentSeason()
 const MAX_PER_LEAGUE = Number(process.env.MAX_PER_LEAGUE || 10)
 // Nombre de matchs mondiaux retenus par sport pour le fichier de prévisions.
 const WORLD_MAX_PER_SPORT = Number(process.env.WORLD_MAX_PER_SPORT || 120)
+
+// TheSportsDB limite à ~30 requêtes/minute (5 par date) : on espace les dates.
+const RESULTS_PAUSE_MS = Number(process.env.RESULTS_PAUSE_MS ?? 10000)
+const SPORTSDB_RESULTS_LIMIT = 10
 
 async function fetchJson(url, attempt = 1) {
   const controller = new AbortController()
@@ -304,22 +311,6 @@ async function loadHistory() {
   }
 }
 
-function buildResultsMap(matches) {
-  const map = {}
-  for (const match of matches || []) {
-    if (!match?.score || match.status !== 'finished') continue
-    const record = {
-      score: match.score,
-      halfScore: match.halfScore || null,
-      status: 'finished',
-    }
-    const key = `${normalizeTeamName(match.home)}|${normalizeTeamName(match.away)}`
-    map[key] = record
-    if (match.id) map[match.id] = record
-  }
-  return map
-}
-
 /** Profils d'équipes agrégés pour `previsions.teamStats`. */
 function collectTeamStatProfiles(fullBySport) {
   const profiles = new Map()
@@ -364,6 +355,41 @@ async function main() {
 
   console.log(`\nPrévisions du ${startedAt.toISOString()} — saison ${SEASON}`)
   console.log('Sources : ESPN Scoreboard + TheSportsDB (aucune clé API)\n')
+
+  // Résultats d'abord : la collecte des affiches épuise ensuite le quota par
+  // minute de TheSportsDB, seule source pour le volley et le hockey européen.
+  let history = await loadHistory()
+  const pendingDates = pendingResultDates(history.combos, { now: startedAt })
+  let historyFailure = null
+  try {
+    const results = await fetchWorldResultsForDates(pendingDates, {
+      pauseMs: RESULTS_PAUSE_MS,
+      sportsDbNeeds: new Set(
+        [...sportsDbNeeds(history.combos)]
+          .filter((need) => pendingDates.includes(need.split('|')[0]))
+          .sort()
+          .reverse()
+          .slice(0, SPORTSDB_RESULTS_LIMIT),
+      ),
+    })
+    history = updateHistory(history, buildResultsMap(results.matches), { now: new Date() })
+    console.log(
+      `  ✓ historique : ${history.combos.length} combinés, ${results.matches.length} résultats finaux vérifiés (${results.requests} requêtes)`,
+    )
+    if (results.attempts?.length) {
+      console.warn(
+        `  ⚠ historique : ${results.attempts.length} source(s) en échec — ${results.attempts.slice(0, 3).join(' · ')}`,
+      )
+    }
+  } catch (error) {
+    historyFailure = error
+    console.error(
+      '  ✗ historique : échec critique de la récupération des résultats (history.json conservé en attente)',
+      error,
+    )
+    history = updateHistory(history, {}, { now: new Date() })
+  }
+  if (pendingDates.length) await new Promise((done) => setTimeout(done, RESULTS_PAUSE_MS * 6.5))
 
   await collectFootball(footballLeagues, fullBySport, globalStatsMap)
 
@@ -417,9 +443,8 @@ async function main() {
   }
 
   // 3 formats courts haute précision par discipline, uniquement si assez de matchs réels.
-  const historyForWeights = await loadHistory()
   const dailyCombos = generateDailyCombos(fullBySport, [], {
-    marketWeights: marketWeightsFromHistory(historyForWeights.combos || []),
+    marketWeights: marketWeightsFromHistory(history.combos || []),
   })
 
   const output = buildPrevisionsDocument({
@@ -439,37 +464,9 @@ async function main() {
   await writeFile(OUTPUT, JSON.stringify(output, null, 2), 'utf8')
 
   // ---------------------------------------------------------- historique
-  let history = await loadHistory()
-  const historyCombos = [...dailyCombos]
-  history = appendHistory(history, historyCombos, {
+  history = appendHistory(history, dailyCombos, {
     date: startedAt.toISOString().slice(0, 10),
   })
-  const pendingDates = [...new Set(history.combos.map((combo) => combo.date))]
-    .filter(Boolean)
-    .sort()
-    .reverse()
-    .slice(0, 10)
-
-  let historyFailure = null
-  try {
-    const results = await fetchWorldResultsForDates(pendingDates)
-    history = updateHistory(history, buildResultsMap(results.matches), { now: new Date() })
-    console.log(
-      `  ✓ historique : ${history.combos.length} combinés, ${results.matches.length} résultats finaux vérifiés (${results.requests} requêtes)`,
-    )
-    if (results.attempts?.length) {
-      console.warn(
-        `  ⚠ historique : ${results.attempts.length} source(s) en échec — ${results.attempts.slice(0, 3).join(' · ')}`,
-      )
-    }
-  } catch (error) {
-    historyFailure = error
-    console.error(
-      '  ✗ historique : échec critique de la récupération des résultats (history.json conservé en attente)',
-      error,
-    )
-    history = updateHistory(history, {}, { now: new Date() })
-  }
 
   await writeFile(HISTORY, JSON.stringify(history, null, 2), 'utf8')
   if (historyFailure) {

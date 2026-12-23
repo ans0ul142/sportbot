@@ -149,6 +149,10 @@ export function candidatesFromPrediction(prediction) {
       country: prediction.country || '',
       market: shortM,
       selection: shortS,
+      // Libellés complets : le court perd parfois l'équipe (« +1.5 »), or elle
+      // est indispensable pour vérifier le résultat.
+      marketFull: String(market || ''),
+      selectionFull: rawLabel,
       p,
       odds: fairOdds(p),
       confidence: pct(p),
@@ -346,6 +350,8 @@ function makeCombo(sport, family, picks) {
     matchId: pick.matchId,
     market: pick.market,
     selection: pick.selection,
+    marketFull: pick.marketFull,
+    selectionFull: pick.selectionFull,
     odds: pick.odds,
     confidence: pick.confidence,
     status: 'pending',
