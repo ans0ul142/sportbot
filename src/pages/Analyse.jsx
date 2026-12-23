@@ -52,18 +52,11 @@ import {
 } from '../lib/matchCascade'
 import { formatKickoffInUserTimezone } from '../lib/timezone'
 import { sportById, sportName } from '../data/sports'
-import { fetchTeamStats } from '../lib/api'
 import { calibrateOdd } from '../lib/bettingStrategy'
 import { copyText } from '../lib/share'
 import { buildOddsComparison } from '../lib/odds'
 import OddsComparisonNote from '../components/OddsComparisonNote'
-import { loadPrevisions } from '../lib/previsions'
-import {
-  estimateMatchStats,
-  estimateSportMatchStats,
-  findTeamProfile,
-  profileToFormStats,
-} from '../lib/teamStats'
+import { loadRealStats } from '../lib/realTeamStats'
 import { HUB_TABS, hubTabFor } from '../config/navigation'
 import {
   analyzeMatchWithSupabaseAI,
@@ -274,61 +267,6 @@ const defaultForm = (sportId) => {
   }
 }
 
-/** Statistiques réelles ou estimées pour un match mondial. */
-function statsForWorldMatch(match, sportId = 'football', teamStatsIndex = {}) {
-  if (match?.prediction?.inputStats?.home) {
-    return {
-      stats: match.prediction.inputStats,
-      source: 'previsions',
-      profiles: match.teamStats || null,
-    }
-  }
-
-  if (match?.teamStats?.home) {
-    return {
-      stats: {
-        home: profileToFormStats(match.teamStats.home),
-        away: profileToFormStats(match.teamStats.away),
-      },
-      source: 'teamStats',
-      profiles: match.teamStats,
-    }
-  }
-
-  const indexedHome = findTeamProfile(teamStatsIndex, match?.home)
-  const indexedAway = findTeamProfile(teamStatsIndex, match?.away)
-  if (indexedHome && indexedAway) {
-    return {
-      stats: {
-        home: profileToFormStats(indexedHome),
-        away: profileToFormStats(indexedAway),
-      },
-      source: 'previsions.teamStats',
-      profiles: { home: indexedHome, away: indexedAway },
-    }
-  }
-
-  if ((match?.sport || sportId) !== 'football') {
-    return {
-      stats: estimateSportMatchStats({
-        home: match?.home,
-        away: match?.away,
-        sport: match?.sport || sportId,
-      }),
-      source: 'estimate',
-      profiles: null,
-    }
-  }
-
-  const estimated = estimateMatchStats({
-    home: match?.home,
-    away: match?.away,
-    competition: match?.leagueName || match?.competition || '',
-    sport: match?.sport || sportId,
-  })
-  return { ...estimated, source: 'estimate' }
-}
-
 /* --------------------------------------------------------- presse-papier */
 
 /** Résumé texte de l'analyse, destiné au partage (WhatsApp, Telegram…). */
@@ -474,7 +412,6 @@ export default function Analyse() {
   const [worldSelection, setWorldSelection] = useState('')
   const [continent, setContinent] = useState(CONTINENT_ALL)
   const [freeEntry, setFreeEntry] = useState({ home: false, away: false })
-  const [teamStatsIndex, setTeamStatsIndex] = useState({})
   const selectedMatchRef = useRef('')
   const pendingMatchRef = useRef(null)
   const reviewRecordedRef = useRef('')
@@ -630,16 +567,6 @@ export default function Analyse() {
   }
 
   // Matchs mondiaux : chargés et mis en cache par useWorldMatches.
-  // Profils d'équipes enregistrés par le script nocturne.
-  useEffect(() => {
-    let alive = true
-    loadPrevisions().then((previsions) => {
-      if (alive && previsions?.teamStats) setTeamStatsIndex(previsions.teamStats)
-    })
-    return () => {
-      alive = false
-    }
-  }, [])
 
   // Pré-remplissage depuis Live/Matchs : match complet (state) ou paramètres
   // d'URL ?sport=…&home=…&away=…&league=….
@@ -749,13 +676,11 @@ export default function Analyse() {
     if (!match?.home || !match?.away) return
     const targetSport = SPORT_FORMS[match.sport] ? match.sport : sportId
     const base = defaultForm(targetSport)
-    const resolved = statsForWorldMatch(match, targetSport, teamStatsIndex)
     const next = {
       ...base,
       home: match.home,
       away: match.away,
       competition: match.leagueName || match.competition || base.competition,
-      stats: resolved.stats,
     }
     selectedMatchRef.current = match.id || `${match.home}-${match.away}`
     lastAutoMatchedRef.current = match.id || `${match.home}-${match.away}`
@@ -765,40 +690,32 @@ export default function Analyse() {
       home: match.home,
       away: match.away,
       sport: targetSport,
-      withStats: true,
+      loading: true,
+      withStats: false,
     })
     setWorldSelection(match.id || '')
     setNarrative('')
     setLlmState({ status: 'idle', message: '' })
-    setDirty(false)
-    applyPrediction(runPrediction(next), next)
+    setResult(null)
+    setDirty(true)
     window.scrollTo({ top: 0, behavior: 'smooth' })
 
-    // Enrichissement serveur (cache 6 h) : les stats réelles remplacent
-    // l'estimation différenciée dès qu'elles arrivent. Le proxy est football.
-    if (targetSport !== 'football') return
-    fetchTeamStats({
-      home: match.home,
-      away: match.away,
-      league: match.leagueName || '',
-      sport: targetSport,
-    }).then((data) => {
-      if (!data?.formStats) return
-      if (selectedMatchRef.current !== (match.id || `${match.home}-${match.away}`)) return
-      const enriched = {
+    // Vraies moyennes de la saison, ou champs vides : jamais d'estimation.
+    const key = match.id || `${match.home}-${match.away}`
+    loadRealStats(match, targetSport).then((real) => {
+      if (selectedMatchRef.current !== key) return
+      setSeeded((current) => current && { ...current, loading: false, withStats: Boolean(real), games: real?.games || null })
+      if (!real) return
+      const filled = {
         ...next,
         stats: {
-          home: { ...next.stats.home, ...data.formStats.home },
-          away: { ...next.stats.away, ...data.formStats.away },
+          home: { ...next.stats.home, ...real.stats.home },
+          away: { ...next.stats.away, ...real.stats.away },
         },
       }
-      setForm(enriched)
-      const prediction = runPrediction(enriched)
-      setResult(prediction)
-      setNarrative(narrativeFor(prediction))
+      setForm(filled)
       setDirty(false)
-    }).catch(() => {
-      /* l'estimation locale reste affichée */
+      applyPrediction(runPrediction(filled), filled)
     })
   }
 
@@ -1394,14 +1311,18 @@ export default function Analyse() {
             <div className="flex items-start gap-2 rounded-xl border border-accent-green/25 bg-accent-green/[0.06] p-3">
               <Wifi className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-accent-green" />
               <p className="flex-1 text-[0.7rem] leading-relaxed text-gray-300">
-                Match importé du calendrier réel :{' '}
+                Match choisi :{' '}
                 <strong className="text-white">
                   {seeded.home} – {seeded.away}
                 </strong>
                 .{' '}
-                {seeded.withStats
-                  ? 'Les moyennes disponibles ont été préremplies — complétez les champs manquants si vous les avez.'
-                  : 'Complétez les statistiques si vous les avez, puis lancez le calcul.'}
+                {seeded.loading
+                  ? 'Recherche des vraies moyennes de la saison…'
+                  : seeded.withStats
+                    ? seeded.games
+                      ? `Vraies moyennes de la saison : ${seeded.games.home} et ${seeded.games.away} matchs joués.`
+                      : 'Moyennes préremplies.'
+                    : 'Pas de vraies statistiques pour ce match : les champs restent vides. Remplis ceux que tu connais, puis lance le calcul.'}
               </p>
               <button
                 onClick={() => setSeeded(null)}
