@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import { Calculator, RefreshCw, Sparkles, Zap } from 'lucide-react'
 import { analyzeLiveMatchWithAI } from '../lib/aiAdvisor'
 import { useWorldMatches } from '../hooks/useWorldMatches'
+import { usePrevisions } from '../hooks/usePrevisions'
+import { findRealPrediction, liveChances } from '../lib/realPrediction'
+import { roundedPercents } from '../lib/matchSheet'
 import { isFutureUpcomingMatch } from '../lib/matchFreshness.js'
 import { frNumber } from '../lib/format'
 import { SPORTS, sportById } from '../data/sports'
@@ -13,6 +16,8 @@ import { Badge, Button, EmptyState, LiveDot } from '../components/ui'
 function LiveCard({ match, onAnalyse }) {
   const sport = sportById(match.sport)
   const [flash, setFlash] = useState({ loading: false, data: null, error: null })
+  const chances = liveChances(match.prediction, match)
+  const percents = chances && roundedPercents([chances.result.home, chances.result.draw, chances.result.away])
 
   const runFlash = async () => {
     if (flash.loading || flash.data) return
@@ -64,6 +69,30 @@ function LiveCard({ match, onAnalyse }) {
         </div>
       </div>
 
+      <div className="border-t border-white/[0.06] px-4 py-3">
+        {chances ? (
+          <>
+            <p className="text-[0.75rem] text-gray-400">Chances maintenant, selon le score et la minute</p>
+            <dl className="mt-1.5 grid grid-cols-3 gap-2 text-center">
+              {[match.home, 'Nul', match.away].map((label, i) => (
+                <div key={i} className="flex min-w-0 flex-col-reverse">
+                  <dt className="truncate text-[0.72rem] text-gray-400">{label}</dt>
+                  <dd className="font-archivo text-lg font-extrabold tabular-nums text-white">{percents[i]} %</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-2 text-[0.72rem] leading-relaxed text-gray-500">
+              Encore au moins un but : {Math.round(chances.anotherGoal * 100)} %. Les cartons rouges ne
+              sont pas pris en compte.
+            </p>
+          </>
+        ) : (
+          <p className="text-[0.75rem] text-gray-500">
+            Score seulement : pas assez de vraies statistiques pour calculer ce match.
+          </p>
+        )}
+      </div>
+
       {(flash.loading || flash.error || flash.data) && (
         <div className="border-t border-white/[0.06] bg-white/[0.015] px-4 py-2.5">
           <div className="flex flex-wrap items-center gap-2">
@@ -90,7 +119,7 @@ function LiveCard({ match, onAnalyse }) {
                   {frNumber(flash.data.odds)}
                 </span>
                 <span className="font-mono text-[0.5rem] uppercase text-gray-500">
-                  cote calibrée 1xBet
+                  cote repère · {flash.data.confidence} %
                 </span>
               </div>
               <p className="mt-1 text-[0.68rem] leading-relaxed text-gray-400">
@@ -106,14 +135,14 @@ function LiveCard({ match, onAnalyse }) {
           <Zap className="h-3 w-3" /> En direct
         </span>
         <div className="flex items-center gap-1.5">
-          <button
+          {chances && <button
             onClick={runFlash}
             disabled={flash.loading || Boolean(flash.data)}
             className="inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/30 bg-accent-gold/[0.06] px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-gold transition hover:bg-accent-gold/10 disabled:opacity-50"
           >
             <Sparkles className={`h-3 w-3 ${flash.loading ? 'animate-pulse' : ''}`} />
             {flash.loading ? 'Flash…' : flash.data ? 'Flash IA ✓' : 'Flash IA'}
-          </button>
+          </button>}
           <button
             onClick={onAnalyse}
             className="inline-flex items-center gap-1.5 rounded-lg border border-accent-red/30 bg-accent-red/[0.06] px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-red transition hover:bg-accent-red/10"
@@ -136,13 +165,20 @@ export default function Live({ embedded = false }) {
     reload,
   } = useWorldMatches({ days: 3, includeYesterday: true, intervalMs: 30000 })
   const [sportFilter, setSportFilter] = useState('all')
+  const { previsions } = usePrevisions()
 
   const bySport = useMemo(
     () =>
       worldMatches.filter((match) => sportFilter === 'all' || match.sport === sportFilter),
     [worldMatches, sportFilter],
   )
-  const liveMatches = useMemo(() => bySport.filter((match) => match.status === 'live'), [bySport])
+  const liveMatches = useMemo(
+    () =>
+      bySport
+        .filter((match) => match.status === 'live')
+        .map((match) => ({ ...match, prediction: findRealPrediction(previsions, match) })),
+    [bySport, previsions],
+  )
   const nextMatches = useMemo(
     () =>
       bySport
@@ -157,12 +193,13 @@ export default function Live({ embedded = false }) {
 
   const openAnalysis = (match) => {
     const params = new URLSearchParams({
-      tab: 'match',
+      tab: (match.sport || 'football') === 'football' ? 'fiche' : 'match',
       sport: match.sport || 'football',
       home: match.home,
       away: match.away,
       league: match.leagueName || '',
       status: match.status || '',
+      date: String(match.kickoffISO || '').slice(0, 10),
     })
     navigate(`/dashboard/analyse?${params.toString()}`, {
       state: {

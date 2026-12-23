@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Check, Copy, MessageCircle, Send, Sparkles, Wand2 } from 'lucide-react'
 import { useWorldMatches } from '../hooks/useWorldMatches'
-import { analyzeWorldMatch } from '../lib/strategyBoard'
+import { usePrevisions } from '../hooks/usePrevisions'
+import { expandPrediction, realFootballMatches } from '../lib/realPrediction'
 import {
   MAX_MULTI_MATCHES,
   MIN_MULTI_ODDS,
@@ -13,33 +14,25 @@ import { buildOddsComparison } from '../lib/odds'
 import OddsComparisonNote from '../components/OddsComparisonNote'
 import TicketMatchRow from '../components/TicketMatchRow'
 import { frNumber } from '../lib/format'
-import { shortSelection, displayLabel } from '../lib/marketLabels'
+import { shortMarketName, shortSelection, displayLabel } from '../lib/marketLabels'
 import { isFutureUpcomingMatch } from '../lib/matchFreshness.js'
 import { Badge } from '../components/ui'
 
 export default function MultiAnalyse() {
-  const { matches: worldMatches, loading: worldLoading, lastUpdatedAt } = useWorldMatches({
-    days: 3,
-    includeYesterday: true,
-  })
+  // Le flux mondial ne sert qu'à rafraîchir : un match commencé disparaît.
+  const { lastUpdatedAt } = useWorldMatches({ days: 3, includeYesterday: true })
+  const { previsions, loading } = usePrevisions()
   const [selected, setSelected] = useState([])
   const [copied, setCopied] = useState(false)
 
   const entries = useMemo(
     () =>
-      (worldMatches || [])
-        .filter((match) => match.sport === 'football' && isFutureUpcomingMatch(match))
-        .map((match) => {
-          const analysis = analyzeWorldMatch(match)
-          if (!analysis) return null
-          return {
-            match,
-            prediction: analysis.prediction,
-            best: bestMultiMarket(analysis.prediction, { sport: 'football' }),
-          }
-        })
-        .filter(Boolean),
-    [worldMatches, lastUpdatedAt],
+      realFootballMatches(previsions).filter((match) => isFutureUpcomingMatch(match)).map((match) => {
+        const prediction = expandPrediction(match.prediction)
+        return { match, prediction, best: bestMultiMarket(prediction, { sport: 'football', strategy: false }) }
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [previsions, lastUpdatedAt],
   )
 
   const eligible = useMemo(() => entries.filter((entry) => entry.best), [entries])
@@ -58,6 +51,7 @@ export default function MultiAnalyse() {
     .filter(Boolean)
   const coupon = buildMultiCoupon(entries, { selectedIds: selected })
   const counter = selectedEntries.length
+  const allWin = coupon.picks.reduce((total, pick) => total * (Number(pick.probability) || 0), 1)
 
   const toggleMatch = (id) => {
     setSelected((current) => {
@@ -113,7 +107,8 @@ export default function MultiAnalyse() {
         <p className="mt-2 text-[0.78rem] leading-relaxed text-gray-300">
           <strong className="text-white">Maximum 15 matchs par combiné</strong> — Sélectionnez
           jusqu'à 15 matchs (ou remplissage auto) pour générer directement votre coupon combiné
-          unique. Tous les marchés sont explorés et filtrés à <strong>cote &gt; 1,50</strong>.
+          unique. Marchés calculés sur les vrais résultats de 13 championnats, filtrés à{' '}
+          <strong>cote &gt; 1,50</strong>.
         </p>
       </div>
 
@@ -129,11 +124,12 @@ export default function MultiAnalyse() {
         </button>
       </div>
 
-      {worldLoading ? (
+      {loading ? (
         <p className="mt-4 text-[0.78rem] text-gray-500">Chargement des matchs…</p>
       ) : eligible.length === 0 ? (
         <p className="mt-4 text-[0.78rem] text-gray-500">
-          Aucun marché avec une cote &gt; 1,50 pour le moment.
+          Aucun match avec assez de vraies statistiques dans les 5 prochains jours. Les fiches
+          se mettent à jour chaque nuit.
         </p>
       ) : (
         <div className="mt-4 grid gap-3 lg:grid-cols-[1fr_360px]">
@@ -172,8 +168,8 @@ export default function MultiAnalyse() {
                     <span className="inline-flex items-center rounded-full border border-accent-green/40 bg-accent-green/15 px-2 py-0.5 font-mono text-[0.62rem] font-bold text-accent-green">
                       {Math.round((Number(entry.best.probability) || 0) * 100)} %
                     </span>
-                    <span className="block max-w-[140px] truncate text-[0.62rem] text-gray-300">
-                      {shortSelection({ market: entry.best.market, selection: entry.best.selection, home: entry.match.home, away: entry.match.away })}
+                    <span className="block max-w-[170px] truncate text-[0.62rem] text-gray-300">
+                      {shortMarketName(entry.best.market)} : {shortSelection({ market: entry.best.market, selection: entry.best.selection, home: entry.match.home, away: entry.match.away })}
                     </span>
                     <span className="font-mono text-[0.5rem] text-gray-500">
                       cote 1xBet ~{frNumber(entry.best.odds)}
@@ -218,6 +214,17 @@ export default function MultiAnalyse() {
                 {coupon.totalOdds ? frNumber(coupon.totalOdds) : '—'}
               </span>
             </div>
+            {coupon.picks.length > 0 && (
+              <p className="mt-2 text-[0.78rem] leading-relaxed text-gray-300">
+                Chance que tout passe :{' '}
+                <strong className="text-white">
+                  {allWin >= 0.01
+                    ? `${Math.round(allWin * 100)} %`
+                    : `environ 1 sur ${Math.round(1 / allWin).toLocaleString('fr-FR')}`}
+                </strong>
+                {coupon.picks.length > 4 && '. Moins de matchs = plus de chances.'}
+              </p>
+            )}
             <div className="mt-3 grid grid-cols-3 gap-1.5">
               <button
                 onClick={copyCoupon}

@@ -37,6 +37,7 @@ export function compactPrediction(prediction) {
     // d'analyseur (préremplissage depuis la page Matchs).
     teamStats: prediction.teamStats || null,
     inputStats: prediction.inputStats || null,
+    volumes: prediction.volumes || null,
   }
 }
 

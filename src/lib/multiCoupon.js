@@ -64,24 +64,14 @@ export function footballMarketCandidates(prediction) {
     addCandidate(candidates, 'Mi-temps', '1re MT > 2e MT', halves.firstMore, calibrateOdd(halves.firstMore))
   }
 
-  if (result) {
-    // Handicap -1 : probabilité approchée de gagner par 2 buts ou plus.
-    const homeMinusOne = result.home * 0.56
-    const awayMinusOne = result.away * 0.56
-    addCandidate(
-      candidates,
-      'Handicap',
-      `Handicap -1 ${prediction.meta?.home || 'domicile'}`,
-      homeMinusOne,
-      calibrateOdd(homeMinusOne),
-    )
-    addCandidate(
-      candidates,
-      'Handicap',
-      `Handicap -1 ${prediction.meta?.away || 'extérieur'}`,
-      awayMinusOne,
-      calibrateOdd(awayMinusOne),
-    )
+  // Handicap -1 : somme exacte des scores gagnés par 2 buts ou plus.
+  if (Array.isArray(prediction?.allScores)) {
+    const winBy2 = (side) =>
+      prediction.allScores.reduce((sum, { home, away, p }) => ((side === 'home' ? home - away : away - home) >= 2 ? sum + p : sum), 0)
+    for (const [side, name] of [['home', prediction.meta?.home || 'domicile'], ['away', prediction.meta?.away || 'extérieur']]) {
+      const probability = winBy2(side)
+      addCandidate(candidates, 'Handicap', `Handicap -1,5 ${name}`, probability, calibrateOdd(probability))
+    }
   }
 
   for (const [group, source, label] of [
@@ -132,10 +122,11 @@ export function genericMarketCandidates(prediction) {
 }
 
 /** Meilleur pari (probabilité la plus haute) avec cote > 1,50. */
-export function bestMultiMarket(prediction, { sport = 'football' } = {}) {
+export function bestMultiMarket(prediction, { sport = 'football', strategy: withStrategy = true } = {}) {
   const markets =
     sport === 'football' ? footballMarketCandidates(prediction) : genericMarketCandidates(prediction)
-  const strategy = sport === 'football' ? analyzeMatchForStrategy(prediction) : null
+  // `strategy: false` : marchés calculés sur de vraies données uniquement.
+  const strategy = sport === 'football' && withStrategy ? analyzeMatchForStrategy(prediction) : null
 
   for (const signal of strategy?.signals || []) {
     if (!signal.triggered || !signal.comboEligible) continue

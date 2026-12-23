@@ -2,6 +2,7 @@
 import { seasonStart } from './footballData.js'
 import { expectedGoals, fitStrengths, footballMarkets } from './footballModel.js'
 import { resolveFixture, teamLabel } from './footballTeams.js'
+import { expectedVolume } from './matchSheet.js'
 
 const mean = (list) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : null)
 const round = (value) => (value === null ? '' : Math.round(value * 100) / 100)
@@ -28,6 +29,18 @@ export function seasonAverages(matches, team) {
       return diff > 0 ? 'V' : diff < 0 ? 'D' : 'N'
     }),
   }
+}
+
+const VOLUME_KEYS = { corners: ['hc', 'ac'], fouls: ['hf', 'af'], shots: ['hs', 'as'], onTarget: ['hst', 'ast'], cards: ['hy', 'ay'] }
+
+/** Corners, fautes, tirs et cartons attendus ; null si trop peu de matchs. */
+function volumesFor(season, { home, away }) {
+  return Object.fromEntries(
+    Object.entries(VOLUME_KEYS).map(([name, [h, a]]) => {
+      const volume = expectedVolume(season, home, away, { h, a })
+      return [name, volume && Object.fromEntries(Object.entries(volume).map(([key, value]) => [key, Math.round(value * 100) / 100]))]
+    }),
+  )
 }
 
 /** Identifiant stable d'une affiche : une seule réception par saison. */
@@ -91,6 +104,7 @@ export function buildFootballPredictions({ index, matchesByLeague, world = [], n
       confidence: Math.round(Math.max(probs.home, probs.draw, probs.away) * 100),
       teamStats: { home, away },
       inputStats: { home, away },
+      volumes: volumesFor(season, fixture),
       source: 'football-data',
     })
   }
