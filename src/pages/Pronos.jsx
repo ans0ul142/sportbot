@@ -18,7 +18,7 @@ import {
   formatTicketFor1xBet,
   openShare,
 } from '../lib/share'
-import { buildSafe50Combo, rebuildSafe50Combo } from '../lib/safe50Builder'
+import { SAFE50_MAX_DAYS, buildSafe50Combo, rebuildSafe50Combo, refillSafe50 } from '../lib/safe50Builder'
 import { buildCustomPicks, realMatches } from '../lib/realCandidates'
 import { usePrevisions } from '../hooks/usePrevisions'
 import { deepFilterSafe50WithAI } from '../lib/aiAdvisor'
@@ -170,7 +170,10 @@ export default function Pronos() {
     setSafe50Save({ saving: false, saved: false, error: null })
     setSafe50Copied(false)
     try {
-      const scoped = realMatches(previsions, { sport: scope === 'single' ? sportId : null })
+      const scoped = realMatches(previsions, {
+        sport: scope === 'single' ? sportId : null,
+        days: SAFE50_MAX_DAYS,
+      })
       const base = buildSafe50Combo(scoped, {
         scope,
         sport: scope === 'single' ? sportId : null,
@@ -182,7 +185,8 @@ export default function Pronos() {
             scope,
             sport: scope === 'single' ? sportId : null,
           })
-          if (Array.isArray(filtered) && filtered.length) picks = filtered
+          // L'IA peut écarter un match piège : il est remplacé, on garde 50 matchs.
+          if (Array.isArray(filtered) && filtered.length) picks = refillSafe50(filtered, base)
         } catch {
           /* filtre IA silencieux indisponible : on conserve le pré-filtre */
         }
@@ -190,6 +194,7 @@ export default function Pronos() {
       const next = rebuildSafe50Combo(
         {
           ...base,
+          reserve: undefined,
           scope,
           scopeLabel:
             scope === 'single'
@@ -208,8 +213,8 @@ export default function Pronos() {
           loading: false,
           error:
             scope === 'single'
-              ? `Aucun pari assez sûr avec de vraies statistiques pour ${sport?.name || sportId} dans les 4 prochains jours.`
-              : 'Aucun pari assez sûr avec de vraies statistiques dans les 4 prochains jours.',
+              ? `Aucun pari assez sûr avec de vraies statistiques pour ${sport?.name || sportId} en ce moment.`
+              : 'Aucun pari assez sûr avec de vraies statistiques en ce moment.',
         })
         return
       }
@@ -272,6 +277,11 @@ export default function Pronos() {
   const style = comboStyles[combo.styleKey] || comboStyles.equilibre
   const sport = sportById(sportId)
   const rule = PROFILES[profile] || PROFILES.equilibre
+  const safe50Dates = (safe50?.picks || []).map((pick) => Date.parse(pick.kickoffISO)).filter(Number.isFinite)
+  const shortDay = (time) => new Date(time).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+  const safe50Period = safe50Dates.length
+    ? `du ${shortDay(Math.min(...safe50Dates))} au ${shortDay(Math.max(...safe50Dates))}`
+    : ''
   const safe50Share =
     safe50?.picks?.length
       ? buildSafe50ShareLinks(safe50, {
@@ -387,16 +397,16 @@ export default function Pronos() {
               </span>
             </div>
             <h2 className="mt-1 font-archivo text-lg font-black text-white">
-              Combiné Sécurisé 50 (1.10–1.30)
+              Combiné Sécurisé 50 (1.10 et +)
             </h2>
             <p className="mt-0.5 max-w-2xl text-[0.68rem] leading-relaxed text-gray-500">
-              Le pari le plus sûr de chaque match à cote repère d’au moins 1.10, avec 80 % de
-              probabilité minimum, calculé sur de vraies statistiques (4 prochains jours). Sur les
-              matchs déjà joués, ces paris ont gagné 83 % du temps, mais plus tu en combines, plus la
-              chance que tout passe baisse.
+              50 matchs, un seul pari par match : le plus sûr à cote repère d’au moins 1.10. La période
+              s’allonge autant qu’il faut pour réunir 50 matchs avec de vraies statistiques. Sur les
+              matchs déjà joués, ces paris ont gagné 83 % du temps, mais tous les gagner ensemble reste
+              très rare.
             </p>
           </div>
-          <Badge color="gold">1.10–1.30</Badge>
+          <Badge color="gold">1.10 et +</Badge>
         </div>
 
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -454,6 +464,7 @@ export default function Pronos() {
                 <div className="mt-0.5 font-mono text-[0.48rem] uppercase tracking-wide text-gray-500">
                   {safe50.picks.length} match{safe50.picks.length > 1 ? 's' : ''} ·{' '}
                   {safe50.scopeLabel || 'Multi-sport'}
+                  {safe50Period && ` · ${safe50Period}`}
                 </div>
               </div>
               <div className="flex flex-wrap items-end gap-4">

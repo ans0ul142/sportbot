@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
 import { shortMarketLine, shortMarketName, shortSelection } from '../src/lib/marketLabels.js'
-import { buildSafe50Combo, rebuildSafe50Combo, safe50Odd } from '../src/lib/safe50Builder.js'
+import { buildSafe50Combo, rebuildSafe50Combo, refillSafe50, safe50Odd } from '../src/lib/safe50Builder.js'
 import { setSupabaseClientForTests } from '../src/lib/supabase.js'
 import { deepFilterSafe50WithAI } from '../src/lib/aiAdvisor.js'
 
@@ -69,11 +69,39 @@ test('Safe 50 : cote réelle ≥ 1.10, probabilité ≥ 80 %, le plus sûr par m
   }
 })
 
-test('Safe 50 : sous 80 %, jamais retenu', () => {
-  const pool = [0.86, 0.82, 0.79].map((probability, i) =>
-    match(`p-${i}`, { markets: [{ market: '1X2', selection: 'V1', probability }] }),
-  )
-  assert.deepEqual(buildSafe50Combo(pool, { now: NOW }).picks.map((pick) => pick.probability), [0.86, 0.82])
+const at = (id, probability, days) =>
+  match(id, {
+    kickoffISO: new Date(NOW + days * 864e5).toISOString(),
+    markets: [{ market: '1X2', selection: 'V1', probability }],
+  })
+const many = (prefix, count, probability, days) =>
+  Array.from({ length: count }, (_, i) => at(`${prefix}${i}`, probability, days))
+
+test('Safe 50 : la période s’allonge jusqu’à réunir 50 matchs à 80 %', () => {
+  const week = buildSafe50Combo([...many('a', 30, 0.85, 2.5), ...many('b', 30, 0.82, 6.5), ...many('c', 30, 0.86, 12)], { now: NOW })
+  assert.equal(week.picks.length, 50)
+  assert.equal(week.days, 7, 'aussi court que possible')
+  assert.ok(week.picks.every((pick) => pick.probability >= 0.8))
+  assert.ok(week.reserve.length > 0)
+})
+
+test('Safe 50 : s’il en manque, cotes au-dessus de 1.30 permises, jamais sous 1.10', () => {
+  const combo = buildSafe50Combo([...many('a', 20, 0.85, 3), ...many('b', 40, 0.72, 5), ...many('c', 20, 0.65, 5)], { now: NOW })
+  assert.equal(combo.picks.length, 50)
+  assert.equal(combo.picks.filter((pick) => pick.probability === 0.85).length, 20)
+  assert.ok(combo.picks.some((pick) => pick.odds > 1.3))
+  assert.ok(combo.picks.every((pick) => pick.odds >= 1.1 && pick.probability >= 0.7))
+  assert.equal(buildSafe50Combo(many('z', 5, 0.65, 2), { now: NOW }).picks.length, 0)
+})
+
+test('Safe 50 : un match écarté par l’IA est remplacé, toujours 50', () => {
+  const base = buildSafe50Combo(many('a', 60, 0.84, 3), { now: NOW })
+  const next = refillSafe50(base.picks.slice(5), base)
+  assert.equal(next.length, 50)
+  assert.equal(new Set(next.map((pick) => pick.matchId)).size, 50)
+  assert.ok(!next.some((pick) => pick.matchId === base.picks[0].matchId), 'remplacé par la réserve')
+  const short = buildSafe50Combo(many('b', 50, 0.84, 3), { now: NOW })
+  assert.equal(refillSafe50(short.picks.slice(5), short).length, 50, 'sans réserve, on garde les 50')
 })
 
 test('Safe 50 : tous les marchés sont évalués (BTTS, 1re MT, Handicap, Totaux)', () => {
