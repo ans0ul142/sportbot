@@ -3,6 +3,7 @@
  * Module pur : reçoit les scores finaux (ESPN / TheSportsDB) et évalue chaque
  * sélection sans réseau.
  */
+import { canonicalTeamKey } from './footballTeams.js'
 import { normalizeTeamName } from './predictions.js'
 
 const finishedStatuses = new Set(['finished', 'post', 'ft', 'completed'])
@@ -12,6 +13,8 @@ const TEAM_ALIASES = [
   [/\bkoln\b/g, 'cologne'],
 ]
 function resultTeamKey(name) {
+  const canonical = canonicalTeamKey(name)
+  if (canonical) return canonical
   let key = normalizeTeamName(name)
   for (const [pattern, value] of TEAM_ALIASES) key = key.replace(pattern, value)
   const short = key.replace(/\b(\d+|sv|fsv)\b/g, ' ').replace(/\s+/g, ' ').trim()
@@ -31,7 +34,7 @@ function kickoffTime(item) {
   return null
 }
 
-const sourceOf = (id) => String(id || '').match(/^(espn|tsdb|of)-/)?.[1] || null
+const sourceOf = (id) => String(id || '').match(/^(espn|tsdb|of|fd)-/)?.[1] || null
 
 /** Même affiche à une autre date (aller-retour, séries NBA/NHL) → pas le même match. */
 function sameFixture(pick, result) {

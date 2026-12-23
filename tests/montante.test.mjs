@@ -125,24 +125,22 @@ test('multi-sport : sélection transversale des 5 disciplines, badge de sport', 
   assert.match(card, /activeSport/)
 })
 
-test('multi-sport : marchés du moteur pour basket, volley, hockey (sans Double Chance)', () => {
-  for (const sport of ['basketball', 'volleyball', 'hockey']) {
-    const match = {
-      id: `${sport}-model`,
-      sport,
-      home: `${sport} Home`,
-      away: `${sport} Away`,
-      leagueName: `${sport} League`,
-      kickoffISO: FUTURE,
-      status: 'upcoming',
-    }
-    const markets = buildSingleSurePickMarkets(match)
-    assert.ok(markets.length > 0, `${sport} : marchés moteur manquants`)
-    assert.ok(markets.some((m) => /Vainqueur|1X2/.test(m.market)))
-    assert.ok(markets.some((m) => /Total|Période|Mi-temps/.test(m.market)))
-    assert.ok(markets.every((m) => m.sport === sport))
-    assert.ok(!markets.some((m) => /Double Chance/.test(m.market)), `${sport} : pas de Double Chance`)
+test('multi-sport : marchés de la prévision réelle, rien sans prévision', () => {
+  const match = {
+    id: 'nba', sport: 'basketball', home: 'Boston', away: 'Miami', leagueName: 'NBA', kickoffISO: FUTURE, status: 'upcoming',
   }
+  assert.deepEqual(buildSingleSurePickMarkets(match), [])
+  const markets = buildSingleSurePickMarkets({
+    ...match,
+    prediction: {
+      markets: [
+        { pickLabel: 'Vainqueur', rows: [{ kind: 'prob', label: 'Boston gagne', value: '1', p: 0.63 }] },
+        { pickLabel: 'Total points', rows: [{ kind: 'ou', line: 221.5, over: 0.4, under: 0.6, unit: 'pts' }] },
+      ],
+    },
+  })
+  assert.deepEqual(markets.map((m) => m.selection), ['Boston gagne (1)', 'Moins de 221.5 pts'])
+  assert.ok(markets.every((m) => m.sport === 'basketball'))
 })
 
 test('sélection : aucun candidat qualifié = null (pas de repli)', () => {
@@ -222,6 +220,7 @@ test('cycle de vie : palier terminé → gagné, leçon, archive, nouveau palier
         history: [],
         recordLesson: async (lesson) => lessons.push(lesson),
         persist: true,
+        now: NOW,
       },
     )
     assert.equal(state.resolved?.status, 'won')
@@ -270,6 +269,7 @@ test('cycle de vie : palier perdu, série remise à zéro, prochain palier séle
       history: [{ ...activePick, matchId: 'm0', stepNumber: 0, status: 'won', finalScore: '1-0', resolvedAt: '2026-12-20T22:00:00Z' }],
       recordLesson: async (lesson) => lessons.push(lesson),
       persist: false,
+      now: NOW,
     },
   )
   assert.equal(state.resolved?.status, 'lost')
@@ -415,7 +415,7 @@ test('UI : carte LA MONTANTE, Dashboard et History branchés (historique en bas,
   assert.match(card, /Copier 1xBet/)
   assert.match(card, /\+ Panier/)
   assert.match(card, /Voir tout l’historique/)
-  assert.match(card, /Évolution de la bankroll L'Escalier/)
+  assert.match(card, /Évolution de la bankroll Dony-dony/)
   assert.match(card, /<svg/)
   assert.match(card, /TicketMatchRow/)
   assert.match(card, /data-montante-sport/)
@@ -429,7 +429,7 @@ test('UI : carte LA MONTANTE, Dashboard et History branchés (historique en bas,
   assert.match(dashboard, /data-la-montante|state=\{montante\}/)
 
   const history = await read('src/pages/History.jsx')
-  assert.match(history, /Suivi L'Escalier/)
+  assert.match(history, /Suivi Dony-dony/)
   assert.match(history, /LaMontanteCard/)
   assert.match(history, /historyOnly/)
   assert.match(history, /loadSingleSurePickState/)

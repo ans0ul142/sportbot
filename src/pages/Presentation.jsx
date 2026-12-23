@@ -224,7 +224,7 @@ export default function Presentation() {
             ))}
           </div>
           <p className="mt-6 text-center font-mono text-[0.58rem] uppercase tracking-[0.14em] text-gray-600">
-            3 formats max × 5 sports = jusqu’à 15 coupons qualifiés, zéro remplissage forcé
+            3 formats max par sport, uniquement quand les vraies statistiques suffisent
           </p>
         </div>
       </section>

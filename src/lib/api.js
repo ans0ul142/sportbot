@@ -1279,6 +1279,26 @@ export async function fetchWorldResultsForDates(
   }
 }
 
+/**
+ * Tous les matchs terminés d'une ligue ESPN depuis `from` (AAAA-MM-JJ), par
+ * tranches de 7 jours. Pré-saison exclue. Lève une erreur si une tranche manque.
+ */
+export async function fetchEspnSeason({ sport, path, from, to = new Date().toISOString().slice(0, 10) }) {
+  const matches = new Map()
+  const compact = (time) => new Date(time).toISOString().slice(0, 10).replace(/-/g, '')
+  for (let at = Date.parse(from); at <= Date.parse(to); at += 7 * 864e5) {
+    const end = Math.min(at + 6 * 864e5, Date.parse(to))
+    const data = await fetchJson(`${ESPN_BASE}/${path}/scoreboard?dates=${compact(at)}-${compact(end)}&limit=500`)
+    for (const event of data?.events || []) {
+      if (Number(event.season?.type) === 1) continue
+      const match = normalizeEspnEvent(event, { sport, path, name: path })
+      if (!match?.score || match.status !== 'finished' || match.completed === false || !match.kickoffISO) continue
+      matches.set(match.id, { date: match.kickoffISO, home: match.home, away: match.away, hg: match.score.home, ag: match.score.away })
+    }
+  }
+  return [...matches.values()].sort((a, b) => a.date.localeCompare(b.date))
+}
+
 /** Dates dont les résultats finaux doivent être fusionnés : J-1 et J. */
 export function resultDatesFor(now = new Date()) {
   const current = now instanceof Date ? now : new Date(now)

@@ -42,7 +42,7 @@ export default function PaymentSuccess() {
           </div>
           <ul className="mt-2.5 space-y-1.5 text-[0.76rem] text-gray-300">
             {[
-              'Tous les combinés des 5 sports',
+              'Tous les combinés du jour',
               'Analyse LIVE en temps réel',
               'Historique et statistiques',
               'Programme partenaire',

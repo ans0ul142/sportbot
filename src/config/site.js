@@ -18,7 +18,7 @@ export const site = {
   claim: "Des probabilités calculées, expliquées simplement. Bilan publié, échecs compris.",
   shareUrl: 'https://sportbot-nine.vercel.app',
   description:
-    "Kôrô Kalkul calcule chaque jour des probabilités sur 5 sports — football, basketball, volleyball, tennis et hockey sur glace — à partir des vrais résultats des équipes, et les explique simplement. Les cotes affichées sont des repères estimés, pas les cotes des bookmakers.",
+    "Kôrô Kalkul calcule chaque jour des probabilités à partir des vrais résultats des équipes, et les explique simplement. Les cotes affichées sont des repères estimés, pas les cotes des bookmakers.",
   sportsLine: 'Football · Basketball · Volleyball · Tennis · Hockey sur glace',
 
   // --- Contact & réseaux ----------------------------------------------------
@@ -39,7 +39,7 @@ export const site = {
   ],
 
   heroBadges: [
-    '5 sports analysés',
+    'Combinés calculés sur de vrais résultats',
     'Bilan publié',
     'Mis à jour chaque jour',
   ],
@@ -56,7 +56,7 @@ export const site = {
       period: 'semaine',
       highlight: false,
       features: [
-        'Tous les combinés des 5 sports',
+        'Tous les combinés du jour',
         'Duo Kôrô, Trio Kôrô et Pari Valeur chaque jour',
         'Analyse LIVE en temps réel',
         'Sans engagement',
@@ -71,7 +71,7 @@ export const site = {
       highlight: true,
       badge: 'Le plus choisi',
       features: [
-        'Tous les combinés des 5 sports',
+        'Tous les combinés du jour',
         'Duo Kôrô, Trio Kôrô et Pari Valeur chaque jour',
         'Analyse LIVE en temps réel',
         'Historique & statistiques',

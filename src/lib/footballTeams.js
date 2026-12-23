@@ -109,6 +109,12 @@ export function teamKey(name) {
   return plain.replace(GENERIC, ' ').replace(/\s+/g, ' ').trim() || plain
 }
 
+const CANONICAL = new Map(
+  Object.entries(TEAMS).flatMap(([team, labels]) => [team, ...labels].map((label) => [teamKey(label), teamKey(team)])),
+)
+/** Clé unique d'un club malgré ses écritures (« Internazionale » = « Inter Milan »). */
+export const canonicalTeamKey = (name) => CANONICAL.get(teamKey(name)) || null
+
 /** Réserves, jeunes, féminines : ce ne sont pas les équipes de nos statistiques. */
 const OTHER_SQUAD = /\b(u\s?\d{2}|ii|b|women|féminines?|femenino|ladies|youth|reserves?)\b/i
 

@@ -38,7 +38,7 @@ const STATUS_TABS = [
   { id: 'lost', label: 'Perdus ❌' },
   { id: 'pending', label: 'En cours ⏳' },
   { id: 'analyses', label: 'Mes Analyses' },
-  { id: 'montante', label: "Suivi L'Escalier" },
+  { id: 'montante', label: "Suivi Dony-dony" },
 ]
 
 export default function History({ embedded = false }) {
