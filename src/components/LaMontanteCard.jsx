@@ -248,7 +248,7 @@ export default function LaMontanteCard({
                     onClick={handleCopy}
                     className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-accent-gold/35 bg-accent-gold/[0.08] px-2.5 py-2 font-mono text-[0.52rem] uppercase tracking-wide text-accent-gold transition hover:bg-accent-gold/15"
                   >
-                    <Copy className="h-3 w-3" /> {copied ? 'Copié ✓' : 'Copier 1xBet'}
+                    <Copy className="h-3 w-3" /> {copied ? 'Copié ✓' : 'Copier le pari'}
                   </button>
                   {onAdd && (
                     <button

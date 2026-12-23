@@ -790,11 +790,10 @@ export default function Strategie({ embedded = false }) {
               <button
                 onClick={copyBuilder}
                 disabled={activePicks.length < 2}
-                aria-label="Copier 1xBet"
-                title="Copier ticket 1xBet"
+                title="Copier le ticket en texte"
                 className="rounded-lg border border-accent-gold/35 bg-accent-gold/[0.07] px-3 py-2 font-mono text-[0.55rem] uppercase tracking-[0.08em] text-accent-gold transition hover:bg-accent-gold/10 disabled:opacity-40"
               >
-                {customCopied ? 'Copié ✓' : 'Copier ticket 1xBet'}
+                {customCopied ? 'Copié ✓' : 'Copier le ticket'}
               </button>
               <button
                 onClick={saveBuilder}

@@ -260,8 +260,8 @@ combinés si le fichier a plus de 6 h ou si de nouveaux matchs arrivent, et
 propose le bouton **Actualiser les pronostics**. Les sélections sont diversifiées
 par rotation des marchés. Les cotes sont comparées entre **1xBet (~5,5 % de
 marge)**, **Betclic (~7,5 %)** et le consensus, avec source et heure de relevé ;
-les boutons **Copier 1xBet / Copier Betclic** formatent les tickets selon la
-terminologie de chaque bookmaker. La mention légale complète 18+ est affichée
+le bouton **Copier le ticket** copie un texte en termes 1xBet, à envoyer ou à
+recopier (aucun bookmaker ne remplit un coupon à partir d'un texte). La mention légale complète 18+ est affichée
 uniquement dans le **pied de page global** et sur la page **`/mentions-legales`**,
 sans encart sur les pages de pronostics.
 

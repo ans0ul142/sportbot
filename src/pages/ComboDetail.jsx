@@ -10,18 +10,15 @@ import TicketMatchRow from '../components/TicketMatchRow'
 import { useAuth } from '../lib/auth'
 import { combosFromPrevisions, loadPrevisions } from '../lib/previsions'
 import {
-  BOOKMAKER_LINKS,
   buildComboShareText,
   comboShareUrl,
-  copyText,
-  formatTicketFor1xBet,
-  formatTicketForBetclic,
   openShare,
   telegramShareUrl,
   whatsappShareUrl,
 } from '../lib/share'
 import { buildOddsComparison } from '../lib/odds'
 import OddsComparisonNote from '../components/OddsComparisonNote'
+import CopyTicketButton from '../components/CopyTicketButton'
 import CouponCard from '../components/CouponCard'
 import TeamCrest from '../components/TeamCrest'
 import { Badge, Button, ConfidenceRing, SectionHead } from '../components/ui'
@@ -33,12 +30,6 @@ export default function ComboDetail() {
   const { add, has } = useBasket()
   const { user } = useAuth()
 
-  const copyBookmakerTicket = async (provider) => {
-    const ticket =
-      provider === 'oneXBet' ? formatTicketFor1xBet(combo) : formatTicketForBetclic(combo)
-    await copyText(ticket)
-    openShare(BOOKMAKER_LINKS[provider])
-  }
   // Repli instantané sur le combiné statique, remplacé par celui du jour.
   const [combo, setCombo] = useState(() => comboById(id))
   const [loading, setLoading] = useState(true)
@@ -160,18 +151,7 @@ export default function ComboDetail() {
         >
           <Send className="h-3.5 w-3.5" /> Partager Telegram
         </button>
-        <button
-          onClick={() => copyBookmakerTicket('oneXBet')}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/25 bg-accent-gold/[0.05] px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-gold"
-        >
-          Copier 1xBet
-        </button>
-        <button
-          onClick={() => copyBookmakerTicket('betclic')}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-gray-300"
-        >
-          Copier Betclic
-        </button>
+        <CopyTicketButton combo={combo} />
       </div>
 
       <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_320px]">
