@@ -88,18 +88,6 @@ export function buildOddsComparison({
   }
 }
 
-/** Texte court prêt à afficher : 1xBet ~1.68 · Betclic ~1.62 · IA 64 %. */
-export function formatOddsComparison(comparison) {
-  if (!comparison) return ''
-  return `1xBet ~${comparison.oneXBet} · Betclic ~${comparison.betclic} · IA ${comparison.probability ?? '—'} %`
-}
-
-/** Variante 100 % 1xBet pour l'onglet Stratégie. */
-export function formatOneXBetComparison(comparison) {
-  if (!comparison) return ''
-  return `1xBet ~${comparison.oneXBet} · IA ${comparison.probability ?? '—'} %`
-}
-
 /** Explication lisible d'une sélection. */
 export function explainSelection({ market = '', selection = '', comparison } = {}) {
   if (comparison?.explanation) return comparison.explanation

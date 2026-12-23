@@ -411,7 +411,7 @@ test('UI : carte LA MONTANTE, Dashboard et History branchés (historique en bas,
   assert.match(card, /1 Match · Cote 1\.48–1\.65/)
   assert.match(card, /Renouvellement auto dès la fin du match/)
   assert.doesNotMatch(card, /Solidité/) // indice toujours ≥ 90 : trompeur
-  assert.match(card, /Copier 1xBet/)
+  assert.match(card, /Copier le pari/)
   assert.match(card, /\+ Panier/)
   assert.match(card, /Voir tout l’historique/)
   assert.match(card, /Évolution de la bankroll Dôni Dôni/)

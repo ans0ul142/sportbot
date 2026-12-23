@@ -17,7 +17,7 @@ import {
   generateDailyCombos,
 } from '../src/lib/dailyCombos.js'
 import { combos as staticCombos } from '../src/data/combos.js'
-import { buildComboShareText, formatTicketFor1xBet, formatTicketForBetclic } from '../src/lib/share.js'
+import { buildComboShareText, formatTicketFor1xBet } from '../src/lib/share.js'
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8')
 
@@ -121,7 +121,7 @@ test('date/heure locale affichée dans TicketMatchRow, pickCompetition et share'
   assert.match(safe50, /kickoffISO: match\.kickoffISO/)
 })
 
-test('share : la date/heure locale formatée figure dans les tickets 1xBet, Betclic et le partage', () => {
+test('share : la date/heure locale formatée figure dans les tickets 1xBet et le partage', () => {
   const previous = globalThis.localStorage
   const store = new Map([['sportbot:timezone', 'Africa/Douala']])
   globalThis.localStorage = {
@@ -152,9 +152,6 @@ test('share : la date/heure locale formatée figure dans les tickets 1xBet, Betc
     assert.match(oneXBet, /Arsenal – Brentford \(Premier League · Sam 19 déc · 15:00\)/)
     assert.match(oneXBet, /\| V1 \|/)
     assert.match(oneXBet, /cote 1\.8/)
-
-    const betclic = formatTicketForBetclic(combo)
-    assert.match(betclic, /Premier League · Sam 19 déc · 15:00/)
 
     const shared = buildComboShareText(combo, { url: 'https://sportbot-nine.vercel.app' })
     assert.match(shared, /Arsenal – Brentford \(Premier League · Sam 19 déc · 15:00\)/)

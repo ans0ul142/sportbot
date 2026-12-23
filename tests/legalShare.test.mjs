@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises'
 
 import {
   BET_WARNING,
+  comboShareUrl,
   formatTicketFor1xBet,
-  formatTicketForBetclic,
 } from '../src/lib/share.js'
 
 const COMBO = {
@@ -50,12 +50,14 @@ test('ticket 1xBet : terminologie V1/V2, Oui/Non et marché spécial', () => {
   assert.ok(ticket.includes(BET_WARNING))
 })
 
-test('ticket Betclic : terminologie Équipe 1, +2,5 et mention 1xBet', () => {
-  const ticket = formatTicketForBetclic(COMBO)
-  assert.match(ticket, /Résultat du match : Équipe 1/)
-  assert.match(ticket, /Nombre total de buts : \+2,5/)
-  assert.match(ticket, /exclusif.*1xBet|1xBet/)
-  assert.ok(ticket.includes(BET_WARNING))
+test('copie : un seul bouton honnête, sans ouvrir de bookmaker', async () => {
+  for (const file of ['components/CouponCard', 'pages/ComboDetail', 'pages/MultiAnalyse', 'pages/Pronos', 'pages/Strategie']) {
+    const source = await readFile(new URL(`../src/${file}.jsx`, import.meta.url), 'utf8')
+    assert.doesNotMatch(source, /Copier (1xBet|Betclic|ticket 1xBet)|BOOKMAKER_LINKS/, file)
+  }
+  const button = await readFile(new URL('../src/components/CopyTicketButton.jsx', import.meta.url), 'utf8')
+  assert.match(button, /Copie impossible/)
+  assert.doesNotMatch(button, /openShare/)
 })
 
 test('ticket 1xBet : Score dans chaque mi-temps 1 < 2 / 1 = 2 / 1 > 2', () => {
@@ -109,5 +111,13 @@ test('LegalDisclaimer full uniquement dans le pied de page et Legal.jsx', async 
   ]) {
     const source = await readFile(new URL(`../src/pages/${page}`, import.meta.url), 'utf8')
     assert.doesNotMatch(source, /LegalDisclaimer/, `${page} ne doit pas afficher l’encart`)
+  }
+})
+
+test('lien copié : page du combiné publié, accueil pour un ticket personnel', () => {
+  const origin = 'https://exemple.test'
+  assert.equal(comboShareUrl({ id: 'football-safe-duo', generated: true }, { origin }), `${origin}/combines/football-safe-duo`)
+  for (const id of ['safe-50', 'custom-strategie-1xbet', 'generated-football']) {
+    assert.equal(comboShareUrl({ id }, { origin, ref: 'AB' }), `${origin}?ref=AB`)
   }
 })

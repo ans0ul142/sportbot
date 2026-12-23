@@ -1,6 +1,6 @@
 /**
  * Partage et copie de tickets combinés.
- * Formats dédiés 1xBet / Betwinner et Betclic + WhatsApp / Telegram.
+ * Ticket en termes 1xBet / Betwinner + WhatsApp / Telegram.
  * Texte et URL purs, testables sans navigateur.
  */
 import { matchById } from '../data/matches.js'
@@ -15,16 +15,12 @@ export const SHARE_BASE_URL = 'https://sportbot-nine.vercel.app'
 export const BET_WARNING =
   '⚠️ 18+ | Analyses statistiques sans garantie de gain · Jeu responsable.'
 
-const env = import.meta.env || {}
-export const BOOKMAKER_LINKS = {
-  oneXBet: env.VITE_1XBET_URL || 'https://1xbet.ci',
-  betclic: env.VITE_BETCLIC_URL || 'https://betclic.ci',
-}
-
 export function comboShareUrl(combo, { ref = null, origin = SHARE_BASE_URL } = {}) {
   if (!combo?.id) return origin
   const base = String(origin || SHARE_BASE_URL).replace(/\/+$/, '')
-  const url = `${base}/combines/${combo.id}`
+  // Un ticket personnel n'a pas de page publique : on renvoie vers l'accueil.
+  const personal = /^(custom-|generated-|multi-|safe-50$)/.test(combo.id)
+  const url = personal ? base : `${base}/combines/${combo.id}`
   const code = String(ref || '').trim()
   return code ? `${url}?ref=${encodeURIComponent(code)}` : url
 }
@@ -127,55 +123,6 @@ export function formatTicketFor1xBet(combo) {
     )
   }
   lines.push('', `Cote totale : ${combo.totalOdds ?? '—'}`)
-  return [lines.join('\n'), footer(combo)].join('\n')
-}
-
-/** Terminologie exacte Betclic. */
-export function formatTicketForBetclic(combo) {
-  if (!combo) return ''
-  const lines = [header(combo), '']
-  let special = false
-
-  for (const pick of combo.picks || []) {
-    const { home, away } = pickNames(pick)
-    const marketText = `${pick.market || ''} ${pick.ruleLabel || ''}`.toLowerCase()
-    const market = marketText
-    const selection = String(pick.selection || '')
-    const side = sideOf(pick, selection)
-    let term = selection
-
-    if (/1x2|1n2|résultat|resultat|vainqueur/.test(market)) {
-      term = side === 'home' ? 'Équipe 1' : side === 'away' ? 'Équipe 2' : 'Nul'
-      term = `Résultat du match : ${term}`
-    } else if (/double chance/.test(market)) {
-      if (/1x|domicile ou nul/i.test(selection)) term = '1 ou N'
-      else if (/12|pas de nul/i.test(selection)) term = '1 ou 2'
-      else if (/x2|extérieur ou nul/i.test(selection)) term = 'N ou 2'
-    } else if (/total|over\/under|buts|points/i.test(market)) {
-      const line = selection.match(/(\d+[.,]\d+)/)?.[1]?.replace('.', ',')
-      term = /moins/i.test(selection) ? `-${line || '2,5'}` : `+${line || '2,5'}`
-      term = `Nombre total de buts : ${term}`
-    } else if (/deux équipes|btts/i.test(market)) {
-      term = `But pour les 2 équipes : ${/non|ne marque/i.test(selection) ? 'Non' : 'Oui'}`
-    } else if (/1re|première|mi-temps/i.test(market)) {
-      term = /0,5|0.5/.test(selection) ? '1re mi-temps : +0,5 but' : selection
-    } else if (/touches|tirs|dégagement|degage/i.test(market)) {
-      special = true
-      term = `${selection} (marché spécial 1xBet)`
-    }
-    const probability = probabilityLabel(pick)
-    lines.push(
-      `• ${matchDisplay(pick)} | ${term}${probability ? ` (${probability})` : ''} | cote ${pick.odds ?? '—'}`,
-    )
-  }
-
-  lines.push('', `Cote totale : ${combo.totalOdds ?? '—'}`)
-  if (special) {
-    lines.push(
-      '',
-      'ℹ️ Les marchés Touches / Tirs cadrés / Dégagements de but sont exclusifs à 1xBet — non disponibles sur Betclic.',
-    )
-  }
   return [lines.join('\n'), footer(combo)].join('\n')
 }
 

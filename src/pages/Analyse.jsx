@@ -54,8 +54,7 @@ import { formatKickoffInUserTimezone } from '../lib/timezone'
 import { sportById, sportName } from '../data/sports'
 import { calibrateOdd } from '../lib/bettingStrategy'
 import { copyText } from '../lib/share'
-import { buildOddsComparison } from '../lib/odds'
-import OddsComparisonNote from '../components/OddsComparisonNote'
+import { repereOdd } from '../lib/realCandidates'
 import { loadRealStats } from '../lib/realTeamStats'
 import { HUB_TABS, hubTabFor } from '../config/navigation'
 import {
@@ -1827,7 +1826,7 @@ export default function Analyse() {
                             {main.market}
                           </span>
                           <span className="font-mono text-[0.54rem] text-gray-500">
-                            cote 1xBet ~{Number(main.odds).toFixed(2)} · implicite ~
+                            cote repère ~{Number(main.odds).toFixed(2)} · implicite ~
                             {Number(main.odds) > 1 ? Math.round(100 / Number(main.odds)) : '—'} %
                           </span>
                           <Badge color="muted">Risque {main.riskLevel}</Badge>
@@ -1890,7 +1889,7 @@ export default function Analyse() {
                                 {selection.selection}
                               </span>
                               <span className="block truncate font-mono text-[0.48rem] uppercase tracking-wide text-gray-500">
-                                {selection.market} · cote 1xBet ~{Number(selection.odds).toFixed(2)} · risque {selection.riskLevel}
+                                {selection.market} · cote repère ~{Number(selection.odds).toFixed(2)} · risque {selection.riskLevel}
                               </span>
                             </span>
                             <span className="flex-shrink-0 font-mono text-[0.72rem] font-bold text-accent-green">
@@ -2269,7 +2268,7 @@ function TopPicks({ result, onAdd }) {
           </span>
         </div>
         <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
-          cote 1xBet (marge 5,5 %)
+          cote repère (notre estimation)
         </span>
       </div>
       <div className="divide-y divide-white/[0.05]">
@@ -2291,23 +2290,7 @@ function TopPicks({ result, onAdd }) {
                   </span>
                 </div>
                 <div className="mt-0.5 font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-600">
-                  {pick.market} · cote 1xBet ~{calibrateOdd(pick.p).toFixed(2)}
-                </div>
-                <div className="font-mono text-[0.46rem] text-gray-600">
-                  {(() => {
-                    const comparison = buildOddsComparison({
-                      probability: pick.p,
-                      marketOdd: calibrateOdd(pick.p),
-                      market: pick.market,
-                      selection: pick.selection,
-                    })
-                    return (
-                      <OddsComparisonNote
-                        comparison={comparison}
-                        className="text-[0.46rem]"
-                      />
-                    )
-                  })()}
+                  {pick.market} · cote repère ~{repereOdd(pick.p).toFixed(2)}
                 </div>
               </div>
               <button

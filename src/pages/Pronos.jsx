@@ -511,7 +511,7 @@ export default function Pronos() {
                 className="inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/35 bg-accent-gold/[0.07] px-3 py-2 font-mono text-[0.54rem] uppercase tracking-[0.08em] text-accent-gold transition hover:bg-accent-gold/10"
               >
                 <Copy className="h-3 w-3" />
-                {safe50Copied ? 'Copié ✓' : 'Copier ticket 1xBet'}
+                {safe50Copied ? 'Copié ✓' : 'Copier le ticket'}
               </button>
               <button
                 onClick={saveSafe50Now}

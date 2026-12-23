@@ -320,7 +320,7 @@ export default function TicketMatchRow({
             <span
               className="font-mono text-sm font-black text-accent-green"
               data-ticket-odds="true"
-              title="Cote calibrée 1xBet"
+              title="Cote du ticket"
             >
               {locked ? '??.??' : oneXBetOdd ? formatOdds(oneXBetOdd) : '—'}
             </span>

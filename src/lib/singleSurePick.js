@@ -326,7 +326,7 @@ export const formatSingleSurePick = (pick) => {
     "Dôni Dôni — 1 match · cote repère 1.48–1.65",
     `${home} — ${away}`,
     `${pick.market} : ${pick.selection}`,
-    `Probabilité estimée : ${probability} % · cote 1xBet ~${Number(pick.odds).toFixed(2)}`,
+    `Probabilité estimée : ${probability} % · cote repère ~${Number(pick.odds).toFixed(2)}`,
   ].join('\n')
 }
 

@@ -5,17 +5,13 @@ import { leagueById } from '../data/leagues'
 import { sportById } from '../data/sports'
 import { useAuth } from '../lib/auth'
 import {
-  BOOKMAKER_LINKS,
   buildComboShareText,
-  copyText,
-  formatTicketFor1xBet,
-  formatTicketForBetclic,
   openShare,
   telegramShareUrl,
   whatsappShareUrl,
 } from '../lib/share'
-import { buildOddsComparison, comboTotalOdds } from '../lib/odds'
-import OddsComparisonNote from './OddsComparisonNote'
+import { comboTotalOdds } from '../lib/odds'
+import CopyTicketButton from './CopyTicketButton'
 import TeamCrest from './TeamCrest'
 import TicketMatchRow from './TicketMatchRow'
 import { formatOdds } from '../lib/format'
@@ -39,13 +35,6 @@ export default function CouponCard({
 
   const shareText = () =>
     buildComboShareText(combo, { ref: user?.referralCode || null, locked })
-
-  const copyBookmakerTicket = async (provider) => {
-    const ticket =
-      provider === 'oneXBet' ? formatTicketFor1xBet(combo) : formatTicketForBetclic(combo)
-    await copyText(ticket)
-    openShare(BOOKMAKER_LINKS[provider])
-  }
 
   return (
     <div
@@ -147,29 +136,8 @@ export default function CouponCard({
       </div>
 
       {!locked && (
-        <div className="flex gap-1.5 border-t border-white/[0.07] px-4 py-2">
-          <button
-            type="button"
-            onClick={(event) => {
-              event.preventDefault()
-              event.stopPropagation()
-              copyBookmakerTicket('oneXBet')
-            }}
-            className="flex-1 rounded-md border border-accent-gold/25 bg-accent-gold/[0.05] px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-accent-gold"
-          >
-            Copier 1xBet
-          </button>
-          <button
-            type="button"
-            onClick={(event) => {
-              event.preventDefault()
-              event.stopPropagation()
-              copyBookmakerTicket('betclic')
-            }}
-            className="flex-1 rounded-md border border-white/10 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-wide text-gray-400"
-          >
-            Copier Betclic
-          </button>
+        <div className="border-t border-white/[0.07] px-4 py-2.5">
+          <CopyTicketButton combo={combo} className="w-full" />
         </div>
       )}
     </div>

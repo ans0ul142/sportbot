@@ -215,7 +215,7 @@ export default function LaMontanteCard({
                     {activeMarket} : {activeSelection}
                   </span>
                   <span className="font-mono text-[0.56rem] text-gray-500">
-                    cote 1xBet ~{frNumber(odds, 2)} · implicite ~
+                    cote repère ~{frNumber(odds, 2)} · implicite ~
                     {odds > 1 ? Math.round(100 / odds) : '—'} %
                   </span>
                 </div>
@@ -238,7 +238,7 @@ export default function LaMontanteCard({
                     />
                   </div>
                   <div className="mt-1.5 flex items-center justify-between font-mono text-[0.48rem] text-gray-500">
-                    <span>Cote repère 1xBet</span>
+                    <span>Cote repère</span>
                     <span className="font-bold text-accent-gold">{frNumber(odds, 2)}</span>
                   </div>
                 </div>
@@ -248,7 +248,7 @@ export default function LaMontanteCard({
                     onClick={handleCopy}
                     className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-accent-gold/35 bg-accent-gold/[0.08] px-2.5 py-2 font-mono text-[0.52rem] uppercase tracking-wide text-accent-gold transition hover:bg-accent-gold/15"
                   >
-                    <Copy className="h-3 w-3" /> {copied ? 'Copié ✓' : 'Copier 1xBet'}
+                    <Copy className="h-3 w-3" /> {copied ? 'Copié ✓' : 'Copier le pari'}
                   </button>
                   {onAdd && (
                     <button
@@ -265,7 +265,7 @@ export default function LaMontanteCard({
           ) : (
             <div className="rounded-xl border border-dashed border-white/10 bg-black/10 p-4 text-[0.72rem] leading-relaxed text-gray-500">
               Aucun palier qualifié pour le moment. Dôni Dôni attend un match à venir dont la
-              sélection la plus probable offre une cote 1xBet comprise entre 1.48 et 1.65.
+              sélection la plus probable offre une cote repère comprise entre 1.48 et 1.65.
             </div>
           )}
         </div>
@@ -395,7 +395,7 @@ export default function LaMontanteCard({
         )}
         <p className="mt-3 text-[0.54rem] leading-relaxed text-gray-600">
           Dôni Dôni est une simulation statistique à mise fixe (1 000 FCFA), sans garantie de gain.
-          18+ · Jouez de manière responsable. La cote 1xBet est un repère à vérifier avant validation.
+          18+ · Jouez de manière responsable. La cote est un repère à vérifier avant validation.
         </p>
       </details>
     </section>

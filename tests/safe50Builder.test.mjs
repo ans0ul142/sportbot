@@ -188,7 +188,7 @@ test('pages : Safe 50 déplacé dans Pronos, Stratégie dédiée aux 14 règles'
   assert.match(pronos, /Générer Combiné 50 · Discipline active/)
   assert.match(pronos, /Générer Combiné 50 · Multi-Discipline/)
   assert.match(pronos, /scope.*single|Discipline active/)
-  assert.match(pronos, /Copier ticket 1xBet/)
+  assert.match(pronos, /Copier le ticket/)
   assert.match(pronos, /Enregistrer dans l'historique/)
   assert.match(pronos, /sport: 'strategie-1xbet'/)
   assert.match(pronos, /persistSafe50/)
