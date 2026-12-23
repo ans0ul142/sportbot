@@ -124,6 +124,14 @@ export default function Profile() {
           </p>
           {user?.isAdmin && (
             <Link
+              to="/dashboard/cotes"
+              className="mr-2 mt-3 inline-flex min-h-10 items-center rounded-lg border border-accent-gold/25 bg-accent-gold/10 px-3 text-[0.8rem] font-semibold text-accent-gold"
+            >
+              Cotes anormales
+            </Link>
+          )}
+          {user?.isAdmin && (
+            <Link
               to="/admin"
               className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/25 bg-accent-gold/10 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-wide text-accent-gold"
             >

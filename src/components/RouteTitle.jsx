@@ -22,6 +22,7 @@ const TITLES = {
   '/blog': 'Blog',
   '/install': 'Installer l’application',
   '/admin': 'Administration',
+  '/dashboard/cotes': 'Cotes anormales',
   '/payment-success': 'Paiement confirmé',
   '/cgu': 'Conditions générales',
   '/confidentialite': 'Confidentialité',
