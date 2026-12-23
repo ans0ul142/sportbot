@@ -12,6 +12,7 @@ import site from '../config/site'
 import { useAuth } from '../lib/auth'
 import { copyText } from '../lib/share'
 import { hasFullAccess, isSupabaseEnabled, supabase } from '../lib/supabase'
+import { functionErrorMessage } from '../lib/paymentStatus'
 import {
   buildAggregatorPayload,
   buildPaymentTransaction,
@@ -167,7 +168,7 @@ export default function Subscription() {
       const { data, error: fnError } = await supabase.functions.invoke('create-payment', {
         body,
       })
-      if (fnError) throw new Error(fnError.message || 'Fonction de paiement indisponible.')
+      if (fnError) throw new Error(await functionErrorMessage(fnError))
       if (data?.error) throw new Error(String(data.error))
 
       const url = extractPaymentUrl(data)
