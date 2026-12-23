@@ -3,6 +3,7 @@
  * Utilisé par le Combiné sécurisé, le combiné personnalisé et le Radar.
  */
 import { expandPrediction, isRealPrediction, realFootballMatches } from './realPrediction.js'
+import { canonicalTeamKey, teamKey } from './footballTeams.js'
 import { fixturesForSport } from './previsions.js'
 
 const HOUR = 36e5
@@ -74,12 +75,29 @@ export function realCandidates(match) {
   return list
 }
 
+const clubKey = (name) => canonicalTeamKey(name) || teamKey(name)
+const isClubMatch = (match, club) => [match.home, match.away].some((name) => clubKey(name) === clubKey(club))
+
+/**
+ * Matchs pour un combiné personnalisé : 5 jours en général, 14 jours pour les
+ * compétitions suivies et le club préféré (trêves, calendriers espacés).
+ */
+export function matchesForPreferences(previsions, { sport, leagues = [], club = null, now = Date.now() }) {
+  const soon = now + 5 * 24 * HOUR
+  return realMatches(previsions, { sport, now, days: 14 }).filter(
+    (match) =>
+      Date.parse(match.kickoffISO) <= soon || leagues.includes(match.leagueName) || (club && isClubMatch(match, club)),
+  )
+}
+
 /**
  * Combiné personnalisé : un pari par match, au plus près de la cote visée par
- * le profil. `seed` fait tourner les matchs (« Régénérer »).
+ * le profil. `seed` fait tourner les matchs (« Régénérer »). Les compétitions
+ * suivies passent d'abord (complétées par les autres s'il manque des matchs) et
+ * le prochain match du club préféré est toujours retenu.
  */
-export function buildCustomPicks(matches, { picks: count, threshold, targetOdds }, seed = 0) {
-  const pool = (matches || [])
+export function buildCustomPicks(matches, { picks: count, threshold, targetOdds }, seed = 0, { leagues = [], club = null } = {}) {
+  const entries = (matches || [])
     .map((match) => {
       const best = realCandidates(match)
         .filter((item) => item.probability >= threshold)
@@ -88,8 +106,21 @@ export function buildCustomPicks(matches, { picks: count, threshold, targetOdds 
     })
     .filter(Boolean)
     .sort((a, b) => Math.abs(a.best.odds - targetOdds) - Math.abs(b.best.odds - targetOdds))
-  const offset = pool.length ? (seed * count) % pool.length : 0
-  return [...pool.slice(offset), ...pool.slice(0, offset)].slice(0, count).map(({ match, best }) => ({
+  const mine = club
+    ? entries
+        .filter(({ match }) => isClubMatch(match, club))
+        .sort((a, b) => a.match.kickoffISO.localeCompare(b.match.kickoffISO))
+        .slice(0, 1)
+    : []
+  const rest = entries.filter((entry) => !mine.includes(entry))
+  const rotate = (list, need) => {
+    const offset = list.length ? (seed * Math.max(1, need)) % list.length : 0
+    return [...list.slice(offset), ...list.slice(0, offset)]
+  }
+  const followed = rest.filter(({ match }) => leagues.includes(match.leagueName))
+  const others = rest.filter((entry) => !followed.includes(entry))
+  const need = count - mine.length
+  return [...mine, ...rotate(followed, need), ...rotate(others, need)].slice(0, count).map(({ match, best }) => ({
     matchId: match.id,
     home: match.home,
     away: match.away,

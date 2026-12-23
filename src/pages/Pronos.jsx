@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   Copy,
   MessageCircle,
@@ -19,8 +20,9 @@ import {
   openShare,
 } from '../lib/share'
 import { SAFE50_MAX_DAYS, buildSafe50Combo, rebuildSafe50Combo, refillSafe50 } from '../lib/safe50Builder'
-import { buildCustomPicks, realMatches } from '../lib/realCandidates'
+import { buildCustomPicks, matchesForPreferences, realMatches } from '../lib/realCandidates'
 import { usePrevisions } from '../hooks/usePrevisions'
+import { followedLeagueNames, profileLabel } from '../config/preferences'
 import { deepFilterSafe50WithAI } from '../lib/aiAdvisor'
 import { shortSelection } from '../lib/marketLabels'
 import { useWorldMatches } from '../hooks/useWorldMatches'
@@ -62,9 +64,10 @@ function finaliseCombo(picks, rule, sportId) {
   }
 }
 
-function buildCombo(previsions, sportId, profile, seed) {
+function buildCombo(previsions, sportId, profile, seed, preferences = {}) {
   const rule = PROFILES[profile] || PROFILES.equilibre
-  const picks = buildCustomPicks(realMatches(previsions, { sport: sportId, days: 5 }), rule, seed)
+  const choices = { leagues: followedLeagueNames(preferences.leagues, sportId), club: preferences.club }
+  const picks = buildCustomPicks(matchesForPreferences(previsions, { sport: sportId, ...choices }), rule, seed, choices)
   return finaliseCombo(picks, rule, sportId)
 }
 
@@ -252,7 +255,7 @@ export default function Pronos() {
   }
 
   const generateAICombo = async (nextSportId = sportId, nextSeed = seed) => {
-    const nextCombo = buildCombo(previsions, nextSportId, profile, nextSeed)
+    const nextCombo = buildCombo(previsions, nextSportId, profile, nextSeed, onboarding)
     setSportId(nextSportId)
     setSeed(nextSeed)
     setCombo(nextCombo)
@@ -301,7 +304,7 @@ export default function Pronos() {
         Mes pronos sur mesure
       </h1>
       <p className="mt-1 max-w-xl text-[0.8rem] text-gray-500">
-        Le générateur prend les vrais matchs des 5 prochains jours, calcule chaque pari à partir des
+        Le générateur prend d’abord ton club et tes compétitions, calcule chaque pari à partir des vrais
         résultats de la saison, puis garde ceux qui correspondent à ton profil.
       </p>
 
@@ -310,10 +313,15 @@ export default function Pronos() {
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <Badge color="muted">Profil : {onboarding.profile || 'équilibré'}</Badge>
+        <Badge color="muted">Profil : {profileLabel(onboarding.profile)}</Badge>
         <Badge color="muted">Passion : {onboarding.passion}/10</Badge>
         {onboarding.club && <Badge color="muted">Favori : {onboarding.club}</Badge>}
-        <Badge color="muted">{onboarding.leagues?.length || 0} compétition(s) suivie(s)</Badge>
+        <Badge color="muted">
+          {followedLeagueNames(onboarding.leagues, sportId).join(', ') || 'Toutes les compétitions'}
+        </Badge>
+        <Link to="/dashboard/profil" className="self-center text-[0.78rem] font-semibold text-accent-gold">
+          Modifier
+        </Link>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
