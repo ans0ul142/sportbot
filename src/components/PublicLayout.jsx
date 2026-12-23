@@ -93,7 +93,7 @@ export default function PublicLayout() {
             <div>
               <Logo size="md" />
               <p className="mt-3 max-w-[220px] text-[0.72rem] leading-relaxed text-gray-500">
-                {site.tagline} · analyse statistique et cotes réelles du marché.
+                {site.tagline} · probabilités calculées, bilan publié.
               </p>
             </div>
 

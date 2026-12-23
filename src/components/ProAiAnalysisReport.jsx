@@ -325,7 +325,7 @@ export default function ProAiAnalysisReport({
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <span className="rounded-lg border border-white/[0.08] bg-black/20 px-2.5 py-1.5 font-mono text-[0.52rem] text-gray-300">
-                  Probabilité Sportbot :{' '}
+                  Probabilité Kôrô :{' '}
                   <span className="font-bold text-accent-green">
                     {mainProbability !== null ? `${mainProbability} %` : '—'}
                   </span>

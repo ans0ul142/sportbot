@@ -37,10 +37,10 @@ function createSupabaseClient(url, key) {
         autoRefreshToken: true,
         detectSessionInUrl: true,
       },
-      global: { headers: { 'x-application-name': 'sportbot' } },
+      global: { headers: { 'x-application-name': 'koro-kalkul' } },
     })
   } catch (error) {
-    console.warn('[Sportbot] Supabase désactivé (configuration invalide) :', error.message)
+    console.warn('[Kôrô] Supabase désactivé (configuration invalide) :', error.message)
     return null
   }
 }

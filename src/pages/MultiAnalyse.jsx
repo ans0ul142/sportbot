@@ -74,7 +74,7 @@ export default function MultiAnalyse() {
   const couponText = () => {
     if (!coupon.picks.length) return ''
     return [
-      `🔥 ${coupon.label} — Sportbot`,
+      `🔥 ${coupon.label} — Kôrô Kalkul`,
       '',
       ...coupon.picks.map(
         (pick) =>

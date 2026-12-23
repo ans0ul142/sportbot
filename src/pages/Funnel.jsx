@@ -688,7 +688,7 @@ function StepAnalyse({ club, passion, profile, matches: selectedIds, onDone }) {
     `Analyse en cours sur ${label}...`,
     'Croisement de 148 variables statistiques...',
     `Application du profil ${PROFILES.find((p) => p.id === profile)?.label || 'Équilibré'} · passion ${passion}/10`,
-    'Comparaison aux cotes réelles du marché...',
+    'Comparaison aux cotes repères estimées...',
     'Impression de ton 1er combiné...',
   ]
 

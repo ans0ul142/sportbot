@@ -23,7 +23,7 @@ const FEATURES = [
     n: '02',
     icon: '🎯',
     title: 'Value betting',
-    text: "L'IA compare ses estimations aux cotes réelles du marché — 1X2, handicap, total, sets, jeux, périodes — et ne retient que les paris où l'opportunité est réelle.",
+    text: "Kôrô compare ses probabilités à des cotes repères estimées — 1X2, handicap, total, sets, jeux, périodes — et ne retient que les sélections les plus solides.",
   },
   {
     n: '03',
@@ -183,7 +183,7 @@ export default function Presentation() {
         <SectionHead
           label="Notre approche"
           title="Des pronostics prêts à jouer, en quelques secondes."
-          description="Sportbot analyse tous les matchs du jour, quel que soit le sport : performances récentes, confrontations passées, forme des joueurs, contexte global."
+          description="Kôrô Kalkul analyse tous les matchs du jour, quel que soit le sport : performances récentes, confrontations passées, forme des joueurs, contexte global."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f) => (

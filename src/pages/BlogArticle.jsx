@@ -85,7 +85,7 @@ export default function BlogArticle() {
           tableau de bord.
         </p>
         <Button to="/" className="mt-4 !py-2.5 !text-[0.78rem]">
-          Découvrir Sportbot
+          Découvrir Kôrô Kalkul
         </Button>
       </div>
 

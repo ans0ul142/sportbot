@@ -99,7 +99,7 @@ function candidateFromMarket(match, market, selection, probability, explicitOdds
     impliedPct: odd > 1 ? Math.round(100 / odd) : null,
     odds: odd,
     status: 'pending',
-    source: 'Modele Sportbot',
+    source: 'Modèle Kôrô Kalkul',
     oddsComparison: buildOddsComparison({
       probability: p,
       marketOdd: odd,

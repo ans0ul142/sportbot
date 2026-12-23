@@ -316,7 +316,7 @@ export default function History({ embedded = false }) {
           </span>
           <div>
             <div className="font-archivo text-[0.82rem] font-bold text-white">
-              Rejoins le canal Telegram Sportbot
+              Rejoins le canal Telegram
             </div>
             <p className="text-[0.66rem] text-gray-400">
               Alertes, analyses et bilans partagés — gratuit, sans engagement.

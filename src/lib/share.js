@@ -64,7 +64,7 @@ function ticketUrl(combo) {
 }
 
 function header(combo) {
-  return `🔥 ${combo?.label || 'Combiné'} — Sportbot`
+  return `🔥 ${combo?.label || 'Combiné'} — Kôrô Kalkul`
 }
 
 function footer(combo) {

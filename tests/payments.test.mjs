@@ -184,7 +184,7 @@ test('payload de l’Edge Function create-payment (mode aggregator)', () => {
   })
   assert.equal(payload.return_url, 'https://sportbot.ai/payment-success')
   assert.equal(payload.redirect_url, payload.return_url)
-  assert.match(payload.description, /Sportbot/)
+  assert.match(payload.description, /Kôrô Kalkul/)
 
   const custom = buildAggregatorPayload({
     userId: 'u',

@@ -21,3 +21,36 @@ test('manifest et page : nom Kôrô Kalkul', () => {
   assert.ok(html.includes('<title>Kôrô Kalkul'))
   assert.ok(!/sportbot|67 combinés|cotes réelles/i.test(html + JSON.stringify(manifest)))
 })
+
+import site from '../src/config/site.js'
+
+const walk = (dir) =>
+  readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f)
+    return statSync(p).isDirectory() ? walk(p) : /\.(jsx?|mjs)$/.test(p) ? [p] : []
+  })
+
+test('config : nom Kôrô Kalkul, aucun taux ni volume inventé', () => {
+  assert.equal(site.fullName, 'Kôrô Kalkul')
+  assert.equal(site.brandPrefix, 'KÔRÔ')
+  assert.equal(site.brandSuffix, 'KALKUL')
+  const txt = JSON.stringify({ ...site, email: '', socials: [], shareUrl: '' })
+  assert.ok(!/67 ?%|67 coupons|cotes réelles|Sportbot/i.test(txt), txt.match(/67 ?%|67 coupons|cotes réelles|Sportbot/i)?.[0])
+})
+
+test('aucun texte visible Sportbot / pronobot / promesse non vérifiée dans src/', () => {
+  const bad = []
+  for (const file of walk('src')) {
+    readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+      const visible = line
+        .replace(/['"`]sportbot:[^'"`]*['"`]/gi, '') // clés localStorage conservées
+        .replace(/console\.\w+\([^)]*/g, '') // journaux techniques
+        .replace(/sportbot-(ai|nine)[\w.\-/]*/gi, '') // adresses du site actuel (à changer avec le domaine)
+        .replace(/sportbot:[\w:-]+/gi, '')
+        // comptes sociaux hérités, conservés jusqu'à la création des comptes Kôrô Kalkul
+        .replace(/contact@sportbot\.ai|t\.me\/sportbotai|tiktok\.com\/@sportbot\.ai|people\/SportBot-ai/gi, '')
+      if (/sportbot|pronobot|cotes réelles|\b67 ?%|67 coupons/i.test(visible)) bad.push(`${file}:${i + 1}: ${line.trim()}`)
+    })
+  }
+  assert.deepEqual(bad, [])
+})

@@ -49,7 +49,7 @@ test('Analyseur : 4 onglets Synthèse / Marchés / Scénarios / Bilan', async ()
     assert.match(report, new RegExp(`data-report-panel="${id}"`))
   }
   assert.match(report, /role="tablist"/)
-  assert.match(report, /Probabilité Sportbot/)
+  assert.match(report, /Probabilité Kôrô/)
   assert.match(report, /Implicite 1xBet/)
   assert.match(report, /Cote repère 1xBet/)
   assert.match(report, /pari principal adapté au profil/i)
@@ -85,7 +85,7 @@ test('PostMatchReview & History : bilan détaillé par marché (X / N)', async (
 test('History : bannière Telegram et onglet Suivi LA MONTANTE', async () => {
   const history = await read('src/pages/History.jsx')
   assert.match(history, /t\.me\/sportbotai/)
-  assert.match(history, /Rejoins le canal Telegram Sportbot/)
+  assert.match(history, /Rejoins le canal Telegram/)
   assert.match(history, /Suivi LA MONTANTE/)
   assert.match(history, /LaMontanteCard/)
   assert.match(history, /historyOnly/)
