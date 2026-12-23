@@ -6,6 +6,7 @@ import {
   LogOut,
   Shield,
   Sparkles,
+  TrendingDown,
   User,
 } from 'lucide-react'
 import { useAuth } from '../lib/auth'
@@ -76,6 +77,20 @@ export default function AppLayout() {
               )}
             </NavLink>
           ))}
+
+          {user?.isAdmin && (
+            <NavLink
+              to="/dashboard/cotes"
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-lg px-3 py-2.5 text-[0.82rem] font-medium transition ${
+                  isActive ? 'bg-accent-gold/10 text-white' : 'text-gray-400 hover:text-white'
+                }`
+              }
+            >
+              <TrendingDown className="h-4 w-4 text-accent-gold" />
+              Cotes anormales
+            </NavLink>
+          )}
 
           {user?.isAdmin && (
             <NavLink

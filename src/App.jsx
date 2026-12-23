@@ -28,6 +28,7 @@ const Presentation = lazy(() => import('./pages/Presentation'))
 const History = lazy(() => import('./pages/History'))
 const Install = lazy(() => import('./pages/Install'))
 const Admin = lazy(() => import('./pages/Admin'))
+const CotesAnormales = lazy(() => import('./pages/CotesAnormales'))
 const Partner = lazy(() => import('./pages/Partner'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
@@ -94,6 +95,14 @@ export default function App() {
             <Route path="/combines/:id" element={<ComboDetail />} />
             <Route path="/basket" element={<Basket />} />
             <Route path="/partenaires" element={<Partner />} />
+            <Route
+              path="/dashboard/cotes"
+              element={
+                <RequireAdmin>
+                  <CotesAnormales />
+                </RequireAdmin>
+              }
+            />
             <Route
               path="/admin"
               element={
