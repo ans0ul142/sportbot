@@ -12,7 +12,7 @@ test('App lazy-load les pages et fournit un fallback sombre', async () => {
   }
   assert.match(app, /<Suspense fallback=\{<PageLoader \/>\}>/)
   const loader = await read('src/components/PageLoader.jsx')
-  assert.match(loader, /#07070c/)
+  assert.match(loader, /#111418/)
 })
 
 test('Vite sépare les vendors et reste compatible build:single', async () => {
