@@ -157,13 +157,17 @@ test('aiAdvisor : actions explicites, filtrage des cotes et erreurs réseau', as
       home: 'Arsenal',
       away: 'Chelsea',
       score: { home: 1, away: 0 },
-      minute: 55,
+      minute: "55'",
       leagueName: 'Premier League',
       sport: 'football',
+      prediction: { sport: 'football', expectedGoals: { homeGoals: 1.6, awayGoals: 1.1 } },
     })
     const liveCall = calls.find((call) => call.body.action === 'analyze_live')
     assert.ok(liveCall)
-    assert.ok(liveCall.body.available_markets.every((market) => market.odds >= 1.45))
+    const leading = liveCall.body.available_markets.find((market) => market.id === 'live-1x2-home')
+    assert.ok(leading.probability > 65, 'le score en cours compte')
+    assert.equal(live.odds, leading.odds)
+    assert.equal(liveCall.body.live_context.minute, 55)
     assert.equal(live.selection, 'Victoire Arsenal')
     assert.equal(live.provider, 'Groq')
 

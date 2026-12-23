@@ -1,6 +1,7 @@
 import { SUPABASE_ANON_KEY, SUPABASE_URL, supabase } from './supabase.js'
 import { calibrateOdd } from './bettingStrategy.js'
 import { analyzeWorldMatch } from './strategyBoard.js'
+import { liveChances, liveMinute } from './realPrediction.js'
 import {
   buildLocalTeamsAnalysis,
   buildProfileRecommendations,
@@ -456,65 +457,24 @@ const predictionFor = (match) => {
   return null
 }
 
-/** Marchés live calibrés 1xBet pour le match en cours. */
+/** Marchés du direct : vraie prévision + score + minute. Vide sans données. */
 function liveMarkets(match) {
-  const prediction = predictionFor(match)
-  const probs = normalizeProbs(match, prediction)
-  const minute = clamp(Number(match.minute) || 0, 0, 90)
-  const remainingFactor = clamp((90 - minute) / 90, 0.05, 1)
+  const chances = liveChances(match.prediction, match)
+  if (!chances) return []
   const home = match.home || 'Domicile'
   const away = match.away || 'Extérieur'
-
   return [
-    {
-      id: 'live-1x2-home',
-      market: 'Résultat final',
-      label: `Victoire ${home}`,
-      selection: `Victoire ${home}`,
-      odds: calibrateOdd(probs.home, 0.045),
-      probability: Math.round(probs.home * 100),
-    },
-    {
-      id: 'live-1x2-draw',
-      market: 'Résultat final',
-      label: 'Match nul',
-      selection: 'Match nul',
-      odds: calibrateOdd(probs.draw, 0.045),
-      probability: Math.round(probs.draw * 100),
-    },
-    {
-      id: 'live-1x2-away',
-      market: 'Résultat final',
-      label: `Victoire ${away}`,
-      selection: `Victoire ${away}`,
-      odds: calibrateOdd(probs.away, 0.045),
-      probability: Math.round(probs.away * 100),
-    },
-    {
-      id: 'live-next-goal-home',
-      market: 'Prochain but',
-      label: `${home} marque le prochain but`,
-      selection: `${home} marque le prochain but`,
-      odds: calibrateOdd(clamp(probs.home + 0.08, 0.2, 0.8), 0.065),
-      probability: Math.round(clamp(probs.home + 0.08, 0.2, 0.8) * 100),
-    },
-    {
-      id: 'live-next-goal-away',
-      market: 'Prochain but',
-      label: `${away} marque le prochain but`,
-      selection: `${away} marque le prochain but`,
-      odds: calibrateOdd(clamp(probs.away + 0.05, 0.15, 0.75), 0.065),
-      probability: Math.round(clamp(probs.away + 0.05, 0.15, 0.75) * 100),
-    },
-    {
-      id: 'live-total-remaining',
-      market: 'Total buts restants',
-      label: 'Plus de 0,5 but restant',
-      selection: 'Plus de 0,5 but restant',
-      odds: calibrateOdd(clamp(0.82 - remainingFactor * 0.25, 0.4, 0.88), 0.045),
-      probability: Math.round(clamp(0.82 - remainingFactor * 0.25, 0.4, 0.88) * 100),
-    },
+    ['live-1x2-home', 'Résultat final', `Victoire ${home}`, chances.result.home],
+    ['live-1x2-draw', 'Résultat final', 'Match nul', chances.result.draw],
+    ['live-1x2-away', 'Résultat final', `Victoire ${away}`, chances.result.away],
+    ['live-next-goal-home', 'Prochain but', `${home} marque le prochain but`, chances.nextGoal.home],
+    ['live-next-goal-away', 'Prochain but', `${away} marque le prochain but`, chances.nextGoal.away],
+    ['live-total-remaining', 'Total buts restants', 'Plus de 0,5 but restant', chances.anotherGoal],
   ]
+    .filter(([, , , p]) => p > 0.02 && p < 0.97)
+    .map(([id, market, label, p]) => ({
+      id, market, label, selection: label, odds: calibrateOdd(p, 0.045, { min: 1.01 }), probability: Math.round(p * 100),
+    }))
 }
 
 /**
@@ -595,8 +555,9 @@ export async function analyzeLiveMatchWithAI(match) {
     throw new Error('Match incomplet pour le Flash IA.')
   }
   const score = `${match.score?.home ?? 0}-${match.score?.away ?? 0}`
-  const minute = match.minute || 0
+  const minute = liveMinute(match.minute) ?? 0
   const markets = liveMarkets(match)
+  if (!markets.length) throw new Error('Pas assez de vraies statistiques pour analyser ce match en direct.')
   const matchId = `live-${match.id || `${match.home}-${match.away}`}-${minute}-${score}`
 
   const { data, error } = await supabase.functions.invoke('sports-ai-advisor', {
@@ -640,9 +601,10 @@ export async function analyzeLiveMatchWithAI(match) {
     provider: data?.provider_used || 'IA',
     marketId: selected?.id || analysis.selected_market_id || 'live-1x2-home',
     market: selected?.market || 'Résultat final',
-    selection: analysis.selection_label || selected?.label || selected?.selection || 'Victoire domicile',
-    odds: Number(analysis.odds) || selected?.odds || 1.45,
-    confidence: Number(analysis.confidence) || selected?.probability || 0,
+    selection: selected.label,
+    // Cote et probabilité calculées : l'IA choisit et explique, sans chiffrer.
+    odds: selected.odds,
+    confidence: selected.probability,
     explanation: analysis.reasoning || 'Avis IA live express.',
     error: null,
   }
