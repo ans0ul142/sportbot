@@ -7,15 +7,29 @@ const BASE = 'https://api.infersports.dev'
 const KEY_STORAGE = 'sportbot:infersports-key'
 const BATCH = 20
 
+/**
+ * Nettoie une clé collée (espaces, « Bearer ») et repère une clé masquée, comme
+ * « isk_ab••••cd » : le navigateur refuserait de l'envoyer.
+ */
+export function checkOddsKey(value) {
+  const key = String(value || '').replace(/^\s*(authorization:)?\s*bearer\s+/i, '').replace(/[\s"'`]/g, '')
+  if (!key) return { key: '', error: 'Colle ta clé dans la case.' }
+  if (/[•●∙·*…]|\.{2,}/.test(key)) {
+    return { key: '', error: 'Cette clé est cachée par des points ou des étoiles. Crée une nouvelle clé et copie-la tout de suite, en entier.' }
+  }
+  if (!/^isk_[\w-]{8,}$/.test(key)) return { key: '', error: 'Ce n’est pas une clé complète. Elle commence par isk_ et ne contient que des lettres et des chiffres.' }
+  return { key, error: '' }
+}
+
 export const readOddsKey = () => {
   try {
-    return localStorage.getItem(KEY_STORAGE) || ''
+    return checkOddsKey(localStorage.getItem(KEY_STORAGE)).key
   } catch {
     return ''
   }
 }
 export const saveOddsKey = (value) => {
-  const key = String(value || '').trim()
+  const { key } = checkOddsKey(value)
   if (key) localStorage.setItem(KEY_STORAGE, key)
   else localStorage.removeItem(KEY_STORAGE)
   return key

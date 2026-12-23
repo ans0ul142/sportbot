@@ -111,3 +111,14 @@ test('règlement des lignes asiatiques et bilan', () => {
   assert.deepEqual([stats.total, stats.done, stats.won, stats.typed, stats.typedYield], [3, 2, 1, 1, 1])
   assert.ok(Math.abs(stats.yield + 0.2) < 1e-9)
 })
+
+test('clé collée : nettoyée, et refusée si elle est masquée ou incomplète', async () => {
+  const { checkOddsKey } = await import('../src/lib/inferSports.js')
+  assert.equal(checkOddsKey(' Bearer isk_AbCd1234efgh\n').key, 'isk_AbCd1234efgh')
+  for (const hidden of ['isk_ab••••••cd', 'isk_ab…cd', 'isk_ab****cd', 'isk_ab...cd']) {
+    assert.equal(checkOddsKey(hidden).key, '')
+    assert.match(checkOddsKey(hidden).error, /cachée/)
+  }
+  assert.match(checkOddsKey('isk_').error, /pas une clé complète/)
+  assert.match(checkOddsKey('').error, /Colle/)
+})
