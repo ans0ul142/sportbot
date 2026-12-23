@@ -65,9 +65,9 @@ test('3 formats seulement : SAFE DUO, ÉQUILIBRE TRIO, VALUE PICK', () => {
     [0.74, 0.66, 0.6],
   )
   const source = DAILY_FAMILIES.map((family) => `${family.label} ${family.tagline}`).join(' ')
-  assert.match(source, /SAFE DUO/)
-  assert.match(source, /ÉQUILIBRE TRIO/)
-  assert.match(source, /VALUE PICK/)
+  assert.match(source, /Duo Kôrô/)
+  assert.match(source, /Trio Kôrô/)
+  assert.match(source, /Pari Valeur/)
   assert.doesNotMatch(source, /MyCombi|STRATÉGIE SAFE|STRATÉGIE FUN/)
 })
 

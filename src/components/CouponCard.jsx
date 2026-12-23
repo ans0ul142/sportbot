@@ -19,6 +19,7 @@ import OddsComparisonNote from './OddsComparisonNote'
 import TeamCrest from './TeamCrest'
 import TicketMatchRow from './TicketMatchRow'
 import { formatOdds } from '../lib/format'
+import { displayLabel } from '../lib/marketLabels'
 
 /**
  * Carte de combiné — utilisée sur la landing (étape 1), le dashboard
@@ -58,7 +59,7 @@ export default function CouponCard({
             className="font-archivo text-[0.95rem] font-extrabold uppercase tracking-wide"
             style={{ color: style.accent }}
           >
-            {combo.label}
+            {displayLabel(combo.label)}
           </span>
           {sport && (
             <span

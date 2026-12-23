@@ -18,7 +18,7 @@ import { fetchUserAnalyses } from '../lib/analysisStorage'
 import { isCurrentDailyCombo } from '../lib/previsions'
 import { loadSingleSurePickState, syncSingleSurePickLifecycle } from '../lib/singleSurePick'
 import { useWorldMatches } from '../hooks/useWorldMatches'
-import { shortMarketName } from '../lib/marketLabels'
+import { shortMarketName, displayLabel } from '../lib/marketLabels'
 import LaMontanteCard from '../components/LaMontanteCard'
 import {
   autoVerifyPendingCombos,
@@ -38,7 +38,7 @@ const STATUS_TABS = [
   { id: 'lost', label: 'Perdus ❌' },
   { id: 'pending', label: 'En cours ⏳' },
   { id: 'analyses', label: 'Mes Analyses' },
-  { id: 'montante', label: 'Suivi LA MONTANTE' },
+  { id: 'montante', label: "Suivi L'Escalier" },
 ]
 
 export default function History({ embedded = false }) {
@@ -616,7 +616,7 @@ function HistoryCombo({ combo, onStatus, onDelete }) {
     <div className="card overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-2.5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-archivo text-[0.85rem] font-bold text-white">{combo.label}</span>
+          <span className="font-archivo text-[0.85rem] font-bold text-white">{displayLabel(combo.label)}</span>
           <span className="text-[0.65rem] text-gray-500">
             {sport?.emoji || (isStrategy ? '🎯' : '')} {combo.date}
           </span>

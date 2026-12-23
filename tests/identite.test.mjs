@@ -54,3 +54,35 @@ test('aucun texte visible Sportbot / pronobot / promesse non vérifiée dans src
   }
   assert.deepEqual(bad, [])
 })
+
+import { displayLabel } from '../src/lib/marketLabels.js'
+import { generateDailyCombos } from '../src/lib/dailyCombos.js'
+
+test('noms des produits : anciens libellés traduits, autres inchangés', () => {
+  assert.equal(displayLabel('SAFE DUO'), 'Duo Kôrô')
+  assert.equal(displayLabel('ÉQUILIBRE TRIO'), 'Trio Kôrô')
+  assert.equal(displayLabel('VALUE PICK'), 'Pari Valeur')
+  assert.equal(displayLabel('LA MONTANTE'), "L'Escalier")
+  assert.equal(displayLabel('Duo Kôrô'), 'Duo Kôrô')
+  assert.equal(displayLabel('autre'), 'autre')
+  assert.equal(displayLabel(undefined), '')
+})
+
+test('dailyCombos : nouveaux libellés, mêmes identifiants', async () => {
+  const src = readFileSync('src/lib/dailyCombos.js', 'utf8')
+  for (const l of ["label: 'Duo Kôrô'", "label: 'Trio Kôrô'", "label: 'Pari Valeur'"]) assert.ok(src.includes(l), l)
+  for (const id of ['safe-duo', 'equilibre-trio', 'value-pick']) assert.ok(src.includes(id), id)
+})
+
+test('aucun ancien nom de produit affiché dans les pages', () => {
+  const bad = []
+  for (const file of walk('src')) {
+    if (file.endsWith('marketLabels.js') || file.endsWith('data/combos.js')) continue
+    readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+      const t = line.trim()
+      if (t.startsWith('*') || t.startsWith('//') || t.startsWith('/*') || t.startsWith('{/*')) return
+      if (/SAFE DUO|ÉQUILIBRE TRIO|VALUE PICK|LA MONTANTE/.test(line)) bad.push(`${file}:${i + 1}`)
+    })
+  }
+  assert.deepEqual(bad, [])
+})

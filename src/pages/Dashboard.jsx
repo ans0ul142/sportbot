@@ -24,9 +24,9 @@ const MIN_SETTLED = 30
 
 const TABS = [
   { id: 'all', label: 'Tous' },
-  { id: 'safe-duo', label: 'SAFE DUO' },
-  { id: 'equilibre-trio', label: 'ÉQUILIBRE TRIO' },
-  { id: 'value-pick', label: 'VALUE PICK' },
+  { id: 'safe-duo', label: 'Duo Kôrô' },
+  { id: 'equilibre-trio', label: 'Trio Kôrô' },
+  { id: 'value-pick', label: 'Pari Valeur' },
 ]
 
 /** Aplatit les prévisions du fichier et déduplique les matchs. */

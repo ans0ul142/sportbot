@@ -329,7 +329,7 @@ export const formatSingleSurePick = (pick) => {
   const away = pick.awayTeam || pick.away || 'Extérieur'
   const probability = pick.probabilityPct ?? pct(pick.probability)
   return [
-    'LA MONTANTE — 1 match · cote 1xBet 1.48–1.65',
+    "L'Escalier — 1 match · cote repère 1.48–1.65",
     `${home} — ${away}`,
     `${pick.market} : ${pick.selection}`,
     `Probabilité estimée : ${probability} % · cote 1xBet ~${Number(pick.odds).toFixed(2)}`,
@@ -509,7 +509,7 @@ const lessonFor = (pick, match, outcome) => ({
     selection: pick.selection,
     outcome: outcome.status,
     lessons: [
-      `LA MONTANTE palier #${pick.stepNumber || pick.step_number || 1} : ${outcome.status === 'won' ? 'validé' : 'perdu'} (${pick.selection} @ ${pick.odds})`,
+      `L'Escalier palier #${pick.stepNumber || pick.step_number || 1} : ${outcome.status === 'won' ? 'validé' : 'perdu'} (${pick.selection} @ ${pick.odds})`,
     ],
   },
   match: match || { home: pick.homeTeam, away: pick.awayTeam },
