@@ -11,6 +11,7 @@
  * ============================================================================
  */
 import { createClient } from '@supabase/supabase-js'
+import { readAuthReturn } from './authMessages.js'
 
 const env = import.meta.env || {}
 
@@ -44,6 +45,12 @@ function createSupabaseClient(url, key) {
     return null
   }
 }
+
+/** Lu avant la création du client, qui efface ces informations de l'adresse. */
+export const authReturn =
+  typeof window === 'undefined' || !window.location
+    ? readAuthReturn()
+    : readAuthReturn(window.location.hash, window.location.search)
 
 export let supabase = createSupabaseClient(SUPABASE_URL, SUPABASE_ANON_KEY)
 

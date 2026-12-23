@@ -1,6 +1,7 @@
-import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { lazy, Suspense, useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './lib/auth'
+import { authReturn } from './lib/supabase'
 import { BasketProvider } from './lib/basket'
 import AppLayout from './components/AppLayout'
 import PublicLayout from './components/PublicLayout'
@@ -11,6 +12,7 @@ import RequireAdmin from './components/RequireAdmin'
 // Routes lazy : le bundle initial ne contient que le shell, les layouts et React.
 const Funnel = lazy(() => import('./pages/Funnel'))
 const Auth = lazy(() => import('./pages/Auth'))
+const NewPassword = lazy(() => import('./pages/NewPassword'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Analyse = lazy(() => import('./pages/Analyse'))
 const Strategie = lazy(() => import('./pages/Strategie'))
@@ -50,16 +52,29 @@ function RequireAuth({ children }) {
   return children
 }
 
+/** Si le lien de réinitialisation ouvre une autre page, on amène à la bonne. */
+function RecoveryRedirect() {
+  const navigate = useNavigate()
+  useEffect(() => {
+    if (authReturn.recovery) navigate('/nouveau-mot-de-passe', { replace: true })
+    // Une seule fois, à l'ouverture du lien.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  return null
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <BasketProvider>
         <RouteTitle />
+        <RecoveryRedirect />
         <Suspense fallback={<PageLoader />}>
           <Routes>
           {/* Tunnel public */}
           <Route path="/" element={<Funnel />} />
           <Route path="/login" element={<Auth />} />
+          <Route path="/nouveau-mot-de-passe" element={<NewPassword />} />
 
           {/* Site vitrine + blog + légal */}
           <Route element={<PublicLayout />}>
