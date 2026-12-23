@@ -233,7 +233,7 @@ test('fetchWorldResultsForDates s’exécute sans ReferenceError avec fetch mock
     new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } })
   try {
     const result = await fetchWorldResultsForDates(['2026-12-16'])
-    assert.equal(result.requests, 6)
+    assert.equal(result.requests, 9)
     assert.ok(Array.isArray(result.matches))
     assert.ok(Array.isArray(result.attempts))
   } finally {

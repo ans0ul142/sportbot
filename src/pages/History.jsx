@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Check, ChevronDown, Clock, Filter, RefreshCw, Send, Sparkles, Trash2, Trophy, X } from 'lucide-react'
 import { useAuth } from '../lib/auth'
-import { buildLiveDynamicHistory, summarizeHistory } from '../lib/comboHistory'
+import { buildLiveDynamicHistory, isUnverifiedCombo, summarizeHistory } from '../lib/comboHistory'
 import {
   filterHistoryCombos,
   historyRuleOptions,
@@ -600,7 +600,9 @@ function HistoryCombo({ combo, onStatus, onDelete }) {
       ? { color: 'green', label: 'GAGNÉ', icon: Check }
       : combo.status === 'lost'
         ? { color: 'red', label: 'PERDU', icon: X }
-        : { color: 'gold', label: 'EN COURS', icon: Clock }
+        : isUnverifiedCombo(combo)
+          ? { color: 'muted', label: 'NON VÉRIFIÉ', icon: Clock }
+          : { color: 'gold', label: 'EN COURS', icon: Clock }
   const Icon = badge.icon
   const pickEvaluations = (combo.picks || []).map((pick) => ({
     pick,

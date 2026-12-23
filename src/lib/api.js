@@ -972,6 +972,8 @@ export function normalizeEspnEvent(event, source, leagueMeta = null) {
         ? { home: halfHome, away: halfAway }
         : null,
     minute: event.status?.displayClock || null,
+    // `post` couvre aussi les matchs reportés/annulés : `completed` les distingue.
+    completed: (event.status?.type || competition.status?.type)?.completed !== false,
     odds: extractEspnOdds(competition),
   }
 }
@@ -1232,33 +1234,35 @@ export async function fetchWorldFixtures({
  * Résultats terminés pour l'historique : flux légers ESPN + TheSportsDB par date.
  * Utilisé par le script nocturne pour vérifier les combinés archivés.
  */
-export async function fetchWorldResultsForDates(dates = []) {
+export async function fetchWorldResultsForDates(dates = [], { pauseMs = 0 } = {}) {
   const unique = [...new Set((dates || []).filter(Boolean))].slice(0, 12)
   const matches = []
   const tracker = createBudgetTracker({ limit: WORLD_REQUEST_BUDGET })
 
-  for (const date of unique) {
+  const espnSources = [
+    { sport: 'football', path: 'soccer/all', name: 'Football mondial', country: 'International' },
+    // Basket et hockey : mêmes flux que ceux qui fournissent les affiches.
+    // (tennis exclu : ESPN y publie des tournois, pas des affiches à deux équipes)
+    ...ESPN_SOURCES.filter((source) => ['basketball', 'hockey'].includes(source.sport)),
+  ]
+
+  for (const [index, date] of unique.entries()) {
+    if (index > 0 && pauseMs > 0) await new Promise((done) => setTimeout(done, pauseMs))
     await Promise.all([
-      (async () => {
-        if (!tracker.take('ESPN', 'football', date)) return
+      ...espnSources.map(async (source) => {
+        if (!tracker.take('ESPN', source.sport, date)) return
         try {
-          const source = {
-            sport: 'football',
-            path: 'soccer/all',
-            name: 'Football mondial',
-            country: 'International',
-          }
           matches.push(...(await fetchWorldEspn(date, source)))
-        } catch {
-          /* source ignorée */
+        } catch (error) {
+          tracker.attempts.push(`ESPN ${source.path} ${date} : ${error.message}`)
         }
-      })(),
+      }),
       ...SPORT_IDS.map(async (sport) => {
         if (!tracker.take('TheSportsDB', sport, date)) return
         try {
           matches.push(...(await fetchWorldSportsDb(date, sport)))
-        } catch {
-          /* source ignorée */
+        } catch (error) {
+          tracker.attempts.push(`TheSportsDB ${sport} ${date} : ${error.message}`)
         }
       }),
     ])
@@ -1267,7 +1271,7 @@ export async function fetchWorldResultsForDates(dates = []) {
   return {
     requests: tracker.used,
     attempts: tracker.attempts,
-    matches: matches.filter((match) => match.status === 'finished'),
+    matches: matches.filter((match) => match.status === 'finished' && match.completed !== false),
   }
 }
 

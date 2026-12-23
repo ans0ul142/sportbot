@@ -44,7 +44,9 @@ import { generateDailyCombos } from '../src/lib/dailyCombos.js'
 import { matchesBySport } from '../src/data/matches.js'
 import {
   appendHistory,
+  buildResultsMap,
   marketWeightsFromHistory,
+  pendingResultDates,
   updateHistory,
 } from '../src/lib/comboHistory.js'
 
@@ -67,6 +69,9 @@ const SEASON = process.env.SEASON || currentSeason()
 const MAX_PER_LEAGUE = Number(process.env.MAX_PER_LEAGUE || 10)
 // Nombre de matchs mondiaux retenus par sport pour le fichier de prévisions.
 const WORLD_MAX_PER_SPORT = Number(process.env.WORLD_MAX_PER_SPORT || 120)
+
+// TheSportsDB limite à ~30 requêtes/minute (5 par date) : on espace les dates.
+const RESULTS_PAUSE_MS = Number(process.env.RESULTS_PAUSE_MS ?? 10000)
 
 async function fetchJson(url, attempt = 1) {
   const controller = new AbortController()
@@ -304,22 +309,6 @@ async function loadHistory() {
   }
 }
 
-function buildResultsMap(matches) {
-  const map = {}
-  for (const match of matches || []) {
-    if (!match?.score || match.status !== 'finished') continue
-    const record = {
-      score: match.score,
-      halfScore: match.halfScore || null,
-      status: 'finished',
-    }
-    const key = `${normalizeTeamName(match.home)}|${normalizeTeamName(match.away)}`
-    map[key] = record
-    if (match.id) map[match.id] = record
-  }
-  return map
-}
-
 /** Profils d'équipes agrégés pour `previsions.teamStats`. */
 function collectTeamStatProfiles(fullBySport) {
   const profiles = new Map()
@@ -444,15 +433,13 @@ async function main() {
   history = appendHistory(history, historyCombos, {
     date: startedAt.toISOString().slice(0, 10),
   })
-  const pendingDates = [...new Set(history.combos.map((combo) => combo.date))]
-    .filter(Boolean)
-    .sort()
-    .reverse()
-    .slice(0, 10)
+  const pendingDates = pendingResultDates(history.combos, { now: startedAt })
 
   let historyFailure = null
   try {
-    const results = await fetchWorldResultsForDates(pendingDates)
+    const results = await fetchWorldResultsForDates(pendingDates, {
+      pauseMs: RESULTS_PAUSE_MS,
+    })
     history = updateHistory(history, buildResultsMap(results.matches), { now: new Date() })
     console.log(
       `  ✓ historique : ${history.combos.length} combinés, ${results.matches.length} résultats finaux vérifiés (${results.requests} requêtes)`,

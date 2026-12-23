@@ -291,7 +291,12 @@ export async function autoVerifyPendingCombos(userCombos = [], finishedMatches =
         }
       }
       const evaluation = evaluateSelection(
-        { ...pick, home: pick.home || match.home, away: pick.away || match.away },
+        {
+          ...pick,
+          sport: pick.sport || match.sport,
+          home: pick.home || match.home,
+          away: pick.away || match.away,
+        },
         { status: 'finished', score: match.score, halfScore: match.halfScore || null },
       )
       return {
