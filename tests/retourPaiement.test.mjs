@@ -1,0 +1,21 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+import { paymentState } from '../src/lib/paymentStatus.js'
+
+const now = Date.parse('2026-12-23T22:00:00Z')
+const tx = (status, minutes = 2) => ({ status, created_at: new Date(now - minutes * 6e4).toISOString() })
+
+test('retour de paiement : seul un paiement confirmé est annoncé comme tel', () => {
+  assert.equal(paymentState(tx('completed'), now), 'paid')
+  assert.equal(paymentState(tx('approved'), now), 'paid')
+  assert.equal(paymentState(tx('pending'), now), 'waiting')
+  assert.equal(paymentState(tx('failed'), now), 'refused')
+  assert.equal(paymentState(null, now), 'none')
+  assert.equal(paymentState(tx('completed', 60 * 24), now), 'none')
+})
+
+test('plus aucune mention « Prototype » sur le retour de paiement', () => {
+  assert.doesNotMatch(readFileSync('src/pages/PaymentSuccess.jsx', 'utf8'), /Prototype/)
+})

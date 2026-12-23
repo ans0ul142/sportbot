@@ -24,7 +24,7 @@ const TITLES = {
   '/install': 'Installer l’application',
   '/admin': 'Administration',
   '/dashboard/cotes': 'Cotes anormales',
-  '/payment-success': 'Paiement confirmé',
+  '/payment-success': 'Vérification du paiement',
   '/cgu': 'Conditions générales',
   '/confidentialite': 'Confidentialité',
   '/mentions-legales': 'Mentions légales',
