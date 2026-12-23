@@ -256,7 +256,7 @@ test('tous les onglets consomment le flux unifié J-1 + J + J+1', async () => {
   assert.match(matches, /statusTab === 'upcoming'/)
   assert.match(matches, /statusTab === 'live'/)
   assert.match(matches, /statusTab === 'finished'/)
-  assert.match(matches, /const usingWorld = effectiveMode === 'live' && leagueId === 'world'/)
+  assert.match(matches, /const usingWorld = leagueId === 'world'/)
   assert.match(matches, /onClick=\{\(\) => \(usingWorld \? reloadWorld\(\) : load\(true\)\)\}/)
   assert.doesNotMatch(matches, /fetchWorldFixtures\(|fetchLeagueFixtures\(leagueId, \{ force \}\)\)\s*$/m) // non-régression proxy monde
 
