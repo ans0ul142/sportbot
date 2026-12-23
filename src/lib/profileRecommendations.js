@@ -217,7 +217,7 @@ export function buildProfileRecommendations({
     totalMarkets: deduped.length,
     filteredCount: selections.length,
     reasoning: recommended
-      ? `${activeProfile} : ${recommended.selection} (${recommended.market}) estimé à ${pct(recommended.probability)} % pour une cote 1xBet calibrée ${recommended.odds}.`
+      ? `${activeProfile} : ${recommended.selection} (${recommended.market}) estimé à ${pct(recommended.probability)} % pour une cote repère de ${recommended.odds}.`
       : 'Aucun marché exploitable pour ce profil.',
   }
 }
