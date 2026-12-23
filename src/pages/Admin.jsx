@@ -898,7 +898,7 @@ function AdminStats({ stats, history, isLive, statsError, onReset, resetting = f
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           <StatBox label="Analyses IA générées" value={ai.analysesTotal} accent="text-accent-gold" hint={`${ai.providers.length} fournisseurs suivis`} />
           <StatBox label="Tickets personnalisés" value={ai.personalizedTotal} accent="text-white" hint={`${ai.ticketsTotal} tickets au total`} />
-          <StatBox label="Mega Safe 50" value={ai.safe50Total} accent="text-accent-green" hint="tickets 1.10–1.30 enregistrés" />
+          <StatBox label="Mega Safe 50" value={ai.safe50Total} accent="text-accent-green" hint="tickets 1.10 et + enregistrés" />
           <StatBox label="Fournisseur dominant" value={[...ai.providers].sort((a, b) => b.count - a.count)[0]?.count ? [...ai.providers].sort((a, b) => b.count - a.count)[0].name : '—'} accent="text-white" hint="répartition ci-dessous" />
         </div>
 

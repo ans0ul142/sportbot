@@ -41,13 +41,13 @@ const match = ({
   ],
 })
 
-test('Safe 50 : fenêtre de 4 jours, jamais un match commencé', () => {
+test('Safe 50 : toute la période disponible, jamais un match commencé', () => {
   const combo = buildSafe50Combo(
     [
-      match({ id: 'foot-ok', hours: 95 }),
-      match({ id: 'foot-trop-tard', hours: 97 }),
+      match({ id: 'foot-ok', hours: 300 }),
+      match({ id: 'foot-trop-tard', hours: 340 }),
       match({ id: 'basket-ok', sport: 'basketball', hours: 71 }),
-      match({ id: 'basket-trop-tard', sport: 'basketball', hours: 97 }),
+      match({ id: 'basket-trop-tard', sport: 'basketball', hours: 340 }),
       match({ id: 'foot-fini', hours: 2, status: 'finished' }),
       match({ id: 'foot-live', hours: -1, status: 'live' }),
     ],
@@ -63,7 +63,7 @@ test('Safe 50 : fenêtre de 4 jours, jamais un match commencé', () => {
   assert.equal(new Set(ids).size, ids.length, 'une seule sélection par match')
 })
 
-test('Safe 50 : cotes 1.10–1.30, marchés autorisés et choix le plus sûr', () => {
+test('Safe 50 : cote 1.10 minimum, marchés autorisés et choix le plus sûr', () => {
   const combo = buildSafe50Combo(
     [match({ id: 'a' }), match({ id: 'b', sport: 'basketball', hours: 20 })],
     { now: NOW },
@@ -172,7 +172,7 @@ test('pages : Safe 50 déplacé dans Pronos, Stratégie dédiée aux 14 règles'
   assert.doesNotMatch(strategie, /safe50Builder/)
 
   // Mega Safe 50 vit désormais dans « Mes pronos sur mesure ».
-  assert.match(pronos, /import \{ buildSafe50Combo, rebuildSafe50Combo \} from '\.\.\/lib\/safe50Builder'/)
+  assert.match(pronos, /buildSafe50Combo, rebuildSafe50Combo, refillSafe50 \} from '\.\.\/lib\/safe50Builder'/)
   assert.match(pronos, /from '\.\.\/lib\/share'/)
   assert.match(pronos, /copyText/)
   assert.match(pronos, /formatTicketFor1xBet/)
@@ -198,6 +198,5 @@ test('pages : Safe 50 déplacé dans Pronos, Stratégie dédiée aux 14 règles'
 
   assert.match(builder, /maxPicks = 50/)
   assert.match(builder, /minOdds = 1\.1/)
-  assert.match(builder, /maxOdds = 1\.3/)
   assert.match(builder, /realCandidates/)
 })
