@@ -441,13 +441,15 @@ export default function Matches() {
   }
 
   const openAnalysis = (match) => {
+    // Football : fiche prête à lire. Autres sports : formulaire expert.
     const params = new URLSearchParams({
-      tab: 'match',
+      tab: (match.sport || 'football') === 'football' ? 'fiche' : 'match',
       sport: match.sport || 'football',
       home: match.home,
       away: match.away,
       league: match.leagueName || leagues.find((l) => l.id === match.leagueId)?.name || '',
       status: match.status || '',
+      date: String(match.kickoffISO || '').slice(0, 10),
     })
     navigate(`/dashboard/analyse?${params.toString()}`, {
       state: {

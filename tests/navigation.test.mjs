@@ -21,10 +21,10 @@ test('navigation principale : exactement 5 onglets dans l’ordre', () => {
   assert.equal(MAIN_NAV_LINKS.length, 5)
 })
 
-test('hub Analyse : 3 sous-onglets tactiles', () => {
+test('hub Analyse : 4 sous-onglets tactiles, la fiche en premier', () => {
   assert.deepEqual(
     HUB_TABS.map((tab) => tab.id),
-    ['match', 'pro', 'live'],
+    ['fiche', 'match', 'pro', 'live'],
   )
-  assert.equal(HUB_TABS.length, 3)
+  assert.equal(HUB_TABS.length, 4)
 })
