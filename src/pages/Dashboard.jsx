@@ -41,6 +41,8 @@ function montanteMatchesFromPredictions(bySport) {
       const id = prediction.fixtureId || prediction.id || `${sport}-${prediction.home}-${prediction.away}`
       if (seen.has(id)) continue
       seen.add(id)
+      // Un palier doit se jouer bientôt : 4 jours au plus.
+      if (Date.parse(prediction.kickoffISO) - Date.now() > 4 * 864e5) continue
       out.push({
         id,
         sport: prediction.sport || sport,
@@ -119,7 +121,9 @@ export default function Dashboard() {
       let evaluated = generated
       try {
         const liveHistory = buildLiveDynamicHistory({
-          archivedCombos: historyData?.combos || [],
+          // Sans les archives : les identifiants se répètent chaque jour et un
+          // ancien combiné remplaçait celui du jour.
+          archivedCombos: [],
           todayCombos: generated,
           userCombos: [],
           finishedMatches: nextWorldMatches.filter((match) => match.status === 'finished'),

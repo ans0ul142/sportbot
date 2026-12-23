@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 import { updateEspnSeason } from '../src/lib/api.js'
-import { evaluateCombo, buildResultsMap } from '../src/lib/comboHistory.js'
+import { appendHistory, evaluateCombo, buildResultsMap } from '../src/lib/comboHistory.js'
+import { generateDailyCombos } from '../src/lib/dailyCombos.js'
 import { unpackMatches } from '../src/lib/footballData.js'
 import { buildFootballPredictions, footballResults } from '../src/lib/footballPredictions.js'
 import { displayLabel } from '../src/lib/marketLabels.js'
@@ -115,4 +116,20 @@ test('scores ESPN : seuls les jours manquants et récents sont demandés', async
   } finally {
     globalThis.fetch = original
   }
+})
+
+test('relance le même jour : remplacé avant le coup d’envoi, figé ensuite', () => {
+  const combo = (home) => ({ id: 'football-safe-duo', sport: 'football', picks: [{ matchId: home, home, away: 'B', kickoffISO: '2026-12-26T15:00:00Z' }] })
+  const at = (hour) => ({ date: '2026-12-26', now: new Date(`2026-12-26T${hour}:00:00Z`) })
+  const morning = appendHistory({ combos: [] }, [combo('A')], at('02'))
+  const replaced = appendHistory(morning, [combo('C')], at('10'))
+  assert.deepEqual(replaced.combos.map((c) => c.picks[0].home), ['C'])
+  assert.deepEqual(appendHistory(replaced, [combo('D')], at('16')).combos.map((c) => c.picks[0].home), ['C'])
+})
+
+test('cotes affichées réalistes et cohérentes avec la cote totale', () => {
+  const predictions = ['A', 'B'].map((home, i) => ({ id: `m${i}`, sport: 'football', home, away: 'Z', kickoffISO, probs: { home: 0.72, draw: 0.2, away: 0.08 } }))
+  const duo = generateDailyCombos({ football: predictions })[0]
+  assert.ok(duo.picks.every((pick) => pick.odds < 1.1 && pick.oddsComparison.oneXBet === pick.odds))
+  assert.equal(duo.totalOdds, Math.round(duo.picks.reduce((total, pick) => total * pick.odds, 1) * 100) / 100)
 })

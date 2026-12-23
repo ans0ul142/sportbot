@@ -4,7 +4,6 @@ import { Copy, Plus, RefreshCw, TrendingUp } from 'lucide-react'
 import {
   MONTANTE_MIN_ODDS,
   MONTANTE_MAX_ODDS,
-  MONTANTE_TARGET_SOLIDITY,
   computeSingleSurePickStats,
   formatSingleSurePick,
 } from '../lib/singleSurePick.js'
@@ -113,7 +112,6 @@ export default function LaMontanteCard({
   const step = active?.stepNumber || active?.step_number || computed.currentStep || 1
   const probabilityPct =
     active?.probabilityPct ?? Math.round((Number(active?.probability) || 0) * 100)
-  const solidity = active?.confidence ?? active?.solidity ?? MONTANTE_TARGET_SOLIDITY
   const odds = Number(active?.odds) || 0
   const kickoff = active
     ? formatKickoffInUserTimezone(active.kickoffISO || active.kickoff_iso)
@@ -219,14 +217,6 @@ export default function LaMontanteCard({
                   <span className="font-mono text-[0.56rem] text-gray-500">
                     cote 1xBet ~{frNumber(odds, 2)} · implicite ~
                     {odds > 1 ? Math.round(100 / odds) : '—'} %
-                  </span>
-                </div>
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full border border-accent-gold/35 bg-accent-gold/[0.08] px-2 py-0.5 font-mono text-[0.5rem] font-bold uppercase tracking-wide text-accent-gold">
-                    Solidité {solidity}%+ <span className="text-gray-500">· cible 90%+</span>
-                  </span>
-                  <span className="font-mono text-[0.46rem] uppercase tracking-wide text-gray-600">
-                    Probabilité estimée ≠ indice de solidité
                   </span>
                 </div>
               </div>

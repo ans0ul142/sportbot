@@ -52,10 +52,12 @@ export function buildOddsComparison({
   observedAt = new Date(),
   market = '',
   selection = '',
+  // Plancher propre à la Stratégie ; les combinés passent 1.01 (cote réaliste).
+  minOdds = MIN_ONE_XBET_ODDS,
 } = {}) {
   const p = Number(probability)
   const probabilityPct = Number.isFinite(p) ? Math.round(Math.max(0, Math.min(1, p)) * 100) : null
-  const oneXBet = referenceOdd(p, oneXBetMarketMargin(market), { min: MIN_ONE_XBET_ODDS })
+  const oneXBet = referenceOdd(p, oneXBetMarketMargin(market), { min: minOdds })
   const betclic = referenceOdd(p, BOOKMAKER_REFERENCES.betclic.margin, { min: 1.01 })
   const marketOdds =
     Number.isFinite(Number(marketOdd)) && Number(marketOdd) > 1

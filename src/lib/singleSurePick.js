@@ -327,7 +327,6 @@ export const formatSingleSurePick = (pick) => {
     `${home} — ${away}`,
     `${pick.market} : ${pick.selection}`,
     `Probabilité estimée : ${probability} % · cote 1xBet ~${Number(pick.odds).toFixed(2)}`,
-    `Solidité : ${pick.confidence ?? MONTANTE_TARGET_SOLIDITY} %+`,
   ].join('\n')
 }
 
