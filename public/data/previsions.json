@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T11:50:20.668Z",
+  "generatedAt": "2026-12-23T11:54:24.463Z",
   "season": "2026-27",
   "source": "football-data+espn",
   "leagues": {
@@ -26443,14 +26443,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:00:00.000Z",
               "probs": {
-                "home": 0.5014099738642834,
+                "home": 0.501410228894436,
                 "draw": 0,
-                "away": 0.49859002613571657
+                "away": 0.498589771105564
               },
               "expected": {
-                "home": 110.65705999180308,
-                "away": 110.60657450761558,
-                "total": 221.26363449941866,
+                "home": 110.65707871253544,
+                "away": 110.60658409573426,
+                "total": 221.26366280826971,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26469,14 +26469,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:00:00.000Z",
               "probs": {
-                "home": 0.6288183514287442,
+                "home": 0.6288176116994793,
                 "draw": 0,
-                "away": 0.3711816485712558
+                "away": 0.37118238830052075
               },
               "expected": {
-                "home": 108.1304921701536,
-                "away": 103.43429464172092,
-                "total": 211.5647868118745,
+                "home": 108.13054068778672,
+                "away": 103.43437111959605,
+                "total": 211.56491180738277,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26495,14 +26495,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:00:00.000Z",
               "probs": {
-                "home": 0.4808903422034543,
+                "home": 0.48089075202389225,
                 "draw": 0,
-                "away": 0.5191096577965457
+                "away": 0.5191092479761077
               },
               "expected": {
-                "home": 114.60316697162692,
-                "away": 115.28773651355593,
-                "total": 229.89090348518283,
+                "home": 114.60314208081147,
+                "away": 115.28769693025977,
+                "total": 229.89083901107125,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26521,14 +26521,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:30:00.000Z",
               "probs": {
-                "home": 0.675751192252576,
+                "home": 0.6757500434496779,
                 "draw": 0,
-                "away": 0.32424880774742404
+                "away": 0.32424995655032207
               },
               "expected": {
-                "home": 112.56536004926448,
-                "away": 106.05304529777179,
-                "total": 218.6184053470363,
+                "home": 112.56536294180644,
+                "away": 106.05309383297808,
+                "total": 218.61845677478453,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26547,14 +26547,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:30:00.000Z",
               "probs": {
-                "home": 0.30972621181374355,
+                "home": 0.3097278264823253,
                 "draw": 0,
-                "away": 0.6902737881862564
+                "away": 0.6902721735176747
               },
               "expected": {
-                "home": 106.9710130808499,
-                "away": 114.06585990046216,
-                "total": 221.03687298131206,
+                "home": 106.97106233228091,
+                "away": 114.06584374217205,
+                "total": 221.03690607445296,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26573,14 +26573,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:30:00.000Z",
               "probs": {
-                "home": 0.6411882957108784,
+                "home": 0.6411875889628558,
                 "draw": 0,
-                "away": 0.35881170428912157
+                "away": 0.35881241103714423
               },
               "expected": {
-                "home": 121.18026178362048,
-                "away": 116.01388739436877,
-                "total": 237.19414917798923,
+                "home": 121.18019151953516,
+                "away": 116.01384414909768,
+                "total": 237.19403566863284,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26599,14 +26599,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:30:00.000Z",
               "probs": {
-                "home": 0.6534242149223727,
+                "home": 0.6534235169890588,
                 "draw": 0,
-                "away": 0.3465757850776273
+                "away": 0.34657648301094124
               },
               "expected": {
-                "home": 112.86135880921248,
-                "away": 107.22433100946573,
-                "total": 220.0856898186782,
+                "home": 112.8613766115905,
+                "away": 107.22437582811065,
+                "total": 220.08575243970114,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26625,14 +26625,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:30:00.000Z",
               "probs": {
-                "home": 0.3383838080235532,
+                "home": 0.3383854280874931,
                 "draw": 0,
-                "away": 0.6616161919764467
+                "away": 0.6616145719125068
               },
               "expected": {
-                "home": 109.57137428756414,
-                "away": 115.52692828101155,
-                "total": 225.0983025685757,
+                "home": 109.57140364209138,
+                "away": 115.52689435473592,
+                "total": 225.09829799682728,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26651,14 +26651,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T01:00:00.000Z",
               "probs": {
-                "home": 0.6236258005038715,
+                "home": 0.6236251894771982,
                 "draw": 0,
-                "away": 0.3763741994961285
+                "away": 0.37637481052280175
               },
               "expected": {
-                "home": 112.89364884992695,
-                "away": 108.39328339985126,
-                "total": 221.2869322497782,
+                "home": 112.89365263030052,
+                "away": 108.3933101741036,
+                "total": 221.28696280440414,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26677,14 +26677,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T01:00:00.000Z",
               "probs": {
-                "home": 0.25931777653572463,
+                "home": 0.25931956907244674,
                 "draw": 0,
-                "away": 0.7406822234642754
+                "away": 0.7406804309275532
               },
               "expected": {
-                "home": 110.08955674731907,
-                "away": 119.31050719186797,
-                "total": 229.40006393918702,
+                "home": 110.08957405992327,
+                "away": 119.31044544843644,
+                "total": 229.40001950835972,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26703,14 +26703,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T01:00:00.000Z",
               "probs": {
-                "home": 0.37333337567580305,
+                "home": 0.37333474137282385,
                 "draw": 0,
-                "away": 0.626666624324197
+                "away": 0.6266652586271761
               },
               "expected": {
-                "home": 112.37889572844145,
-                "away": 116.99383794621026,
-                "total": 229.37273367465173,
+                "home": 112.37890049295709,
+                "away": 116.99379118579253,
+                "total": 229.37269167874962,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26729,14 +26729,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T02:00:00.000Z",
               "probs": {
-                "home": 0.5215259217482873,
+                "home": 0.521526002832439,
                 "draw": 0,
-                "away": 0.47847407825171273
+                "away": 0.478473997167561
               },
               "expected": {
-                "home": 114.12083218892136,
-                "away": 113.34962397945976,
-                "total": 227.47045616838113,
+                "home": 114.12082402113393,
+                "away": 113.34961290382303,
+                "total": 227.47043692495697,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26755,14 +26755,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T03:00:00.000Z",
               "probs": {
-                "home": 0.6155988182360888,
+                "home": 0.6155981850132481,
                 "draw": 0,
-                "away": 0.38440118176391125
+                "away": 0.38440181498675186
               },
               "expected": {
-                "home": 117.4063863440842,
-                "away": 113.20710947372201,
-                "total": 230.6134958178062,
+                "home": 117.40635063912438,
+                "away": 113.20709744550133,
+                "total": 230.6134480846257,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26781,14 +26781,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T03:00:00.000Z",
               "probs": {
-                "home": 0.26703127801959564,
+                "home": 0.26703343367761906,
                 "draw": 0,
-                "away": 0.7329687219804044
+                "away": 0.732966566322381
               },
               "expected": {
-                "home": 108.4064019708835,
-                "away": 117.28972071891069,
-                "total": 225.69612268979418,
+                "home": 108.40644652776581,
+                "away": 117.28967161818404,
+                "total": 225.69611814594987,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26807,14 +26807,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T03:30:00.000Z",
               "probs": {
-                "home": 0.3972029186964592,
+                "home": 0.39720401423483953,
                 "draw": 0,
-                "away": 0.6027970813035408
+                "away": 0.6027959857651605
               },
               "expected": {
-                "home": 110.66037248799842,
-                "away": 114.38323500706203,
-                "total": 225.04360749506043,
+                "home": 110.66039573884913,
+                "away": 114.38321767179802,
+                "total": 225.04361341064714,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -26877,7 +26877,7 @@
       "confidence": 89,
       "probability": 0.7811950615110826,
       "probabilityPct": 78,
-      "totalOdds": 1.28,
+      "totalOdds": 1.16,
       "status": "pending",
       "stake": 3000,
       "generated": true,
@@ -26889,7 +26889,7 @@
           "selection": "1X",
           "marketFull": "Double chance",
           "selectionFull": "1X",
-          "odds": 1.09,
+          "odds": 1.04,
           "confidence": 92,
           "status": "pending",
           "probability": 0.9163350406618093,
@@ -26905,15 +26905,15 @@
           "country": "Portugal",
           "competition": "Primeira Liga",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.04,
             "betclic": 1.01,
-            "market": 1.09,
-            "consensus": 1.18,
+            "market": 1.04,
+            "consensus": 1.03,
             "probability": 92,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:04.999Z",
-            "observedTime": "11:52",
-            "explanation": "1X retenu car la probabilité IA de 92 % offre une cote de marché de 1.09.",
+            "observedAt": "2026-12-23T11:56:03.794Z",
+            "observedTime": "11:56",
+            "explanation": "1X retenu car la probabilité IA de 92 % offre une cote de marché de 1.04.",
             "marketLabel": "Double chance"
           }
         },
@@ -26923,7 +26923,7 @@
           "selection": "Plus de (1.5)",
           "marketFull": "Total",
           "selectionFull": "Plus de (1.5)",
-          "odds": 1.17,
+          "odds": 1.12,
           "confidence": 85,
           "status": "pending",
           "probability": 0.8525212142349988,
@@ -26939,15 +26939,15 @@
           "country": "Angleterre",
           "competition": "Championship",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.12,
             "betclic": 1.09,
-            "market": 1.17,
-            "consensus": 1.24,
+            "market": 1.12,
+            "consensus": 1.11,
             "probability": 85,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:04.999Z",
-            "observedTime": "11:52",
-            "explanation": "Plus de (1.5) retenu car la probabilité IA de 85 % offre une cote de marché de 1.17.",
+            "observedAt": "2026-12-23T11:56:03.794Z",
+            "observedTime": "11:56",
+            "explanation": "Plus de (1.5) retenu car la probabilité IA de 85 % offre une cote de marché de 1.12.",
             "marketLabel": "Total"
           }
         }
@@ -26962,7 +26962,7 @@
       "confidence": 84,
       "probability": 0.5900124209114778,
       "probabilityPct": 59,
-      "totalOdds": 1.7,
+      "totalOdds": 1.48,
       "status": "pending",
       "stake": 2000,
       "generated": true,
@@ -26974,7 +26974,7 @@
           "selection": "Plus de (1.5)",
           "marketFull": "Total",
           "selectionFull": "Plus de (1.5)",
-          "odds": 1.18,
+          "odds": 1.13,
           "confidence": 85,
           "status": "pending",
           "probability": 0.8482613431803799,
@@ -26990,15 +26990,15 @@
           "country": "Angleterre",
           "competition": "Championship",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.13,
             "betclic": 1.09,
-            "market": 1.18,
-            "consensus": 1.24,
+            "market": 1.13,
+            "consensus": 1.12,
             "probability": 85,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:05.002Z",
-            "observedTime": "11:52",
-            "explanation": "Plus de (1.5) retenu car la probabilité IA de 85 % offre une cote de marché de 1.18.",
+            "observedAt": "2026-12-23T11:56:03.796Z",
+            "observedTime": "11:56",
+            "explanation": "Plus de (1.5) retenu car la probabilité IA de 85 % offre une cote de marché de 1.13.",
             "marketLabel": "Total"
           }
         },
@@ -27008,7 +27008,7 @@
           "selection": "Plus de (1.5)",
           "marketFull": "Total",
           "selectionFull": "Plus de (1.5)",
-          "odds": 1.2,
+          "odds": 1.14,
           "confidence": 84,
           "status": "pending",
           "probability": 0.8355010236115641,
@@ -27024,15 +27024,15 @@
           "country": "Angleterre",
           "competition": "Premier League",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.14,
             "betclic": 1.11,
-            "market": 1.2,
-            "consensus": 1.25,
+            "market": 1.14,
+            "consensus": 1.13,
             "probability": 84,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:05.002Z",
-            "observedTime": "11:52",
-            "explanation": "Plus de (1.5) retenu car la probabilité IA de 84 % offre une cote de marché de 1.20.",
+            "observedAt": "2026-12-23T11:56:03.797Z",
+            "observedTime": "11:56",
+            "explanation": "Plus de (1.5) retenu car la probabilité IA de 84 % offre une cote de marché de 1.14.",
             "marketLabel": "Total"
           }
         },
@@ -27042,7 +27042,7 @@
           "selection": "Plus de (1.5)",
           "marketFull": "Total",
           "selectionFull": "Plus de (1.5)",
-          "odds": 1.2,
+          "odds": 1.15,
           "confidence": 83,
           "status": "pending",
           "probability": 0.8325004794972037,
@@ -27058,15 +27058,15 @@
           "country": "Angleterre",
           "competition": "Championship",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.15,
             "betclic": 1.11,
-            "market": 1.2,
-            "consensus": 1.25,
+            "market": 1.15,
+            "consensus": 1.14,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:05.002Z",
-            "observedTime": "11:52",
-            "explanation": "Plus de (1.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.20.",
+            "observedAt": "2026-12-23T11:56:03.797Z",
+            "observedTime": "11:56",
+            "explanation": "Plus de (1.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.15.",
             "marketLabel": "Total"
           }
         }
@@ -27081,7 +27081,7 @@
       "confidence": 83,
       "probability": 0.6763370439606179,
       "probabilityPct": 68,
-      "totalOdds": 1.48,
+      "totalOdds": 1.36,
       "status": "pending",
       "stake": 1500,
       "generated": true,
@@ -27093,7 +27093,7 @@
           "selection": "Plus de (1.5)",
           "marketFull": "Total",
           "selectionFull": "Plus de (1.5)",
-          "odds": 1.21,
+          "odds": 1.16,
           "confidence": 83,
           "status": "pending",
           "probability": 0.8257732687953316,
@@ -27109,15 +27109,15 @@
           "country": "Portugal",
           "competition": "Primeira Liga",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.16,
             "betclic": 1.12,
-            "market": 1.21,
-            "consensus": 1.26,
+            "market": 1.16,
+            "consensus": 1.15,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:05.005Z",
-            "observedTime": "11:52",
-            "explanation": "Plus de (1.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
+            "observedAt": "2026-12-23T11:56:03.798Z",
+            "observedTime": "11:56",
+            "explanation": "Plus de (1.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.16.",
             "marketLabel": "Total"
           }
         },
@@ -27127,7 +27127,7 @@
           "selection": "1X",
           "marketFull": "Double chance",
           "selectionFull": "1X",
-          "odds": 1.22,
+          "odds": 1.17,
           "confidence": 82,
           "status": "pending",
           "probability": 0.8190347998879682,
@@ -27143,15 +27143,15 @@
           "country": "Angleterre",
           "competition": "Championship",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.17,
             "betclic": 1.13,
-            "market": 1.22,
-            "consensus": 1.27,
+            "market": 1.17,
+            "consensus": 1.16,
             "probability": 82,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:05.005Z",
-            "observedTime": "11:52",
-            "explanation": "1X retenu car la probabilité IA de 82 % offre une cote de marché de 1.22.",
+            "observedAt": "2026-12-23T11:56:03.799Z",
+            "observedTime": "11:56",
+            "explanation": "1X retenu car la probabilité IA de 82 % offre une cote de marché de 1.17.",
             "marketLabel": "Double chance"
           }
         }
@@ -27164,9 +27164,9 @@
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 74,
-      "probability": 0.5428969027262143,
+      "probability": 0.5428939921991501,
       "probabilityPct": 54,
-      "totalOdds": 1.84,
+      "totalOdds": 1.68,
       "status": "pending",
       "stake": 3000,
       "generated": true,
@@ -27178,11 +27178,11 @@
           "selection": "V2",
           "marketFull": "Vainqueur",
           "selectionFull": "Minnesota Timberwolves gagne (2)",
-          "odds": 1.35,
+          "odds": 1.29,
           "confidence": 74,
           "status": "pending",
-          "probability": 0.7406822234642754,
-          "valueGap": 0.19068222346427532,
+          "probability": 0.7406804309275532,
+          "valueGap": 0.19068043092755316,
           "home": "Milwaukee Bucks",
           "away": "Minnesota Timberwolves",
           "kickoff": "01:00",
@@ -27194,15 +27194,15 @@
           "country": "États-Unis",
           "competition": "NBA",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.29,
             "betclic": 1.25,
-            "market": 1.35,
-            "consensus": 1.35,
+            "market": 1.29,
+            "consensus": 1.28,
             "probability": 74,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:05.008Z",
-            "observedTime": "11:52",
-            "explanation": "V2 retenu car la probabilité IA de 74 % offre une cote de marché de 1.35.",
+            "observedAt": "2026-12-23T11:56:03.801Z",
+            "observedTime": "11:56",
+            "explanation": "V2 retenu car la probabilité IA de 74 % offre une cote de marché de 1.29.",
             "marketLabel": "1X2"
           }
         },
@@ -27212,11 +27212,11 @@
           "selection": "V2",
           "marketFull": "Vainqueur",
           "selectionFull": "Dallas Mavericks gagne (2)",
-          "odds": 1.36,
+          "odds": 1.3,
           "confidence": 73,
           "status": "pending",
-          "probability": 0.7329687219804044,
-          "valueGap": 0.18296872198040437,
+          "probability": 0.732966566322381,
+          "valueGap": 0.18296656632238095,
           "home": "Sacramento Kings",
           "away": "Dallas Mavericks",
           "kickoff": "03:00",
@@ -27228,15 +27228,15 @@
           "country": "États-Unis",
           "competition": "NBA",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.3,
             "betclic": 1.26,
-            "market": 1.36,
-            "consensus": 1.36,
+            "market": 1.3,
+            "consensus": 1.29,
             "probability": 73,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:05.008Z",
-            "observedTime": "11:52",
-            "explanation": "V2 retenu car la probabilité IA de 73 % offre une cote de marché de 1.36.",
+            "observedAt": "2026-12-23T11:56:03.801Z",
+            "observedTime": "11:56",
+            "explanation": "V2 retenu car la probabilité IA de 73 % offre une cote de marché de 1.30.",
             "marketLabel": "1X2"
           }
         }
@@ -27249,9 +27249,9 @@
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
       "confidence": 71,
-      "probability": 0.3608628165175499,
+      "probability": 0.36086187501175354,
       "probabilityPct": 36,
-      "totalOdds": 2.76,
+      "totalOdds": 2.41,
       "status": "pending",
       "stake": 2000,
       "generated": true,
@@ -27263,11 +27263,11 @@
           "selection": "Moins de (231.5)",
           "marketFull": "Total points",
           "selectionFull": "Moins de 231.5 pts",
-          "odds": 1.4,
+          "odds": 1.34,
           "confidence": 71,
           "status": "pending",
-          "probability": 0.7122848884257513,
-          "valueGap": 0.16228488842575128,
+          "probability": 0.7122842843156414,
+          "valueGap": 0.16228428431564135,
           "home": "Brooklyn Nets",
           "away": "San Antonio Spurs",
           "kickoff": "00:30",
@@ -27279,15 +27279,15 @@
           "country": "États-Unis",
           "competition": "NBA",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.34,
             "betclic": 1.3,
-            "market": 1.4,
-            "consensus": 1.38,
+            "market": 1.34,
+            "consensus": 1.33,
             "probability": 71,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:05.009Z",
-            "observedTime": "11:52",
-            "explanation": "Moins de (231.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.40.",
+            "observedAt": "2026-12-23T11:56:03.801Z",
+            "observedTime": "11:56",
+            "explanation": "Moins de (231.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.34.",
             "marketLabel": "Total"
           }
         },
@@ -27297,11 +27297,11 @@
           "selection": "Moins de (235.5)",
           "marketFull": "Total points",
           "selectionFull": "Moins de 235.5 pts",
-          "odds": 1.4,
+          "odds": 1.34,
           "confidence": 71,
           "status": "pending",
-          "probability": 0.7121619385830731,
-          "valueGap": 0.16216193858307304,
+          "probability": 0.7121618305732089,
+          "valueGap": 0.16216183057320888,
           "home": "LA Clippers",
           "away": "Golden State Warriors",
           "kickoff": "03:30",
@@ -27313,15 +27313,15 @@
           "country": "États-Unis",
           "competition": "NBA",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.34,
             "betclic": 1.3,
-            "market": 1.4,
-            "consensus": 1.38,
+            "market": 1.34,
+            "consensus": 1.33,
             "probability": 71,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:05.009Z",
-            "observedTime": "11:52",
-            "explanation": "Moins de (235.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.40.",
+            "observedAt": "2026-12-23T11:56:03.802Z",
+            "observedTime": "11:56",
+            "explanation": "Moins de (235.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.34.",
             "marketLabel": "Total"
           }
         },
@@ -27331,11 +27331,11 @@
           "selection": "Moins de (230.5)",
           "marketFull": "Total points",
           "selectionFull": "Moins de 230.5 pts",
-          "odds": 1.41,
+          "odds": 1.34,
           "confidence": 71,
           "status": "pending",
-          "probability": 0.7113930937309434,
-          "valueGap": 0.16139309373094335,
+          "probability": 0.7113919489231403,
+          "valueGap": 0.16139194892314024,
           "home": "New York Knicks",
           "away": "Utah Jazz",
           "kickoff": "00:30",
@@ -27347,15 +27347,15 @@
           "country": "États-Unis",
           "competition": "NBA",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.34,
             "betclic": 1.3,
-            "market": 1.41,
-            "consensus": 1.39,
+            "market": 1.34,
+            "consensus": 1.33,
             "probability": 71,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:05.009Z",
-            "observedTime": "11:52",
-            "explanation": "Moins de (230.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.41.",
+            "observedAt": "2026-12-23T11:56:03.802Z",
+            "observedTime": "11:56",
+            "explanation": "Moins de (230.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.34.",
             "marketLabel": "Total"
           }
         }
@@ -27368,9 +27368,9 @@
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "confidence": 71,
-      "probability": 0.5056116503245445,
+      "probability": 0.5056108709465168,
       "probabilityPct": 51,
-      "totalOdds": 1.99,
+      "totalOdds": 1.8,
       "status": "pending",
       "stake": 1500,
       "generated": true,
@@ -27382,11 +27382,11 @@
           "selection": "Moins de (235.5)",
           "marketFull": "Total points",
           "selectionFull": "Moins de 235.5 pts",
-          "odds": 1.41,
+          "odds": 1.34,
           "confidence": 71,
           "status": "pending",
-          "probability": 0.7111624702634385,
-          "valueGap": 0.16116247026343844,
+          "probability": 0.7111625538733306,
+          "valueGap": 0.16116255387333056,
           "home": "Philadelphia 76ers",
           "away": "Houston Rockets",
           "kickoff": "00:30",
@@ -27398,15 +27398,15 @@
           "country": "États-Unis",
           "competition": "NBA",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.34,
             "betclic": 1.3,
-            "market": 1.41,
-            "consensus": 1.39,
+            "market": 1.34,
+            "consensus": 1.33,
             "probability": 71,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:05.010Z",
-            "observedTime": "11:52",
-            "explanation": "Moins de (235.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.41.",
+            "observedAt": "2026-12-23T11:56:03.802Z",
+            "observedTime": "11:56",
+            "explanation": "Moins de (235.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.34.",
             "marketLabel": "Total"
           }
         },
@@ -27416,11 +27416,11 @@
           "selection": "Plus de (219.5)",
           "marketFull": "Total points",
           "selectionFull": "Plus de 219.5 pts",
-          "odds": 1.41,
+          "odds": 1.34,
           "confidence": 71,
           "status": "pending",
-          "probability": 0.7109650346667603,
-          "valueGap": 0.16096503466676026,
+          "probability": 0.7109638551590192,
+          "valueGap": 0.16096385515901912,
           "home": "Washington Wizards",
           "away": "Cleveland Cavaliers",
           "kickoff": "00:00",
@@ -27432,22 +27432,22 @@
           "country": "États-Unis",
           "competition": "NBA",
           "oddsComparison": {
-            "oneXBet": 1.45,
+            "oneXBet": 1.34,
             "betclic": 1.3,
-            "market": 1.41,
-            "consensus": 1.39,
+            "market": 1.34,
+            "consensus": 1.33,
             "probability": 71,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:52:05.010Z",
-            "observedTime": "11:52",
-            "explanation": "Plus de (219.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.41.",
+            "observedAt": "2026-12-23T11:56:03.802Z",
+            "observedTime": "11:56",
+            "explanation": "Plus de (219.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.34.",
             "marketLabel": "Total"
           }
         }
       ]
     }
   ],
-  "combosGeneratedAt": "2026-12-23T11:50:20.668Z",
+  "combosGeneratedAt": "2026-12-23T11:54:24.463Z",
   "teamStats": {
     "olympiakos": {
       "team": "Olympiakos",
@@ -29768,5 +29768,5 @@
       "source": "football-data"
     }
   },
-  "durationMs": 104347
+  "durationMs": 99343
 }
