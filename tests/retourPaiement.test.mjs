@@ -19,3 +19,9 @@ test('retour de paiement : seul un paiement confirmé est annoncé comme tel', (
 test('plus aucune mention « Prototype » sur le retour de paiement', () => {
   assert.doesNotMatch(readFileSync('src/pages/PaymentSuccess.jsx', 'utf8'), /Prototype/)
 })
+
+test('client Supabase : aucun en-tête refusé par les Edge Functions', () => {
+  assert.doesNotMatch(readFileSync('src/lib/supabase.js', 'utf8'), /global:\s*\{\s*headers/)
+  // Les en-têtes ajoutés par l'application doivent rester dans la liste autorisée.
+  assert.match(readFileSync('supabase/functions/create-payment/index.ts', 'utf8'), /'authorization, x-client-info, apikey, content-type'/)
+})

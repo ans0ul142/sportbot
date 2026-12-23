@@ -38,7 +38,8 @@ function createSupabaseClient(url, key) {
         autoRefreshToken: true,
         detectSessionInUrl: true,
       },
-      global: { headers: { 'x-application-name': 'koro-kalkul' } },
+      // Pas d'en-tête personnalisé : les Edge Functions n'autorisent que ceux de
+      // supabase-js, et le navigateur bloquerait paiement, notifications et IA.
     })
   } catch (error) {
     console.warn('[Kôrô] Supabase désactivé (configuration invalide) :', error.message)
