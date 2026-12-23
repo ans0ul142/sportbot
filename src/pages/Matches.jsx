@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   AlertTriangle,
   Calculator,
   Clock,
   Filter,
+  Lock,
   MapPin,
   RefreshCw,
   Search,
@@ -25,6 +26,8 @@ import { ageInHours, leaguePredictions, loadPrevisions } from '../lib/previsions
 import { scanTopMatchesWithAI } from '../lib/aiAdvisor'
 import { realMatches } from '../lib/realCandidates'
 import { useBasket } from '../lib/basket'
+import { useAuth } from '../lib/auth'
+import { hasFullAccess } from '../lib/supabase'
 import TeamCrest from '../components/TeamCrest'
 import SportSelector from '../components/SportSelector'
 import { Badge } from '../components/ui'
@@ -169,6 +172,8 @@ function fromPrediction(prediction, leagueId, sportId) {
 export default function Matches() {
   const navigate = useNavigate()
   const { add, has } = useBasket()
+  const { user } = useAuth()
+  const hasAccess = hasFullAccess(user)
 
   const [sportId, setSportId] = useState(DEFAULT_SPORT)
   const [leagueId, setLeagueId] = useState('world')
@@ -473,7 +478,7 @@ export default function Matches() {
             <RefreshCw className={`h-3 w-3 ${busy ? 'animate-spin' : ''}`} /> Actualiser
           </button>
           <button
-            onClick={runRadar}
+            onClick={hasAccess ? runRadar : () => navigate('/abonnement')}
             disabled={radar.loading}
             className="inline-flex items-center gap-1.5 rounded-lg border border-accent-gold/30 bg-accent-gold/[0.06] px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-accent-gold transition hover:bg-accent-gold/10 disabled:opacity-40"
           >
@@ -723,7 +728,7 @@ export default function Matches() {
         <MatchGroups
           groups={groups}
           renderCard={(match) => (
-            <FixtureCard key={match.id} match={match} onAnalyse={() => openAnalysis(match)} />
+            <FixtureCard key={match.id} match={match} locked={!hasAccess} onAnalyse={() => openAnalysis(match)} />
           )}
         />
       )}
@@ -763,7 +768,7 @@ function NoMatches({ filtered }) {
 
 /* -------------------------------------------------- carte avec pronostics */
 
-function FixtureCard({ match, onAnalyse }) {
+function FixtureCard({ match, locked, onAnalyse }) {
   const league = leagues.find((l) => l.id === match.leagueId)
   const prediction = match.prediction
   const isFootballPrediction = (match.sport || prediction?.sport || 'football') === 'football'
@@ -810,7 +815,20 @@ function FixtureCard({ match, onAnalyse }) {
           </div>
         </div>
 
-        {prediction ? (
+        {prediction && locked ? (
+          <Link
+            to="/abonnement"
+            aria-label="Débloquer les probabilités"
+            className="relative flex h-10 w-36 items-center justify-center overflow-hidden rounded-md border border-white/10"
+          >
+            <span aria-hidden="true" className="absolute inset-1 flex gap-1 blur-[5px]">
+              <span className="flex-1 rounded bg-accent-green/50" />
+              <span className="flex-1 rounded bg-accent-gold/50" />
+              <span className="flex-1 rounded bg-white/30" />
+            </span>
+            <Lock className="relative h-4 w-4 text-white" aria-hidden="true" />
+          </Link>
+        ) : prediction ? (
           <div className="flex items-center gap-2">
             <div className="flex h-9 overflow-hidden rounded-md border border-white/8">
               {[

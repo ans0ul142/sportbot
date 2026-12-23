@@ -8,6 +8,9 @@ import { sportById } from '../data/sports'
 import { useBasket } from '../lib/basket'
 import TicketMatchRow from '../components/TicketMatchRow'
 import { useAuth } from '../lib/auth'
+import { canSeeCombo } from '../lib/access'
+import { hasFullAccess } from '../lib/supabase'
+import LockedPanel from '../components/Locked'
 import { combosFromPrevisions, loadPrevisions } from '../lib/previsions'
 import {
   buildComboShareText,
@@ -31,6 +34,7 @@ export default function ComboDetail() {
   // Repli instantané sur le combiné statique, remplacé par celui du jour.
   const [combo, setCombo] = useState(() => comboById(id))
   const [loading, setLoading] = useState(true)
+  const [daily, setDaily] = useState(null)
 
   useEffect(() => {
     let alive = true
@@ -38,8 +42,9 @@ export default function ComboDetail() {
 
     loadPrevisions()
       .then((previsions) => {
-        const daily = combosFromPrevisions(previsions)
-        const found = daily?.find((item) => item.id === id)
+        const list = combosFromPrevisions(previsions)
+        const found = list?.find((item) => item.id === id)
+        if (alive) setDaily(list || [])
         if (alive && found) setCombo(found)
       })
       .catch(() => {
@@ -69,6 +74,15 @@ export default function ComboDetail() {
             </Button>
           </>
         )}
+      </div>
+    )
+  }
+
+  if (!canSeeCombo(combo, daily, hasFullAccess(user))) {
+    if (loading) return <p className="py-20 text-center text-[0.95rem] text-gray-400">Chargement du combiné…</p>
+    return (
+      <div className="mx-auto max-w-3xl">
+        <LockedPanel title={displayLabel(combo.label)} text="Ce combiné est réservé aux abonnés." />
       </div>
     )
   }

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Check, ChevronDown, Clock, Filter, RefreshCw, Send, Sparkles, Trash2, Trophy, X } from 'lucide-react'
 import { useAuth } from '../lib/auth'
+import { canSeeHistoryCombo } from '../lib/access'
+import { hasFullAccess } from '../lib/supabase'
 import { buildLiveDynamicHistory, isUnverifiedCombo, summarizeHistory } from '../lib/comboHistory'
 import {
   filterHistoryCombos,
@@ -43,6 +45,7 @@ const STATUS_TABS = [
 
 export default function History({ embedded = false }) {
   const { user } = useAuth()
+  const hasAccess = hasFullAccess(user)
   const {
     matches: worldMatches,
     lastUpdatedAt,
@@ -526,7 +529,11 @@ export default function History({ embedded = false }) {
         <div className="mt-5">
           <LaMontanteCard
             historyOnly
-            state={montante}
+            state={
+              hasAccess
+                ? montante
+                : { ...montante, activePick: null, history: (montante.history || []).filter((item) => ['won', 'lost'].includes(item.status)) }
+            }
             loading={montante.loading}
             lastUpdatedAt={lastUpdatedAt}
           />
@@ -569,6 +576,7 @@ export default function History({ embedded = false }) {
             <HistoryCombo
               key={combo.historyId || `${combo.date}-${combo.id}`}
               combo={combo}
+              locked={!canSeeHistoryCombo(combo, hasAccess)}
               onStatus={changeUserComboStatus}
               onDelete={removeUserCombo}
             />
@@ -591,7 +599,7 @@ function Stat({ label, value, hint, color = 'text-white' }) {
   )
 }
 
-function HistoryCombo({ combo, onStatus, onDelete }) {
+function HistoryCombo({ combo, locked, onStatus, onDelete }) {
   const sport = sportById(combo.sport)
   const isUserCombo = combo.isUserCombo === true
   const isStrategy = combo.sport === 'strategie-1xbet'
@@ -633,7 +641,7 @@ function HistoryCombo({ combo, onStatus, onDelete }) {
             {combo.picks?.length || 0} sélection(s)
           </span>
           <span className="font-mono text-[0.75rem] font-bold text-accent-green">
-            {frNumber(combo.totalOdds)}
+            {locked ? '??' : frNumber(combo.totalOdds)}
           </span>
           {isUserCombo && (
             <div className="flex flex-wrap items-center gap-1">
@@ -707,6 +715,14 @@ function HistoryCombo({ combo, onStatus, onDelete }) {
           )}
         </div>
       )}
+      {locked && (
+        <p className="border-b border-white/[0.06] px-4 py-2.5 text-[0.85rem] text-gray-300">
+          Paris en cours réservés aux abonnés.{' '}
+          <Link to="/abonnement" className="font-semibold text-accent-gold underline underline-offset-4">
+            Débloquer
+          </Link>
+        </p>
+      )}
       <div className="divide-y divide-white/[0.04]">
         {(combo.picks || []).map((pick, index) => {
           const evaluation = pick.evaluation || { status: 'pending' }
@@ -715,6 +731,7 @@ function HistoryCombo({ combo, onStatus, onDelete }) {
               key={`${pick.matchId}-${index}`}
               pick={pick}
               sport={combo.sport}
+              locked={locked}
               evaluation={evaluation}
               showSeparator={index < (combo.picks?.length || 0) - 1}
             />

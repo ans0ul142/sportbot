@@ -8,6 +8,7 @@ import PublicLayout from './components/PublicLayout'
 import RouteTitle from './components/RouteTitle'
 import PageLoader from './components/PageLoader'
 import RequireAdmin from './components/RequireAdmin'
+import { RequireAccess } from './components/Locked'
 
 // Routes lazy : le bundle initial ne contient que le shell, les layouts et React.
 const Funnel = lazy(() => import('./pages/Funnel'))
@@ -100,11 +101,11 @@ export default function App() {
             }
           >
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/dashboard/analyse" element={<Analyse />} />
-            <Route path="/dashboard/strategie" element={<Strategie />} />
+            <Route path="/dashboard/analyse" element={<RequireAccess title="Les analyses" text="Fiche de match, mode expert, Analyse Pro et direct : réservés aux abonnés."><Analyse /></RequireAccess>} />
+            <Route path="/dashboard/strategie" element={<RequireAccess title="La Stratégie" text="Les règles et leurs cotes minimum sont réservées aux abonnés."><Strategie /></RequireAccess>} />
             <Route path="/dashboard/matchs" element={<Matches />} />
             <Route path="/dashboard/live" element={<Navigate to="/dashboard/analyse?tab=live" replace />} />
-            <Route path="/dashboard/pronos" element={<Pronos />} />
+            <Route path="/dashboard/pronos" element={<RequireAccess title="Tes pronos sur mesure" text="Combiné personnalisé et Sécurisé 50 : réservés aux abonnés."><Pronos /></RequireAccess>} />
             <Route path="/dashboard/profil" element={<Profile />} />
             <Route path="/dashboard/historique" element={<History embedded />} />
             <Route path="/combines/:id" element={<ComboDetail />} />

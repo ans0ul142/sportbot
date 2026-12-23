@@ -5,11 +5,13 @@ import { matchById } from '../data/matches'
 import { DEFAULT_SPORT, SPORTS, sportById } from '../data/sports'
 import { useAuth } from '../lib/auth'
 import { hasFullAccess } from '../lib/supabase'
+import { FREE_COMBOS, canSeeCombo } from '../lib/access'
 import { combosFromPrevisions, fixturesForSport, loadPrevisions } from '../lib/previsions'
 import { useBasket } from '../lib/basket'
 import { useWorldMatches } from '../hooks/useWorldMatches'
 import { syncSingleSurePickLifecycle } from '../lib/singleSurePick'
 import LaMontanteCard from '../components/LaMontanteCard'
+import LockedPanel from '../components/Locked'
 import { buildLiveDynamicHistory, summarizeHistory } from '../lib/comboHistory'
 import CouponCard from '../components/CouponCard'
 import SportBackdrop from '../components/SportBackdrop'
@@ -260,31 +262,6 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* LA MONTANTE — module phare */}
-      <div className="mt-5">
-        <LaMontanteCard
-          state={montante}
-          loading={montante.loading}
-          onRefresh={refreshAll}
-          lastUpdatedAt={lastUpdatedAt}
-          onAdd={(pick) =>
-            pick &&
-            addToBasket({
-              matchId: pick.matchId || pick.match_id,
-              market: pick.market,
-              selection: pick.selection,
-              odds: pick.odds,
-              probability: pick.probability,
-              confidence: pick.confidence,
-              home: pick.homeTeam || pick.home_team || pick.home,
-              away: pick.awayTeam || pick.away_team || pick.away,
-              kickoff: pick.kickoffISO || pick.kickoff_iso || pick.kickoff || '—',
-              competition: pick.competition,
-            })
-          }
-        />
-      </div>
-
       {/* Sélecteur de sport */}
       <div className="mt-5">
         <div className="mb-2 flex items-center justify-between">
@@ -303,7 +280,7 @@ export default function Dashboard() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent-red/20 bg-accent-red/[0.05] px-4 py-3">
           <div className="flex items-center gap-2 text-[0.78rem] text-gray-300">
             <Lock className="h-4 w-4 text-accent-red" />
-            Accès limité : les 2 premiers combinés sont visibles.
+            Sans abonnement, {FREE_COMBOS} combinés du jour sont visibles.
           </div>
           <Button to="/abonnement" className="!px-4 !py-2 !text-[0.75rem]">
             Débloquer tout <ArrowUpRight className="h-3.5 w-3.5" />
@@ -378,12 +355,12 @@ export default function Dashboard() {
 
       {/* Grille de combinés (colonnes masonry : pas de trous) */}
       <div className="mt-5 columns-1 gap-4 sm:columns-2 xl:columns-3">
-        {filtered.map((combo, i) => {
-          const locked = !hasAccess && i >= 2
+        {filtered.map((combo) => {
+          const locked = !canSeeCombo(combo, catalog, hasAccess)
           if (locked) {
             return (
               <div key={combo.id} className="relative mb-4 break-inside-avoid">
-                <div className="pointer-events-none opacity-40 blur-[2px]">
+                <div aria-hidden="true" className="pointer-events-none select-none opacity-50 blur-[7px]">
                   <CouponCard combo={combo} locked />
                 </div>
                 <Link
@@ -393,7 +370,7 @@ export default function Dashboard() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-full border border-accent-red/30 bg-dark-bg/90">
                     <Lock className="h-4 w-4 text-accent-red" />
                   </div>
-                  <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-gray-300">
+                  <span className="text-[0.95rem] font-bold text-white">
                     Débloquer
                   </span>
                 </Link>
@@ -423,6 +400,34 @@ export default function Dashboard() {
         </p>
       )}
 
+      {/* LA MONTANTE — après les tickets */}
+      <div className="mt-8">
+        {hasAccess ? (
+          <LaMontanteCard
+            state={montante}
+            loading={montante.loading}
+            onRefresh={refreshAll}
+            lastUpdatedAt={lastUpdatedAt}
+            onAdd={(pick) =>
+              pick &&
+              addToBasket({
+                matchId: pick.matchId || pick.match_id,
+                market: pick.market,
+                selection: pick.selection,
+                odds: pick.odds,
+                probability: pick.probability,
+                confidence: pick.confidence,
+                home: pick.homeTeam || pick.home_team || pick.home,
+                away: pick.awayTeam || pick.away_team || pick.away,
+                kickoff: pick.kickoffISO || pick.kickoff_iso || pick.kickoff || '—',
+                competition: pick.competition,
+              })
+            }
+          />
+        ) : (
+          <LockedPanel title="Dôni Dôni" text="Un seul match par palier, réservé aux abonnés." rows={2} />
+        )}
+      </div>
     </div>
   )
 }
