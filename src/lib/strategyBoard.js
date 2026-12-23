@@ -5,9 +5,8 @@
 import { analyzeMatchForStrategy } from './bettingStrategy.js'
 import { predictMatch } from './prediction.js'
 import { estimateMatchStats } from './teamStats.js'
-import { buildOddsComparison } from './odds.js'
-
-const round2 = (value) => Math.round(Number(value) * 100) / 100
+import { isRealPrediction } from './realPrediction.js'
+import { ruleValue } from './strategyOdds.js'
 
 /** Prépare les statistiques et la prédiction complète d'un match mondial. */
 export function analyzeWorldMatch(match) {
@@ -57,12 +56,43 @@ export function analyzeWorldMatch(match) {
   }
 }
 
+/**
+ * Match avec vraies statistiques : les règles se déclenchent sur les buts,
+ * corners et fautes attendus, comme lors de la vérification des cotes minimum.
+ */
+export function analyzeRealMatch(match) {
+  const { prediction } = match
+  const volumes = prediction.volumes || {}
+  const analysis = analyzeMatchForStrategy({
+    ...prediction,
+    home: match.home,
+    away: match.away,
+    expectedGoals: {
+      ...prediction.expectedGoals,
+      homeCorners: volumes.corners?.home,
+      awayCorners: volumes.corners?.away,
+      homeFouls: volumes.fouls?.home,
+      awayFouls: volumes.fouls?.away,
+    },
+  })
+  return {
+    match,
+    prediction,
+    analysis: {
+      ...analysis,
+      signals: analysis.signals.map((signal) => ({ ...signal, value: ruleValue(signal, prediction) })),
+    },
+  }
+}
+
 /** Tous les signaux validés des 13 règles actives, avec leur match. */
 export function collectStrategySignals(analyses) {
   const signals = []
   for (const entry of analyses || []) {
     for (const signal of entry?.analysis?.signals || []) {
       if (!signal.triggered || !signal.comboEligible) continue
+      // Total des touches : la règle part de la ligne 1xBet, que l'on n'a pas.
+      if (signal.code === '3.1') continue
       signals.push({
         match: entry.match,
         analysis: entry.analysis,
@@ -88,10 +118,15 @@ export function collectStrategySignals(analyses) {
         baseOdds: signal.baseOdds ?? null,
         options: signal.options || null,
         bestOutcome: signal.bestOutcome || null,
+        // Probabilité vérifiée et cote minimum ; null = rien de vérifiable.
+        value: signal.value || null,
       })
     }
   }
-  return signals.sort((a, b) => b.successRate - a.successRate)
+  return signals.sort(
+    (a, b) =>
+      (b.value?.probability ?? 0) - (a.value?.probability ?? 0) || b.successRate - a.successRate,
+  )
 }
 
 /** Regroupe les signaux par règle, de la plus fréquente à la moins fréquente. */
@@ -115,7 +150,9 @@ export function groupSignalsByRule(signals) {
 
 /** Tableau complet : analyses, signaux, groupes et combinés. */
 export function buildStrategyBoard(matches) {
-  const analyses = (matches || []).map(analyzeWorldMatch).filter(Boolean)
+  const analyses = (matches || [])
+    .map((match) => (isRealPrediction(match?.prediction) ? analyzeRealMatch(match) : analyzeWorldMatch(match)))
+    .filter(Boolean)
   const signals = collectStrategySignals(analyses)
   return {
     analyses,
