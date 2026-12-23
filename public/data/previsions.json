@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T08:42:53.514Z",
+  "generatedAt": "2026-12-23T11:13:48.308Z",
   "season": "2026-27",
   "source": "openfootball+espn+thesportsdb",
   "leagues": {
@@ -3975,7 +3975,7 @@
         }
       ],
       "source": "espn+thesportsdb",
-      "error": "TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429"
+      "error": "TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
     }
   },
   "bySport": {
@@ -7953,7 +7953,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429"
+          "error": "TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
         }
       },
       "totals": {
@@ -8512,38 +8512,6 @@
               "inputStats": null
             },
             {
-              "fixtureId": "tsdb-2487981",
-              "sport": "basketball",
-              "home": "Melbourne United",
-              "away": "Cairns Taipans",
-              "leagueId": "thesportsdb-basketball-4434",
-              "leagueName": "Australian NBL",
-              "country": "Australia",
-              "kickoffISO": "2026-12-23T09:00:00.000Z",
-              "probs": {
-                "home": 0.622078818156972,
-                "draw": 0,
-                "away": 0.37792118184302803
-              },
-              "expected": {
-                "home": 113.8591666048048,
-                "away": 110.51036758701642,
-                "total": 224.36953419182123,
-                "unit": "points",
-                "label": "Points attendus",
-                "secondary": {
-                  "label": "Marge projetée",
-                  "value": 3.34879901778838,
-                  "unit": "pts"
-                }
-              },
-              "expectedGoals": null,
-              "confidence": 39,
-              "marketsCount": 17,
-              "teamStats": null,
-              "inputStats": null
-            },
-            {
               "fixtureId": "espn-basketball-401920578",
               "sport": "basketball",
               "home": "UConn Huskies",
@@ -8609,11 +8577,11 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429"
+          "error": "TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
         }
       },
       "totals": {
-        "fixtures": 20,
+        "fixtures": 19,
         "leagues": 1
       }
     },
@@ -8721,7 +8689,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429"
+          "error": "TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
         }
       },
       "totals": {
@@ -9009,7 +8977,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429"
+          "error": "TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
         }
       },
       "totals": {
@@ -9019,11 +8987,11 @@
     }
   },
   "totals": {
-    "fixtures": 83,
+    "fixtures": 82,
     "leagues": 10,
     "bySport": {
       "football": 52,
-      "basketball": 20,
+      "basketball": 19,
       "volleyball": 3,
       "tennis": 5,
       "hockey": 3
@@ -9034,7 +9002,7 @@
     {
       "id": "football-safe-duo",
       "sport": "football",
-      "label": "SAFE DUO",
+      "label": "Duo Kôrô",
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 88,
@@ -9050,6 +9018,8 @@
           "matchId": "of-2027-01-09-Borussia_Mönchengladbach-FC_Bayern_München",
           "market": "Double chance",
           "selection": "X2",
+          "marketFull": "Double chance",
+          "selectionFull": "X2",
           "odds": 1.12,
           "confidence": 90,
           "status": "pending",
@@ -9072,8 +9042,8 @@
             "consensus": 1.2,
             "probability": 90,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.003Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.378Z",
+            "observedTime": "11:13",
             "explanation": "X2 retenu car la probabilité IA de 90 % offre une cote de marché de 1.12.",
             "marketLabel": "Double chance"
           }
@@ -9082,6 +9052,8 @@
           "matchId": "of-2027-01-09-SV_Werder_Bremen-1._FC_Union_Berlin",
           "market": "Double chance",
           "selection": "1X",
+          "marketFull": "Double chance",
+          "selectionFull": "1X",
           "odds": 1.18,
           "confidence": 85,
           "status": "pending",
@@ -9104,8 +9076,8 @@
             "consensus": 1.24,
             "probability": 85,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.003Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.379Z",
+            "observedTime": "11:13",
             "explanation": "1X retenu car la probabilité IA de 85 % offre une cote de marché de 1.18.",
             "marketLabel": "Double chance"
           }
@@ -9115,7 +9087,7 @@
     {
       "id": "football-equilibre-trio",
       "sport": "football",
-      "label": "ÉQUILIBRE TRIO",
+      "label": "Trio Kôrô",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
       "confidence": 81,
@@ -9131,6 +9103,8 @@
           "matchId": "tsdb-2478183",
           "market": "Total",
           "selection": "Plus de (2.5)",
+          "marketFull": "Total",
+          "selectionFull": "Plus de (2.5)",
           "odds": 1.16,
           "confidence": 86,
           "status": "pending",
@@ -9153,8 +9127,8 @@
             "consensus": 1.23,
             "probability": 86,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.012Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.384Z",
+            "observedTime": "11:13",
             "explanation": "Plus de (2.5) retenu car la probabilité IA de 86 % offre une cote de marché de 1.16.",
             "marketLabel": "Total"
           }
@@ -9163,6 +9137,8 @@
           "matchId": "of-2027-01-13-1._FSV_Mainz_05-TSG_1899_Hoffenheim",
           "market": "Total",
           "selection": "Plus de (2.5)",
+          "marketFull": "Total",
+          "selectionFull": "Plus de (2.5)",
           "odds": 1.26,
           "confidence": 79,
           "status": "pending",
@@ -9185,8 +9161,8 @@
             "consensus": 1.29,
             "probability": 79,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.012Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.384Z",
+            "observedTime": "11:13",
             "explanation": "Plus de (2.5) retenu car la probabilité IA de 79 % offre une cote de marché de 1.26.",
             "marketLabel": "Total"
           }
@@ -9195,6 +9171,8 @@
           "matchId": "tsdb-2494704",
           "market": "Total",
           "selection": "Plus de (2.5)",
+          "marketFull": "Total",
+          "selectionFull": "Plus de (2.5)",
           "odds": 1.28,
           "confidence": 78,
           "status": "pending",
@@ -9217,8 +9195,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.013Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.385Z",
+            "observedTime": "11:13",
             "explanation": "Plus de (2.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.28.",
             "marketLabel": "Total"
           }
@@ -9228,7 +9206,7 @@
     {
       "id": "football-value-pick",
       "sport": "football",
-      "label": "VALUE PICK",
+      "label": "Pari Valeur",
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "confidence": 84,
@@ -9244,6 +9222,8 @@
           "matchId": "of-2027-01-09-Hamburger_SV-Bayer_04_Leverkusen",
           "market": "Double chance",
           "selection": "X2",
+          "marketFull": "Double chance",
+          "selectionFull": "X2",
           "odds": 1.19,
           "confidence": 84,
           "status": "pending",
@@ -9266,8 +9246,8 @@
             "consensus": 1.25,
             "probability": 84,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.021Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.391Z",
+            "observedTime": "11:13",
             "explanation": "X2 retenu car la probabilité IA de 84 % offre une cote de marché de 1.19.",
             "marketLabel": "Double chance"
           }
@@ -9276,6 +9256,8 @@
           "matchId": "of-2027-01-03-Cagliari_Calcio-Genoa_CFC",
           "market": "Double chance",
           "selection": "1X",
+          "marketFull": "Double chance",
+          "selectionFull": "1X",
           "odds": 1.19,
           "confidence": 84,
           "status": "pending",
@@ -9298,8 +9280,8 @@
             "consensus": 1.25,
             "probability": 84,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.021Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.391Z",
+            "observedTime": "11:13",
             "explanation": "1X retenu car la probabilité IA de 84 % offre une cote de marché de 1.19.",
             "marketLabel": "Double chance"
           }
@@ -9309,7 +9291,7 @@
     {
       "id": "basketball-safe-duo",
       "sport": "basketball",
-      "label": "SAFE DUO",
+      "label": "Duo Kôrô",
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 76,
@@ -9325,6 +9307,8 @@
           "matchId": "espn-basketball-401910172",
           "market": "Total",
           "selection": "Moins de (232.5)",
+          "marketFull": "Total points",
+          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -9347,8 +9331,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.030Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.399Z",
+            "observedTime": "11:13",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9357,6 +9341,8 @@
           "matchId": "espn-basketball-401910173",
           "market": "Total",
           "selection": "Moins de (232.5)",
+          "marketFull": "Total points",
+          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -9379,8 +9365,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.030Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.399Z",
+            "observedTime": "11:13",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9390,7 +9376,7 @@
     {
       "id": "basketball-equilibre-trio",
       "sport": "basketball",
-      "label": "ÉQUILIBRE TRIO",
+      "label": "Trio Kôrô",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
       "confidence": 76,
@@ -9406,6 +9392,8 @@
           "matchId": "espn-basketball-401910174",
           "market": "Total",
           "selection": "Moins de (232.5)",
+          "marketFull": "Total points",
+          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -9428,8 +9416,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.035Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.403Z",
+            "observedTime": "11:13",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9438,6 +9426,8 @@
           "matchId": "espn-basketball-401910175",
           "market": "Total",
           "selection": "Moins de (232.5)",
+          "marketFull": "Total points",
+          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -9460,8 +9450,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.035Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.403Z",
+            "observedTime": "11:13",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9470,6 +9460,8 @@
           "matchId": "espn-basketball-401910176",
           "market": "Total",
           "selection": "Moins de (232.5)",
+          "marketFull": "Total points",
+          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -9492,8 +9484,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.035Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.403Z",
+            "observedTime": "11:13",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9503,7 +9495,7 @@
     {
       "id": "basketball-value-pick",
       "sport": "basketball",
-      "label": "VALUE PICK",
+      "label": "Pari Valeur",
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "confidence": 76,
@@ -9519,6 +9511,8 @@
           "matchId": "espn-basketball-401910177",
           "market": "Total",
           "selection": "Moins de (232.5)",
+          "marketFull": "Total points",
+          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -9541,8 +9535,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.038Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.409Z",
+            "observedTime": "11:13",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9551,6 +9545,8 @@
           "matchId": "espn-basketball-401910178",
           "market": "Total",
           "selection": "Moins de (232.5)",
+          "marketFull": "Total points",
+          "selectionFull": "Moins de 232.5 pts",
           "odds": 1.32,
           "confidence": 76,
           "status": "pending",
@@ -9573,8 +9569,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.038Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.409Z",
+            "observedTime": "11:13",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9584,7 +9580,7 @@
     {
       "id": "volleyball-safe-duo",
       "sport": "volleyball",
-      "label": "SAFE DUO",
+      "label": "Duo Kôrô",
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 83,
@@ -9600,6 +9596,8 @@
           "matchId": "tsdb-2553053",
           "market": "Total",
           "selection": "Plus de (173.5)",
+          "marketFull": "Total points",
+          "selectionFull": "Plus de 173.5 pts",
           "odds": 1.21,
           "confidence": 83,
           "status": "pending",
@@ -9622,8 +9620,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.039Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.410Z",
+            "observedTime": "11:13",
             "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total"
           }
@@ -9632,6 +9630,8 @@
           "matchId": "tsdb-2553054",
           "market": "Total",
           "selection": "Plus de (173.5)",
+          "marketFull": "Total points",
+          "selectionFull": "Plus de 173.5 pts",
           "odds": 1.21,
           "confidence": 83,
           "status": "pending",
@@ -9654,8 +9654,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.039Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.410Z",
+            "observedTime": "11:13",
             "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total"
           }
@@ -9665,7 +9665,7 @@
     {
       "id": "volleyball-equilibre-trio",
       "sport": "volleyball",
-      "label": "ÉQUILIBRE TRIO",
+      "label": "Trio Kôrô",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
       "confidence": 74,
@@ -9681,6 +9681,8 @@
           "matchId": "tsdb-2558092",
           "market": "Total",
           "selection": "Plus de (173.5)",
+          "marketFull": "Total points",
+          "selectionFull": "Plus de 173.5 pts",
           "odds": 1.21,
           "confidence": 83,
           "status": "pending",
@@ -9703,8 +9705,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.039Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.410Z",
+            "observedTime": "11:13",
             "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total"
           }
@@ -9713,6 +9715,8 @@
           "matchId": "tsdb-2553053",
           "market": "Handicap",
           "selection": "2",
+          "marketFull": "Handicap",
+          "selectionFull": "Berlin Recycling Volleys remporte au moins 2 sets (+1.5)",
           "odds": 1.45,
           "confidence": 69,
           "status": "pending",
@@ -9735,8 +9739,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.039Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.411Z",
+            "observedTime": "11:13",
             "explanation": "2 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -9745,6 +9749,8 @@
           "matchId": "tsdb-2553054",
           "market": "Handicap",
           "selection": "2",
+          "marketFull": "Handicap",
+          "selectionFull": "VfB Friedrichshafen remporte au moins 2 sets (+1.5)",
           "odds": 1.45,
           "confidence": 69,
           "status": "pending",
@@ -9767,8 +9773,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.039Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.411Z",
+            "observedTime": "11:13",
             "explanation": "2 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -9778,7 +9784,7 @@
     {
       "id": "volleyball-value-pick",
       "sport": "volleyball",
-      "label": "VALUE PICK",
+      "label": "Pari Valeur",
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "confidence": 69,
@@ -9794,6 +9800,8 @@
           "matchId": "tsdb-2558092",
           "market": "Handicap",
           "selection": "2",
+          "marketFull": "Handicap",
+          "selectionFull": "Knack Roeselare remporte au moins 2 sets (+1.5)",
           "odds": 1.45,
           "confidence": 69,
           "status": "pending",
@@ -9816,8 +9824,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.039Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.411Z",
+            "observedTime": "11:13",
             "explanation": "2 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -9827,7 +9835,7 @@
     {
       "id": "tennis-safe-duo",
       "sport": "tennis",
-      "label": "SAFE DUO",
+      "label": "Duo Kôrô",
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 78,
@@ -9843,6 +9851,8 @@
           "matchId": "tennis-demo-t1",
           "market": "Total",
           "selection": "Moins de (29.5)",
+          "marketFull": "Total jeux",
+          "selectionFull": "Moins de 29.5 jeux",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -9865,8 +9875,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.040Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.413Z",
+            "observedTime": "11:13",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -9875,6 +9885,8 @@
           "matchId": "tennis-demo-t2",
           "market": "Total",
           "selection": "Moins de (29.5)",
+          "marketFull": "Total jeux",
+          "selectionFull": "Moins de 29.5 jeux",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -9897,8 +9909,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.040Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.413Z",
+            "observedTime": "11:13",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -9908,7 +9920,7 @@
     {
       "id": "tennis-equilibre-trio",
       "sport": "tennis",
-      "label": "ÉQUILIBRE TRIO",
+      "label": "Trio Kôrô",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
       "confidence": 78,
@@ -9924,6 +9936,8 @@
           "matchId": "tennis-demo-t3",
           "market": "Total",
           "selection": "Moins de (29.5)",
+          "marketFull": "Total jeux",
+          "selectionFull": "Moins de 29.5 jeux",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -9946,8 +9960,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.041Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.413Z",
+            "observedTime": "11:13",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -9956,6 +9970,8 @@
           "matchId": "tennis-demo-t4",
           "market": "Total",
           "selection": "Moins de (29.5)",
+          "marketFull": "Total jeux",
+          "selectionFull": "Moins de 29.5 jeux",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -9978,8 +9994,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.041Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.413Z",
+            "observedTime": "11:13",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -9988,6 +10004,8 @@
           "matchId": "tennis-demo-t5",
           "market": "Total",
           "selection": "Moins de (29.5)",
+          "marketFull": "Total jeux",
+          "selectionFull": "Moins de 29.5 jeux",
           "odds": 1.29,
           "confidence": 78,
           "status": "pending",
@@ -10010,8 +10028,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.041Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.413Z",
+            "observedTime": "11:13",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -10021,7 +10039,7 @@
     {
       "id": "tennis-value-pick",
       "sport": "tennis",
-      "label": "VALUE PICK",
+      "label": "Pari Valeur",
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "confidence": 75,
@@ -10037,6 +10055,8 @@
           "matchId": "tennis-demo-t1",
           "market": "Handicap",
           "selection": "+1.5",
+          "marketFull": "Handicap sets",
+          "selectionFull": "Carlos Alcaraz remporte au moins un set (+1,5 sets)",
           "odds": 1.33,
           "confidence": 75,
           "status": "pending",
@@ -10059,8 +10079,8 @@
             "consensus": 1.34,
             "probability": 75,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.041Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.414Z",
+            "observedTime": "11:13",
             "explanation": "+1.5 retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
             "marketLabel": "Handicap"
           }
@@ -10069,6 +10089,8 @@
           "matchId": "tennis-demo-t2",
           "market": "Handicap",
           "selection": "+1.5",
+          "marketFull": "Handicap sets",
+          "selectionFull": "Daniil Medvedev remporte au moins un set (+1,5 sets)",
           "odds": 1.33,
           "confidence": 75,
           "status": "pending",
@@ -10091,8 +10113,8 @@
             "consensus": 1.34,
             "probability": 75,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.041Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.414Z",
+            "observedTime": "11:13",
             "explanation": "+1.5 retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
             "marketLabel": "Handicap"
           }
@@ -10102,7 +10124,7 @@
     {
       "id": "hockey-safe-duo",
       "sport": "hockey",
-      "label": "SAFE DUO",
+      "label": "Duo Kôrô",
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 91,
@@ -10118,6 +10140,8 @@
           "matchId": "tsdb-2506955",
           "market": "Total",
           "selection": "Oui",
+          "marketFull": "Total buts",
+          "selectionFull": "Les deux équipes marquent (Oui)",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
@@ -10140,8 +10164,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.042Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.415Z",
+            "observedTime": "11:13",
             "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total"
           }
@@ -10150,6 +10174,8 @@
           "matchId": "tsdb-2506956",
           "market": "Total",
           "selection": "Oui",
+          "marketFull": "Total buts",
+          "selectionFull": "Les deux équipes marquent (Oui)",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
@@ -10172,8 +10198,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.043Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.415Z",
+            "observedTime": "11:13",
             "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total"
           }
@@ -10183,7 +10209,7 @@
     {
       "id": "hockey-equilibre-trio",
       "sport": "hockey",
-      "label": "ÉQUILIBRE TRIO",
+      "label": "Trio Kôrô",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
       "confidence": 76,
@@ -10199,6 +10225,8 @@
           "matchId": "tsdb-2506957",
           "market": "Total",
           "selection": "Oui",
+          "marketFull": "Total buts",
+          "selectionFull": "Les deux équipes marquent (Oui)",
           "odds": 1.1,
           "confidence": 91,
           "status": "pending",
@@ -10221,8 +10249,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.043Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.415Z",
+            "observedTime": "11:13",
             "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total"
           }
@@ -10231,6 +10259,8 @@
           "matchId": "tsdb-2506955",
           "market": "Handicap",
           "selection": "+1.5",
+          "marketFull": "Handicap",
+          "selectionFull": "Ak Bars Kazan +1.5 (+1.5)",
           "odds": 1.45,
           "confidence": 69,
           "status": "pending",
@@ -10253,8 +10283,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.043Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.415Z",
+            "observedTime": "11:13",
             "explanation": "+1.5 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -10263,6 +10293,8 @@
           "matchId": "tsdb-2506956",
           "market": "Handicap",
           "selection": "+1.5",
+          "marketFull": "Handicap",
+          "selectionFull": "Avangard Omsk +1.5 (+1.5)",
           "odds": 1.45,
           "confidence": 69,
           "status": "pending",
@@ -10285,8 +10317,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.043Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.415Z",
+            "observedTime": "11:13",
             "explanation": "+1.5 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -10296,7 +10328,7 @@
     {
       "id": "hockey-value-pick",
       "sport": "hockey",
-      "label": "VALUE PICK",
+      "label": "Pari Valeur",
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "confidence": 66,
@@ -10312,6 +10344,8 @@
           "matchId": "tsdb-2506957",
           "market": "Handicap",
           "selection": "+1.5",
+          "marketFull": "Handicap",
+          "selectionFull": "HC Sochi +1.5 (+1.5)",
           "odds": 1.45,
           "confidence": 69,
           "status": "pending",
@@ -10334,8 +10368,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.044Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.416Z",
+            "observedTime": "11:13",
             "explanation": "+1.5 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -10344,6 +10378,8 @@
           "matchId": "tsdb-2506955",
           "market": "Période",
           "selection": "Plus de (1.5)",
+          "marketFull": "Période",
+          "selectionFull": "Plus de 1.5 buts",
           "odds": 1.62,
           "confidence": 62,
           "status": "pending",
@@ -10366,8 +10402,8 @@
             "consensus": 1.56,
             "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T08:42:55.044Z",
-            "observedTime": "08:42",
+            "observedAt": "2026-12-23T11:13:49.416Z",
+            "observedTime": "11:13",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
             "marketLabel": "Période"
           }
@@ -10375,7 +10411,7 @@
       ]
     }
   ],
-  "combosGeneratedAt": "2026-12-23T08:42:53.514Z",
+  "combosGeneratedAt": "2026-12-23T11:13:48.308Z",
   "teamStats": {
     "aston villa": {
       "team": "Aston Villa FC",
@@ -12278,5 +12314,5 @@
       "source": "estimate"
     }
   },
-  "durationMs": 1532
+  "durationMs": 1110
 }
