@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import site from '../config/site'
 import { useAuth } from '../lib/auth'
+import { BETTOR_PROFILES, leaguesForSport, participantsFor } from '../config/preferences'
 import { leagues } from '../data/leagues'
 import { matches, matchesBySport } from '../data/matches'
 import { comboById } from '../data/combos'
@@ -28,14 +29,8 @@ import { formatMoney } from '../lib/format'
 const TOTAL_STEPS = 10
 const FUNNEL_KEY = 'sportbot:funnel'
 
-const PROFILES = [
-  { id: 'prudent', label: 'Prudent', desc: 'Petites cotes, hautes probabilités', emoji: '🛡️' },
-  { id: 'equilibre', label: 'Équilibré', desc: 'Le bon ratio risque / gain', emoji: '⚖️' },
-  { id: 'audacieux', label: 'Audacieux', desc: 'Grosses cotes, gros frissons', emoji: '🔥' },
-]
-
 /** Compétitions proposées à l'étape 5, filtrées par le sport choisi. */
-const funnelLeagues = (sportId) => leagues.filter((l) => l.sport === sportId)
+const funnelLeagues = leaguesForSport
 
 /**
  * Ticket d'exemple affiché à la première étape (un par sport).
@@ -372,11 +367,6 @@ function StepHook({ coupon, sportId, onChangeSport }) {
 
 /* ---------------------------------------------------------------- Étape 2 */
 
-/** Équipes / joueurs du jour pour un sport donné. */
-const participantsFor = (sportId) => {
-  const names = matchesBySport(sportId).flatMap((m) => [m.home, m.away])
-  return [...new Set(names)].sort((a, b) => a.localeCompare(b, 'fr'))
-}
 
 function StepClub({ club, setClub, sportId }) {
   const [query, setQuery] = useState('')
@@ -504,7 +494,7 @@ function StepProfile({ value, setValue }) {
       </p>
 
       <div className="mt-6 space-y-3">
-        {PROFILES.map((p) => {
+        {BETTOR_PROFILES.map((p) => {
           const active = value === p.id
           return (
             <button
@@ -672,7 +662,7 @@ function StepAnalyse({ club, passion, profile, matches: selectedIds, onDone }) {
   const script = [
     `Analyse en cours sur ${label}...`,
     'Croisement de 148 variables statistiques...',
-    `Application du profil ${PROFILES.find((p) => p.id === profile)?.label || 'Équilibré'} · passion ${passion}/10`,
+    `Application du profil ${BETTOR_PROFILES.find((p) => p.id === profile)?.label || 'Équilibré'} · passion ${passion}/10`,
     'Comparaison aux cotes repères estimées...',
     'Impression de ton 1er combiné...',
   ]

@@ -18,6 +18,7 @@ import { useAuth } from '../lib/auth'
 import { hasFullAccess } from '../lib/supabase'
 import { clearApiCache, lastSync, testConnection } from '../lib/api'
 import { Badge, Button } from '../components/ui'
+import PreferencesEditor from '../components/PreferencesEditor'
 import { formatDateFR } from '../lib/format'
 import { resetLocalHistoryCounters } from '../lib/comboStorage'
 import {
@@ -30,7 +31,7 @@ import {
 } from '../lib/timezone'
 
 export default function Profile() {
-  const { user, onboarding, signOut } = useAuth()
+  const { user, onboarding, updateOnboarding, signOut } = useAuth()
   const navigate = useNavigate()
   // Repli sur `plan` pour les sessions locales créées avant `isSubscribed`.
   const hasAccess = hasFullAccess(user)
@@ -158,26 +159,7 @@ export default function Profile() {
         </span>
       </Link>
 
-      {/* Préférences du tunnel */}
-      <div className="card mt-4 p-5">
-        <div className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-gray-500">
-          Préférences enregistrées
-        </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <Pref label="Club préféré" value={onboarding.club || 'Non renseigné'} />
-          <Pref label="Passion foot" value={`${onboarding.passion}/10`} />
-          <Pref label="Profil de parieur" value={onboarding.profile || 'Équilibré'} />
-          <Pref
-            label="Ligues suivies"
-            value={
-              onboarding.leagues?.length ? onboarding.leagues.slice(0, 3).join(', ') : 'Toutes'
-            }
-          />
-        </div>
-        <Button to="/" variant="ghost" className="mt-4 !px-3 !py-1.5 !text-[0.7rem]">
-          Refaire le questionnaire
-        </Button>
-      </div>
+      <PreferencesEditor value={onboarding} onChange={updateOnboarding} />
 
       {/* Connexion aux données */}
       {/* Fuseau horaire */}
@@ -319,17 +301,6 @@ function DataConnection() {
           {state.message}
         </p>
       )}
-    </div>
-  )
-}
-
-function Pref({ label, value }) {
-  return (
-    <div className="rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2">
-      <div className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-600">
-        {label}
-      </div>
-      <div className="mt-0.5 truncate text-[0.78rem] font-medium text-white">{value}</div>
     </div>
   )
 }
