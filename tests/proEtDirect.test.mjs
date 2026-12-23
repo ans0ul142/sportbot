@@ -60,3 +60,10 @@ test('Flash IA refusé sans vraies statistiques ; Stratégie laissée intacte', 
   assert.match(readFileSync('src/pages/Strategie.jsx', 'utf8'), /buildStrategyBoard/)
   await assert.rejects(analyzeLiveMatchWithAI({ home: 'A', away: 'B', score: { home: 0, away: 0 }, minute: "10'" }))
 })
+
+test('page Analyse : onglets et mode expert tiennent sur un téléphone', () => {
+  const page = readFileSync('src/pages/Analyse.jsx', 'utf8')
+  assert.match(page, /grid grid-cols-4[^"]*sm:flex/)
+  assert.match(page, /\{tab\.short\}/)
+  assert.match(page, /grid-cols-\[minmax\(0,1fr\)\] gap-5/)
+})

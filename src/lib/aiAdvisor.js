@@ -159,7 +159,7 @@ export function buildLocalProAnalysisFallback({
     odds: selection.odds,
     confidence: selection.probabilityPct,
     recommended: Boolean(selection.recommended),
-    reasoning: `Profil ${activeProfile} : cote 1xBet calibrée ${selection.odds}, probabilité estimée ${selection.probabilityPct} %.`,
+    reasoning: `Profil ${activeProfile} : cote repère ${selection.odds}, probabilité estimée ${selection.probabilityPct} %.`,
   }))
 
   const teams_analysis = buildLocalTeamsAnalysis({

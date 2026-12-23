@@ -352,22 +352,24 @@ function buildTopPicks(result) {
 
 function HubTabs({ active, onSelect }) {
   return (
-    <div className="-mx-1 overflow-x-auto pb-1">
-      <div className="flex min-w-max gap-1.5 px-1">
-        {HUB_TABS.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => onSelect(tab.id)}
-            className={`rounded-full border px-3.5 py-2 font-mono text-[0.56rem] uppercase tracking-[0.08em] transition ${
-              active === tab.id
-                ? 'border-accent-red/40 bg-accent-red/10 text-white'
-                : 'border-white/10 bg-white/[0.02] text-gray-400 hover:text-white'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+    <div className="grid grid-cols-4 gap-1.5 sm:flex">
+      {HUB_TABS.map((tab) => (
+        <button
+          key={tab.id}
+          type="button"
+          aria-label={tab.label}
+          aria-pressed={active === tab.id}
+          onClick={() => onSelect(tab.id)}
+          className={`min-h-11 rounded-full border px-1 text-[0.85rem] font-semibold transition sm:px-4 ${
+            active === tab.id
+              ? 'border-accent-red/40 bg-accent-red/10 text-white'
+              : 'border-white/10 bg-white/[0.02] text-gray-400 hover:text-white'
+          }`}
+        >
+          <span className="sm:hidden">{tab.short}</span>
+          <span className="hidden sm:inline">{tab.label}</span>
+        </button>
+      ))}
     </div>
   )
 }
@@ -1303,7 +1305,7 @@ export default function Analyse() {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-5 xl:grid-cols-[400px_1fr]">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-5 xl:grid-cols-[400px_minmax(0,1fr)]">
         {/* ------------------------------------------------------- formulaire */}
         <div className="space-y-4">
           {seeded && (
