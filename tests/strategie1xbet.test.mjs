@@ -18,7 +18,7 @@ test('onglet Stratégie : aucune mention Betclic, uniquement 1xBet', async () =>
   assert.doesNotMatch(panel, /Betclic|betclic/)
   assert.match(strategie, /Copier 1xBet/)
   assert.doesNotMatch(strategie, /Copier Betclic/)
-  assert.match(strategie, /Cotes calibrées 1xBet \(à vérifier sur votre coupon 1xBet avant validation\)/)
+  assert.match(strategie, /Sans ta cote 1xBet, le total utilise la cote minimum/)
   assert.match(strategie, /Ticket 1xBet personnalisé/)
 })
 

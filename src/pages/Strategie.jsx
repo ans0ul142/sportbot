@@ -11,6 +11,9 @@ import {
 import { useWorldMatches } from '../hooks/useWorldMatches'
 import { STRATEGY_RULE_CATALOG } from '../lib/bettingStrategy'
 import { buildStrategyBoard } from '../lib/strategyBoard'
+import { UNVERIFIED_CODES, parseOdds } from '../lib/strategyOdds'
+import { findRealPrediction, realFootballMatches } from '../lib/realPrediction'
+import { usePrevisions } from '../hooks/usePrevisions'
 import { copyText, formatTicketFor1xBet } from '../lib/share'
 import { buildOddsComparison } from '../lib/odds'
 import OddsComparisonNote from '../components/OddsComparisonNote'
@@ -26,7 +29,6 @@ import { verifyStrategyMatchWithAI } from '../lib/aiAdvisor'
 import { useAuth } from '../lib/auth'
 import { frNumber } from '../lib/format'
 import { competitionOf } from '../lib/pickCompetition.js'
-import { shortSelection } from '../lib/marketLabels.js'
 import { isFutureUpcomingMatch } from '../lib/matchFreshness.js'
 import { Badge } from '../components/ui'
 import { displayLabel } from '../lib/marketLabels'
@@ -43,8 +45,11 @@ const matchKey = (match) =>
 
 const round2 = (value) => Math.round(Number(value) * 100) / 100
 
-const signalToPick = (signal) => {
+/** `typed` : cote relevée sur 1xBet ; à défaut, la cote minimum. */
+const signalToPick = (signal, typed = null) => {
   const match = signal.match || {}
+  const { value } = signal
+  const rate = value ? Math.round(value.probability * 100) : 0
   return {
     matchId: matchKey(match),
     home: match.home,
@@ -58,10 +63,12 @@ const signalToPick = (signal) => {
     marketLabel: signal.marketLabel || signal.label,
     selection: signal.selection || signal.tip || signal.label,
     tip: signal.selection || signal.tip || signal.label,
-    odds: Number(signal.odds) || 1.01,
-    successRate: Number(signal.successRate) || 0,
-    confidence: Number(signal.successRate) || 0,
-    level: signal.level || 'low',
+    odds: typed || value?.minOdds || null,
+    typedOdds: typed,
+    minOdds: value?.minOdds || null,
+    successRate: rate,
+    confidence: rate,
+    level: rate >= 80 ? 'ultra-safe' : rate >= 60 ? 'safe' : 'low',
     rule: signal.rule,
     code: signal.code,
     category: signal.category || null,
@@ -72,14 +79,6 @@ const signalToPick = (signal) => {
     aiTier: signal.aiTier || null,
     palier: signal.palier || null,
     variant: Boolean(signal.variant),
-    oddsComparison: buildOddsComparison({
-      probability: (Number(signal.successRate) || 0) / 100,
-      marketOdd: Number(signal.odds) || 1.01,
-      market: `R${signal.code || signal.rule}`,
-      selection: signal.selection || signal.tip || signal.label,
-      source: 'Calibration 1xBet',
-      observedAt: new Date(),
-    }),
     status: 'pending',
   }
 }
@@ -87,12 +86,11 @@ const signalToPick = (signal) => {
 const calcTotalOdds = (picks) =>
   picks.length ? round2(picks.reduce((acc, pick) => acc * (Number(pick.odds) || 1), 1)) : 0
 
-const calcAverage = (picks) =>
-  picks.length
-    ? Math.round(
-        picks.reduce((acc, pick) => acc + (Number(pick.successRate) || 0), 0) / picks.length,
-      )
-    : 0
+/** Moyenne des paris vérifiés seulement (0 = aucun). */
+const calcAverage = (picks) => {
+  const rates = picks.map((pick) => Number(pick.successRate) || 0).filter(Boolean)
+  return rates.length ? Math.round(rates.reduce((sum, rate) => sum + rate, 0) / rates.length) : 0
+}
 
 export default function Strategie({ embedded = false }) {
   const { user } = useAuth()
@@ -110,7 +108,9 @@ export default function Strategie({ embedded = false }) {
     avgWinningOdds: 0,
     loaded: false,
   })
+  const { previsions, loading: previsionsLoading } = usePrevisions()
   const [selectedPicks, setSelectedPicks] = useState([])
+  const [typedOdds, setTypedOdds] = useState({})
   const [openRules, setOpenRules] = useState({})
   const [builderError, setBuilderError] = useState(null)
   const [strategyAudits, setStrategyAudits] = useState({})
@@ -154,14 +154,21 @@ export default function Strategie({ embedded = false }) {
     setCustomCopied(false)
   }, [selectedPicks])
 
+  // Vrais matchs calculés d'abord ; le reste du flux complète, sans cote minimum.
+  const strategyMatches = useMemo(
+    () => [
+      ...realFootballMatches(previsions, { days: 5 }),
+      ...(worldMatches || []).filter(
+        (match) => match.sport === 'football' && !findRealPrediction(previsions, match),
+      ),
+    ],
+    [previsions, worldMatches, lastUpdatedAt],
+  )
+
   const board = useMemo(() => {
     const now = Date.now()
-    return buildStrategyBoard(
-      (worldMatches || []).filter(
-        (match) => match.sport === 'football' && isFutureUpcomingMatch(match, now),
-      ),
-    )
-  }, [worldMatches, lastUpdatedAt])
+    return buildStrategyBoard(strategyMatches.filter((match) => isFutureUpcomingMatch(match, now)))
+  }, [strategyMatches])
 
   // Un match qui commence ou passe à finished disparaît immédiatement des
   // sélections du constructeur (aucun match déjà commencé proposé).
@@ -169,13 +176,13 @@ export default function Strategie({ embedded = false }) {
     const now = Date.now()
     setSelectedPicks((current) =>
       current.filter((pick) => {
-        const match = (worldMatches || []).find(
+        const match = strategyMatches.find(
           (item) => String(item.id) === String(pick.matchId),
         )
         return isFutureUpcomingMatch(match, now)
       }),
     )
-  }, [worldMatches, lastUpdatedAt])
+  }, [strategyMatches])
 
   const boardGroups = useMemo(() => {
     const byCode = new Map((board.groups || []).map((group) => [group.code, group]))
@@ -232,13 +239,30 @@ export default function Strategie({ embedded = false }) {
   const toggleRule = (code) =>
     setOpenRules((current) => ({ ...current, [code]: !current[code] }))
 
+  const oddsKey = (signal) => `${signal.code}|${matchKey(signal.match)}`
+
+  /** Garde la cote saisie et met à jour le ticket si ce pari y est déjà. */
+  const changeOdds = (signal, text) => {
+    const key = oddsKey(signal)
+    setTypedOdds((current) => ({ ...current, [key]: text }))
+    const next = signalToPick(signal, parseOdds(text))
+    if (!next.odds) return
+    setSelectedPicks((current) =>
+      current.map((item) => (item.matchId === next.matchId && item.code === next.code ? next : item)),
+    )
+  }
+
   const toggleSignal = (signal) => {
-    const pick = signalToPick(signal)
+    const pick = signalToPick(signal, parseOdds(typedOdds[oddsKey(signal)]))
     setBuilderError(null)
     if (selectedPicks.some((item) => item.matchId === pick.matchId)) {
       setSelectedPicks((current) =>
         current.filter((item) => item.matchId !== pick.matchId),
       )
+      return
+    }
+    if (!pick.odds) {
+      setBuilderError('Ce pari n’a pas de cote minimum : écris d’abord la cote de 1xBet.')
       return
     }
     if (selectedPicks.length >= 5) {
@@ -264,7 +288,7 @@ export default function Strategie({ embedded = false }) {
           code: signal.code,
           marketLabel: signal.marketLabel || signal.label,
           selection: signal.selection || signal.tip,
-          odds: signal.odds,
+          odds: signal.value?.minOdds || null,
           aiScore: signal.aiScore,
         },
         context: signal.analysis?.context || {
@@ -373,7 +397,7 @@ export default function Strategie({ embedded = false }) {
       await saveGeneratedCombo({
         combo: builtCombo,
         sport: 'strategie-1xbet',
-        aiAdvice: `Combiné ${builtCombo.label} — ${activeAverage}% de réussite moyenne, cotes calibrées 1xBet.`,
+        aiAdvice: `Combiné ${builtCombo.label} — ${activeAverage}% de réussite moyenne sur les paris vérifiés.`,
         providerUsed: 'Calibration 1xBet',
         userId: user?.id,
       })
@@ -493,7 +517,12 @@ export default function Strategie({ embedded = false }) {
             <Badge color="muted">{board.signals.length} signaux</Badge>
           </div>
 
-          {worldLoading ? (
+          <p className="mt-3 text-[0.82rem] leading-relaxed text-gray-300">
+            <strong className="text-white">Cote minimum :</strong> joue seulement si 1xBet propose autant ou
+            plus. En dessous, le pari peut passer, mais il ne paie pas assez.
+          </p>
+
+          {worldLoading && previsionsLoading ? (
             <p className="mt-6 text-center text-[0.76rem] text-gray-500">
               Analyse des matchs du jour…
             </p>
@@ -541,36 +570,35 @@ export default function Strategie({ embedded = false }) {
                           {open && (
                             <div className="border-t border-white/[0.06] px-3 py-2">
                               {group.signals.length === 0 ? (
-                                <p className="py-1 text-[0.66rem] text-gray-600">
-                                  Aucun match qualifié pour cette règle actuellement.
+                                <p className="py-1 text-[0.8rem] text-gray-400">
+                                  {group.code === '3.1'
+                                    ? 'Cette règle part de la ligne « Touches » de 1xBet, que l’application ne connaît pas encore.'
+                                    : 'Aucun match qualifié pour cette règle actuellement.'}
                                 </p>
                               ) : (
                                 <div className="space-y-2">
                                   {group.signals.map((signal) => {
                                     const pick = signalToPick(signal)
                                     const selected = selectedPicks.some(
-                                      (item) => item.matchId === pick.matchId,
+                                      (item) => item.matchId === pick.matchId && item.code === pick.code,
                                     )
                                     const auditKey = `${signal.code}|${pick.matchId}`
                                     const audit = strategyAudits[auditKey]
                                     return (
                                       <div
                                         key={`${group.code}-${pick.matchId}`}
-                                        className="flex flex-wrap items-center gap-2 rounded-lg border border-white/[0.05] px-2 py-1.5"
+                                        className="flex flex-wrap items-center gap-2 rounded-lg border border-white/[0.07] p-3"
                                       >
-                                        <div className="min-w-0 flex-1">
-                                          <div className="truncate text-[0.72rem] font-semibold text-white">
-                                            {pick.home} — {pick.away}
-                                          </div>
-                                          <div className="mt-0.5 font-mono text-[0.5rem] text-gray-500">
-                                            <span className="font-bold text-accent-green">{pick.successRate} %</span>{' '}
-                                            · {shortSelection({ market: pick.market || pick.ruleLabel || '', selection: pick.selection, home: pick.home, away: pick.away })} · cote 1xBet ~{frNumber(pick.odds)}
-                                            {pick.competition || pick.leagueName ? ` · ${pick.competition || pick.leagueName}` : ''}
-                                          </div>
-                                        </div>
+                                        <SignalValue
+                                          signal={signal}
+                                          pick={pick}
+                                          text={typedOdds[auditKey] || ''}
+                                          onOdds={(text) => changeOdds(signal, text)}
+                                        />
                                         <button
+                                          type="button"
                                           onClick={() => toggleSignal(signal)}
-                                          className={`rounded-lg border px-2 py-1 font-mono text-[0.52rem] uppercase tracking-wide transition ${
+                                          className={`min-h-10 rounded-lg border px-3 text-[0.8rem] font-semibold transition ${
                                             selected
                                               ? 'border-accent-green/40 bg-accent-green/10 text-accent-green'
                                               : 'border-accent-gold/30 bg-accent-gold/[0.06] text-accent-gold hover:bg-accent-gold/10'
@@ -582,7 +610,7 @@ export default function Strategie({ embedded = false }) {
                                           type="button"
                                           onClick={() => auditSignal(signal)}
                                           disabled={Boolean(audit?.loading)}
-                                          className="rounded-lg border border-white/10 px-2 py-1 font-mono text-[0.52rem] uppercase tracking-wide text-gray-300 transition hover:border-accent-gold/40 hover:text-accent-gold disabled:opacity-40"
+                                          className="min-h-10 rounded-lg border border-white/10 px-3 text-[0.8rem] text-gray-300 transition hover:border-accent-gold/40 hover:text-accent-gold disabled:opacity-40"
                                         >
                                           {audit?.loading ? 'Audit…' : 'Audit IA'}
                                         </button>
@@ -659,6 +687,13 @@ export default function Strategie({ embedded = false }) {
                       onRemove={() => removeSelectedPick(pick.matchId)}
                       className="overflow-hidden rounded-xl border border-[#1e2433]"
                     >
+                      {pick.minOdds && (
+                        <span className="text-[0.75rem] text-gray-400">
+                          {pick.typedOdds
+                            ? `Ta cote ${frNumber(pick.typedOdds)} · minimum ${frNumber(pick.minOdds)}`
+                            : `Cote minimum ${frNumber(pick.minOdds)}, à vérifier sur 1xBet`}
+                        </span>
+                      )}
                       {pick.oddsComparison && (
                         <OddsComparisonNote
                           comparison={pick.oddsComparison}
@@ -785,7 +820,7 @@ export default function Strategie({ embedded = false }) {
               <p className="mt-2 text-[0.64rem] text-accent-gold">{saveState.error}</p>
             )}
             <p className="mt-2 text-[0.56rem] leading-relaxed text-gray-600">
-              Cotes calibrées 1xBet (à vérifier sur votre coupon 1xBet avant validation)
+              Sans ta cote 1xBet, le total utilise la cote minimum. Vérifie toujours sur ton coupon.
             </p>
           </div>
         </section>
@@ -836,6 +871,75 @@ export default function Strategie({ embedded = false }) {
           </div>
         )}
       </section>
+    </div>
+  )
+}
+
+/** Pari d'un match : réussite vérifiée, cote minimum et comparaison avec 1xBet. */
+function SignalValue({ signal, pick, text, onOdds }) {
+  const { value } = signal
+  const typed = parseOdds(text)
+  const worth = value && typed ? typed >= value.minOdds : null
+  const day = pick.kickoffISO
+    ? new Date(pick.kickoffISO).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+    : ''
+  const reason = UNVERIFIED_CODES.includes(signal.code)
+    ? 'Aucune source ne compte cette statistique : impossible à vérifier.'
+    : signal.match?.prediction?.source === 'football-data'
+      ? 'Règle trop rare sur les matchs déjà joués pour être vérifiée.'
+      : 'Pas de vraies statistiques pour ce match.'
+  return (
+    <div className="w-full min-w-0">
+      <div className="text-[0.9rem] font-semibold text-white">
+        {pick.home} — {pick.away}
+      </div>
+      <div className="mt-0.5 text-[0.78rem] text-gray-400">
+        {[
+          /^V[12]$/.test(pick.selection)
+            ? `${pick.selection} (${pick.selection === 'V1' ? pick.home : pick.away})`
+            : pick.selection,
+          pick.competition,
+          day,
+        ]
+          .filter(Boolean)
+          .join(' · ')}
+      </div>
+      <div className="mt-2.5 flex items-start justify-between gap-3">
+        {value ? (
+          <div>
+            <div className="text-[0.76rem] text-gray-400">Cote minimum</div>
+            <div className="font-archivo text-xl font-extrabold tabular-nums text-accent-gold">
+              {frNumber(value.minOdds)}
+            </div>
+            <div className="text-[0.76rem] text-gray-400">
+              {pick.successRate} % de réussite attendue
+              {value.solid ? '' : ` · peu de recul (${value.sample} matchs)`}
+            </div>
+          </div>
+        ) : (
+          <p className="max-w-60 text-[0.78rem] leading-snug text-gray-400">
+            <span className="font-semibold text-gray-200">Pas de cote minimum.</span> {reason}
+          </p>
+        )}
+        <label className="flex shrink-0 flex-col text-[0.76rem] text-gray-400">
+          Ta cote 1xBet
+          <input
+            value={text}
+            onChange={(event) => onOdds(event.target.value)}
+            inputMode="decimal"
+            placeholder="ex. 1,45"
+            className="field mt-1 !w-28 !py-2 !text-base"
+          />
+        </label>
+      </div>
+      {worth !== null && (
+        <p
+          role="status"
+          className={`mt-2 text-[0.84rem] font-semibold ${worth ? 'text-accent-green' : 'text-accent-red'}`}
+        >
+          {worth ? 'La cote paie assez.' : 'Passe : la cote ne paie pas assez.'}
+        </p>
+      )}
     </div>
   )
 }

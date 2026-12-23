@@ -99,6 +99,8 @@ export function formatTicketFor1xBet(combo) {
       term = `But dans chaque mi-temps : ${/oui/i.test(selection) ? 'Oui' : 'Non'}`
     } else if (/match nul dans au moins une mi-temps/.test(market)) {
       term = `Match nul dans au moins une mi-temps : ${/oui/i.test(selection) ? 'Oui' : 'Non'}`
+    } else if (/[12](?:ère|ème|re|e)\s+mi-temps\s*->\s*total/.test(market)) {
+      term = `${/1(?:ère|re)\s/.test(market) ? '1re' : '2e'} mi-temps : ${selection}`
     } else if (/1x2|1n2|résultat|resultat|vainqueur/.test(market)) {
       term = side === 'home' ? 'V1' : side === 'away' ? 'V2' : 'X'
     } else if (/double chance/.test(market)) {

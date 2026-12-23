@@ -22,6 +22,15 @@ export function shortMarketName(market = '') {
   const raw = String(market || '').trim()
   const n = stripAccents(raw)
   if (!raw) return 'Marché'
+  // Règles « Marché -> pari » de la Stratégie : le marché passe avant le pari,
+  // sinon « Tirs cadrés -> 1X2 » se lirait comme la victoire de l'équipe.
+  if (/^(touches|fautes|corners)\s*->/.test(n)) return raw.split('->')[0].trim()
+  if (/^tirs cadres\s*->/.test(n)) return 'Tirs cadrés'
+  if (/^degagements? de but\s*->/.test(n)) return 'Dégagements'
+  if (/but dans chaque mi-temps/.test(n)) return 'But dans chaque MT'
+  if (/match nul dans au moins une mi-temps/.test(n)) return 'Nul dans une MT'
+  if (/^2(e|eme|nde?)\s+mi-temps/.test(n)) return '2e MT'
+  if (/^1(re|ere)\s+mi-temps\s*->/.test(n)) return '1re MT'
   if (/score dans chaque|mi-temps.*[<>=]/.test(n)) return 'Score mi-temps'
   if (/1re|premiere|mi-temps|half/.test(n)) return '1re MT'
   if (/double chance/.test(n)) return 'Double chance'
