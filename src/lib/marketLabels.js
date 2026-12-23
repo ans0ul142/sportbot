@@ -115,6 +115,14 @@ const PRODUCT_RENAMES = {
   'ÉQUILIBRE TRIO': 'Trio Kôrô',
   'VALUE PICK': 'Pari Valeur',
   'LA MONTANTE': "L'Escalier",
+  // combinés historiques encore présents dans les archives
+  'ULTRA SAFE': 'PRUDENT',
+  SAFE: 'SOLIDE',
+  EQUILIBRE: 'ÉQUILIBRÉ',
+  AGRESSIF: 'AUDACIEUX',
+  'DAILY COMBO': 'COMBINÉ DU JOUR',
+  'COMBINE IA': 'COMBINÉ IA',
+  'COUPON FUN': 'COUPON PLAISIR',
 }
 
 /** Libellé d'un combiné tel qu'affiché : traduit les anciens noms, laisse les autres intacts. */

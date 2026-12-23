@@ -41,6 +41,7 @@ test('config : nom Kôrô Kalkul, aucun taux ni volume inventé', () => {
 test('aucun texte visible Sportbot / pronobot / promesse non vérifiée dans src/', () => {
   const bad = []
   for (const file of walk('src')) {
+    if (file.endsWith('marketLabels.js')) continue // table de correspondance des anciens noms
     readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
       const visible = line
         .replace(/['"`]sportbot:[^'"`]*['"`]/gi, '') // clés localStorage conservées
@@ -49,7 +50,7 @@ test('aucun texte visible Sportbot / pronobot / promesse non vérifiée dans src
         .replace(/sportbot:[\w:-]+/gi, '')
         // comptes sociaux hérités, conservés jusqu'à la création des comptes Kôrô Kalkul
         .replace(/contact@sportbot\.ai|t\.me\/sportbotai|tiktok\.com\/@sportbot\.ai|people\/SportBot-ai/gi, '')
-      if (/sportbot|pronobot|cotes réelles|\b67 ?%|67 coupons/i.test(visible)) bad.push(`${file}:${i + 1}: ${line.trim()}`)
+      if (/sportbot|pronobot|cotes réelles|\b67 ?%|67 coupons|67 combinés|\(67\)|L'IA qui prédit|ULTRA SAFE/i.test(visible)) bad.push(`${file}:${i + 1}: ${line.trim()}`)
     })
   }
   assert.deepEqual(bad, [])
@@ -64,6 +65,8 @@ test('noms des produits : anciens libellés traduits, autres inchangés', () => 
   assert.equal(displayLabel('VALUE PICK'), 'Pari Valeur')
   assert.equal(displayLabel('LA MONTANTE'), "L'Escalier")
   assert.equal(displayLabel('Duo Kôrô'), 'Duo Kôrô')
+  assert.equal(displayLabel('ULTRA SAFE'), 'PRUDENT')
+  assert.equal(displayLabel('COUPON FUN'), 'COUPON PLAISIR')
   assert.equal(displayLabel('autre'), 'autre')
   assert.equal(displayLabel(undefined), '')
 })
@@ -77,11 +80,11 @@ test('dailyCombos : nouveaux libellés, mêmes identifiants', async () => {
 test('aucun ancien nom de produit affiché dans les pages', () => {
   const bad = []
   for (const file of walk('src')) {
-    if (file.endsWith('marketLabels.js') || file.endsWith('data/combos.js')) continue
+    if (file.endsWith('marketLabels.js')) continue
     readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
       const t = line.trim()
       if (t.startsWith('*') || t.startsWith('//') || t.startsWith('/*') || t.startsWith('{/*')) return
-      if (/SAFE DUO|ÉQUILIBRE TRIO|VALUE PICK|LA MONTANTE/.test(line)) bad.push(`${file}:${i + 1}`)
+      if (/SAFE DUO|ÉQUILIBRE TRIO|VALUE PICK|LA MONTANTE|ULTRA SAFE|COUPON FUN|DAILY COMBO/.test(line)) bad.push(`${file}:${i + 1}`)
     })
   }
   assert.deepEqual(bad, [])

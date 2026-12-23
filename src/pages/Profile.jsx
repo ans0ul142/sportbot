@@ -104,7 +104,7 @@ export default function Profile() {
               ? 'Accès complet, sans abonnement payant.'
               : user?.subscribedUntil
                 ? `Renouvellement le ${formatDateFR(user.subscribedUntil)}`
-                : 'Souscris pour débloquer les 67 combinés.'}
+                : 'Souscris pour débloquer les combinés du jour.'}
           </p>
           <Button to="/abonnement" variant="ghost" className="mt-3 !px-3 !py-1.5 !text-[0.7rem]">
             Gérer

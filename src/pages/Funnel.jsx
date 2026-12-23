@@ -349,9 +349,9 @@ function StepHook({ coupon, sportId, onChangeSport }) {
       <div className="section-label mb-3 text-[0.6rem]">IA · MULTI-SPORT</div>
 
       <h1 className="font-archivo text-[2.1rem] font-black leading-[1.05] tracking-tight text-white sm:text-[2.6rem]">
-        L'IA qui prédit
+        Ton grand frère qui
         <br />
-        tes matchs.
+        <span className="text-accent-red">calcule</span> tes matchs.
       </h1>
 
       <div className="mt-5">

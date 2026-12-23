@@ -47,9 +47,9 @@ import { frNumber } from '../lib/format'
  */
 
 const PROFILES = {
-  prudent: { picks: 2, threshold: 0.68, targetOdds: 1.35, label: 'ULTRA SAFE', styleKey: 'ultra-safe' },
+  prudent: { picks: 2, threshold: 0.68, targetOdds: 1.35, label: 'PRUDENT', styleKey: 'ultra-safe' },
   equilibre: { picks: 3, threshold: 0.55, targetOdds: 1.7, label: 'ÉQUILIBRÉ', styleKey: 'equilibre' },
-  audacieux: { picks: 4, threshold: 0.42, targetOdds: 2.1, label: 'AGRESSIF', styleKey: 'agressif' },
+  audacieux: { picks: 4, threshold: 0.42, targetOdds: 2.1, label: 'AUDACIEUX', styleKey: 'agressif' },
 }
 
 /** Toutes les sélections possibles d'un match de football, avec leur probabilité. */

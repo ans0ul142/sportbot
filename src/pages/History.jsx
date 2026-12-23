@@ -121,7 +121,7 @@ export default function History({ embedded = false }) {
             : null,
       })
 
-      // Historique dynamique : archives + 67 combinés du jour + tickets personnels,
+      // Historique dynamique : archives + combinés du jour + tickets personnels,
       // évalués immédiatement sur les matchs terminés.
       const live = buildLiveDynamicHistory({
         archivedCombos: data?.combos || [],

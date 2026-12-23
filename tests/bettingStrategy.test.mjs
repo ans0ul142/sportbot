@@ -299,7 +299,7 @@ test('partage WhatsApp / Telegram avec code parrain', () => {
     origin: 'https://vercel.app',
   })
 
-  assert.match(text, /ULTRA SAFE/)
+  assert.match(text, /PRUDENT/)
   assert.match(text, /https:\/\/vercel\.app\/combines\/ultra-safe\?ref=PARTENAIRE-2026/)
   assert.match(text, /Cote totale/)
   assert.match(whatsappShareUrl(text), /^https:\/\/wa\.me\/\?text=/)
