@@ -153,7 +153,7 @@ test('share : la date/heure locale formatée figure dans les tickets 1xBet et le
     assert.match(oneXBet, /\| V1 \|/)
     assert.match(oneXBet, /cote 1\.8/)
 
-    const shared = buildComboShareText(combo, { url: 'https://sportbot-nine.vercel.app' })
+    const shared = buildComboShareText(combo, { url: 'https://korokalkul.vercel.app' })
     assert.match(shared, /Arsenal – Brentford \(Premier League · Sam 19 déc · 15:00\)/)
   } finally {
     if (previous === undefined) delete globalThis.localStorage

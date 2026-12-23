@@ -19,7 +19,7 @@ import {
   profileToFormStats,
 } from '../src/lib/teamStats.js'
 
-const UA = 'Sportbot/1.0 (+https://sportbot-nine.vercel.app)'
+const UA = 'Sportbot/1.0 (+https://korokalkul.vercel.app)'
 const TIMEOUT_MS = 3000
 const SEASON = '2026-27'
 

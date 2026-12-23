@@ -11,7 +11,7 @@ import { probabilityLabel } from './probability.js'
 import { shortSelection, displayLabel } from './marketLabels.js'
 export { probabilityLabel }
 
-export const SHARE_BASE_URL = 'https://sportbot-nine.vercel.app'
+export const SHARE_BASE_URL = 'https://korokalkul.vercel.app'
 export const BET_WARNING =
   '⚠️ 18+ | Analyses statistiques sans garantie de gain · Jeu responsable.'
 
