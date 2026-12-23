@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T12:46:35.277Z",
+  "generatedAt": "2026-12-23T12:58:59.028Z",
   "season": "2026-27",
   "source": "football-data+espn",
   "leagues": {
@@ -148,7 +148,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Everton-Sunderland",
@@ -291,7 +293,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Fulham-Brighton",
@@ -434,7 +438,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Tottenham-Bournemouth",
@@ -577,7 +583,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Ipswich-Brentford",
@@ -720,7 +728,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Hull-Liverpool",
@@ -863,7 +873,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Newcastle-Man_City",
@@ -1006,7 +1018,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Coventry-Chelsea",
@@ -1149,7 +1163,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Man_United-Nott'm_Forest",
@@ -1292,7 +1308,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Crystal_Palace-Arsenal",
@@ -1435,7 +1453,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Hull-Leeds",
@@ -1578,7 +1598,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Tottenham-Brighton",
@@ -1721,7 +1743,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Everton-Man_City",
@@ -1864,7 +1888,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Fulham-Arsenal",
@@ -2007,7 +2033,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Coventry-Brentford",
@@ -2150,7 +2178,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Newcastle-Nott'm_Forest",
@@ -2293,7 +2323,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Man_United-Sunderland",
@@ -2436,7 +2468,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Crystal_Palace-Bournemouth",
@@ -2579,7 +2613,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Aston_Villa-Liverpool",
@@ -2722,7 +2758,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Ipswich-Chelsea",
@@ -2865,7 +2903,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Leeds-Everton",
@@ -3008,7 +3048,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Brighton-Man_United",
@@ -3151,7 +3193,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Brentford-Crystal_Palace",
@@ -3294,7 +3338,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Arsenal-Ipswich",
@@ -3437,7 +3483,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Sunderland-Hull",
@@ -3580,7 +3628,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Liverpool-Coventry",
@@ -3723,7 +3773,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Nott'm_Forest-Fulham",
@@ -3866,7 +3918,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Bournemouth-Aston_Villa",
@@ -4009,7 +4063,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Chelsea-Newcastle",
@@ -4152,7 +4208,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Man_City-Tottenham",
@@ -4295,7 +4353,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Arsenal-Brentford",
@@ -4438,7 +4498,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Brighton-Bournemouth",
@@ -4581,7 +4643,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Nott'm_Forest-Hull",
@@ -4724,7 +4788,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Everton-Aston_Villa",
@@ -4867,7 +4933,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Sunderland-Liverpool",
@@ -5010,7 +5078,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Fulham-Tottenham",
@@ -5153,7 +5223,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Crystal_Palace-Chelsea",
@@ -5296,7 +5368,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Ipswich-Coventry",
@@ -5439,7 +5513,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E0-2026-Leeds-Man_City",
@@ -5582,7 +5658,9 @@
               "average": 4.2,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         }
       ],
       "source": "football-data",
@@ -5733,7 +5811,9 @@
               "average": 4.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-SP1-2026-Sociedad-Osasuna",
@@ -5876,7 +5956,9 @@
               "average": 4.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-SP1-2026-Levante-Valencia",
@@ -6019,7 +6101,9 @@
               "average": 4.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-SP1-2026-Santander-Ath_Bilbao",
@@ -6162,7 +6246,9 @@
               "average": 4.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-SP1-2026-Malaga-Elche",
@@ -6305,7 +6391,9 @@
               "average": 4.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-SP1-2026-Betis-Alaves",
@@ -6448,7 +6536,9 @@
               "average": 4.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-SP1-2026-Celta-La_Coruna",
@@ -6591,7 +6681,9 @@
               "average": 4.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-SP1-2026-Espanol-Barcelona",
@@ -6734,7 +6826,9 @@
               "average": 4.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-SP1-2026-Villarreal-Sevilla",
@@ -6877,7 +6971,9 @@
               "average": 4.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-SP1-2026-Vallecano-Ath_Madrid",
@@ -7020,7 +7116,9 @@
               "average": 4.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         }
       ],
       "source": "football-data",
@@ -7171,7 +7269,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Como-Lecce",
@@ -7314,7 +7414,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Roma-Frosinone",
@@ -7457,7 +7559,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Parma-Napoli",
@@ -7600,7 +7704,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Cagliari-Genoa",
@@ -7743,7 +7849,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Torino-Venezia",
@@ -7886,7 +7994,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Monza-Milan",
@@ -8029,7 +8139,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Inter-Sassuolo",
@@ -8172,7 +8284,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Bologna-Juventus",
@@ -8315,7 +8429,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Fiorentina-Lazio",
@@ -8458,7 +8574,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Frosinone-Bologna",
@@ -8601,7 +8719,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Sassuolo-Udinese",
@@ -8744,7 +8864,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Genoa-Monza",
@@ -8887,7 +9009,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Venezia-Roma",
@@ -9030,7 +9154,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Napoli-Cagliari",
@@ -9173,7 +9299,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Milan-Fiorentina",
@@ -9316,7 +9444,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Juventus-Torino",
@@ -9459,7 +9589,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Atalanta-Como",
@@ -9602,7 +9734,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Lazio-Inter",
@@ -9745,7 +9879,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-I1-2026-Lecce-Parma",
@@ -9888,7 +10024,9 @@
               "average": 3.34,
               "dispersion": 1.21
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         }
       ],
       "source": "football-data",
@@ -10046,7 +10184,9 @@
               "average": 3.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-F1-2026-Brest-Marseille",
@@ -10189,7 +10329,9 @@
               "average": 3.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-F1-2026-Troyes-Rennes",
@@ -10332,7 +10474,9 @@
               "average": 3.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-F1-2026-Toulouse-Angers",
@@ -10475,7 +10619,9 @@
               "average": 3.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-F1-2026-Monaco-Nice",
@@ -10618,7 +10764,9 @@
               "average": 3.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-F1-2026-Paris_FC-Le_Havre",
@@ -10761,7 +10909,9 @@
               "average": 3.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-F1-2026-Lorient-Auxerre",
@@ -10904,7 +11054,9 @@
               "average": 3.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-F1-2026-Lille-Strasbourg",
@@ -11047,7 +11199,9 @@
               "average": 3.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-F1-2026-Lens-Paris_SG",
@@ -11190,7 +11344,9 @@
               "average": 3.55,
               "dispersion": 1
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         }
       ],
       "source": "football-data",
@@ -11341,7 +11497,9 @@
               "average": 4.58,
               "dispersion": 1.06
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-P1-2026-Casa_Pia-Famalicao",
@@ -11484,7 +11642,9 @@
               "average": 4.58,
               "dispersion": 1.06
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-P1-2026-Porto-Nacional",
@@ -11627,7 +11787,9 @@
               "average": 4.58,
               "dispersion": 1.06
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-P1-2026-Santa_Clara-Estrela",
@@ -11770,7 +11932,9 @@
               "average": 4.58,
               "dispersion": 1.06
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-P1-2026-Moreirense-Academico_Viseu",
@@ -11913,7 +12077,9 @@
               "average": 4.58,
               "dispersion": 1.06
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-P1-2026-Benfica-Sp_Lisbon",
@@ -12056,7 +12222,9 @@
               "average": 4.58,
               "dispersion": 1.06
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-P1-2026-Gil_Vicente-Arouca",
@@ -12199,7 +12367,9 @@
               "average": 4.58,
               "dispersion": 1.06
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-P1-2026-Maritimo-Sp_Braga",
@@ -12342,7 +12512,9 @@
               "average": 4.58,
               "dispersion": 1.06
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-P1-2026-Estoril-Alverca",
@@ -12485,7 +12657,9 @@
               "average": 4.58,
               "dispersion": 1.06
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         }
       ],
       "source": "football-data",
@@ -12636,7 +12810,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Sheffield_United-Middlesbrough",
@@ -12779,7 +12955,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Portsmouth-Watford",
@@ -12922,7 +13100,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Blackburn-Birmingham",
@@ -13065,7 +13245,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-West_Ham-Norwich",
@@ -13208,7 +13390,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Wolves-Swansea",
@@ -13351,7 +13535,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-QPR-Bristol_City",
@@ -13494,7 +13680,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Stoke-Wrexham",
@@ -13637,7 +13825,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Cardiff-Millwall",
@@ -13780,7 +13970,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Lincoln-West_Brom",
@@ -13923,7 +14115,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Preston-Derby",
@@ -14066,7 +14260,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Charlton-Southampton",
@@ -14209,7 +14405,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Wrexham-Blackburn",
@@ -14352,7 +14550,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-West_Brom-Preston",
@@ -14495,7 +14695,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Derby-Sheffield_United",
@@ -14638,7 +14840,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Swansea-QPR",
@@ -14781,7 +14985,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Watford-Wolves",
@@ -14924,7 +15130,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Norwich-Charlton",
@@ -15067,7 +15275,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Burnley-Lincoln",
@@ -15210,7 +15420,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Birmingham-Cardiff",
@@ -15353,7 +15565,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Middlesbrough-Bolton",
@@ -15496,7 +15710,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Bristol_City-Stoke",
@@ -15639,7 +15855,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Millwall-Portsmouth",
@@ -15782,7 +16000,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Southampton-West_Ham",
@@ -15925,7 +16145,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Middlesbrough-Preston",
@@ -16068,7 +16290,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Southampton-Cardiff",
@@ -16211,7 +16435,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Watford-QPR",
@@ -16354,7 +16580,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Burnley-Sheffield_United",
@@ -16497,7 +16725,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Derby-Blackburn",
@@ -16640,7 +16870,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Birmingham-Portsmouth",
@@ -16783,7 +17015,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-West_Brom-Stoke",
@@ -16926,7 +17160,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Norwich-Lincoln",
@@ -17069,7 +17305,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Swansea-Charlton",
@@ -17212,7 +17450,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Wrexham-Bolton",
@@ -17355,7 +17595,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Millwall-Wolves",
@@ -17498,7 +17740,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         },
         {
           "fixtureId": "fd-E1-2026-Bristol_City-West_Ham",
@@ -17641,7 +17885,9 @@
               "average": 3.89,
               "dispersion": 1.09
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         }
       ],
       "source": "football-data",
@@ -17792,7 +18038,9 @@
               "average": 4.69,
               "dispersion": 1.15
             }
-          }
+          },
+          "source": "football-data",
+          "markets": null
         }
       ],
       "source": "football-data",
@@ -17947,7 +18195,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Everton-Sunderland",
@@ -18090,7 +18340,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Fulham-Brighton",
@@ -18233,7 +18485,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Tottenham-Bournemouth",
@@ -18376,7 +18630,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Ipswich-Brentford",
@@ -18519,7 +18775,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Hull-Liverpool",
@@ -18662,7 +18920,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Newcastle-Man_City",
@@ -18805,7 +19065,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Coventry-Chelsea",
@@ -18948,7 +19210,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Man_United-Nott'm_Forest",
@@ -19091,7 +19355,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Crystal_Palace-Arsenal",
@@ -19234,7 +19500,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Hull-Leeds",
@@ -19377,7 +19645,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Tottenham-Brighton",
@@ -19520,7 +19790,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Everton-Man_City",
@@ -19663,7 +19935,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Fulham-Arsenal",
@@ -19806,7 +20080,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Coventry-Brentford",
@@ -19949,7 +20225,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Newcastle-Nott'm_Forest",
@@ -20092,7 +20370,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Man_United-Sunderland",
@@ -20235,7 +20515,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Crystal_Palace-Bournemouth",
@@ -20378,7 +20660,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Aston_Villa-Liverpool",
@@ -20521,7 +20805,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Ipswich-Chelsea",
@@ -20664,7 +20950,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Leeds-Everton",
@@ -20807,7 +21095,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Brighton-Man_United",
@@ -20950,7 +21240,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Brentford-Crystal_Palace",
@@ -21093,7 +21385,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Arsenal-Ipswich",
@@ -21236,7 +21530,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Sunderland-Hull",
@@ -21379,7 +21675,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Liverpool-Coventry",
@@ -21522,7 +21820,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Nott'm_Forest-Fulham",
@@ -21665,7 +21965,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Bournemouth-Aston_Villa",
@@ -21808,7 +22110,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Chelsea-Newcastle",
@@ -21951,7 +22255,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Man_City-Tottenham",
@@ -22094,7 +22400,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Arsenal-Brentford",
@@ -22237,7 +22545,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Brighton-Bournemouth",
@@ -22380,7 +22690,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Nott'm_Forest-Hull",
@@ -22523,7 +22835,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Everton-Aston_Villa",
@@ -22666,7 +22980,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Sunderland-Liverpool",
@@ -22809,7 +23125,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Fulham-Tottenham",
@@ -22952,7 +23270,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Crystal_Palace-Chelsea",
@@ -23095,7 +23415,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Ipswich-Coventry",
@@ -23238,7 +23560,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E0-2026-Leeds-Man_City",
@@ -23381,7 +23705,9 @@
                   "average": 4.2,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             }
           ],
           "source": "football-data",
@@ -23532,7 +23858,9 @@
                   "average": 4.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-SP1-2026-Sociedad-Osasuna",
@@ -23675,7 +24003,9 @@
                   "average": 4.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-SP1-2026-Levante-Valencia",
@@ -23818,7 +24148,9 @@
                   "average": 4.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-SP1-2026-Santander-Ath_Bilbao",
@@ -23961,7 +24293,9 @@
                   "average": 4.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-SP1-2026-Malaga-Elche",
@@ -24104,7 +24438,9 @@
                   "average": 4.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-SP1-2026-Betis-Alaves",
@@ -24247,7 +24583,9 @@
                   "average": 4.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-SP1-2026-Celta-La_Coruna",
@@ -24390,7 +24728,9 @@
                   "average": 4.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-SP1-2026-Espanol-Barcelona",
@@ -24533,7 +24873,9 @@
                   "average": 4.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-SP1-2026-Villarreal-Sevilla",
@@ -24676,7 +25018,9 @@
                   "average": 4.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-SP1-2026-Vallecano-Ath_Madrid",
@@ -24819,7 +25163,9 @@
                   "average": 4.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             }
           ],
           "source": "football-data",
@@ -24970,7 +25316,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Como-Lecce",
@@ -25113,7 +25461,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Roma-Frosinone",
@@ -25256,7 +25606,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Parma-Napoli",
@@ -25399,7 +25751,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Cagliari-Genoa",
@@ -25542,7 +25896,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Torino-Venezia",
@@ -25685,7 +26041,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Monza-Milan",
@@ -25828,7 +26186,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Inter-Sassuolo",
@@ -25971,7 +26331,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Bologna-Juventus",
@@ -26114,7 +26476,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Fiorentina-Lazio",
@@ -26257,7 +26621,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Frosinone-Bologna",
@@ -26400,7 +26766,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Sassuolo-Udinese",
@@ -26543,7 +26911,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Genoa-Monza",
@@ -26686,7 +27056,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Venezia-Roma",
@@ -26829,7 +27201,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Napoli-Cagliari",
@@ -26972,7 +27346,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Milan-Fiorentina",
@@ -27115,7 +27491,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Juventus-Torino",
@@ -27258,7 +27636,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Atalanta-Como",
@@ -27401,7 +27781,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Lazio-Inter",
@@ -27544,7 +27926,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-I1-2026-Lecce-Parma",
@@ -27687,7 +28071,9 @@
                   "average": 3.34,
                   "dispersion": 1.21
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             }
           ],
           "source": "football-data",
@@ -27845,7 +28231,9 @@
                   "average": 3.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-F1-2026-Brest-Marseille",
@@ -27988,7 +28376,9 @@
                   "average": 3.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-F1-2026-Troyes-Rennes",
@@ -28131,7 +28521,9 @@
                   "average": 3.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-F1-2026-Toulouse-Angers",
@@ -28274,7 +28666,9 @@
                   "average": 3.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-F1-2026-Monaco-Nice",
@@ -28417,7 +28811,9 @@
                   "average": 3.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-F1-2026-Paris_FC-Le_Havre",
@@ -28560,7 +28956,9 @@
                   "average": 3.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-F1-2026-Lorient-Auxerre",
@@ -28703,7 +29101,9 @@
                   "average": 3.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-F1-2026-Lille-Strasbourg",
@@ -28846,7 +29246,9 @@
                   "average": 3.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-F1-2026-Lens-Paris_SG",
@@ -28989,7 +29391,9 @@
                   "average": 3.55,
                   "dispersion": 1
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             }
           ],
           "source": "football-data",
@@ -29140,7 +29544,9 @@
                   "average": 4.58,
                   "dispersion": 1.06
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-P1-2026-Casa_Pia-Famalicao",
@@ -29283,7 +29689,9 @@
                   "average": 4.58,
                   "dispersion": 1.06
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-P1-2026-Porto-Nacional",
@@ -29426,7 +29834,9 @@
                   "average": 4.58,
                   "dispersion": 1.06
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-P1-2026-Santa_Clara-Estrela",
@@ -29569,7 +29979,9 @@
                   "average": 4.58,
                   "dispersion": 1.06
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-P1-2026-Moreirense-Academico_Viseu",
@@ -29712,7 +30124,9 @@
                   "average": 4.58,
                   "dispersion": 1.06
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-P1-2026-Benfica-Sp_Lisbon",
@@ -29855,7 +30269,9 @@
                   "average": 4.58,
                   "dispersion": 1.06
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-P1-2026-Gil_Vicente-Arouca",
@@ -29998,7 +30414,9 @@
                   "average": 4.58,
                   "dispersion": 1.06
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-P1-2026-Maritimo-Sp_Braga",
@@ -30141,7 +30559,9 @@
                   "average": 4.58,
                   "dispersion": 1.06
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-P1-2026-Estoril-Alverca",
@@ -30284,7 +30704,9 @@
                   "average": 4.58,
                   "dispersion": 1.06
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             }
           ],
           "source": "football-data",
@@ -30435,7 +30857,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Sheffield_United-Middlesbrough",
@@ -30578,7 +31002,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Portsmouth-Watford",
@@ -30721,7 +31147,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Blackburn-Birmingham",
@@ -30864,7 +31292,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-West_Ham-Norwich",
@@ -31007,7 +31437,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Wolves-Swansea",
@@ -31150,7 +31582,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-QPR-Bristol_City",
@@ -31293,7 +31727,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Stoke-Wrexham",
@@ -31436,7 +31872,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Cardiff-Millwall",
@@ -31579,7 +32017,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Lincoln-West_Brom",
@@ -31722,7 +32162,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Preston-Derby",
@@ -31865,7 +32307,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Charlton-Southampton",
@@ -32008,7 +32452,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Wrexham-Blackburn",
@@ -32151,7 +32597,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-West_Brom-Preston",
@@ -32294,7 +32742,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Derby-Sheffield_United",
@@ -32437,7 +32887,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Swansea-QPR",
@@ -32580,7 +33032,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Watford-Wolves",
@@ -32723,7 +33177,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Norwich-Charlton",
@@ -32866,7 +33322,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Burnley-Lincoln",
@@ -33009,7 +33467,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Birmingham-Cardiff",
@@ -33152,7 +33612,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Middlesbrough-Bolton",
@@ -33295,7 +33757,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Bristol_City-Stoke",
@@ -33438,7 +33902,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Millwall-Portsmouth",
@@ -33581,7 +34047,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Southampton-West_Ham",
@@ -33724,7 +34192,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Middlesbrough-Preston",
@@ -33867,7 +34337,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Southampton-Cardiff",
@@ -34010,7 +34482,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Watford-QPR",
@@ -34153,7 +34627,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Burnley-Sheffield_United",
@@ -34296,7 +34772,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Derby-Blackburn",
@@ -34439,7 +34917,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Birmingham-Portsmouth",
@@ -34582,7 +35062,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-West_Brom-Stoke",
@@ -34725,7 +35207,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Norwich-Lincoln",
@@ -34868,7 +35352,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Swansea-Charlton",
@@ -35011,7 +35497,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Wrexham-Bolton",
@@ -35154,7 +35642,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Millwall-Wolves",
@@ -35297,7 +35787,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             },
             {
               "fixtureId": "fd-E1-2026-Bristol_City-West_Ham",
@@ -35440,7 +35932,9 @@
                   "average": 3.89,
                   "dispersion": 1.09
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             }
           ],
           "source": "football-data",
@@ -35591,7 +36085,9 @@
                   "average": 4.69,
                   "dispersion": 1.15
                 }
-              }
+              },
+              "source": "football-data",
+              "markets": null
             }
           ],
           "source": "football-data",
@@ -35619,14 +36115,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:00:00.000Z",
               "probs": {
-                "home": 0.5014135043992258,
+                "home": 0.5014142826343033,
                 "draw": 0,
-                "away": 0.49858649560077417
+                "away": 0.4985857173656967
               },
               "expected": {
-                "home": 110.65731915263214,
-                "away": 110.60670724020908,
-                "total": 221.26402639284123,
+                "home": 110.65737627897332,
+                "away": 110.60673649800023,
+                "total": 221.26411277697355,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35634,7 +36130,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "Atlanta Hawks gagne",
+                      "value": "1",
+                      "p": 0.5014142826343033
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Detroit Pistons gagne",
+                      "value": "2",
+                      "p": 0.4985857173656967
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 211.5,
+                      "over": 0.6993928787363326,
+                      "under": 0.3006071212636674,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 221.5,
+                      "over": 0.49496267092384516,
+                      "under": 0.5050373290761548,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 231.5,
+                      "over": 0.29187739590755357,
+                      "under": 0.7081226040924464,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910173",
@@ -35646,14 +36190,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:00:00.000Z",
               "probs": {
-                "home": 0.6288081109940746,
+                "home": 0.628805853720448,
                 "draw": 0,
-                "away": 0.37119188900592537
+                "away": 0.37119414627955205
               },
               "expected": {
-                "home": 108.13116380394597,
-                "away": 103.43535334124435,
-                "total": 211.56651714519032,
+                "home": 108.13131184484301,
+                "away": 103.43558670161725,
+                "total": 211.56689854646027,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35661,7 +36205,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "Orlando Magic gagne",
+                      "value": "1",
+                      "p": 0.628805853720448
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Charlotte Hornets gagne",
+                      "value": "2",
+                      "p": 0.37119414627955205
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 201.5,
+                      "over": 0.7050092192654083,
+                      "under": 0.29499078073459173,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 211.5,
+                      "over": 0.5014287495763825,
+                      "under": 0.4985712504236175,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 221.5,
+                      "over": 0.2974666084293234,
+                      "under": 0.7025333915706766,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910174",
@@ -35673,14 +36265,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:00:00.000Z",
               "probs": {
-                "home": 0.48089601559787276,
+                "home": 0.48089726618446216,
                 "draw": 0,
-                "away": 0.5191039844021272
+                "away": 0.5191027338155378
               },
               "expected": {
-                "home": 114.60282242193585,
-                "away": 115.28718856695271,
-                "total": 229.89001098888855,
+                "home": 114.6027464812584,
+                "away": 115.28706779150335,
+                "total": 229.88981427276173,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35688,7 +36280,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "Washington Wizards gagne",
+                      "value": "1",
+                      "p": 0.48089726618446216
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Cleveland Cavaliers gagne",
+                      "value": "2",
+                      "p": 0.5191027338155378
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 219.5,
+                      "over": 0.710945108000868,
+                      "under": 0.28905489199913204,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 229.5,
+                      "over": 0.5083239283708447,
+                      "under": 0.4916760716291553,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 239.5,
+                      "over": 0.30348068336674294,
+                      "under": 0.6965193166332571,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910175",
@@ -35700,14 +36340,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:30:00.000Z",
               "probs": {
-                "home": 0.675735288893511,
+                "home": 0.675731783379357,
                 "draw": 0,
-                "away": 0.324264711106489
+                "away": 0.324268216620643
               },
               "expected": {
-                "home": 112.56540009584576,
-                "away": 106.05371718893882,
-                "total": 218.61911728478458,
+                "home": 112.56540892428865,
+                "away": 106.05386529065612,
+                "total": 218.61927421494477,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35715,7 +36355,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "Boston Celtics gagne",
+                      "value": "1",
+                      "p": 0.675731783379357
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Portland Trail Blazers gagne",
+                      "value": "2",
+                      "p": 0.324268216620643
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 208.5,
+                      "over": 0.7059758044708406,
+                      "under": 0.29402419552915937,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 218.5,
+                      "over": 0.5025472049028448,
+                      "under": 0.49745279509715523,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 228.5,
+                      "over": 0.29843836353551256,
+                      "under": 0.7015616364644874,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910176",
@@ -35727,14 +36415,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:30:00.000Z",
               "probs": {
-                "home": 0.3097485647889133,
+                "home": 0.30975349209462827,
                 "draw": 0,
-                "away": 0.6902514352110867
+                "away": 0.6902465079053717
               },
               "expected": {
-                "home": 106.97169488995122,
-                "away": 114.06563621072598,
-                "total": 221.0373311006772,
+                "home": 106.9718451786912,
+                "away": 114.06558690259479,
+                "total": 221.037432081286,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35742,7 +36430,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "Brooklyn Nets gagne",
+                      "value": "1",
+                      "p": 0.30975349209462827
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "San Antonio Spurs gagne",
+                      "value": "2",
+                      "p": 0.6902465079053717
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 211.5,
+                      "over": 0.6951568704388515,
+                      "under": 0.30484312956114845,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 221.5,
+                      "over": 0.49012284400089257,
+                      "under": 0.5098771559991074,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 231.5,
+                      "over": 0.2877253179372832,
+                      "under": 0.7122746820627168,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910177",
@@ -35754,14 +36490,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:30:00.000Z",
               "probs": {
-                "home": 0.6411785116048421,
+                "home": 0.6411763548470224,
                 "draw": 0,
-                "away": 0.35882148839515793
+                "away": 0.3588236451529776
               },
               "expected": {
-                "home": 121.1792890934361,
-                "away": 116.01328874666338,
-                "total": 237.1925778400995,
+                "home": 121.17907468864199,
+                "away": 116.01315679338582,
+                "total": 237.1922314820278,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35769,7 +36505,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "Miami Heat gagne",
+                      "value": "1",
+                      "p": 0.6411763548470224
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Chicago Bulls gagne",
+                      "value": "2",
+                      "p": 0.3588236451529776
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 227.5,
+                      "over": 0.698052502613493,
+                      "under": 0.30194749738650695,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 237.5,
+                      "over": 0.4934278288259788,
+                      "under": 0.5065721711740212,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 247.5,
+                      "over": 0.2905577373777113,
+                      "under": 0.7094422626222887,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910178",
@@ -35781,14 +36565,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:30:00.000Z",
               "probs": {
-                "home": 0.6534145527303794,
+                "home": 0.6534124228132143,
                 "draw": 0,
-                "away": 0.3465854472696206
+                "away": 0.3465875771867857
               },
               "expected": {
-                "home": 112.86160522689164,
-                "away": 107.2249514386755,
-                "total": 220.08655666556714,
+                "home": 112.86165953561657,
+                "away": 107.22508819334627,
+                "total": 220.08674772896285,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35796,7 +36580,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "New York Knicks gagne",
+                      "value": "1",
+                      "p": 0.6534124228132143
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Utah Jazz gagne",
+                      "value": "2",
+                      "p": 0.3465875771867857
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 210.5,
+                      "over": 0.6960806938757242,
+                      "under": 0.30391930612427576,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 220.5,
+                      "over": 0.4911756755814287,
+                      "under": 0.5088243244185713,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 230.5,
+                      "over": 0.28862624676967663,
+                      "under": 0.7113737532303234,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910179",
@@ -35808,14 +36640,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T00:30:00.000Z",
               "probs": {
-                "home": 0.3384062353526506,
+                "home": 0.33841117895038647,
                 "draw": 0,
-                "away": 0.6615937646473494
+                "away": 0.6615888210496135
               },
               "expected": {
-                "home": 109.5717806547807,
-                "away": 115.52645863183842,
-                "total": 225.0982392866191,
+                "home": 109.57187022875192,
+                "away": 115.52635511081031,
+                "total": 225.09822533956225,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35823,7 +36655,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "Philadelphia 76ers gagne",
+                      "value": "1",
+                      "p": 0.33841117895038647
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Houston Rockets gagne",
+                      "value": "2",
+                      "p": 0.6615888210496135
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 215.5,
+                      "over": 0.6962955231942558,
+                      "under": 0.3037044768057442,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 225.5,
+                      "over": 0.49142071831858525,
+                      "under": 0.5085792816814148,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 235.5,
+                      "over": 0.28883611734420445,
+                      "under": 0.7111638826557956,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910180",
@@ -35835,14 +36715,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T01:00:00.000Z",
               "probs": {
-                "home": 0.6236173415748603,
+                "home": 0.6236154769397748,
                 "draw": 0,
-                "away": 0.37638265842513974
+                "away": 0.3763845230602252
               },
               "expected": {
-                "home": 112.89370117904735,
-                "away": 108.39365405051713,
-                "total": 221.28735522956447,
+                "home": 112.89371271253722,
+                "away": 108.39373575258026,
+                "total": 221.28744846511748,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35850,7 +36730,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "Memphis Grizzlies gagne",
+                      "value": "1",
+                      "p": 0.6236154769397748
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Toronto Raptors gagne",
+                      "value": "2",
+                      "p": 0.3763845230602252
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 211.5,
+                      "over": 0.699827442834065,
+                      "under": 0.30017255716593505,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 221.5,
+                      "over": 0.49546096244126925,
+                      "under": 0.5045390375587308,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 231.5,
+                      "over": 0.29230641199669427,
+                      "under": 0.7076935880033057,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910181",
@@ -35862,14 +36790,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T01:00:00.000Z",
               "probs": {
-                "home": 0.2593425922486743,
+                "home": 0.25934806253191683,
                 "draw": 0,
-                "away": 0.7406574077513257
+                "away": 0.7406519374680831
               },
               "expected": {
-                "home": 110.08979642623372,
-                "away": 119.30965245142256,
-                "total": 229.39944887765628,
+                "home": 110.08984926155779,
+                "away": 119.30946404430172,
+                "total": 229.3993133058595,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35877,7 +36805,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "Milwaukee Bucks gagne",
+                      "value": "1",
+                      "p": 0.25934806253191683
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Minnesota Timberwolves gagne",
+                      "value": "2",
+                      "p": 0.7406519374680831
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 219.5,
+                      "over": 0.7019066664980984,
+                      "under": 0.2980933335019016,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 229.5,
+                      "over": 0.4978497201085581,
+                      "under": 0.5021502798914419,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 239.5,
+                      "over": 0.29436705784934913,
+                      "under": 0.7056329421506509,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910182",
@@ -35889,14 +36865,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T01:00:00.000Z",
               "probs": {
-                "home": 0.3733522815587981,
+                "home": 0.3733564488980311,
                 "draw": 0,
-                "away": 0.6266477184412018
+                "away": 0.6266435511019689
               },
               "expected": {
-                "home": 112.37896168703969,
-                "away": 116.99319063015129,
-                "total": 229.37215231719097,
+                "home": 112.37897622644127,
+                "away": 116.99304794715736,
+                "total": 229.37202417359862,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35904,7 +36880,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "New Orleans Pelicans gagne",
+                      "value": "1",
+                      "p": 0.3733564488980311
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Oklahoma City Thunder gagne",
+                      "value": "2",
+                      "p": 0.6266435511019689
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 219.5,
+                      "over": 0.7014000507597768,
+                      "under": 0.29859994924022315,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 229.5,
+                      "over": 0.4972669784271272,
+                      "under": 0.5027330215728728,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 239.5,
+                      "over": 0.2938637505185526,
+                      "under": 0.7061362494814474,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910183",
@@ -35916,14 +36940,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T02:00:00.000Z",
               "probs": {
-                "home": 0.5215270442561954,
+                "home": 0.521527291693723,
                 "draw": 0,
-                "away": 0.47847295574380455
+                "away": 0.478472708306277
               },
               "expected": {
-                "home": 114.12071911740888,
-                "away": 113.34947065243502,
-                "total": 227.4701897698439,
+                "home": 114.12069419309542,
+                "away": 113.34943685448665,
+                "total": 227.47013104758207,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35931,7 +36955,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "Phoenix Suns gagne",
+                      "value": "1",
+                      "p": 0.521527291693723
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Indiana Pacers gagne",
+                      "value": "2",
+                      "p": 0.478472708306277
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 217.5,
+                      "over": 0.703219549238113,
+                      "under": 0.29678045076188697,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 227.5,
+                      "over": 0.49936200582411705,
+                      "under": 0.500637994175883,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 237.5,
+                      "over": 0.29567503855467936,
+                      "under": 0.7043249614453206,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910184",
@@ -35943,14 +37015,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T03:00:00.000Z",
               "probs": {
-                "home": 0.6155900521622919,
+                "home": 0.6155881198610507,
                 "draw": 0,
-                "away": 0.3844099478377081
+                "away": 0.38441188013894934
               },
               "expected": {
-                "home": 117.40589206427208,
-                "away": 113.20694296381959,
-                "total": 230.61283502809167,
+                "home": 117.4057831118157,
+                "away": 113.20690626122236,
+                "total": 230.61268937303805,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35958,7 +37030,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "Los Angeles Lakers gagne",
+                      "value": "1",
+                      "p": 0.6155881198610507
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Denver Nuggets gagne",
+                      "value": "2",
+                      "p": 0.38441188013894934
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 220.5,
+                      "over": 0.7058543626884326,
+                      "under": 0.2941456373115674,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 230.5,
+                      "over": 0.5024065899506203,
+                      "under": 0.49759341004937974,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 240.5,
+                      "over": 0.29831611191288343,
+                      "under": 0.7016838880871166,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910185",
@@ -35970,14 +37090,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T03:00:00.000Z",
               "probs": {
-                "home": 0.26706112002200255,
+                "home": 0.2670676980705595,
                 "draw": 0,
-                "away": 0.7329388799779974
+                "away": 0.7329323019294405
               },
               "expected": {
-                "home": 108.40701877945273,
-                "away": 117.28904100576844,
-                "total": 225.69605978522117,
+                "home": 108.40715473692455,
+                "away": 117.28889118184384,
+                "total": 225.6960459187684,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -35985,7 +37105,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "Sacramento Kings gagne",
+                      "value": "1",
+                      "p": 0.2670676980705595
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Dallas Mavericks gagne",
+                      "value": "2",
+                      "p": 0.7329323019294405
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 215.5,
+                      "over": 0.7073899627314363,
+                      "under": 0.2926100372685637,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 225.5,
+                      "over": 0.5041865855365555,
+                      "under": 0.4958134144634445,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 235.5,
+                      "over": 0.29986535632137534,
+                      "under": 0.7001346436786247,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fixtureId": "espn-basketball-401910186",
@@ -35997,14 +37165,14 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-24T03:30:00.000Z",
               "probs": {
-                "home": 0.3972180847609994,
+                "home": 0.39722142777612224,
                 "draw": 0,
-                "away": 0.6027819152390006
+                "away": 0.6027785722238778
               },
               "expected": {
-                "home": 110.66069435390385,
-                "away": 114.38299502253825,
-                "total": 225.0436893764421,
+                "home": 110.66076529997441,
+                "away": 114.38294212219287,
+                "total": 225.0437074221673,
                 "unit": "points"
               },
               "expectedGoals": null,
@@ -36012,7 +37180,55 @@
               "marketsCount": 5,
               "teamStats": null,
               "inputStats": null,
-              "volumes": null
+              "volumes": null,
+              "source": "espn",
+              "markets": [
+                {
+                  "key": "winner",
+                  "pickLabel": "Vainqueur",
+                  "rows": [
+                    {
+                      "kind": "prob",
+                      "label": "LA Clippers gagne",
+                      "value": "1",
+                      "p": 0.39722142777612224
+                    },
+                    {
+                      "kind": "prob",
+                      "label": "Golden State Warriors gagne",
+                      "value": "2",
+                      "p": 0.6027785722238778
+                    }
+                  ]
+                },
+                {
+                  "key": "total",
+                  "pickLabel": "Total points",
+                  "rows": [
+                    {
+                      "kind": "ou",
+                      "line": 215.5,
+                      "over": 0.6952744948396266,
+                      "under": 0.30472550516037344,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 225.5,
+                      "over": 0.4902568115273267,
+                      "under": 0.5097431884726733,
+                      "unit": "pts"
+                    },
+                    {
+                      "kind": "ou",
+                      "line": 235.5,
+                      "over": 0.2878398859406721,
+                      "under": 0.7121601140593279,
+                      "unit": "pts"
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "source": "espn",
@@ -36102,8 +37318,8 @@
             "consensus": 1.03,
             "probability": 92,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.559Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.313Z",
+            "observedTime": "13:00",
             "explanation": "1X retenu car la probabilité IA de 92 % offre une cote de marché de 1.04.",
             "marketLabel": "Double chance"
           }
@@ -36136,8 +37352,8 @@
             "consensus": 1.11,
             "probability": 85,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.560Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.313Z",
+            "observedTime": "13:00",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 85 % offre une cote de marché de 1.12.",
             "marketLabel": "Total"
           }
@@ -36187,8 +37403,8 @@
             "consensus": 1.12,
             "probability": 85,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.562Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.315Z",
+            "observedTime": "13:00",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 85 % offre une cote de marché de 1.13.",
             "marketLabel": "Total"
           }
@@ -36221,8 +37437,8 @@
             "consensus": 1.13,
             "probability": 84,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.562Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.315Z",
+            "observedTime": "13:00",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 84 % offre une cote de marché de 1.14.",
             "marketLabel": "Total"
           }
@@ -36255,8 +37471,8 @@
             "consensus": 1.14,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.562Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.315Z",
+            "observedTime": "13:00",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.15.",
             "marketLabel": "Total"
           }
@@ -36306,8 +37522,8 @@
             "consensus": 1.15,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.563Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.317Z",
+            "observedTime": "13:00",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.16.",
             "marketLabel": "Total"
           }
@@ -36340,8 +37556,8 @@
             "consensus": 1.16,
             "probability": 82,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.564Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.317Z",
+            "observedTime": "13:00",
             "explanation": "1X retenu car la probabilité IA de 82 % offre une cote de marché de 1.17.",
             "marketLabel": "Double chance"
           }
@@ -36355,7 +37571,7 @@
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 74,
-      "probability": 0.5428566108846636,
+      "probability": 0.5428477294569821,
       "probabilityPct": 54,
       "totalOdds": 1.68,
       "status": "pending",
@@ -36372,8 +37588,8 @@
           "odds": 1.29,
           "confidence": 74,
           "status": "pending",
-          "probability": 0.7406574077513257,
-          "valueGap": 0.19065740775132567,
+          "probability": 0.7406519374680831,
+          "valueGap": 0.19065193746808307,
           "home": "Milwaukee Bucks",
           "away": "Minnesota Timberwolves",
           "kickoff": "01:00",
@@ -36391,8 +37607,8 @@
             "consensus": 1.28,
             "probability": 74,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.565Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.318Z",
+            "observedTime": "13:00",
             "explanation": "V2 retenu car la probabilité IA de 74 % offre une cote de marché de 1.29.",
             "marketLabel": "1X2"
           }
@@ -36406,8 +37622,8 @@
           "odds": 1.3,
           "confidence": 73,
           "status": "pending",
-          "probability": 0.7329388799779974,
-          "valueGap": 0.1829388799779974,
+          "probability": 0.7329323019294405,
+          "valueGap": 0.18293230192944043,
           "home": "Sacramento Kings",
           "away": "Dallas Mavericks",
           "kickoff": "03:00",
@@ -36425,8 +37641,8 @@
             "consensus": 1.29,
             "probability": 73,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.566Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.318Z",
+            "observedTime": "13:00",
             "explanation": "V2 retenu car la probabilité IA de 73 % offre une cote de marché de 1.30.",
             "marketLabel": "1X2"
           }
@@ -36440,7 +37656,7 @@
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
       "confidence": 71,
-      "probability": 0.3608497833606408,
+      "probability": 0.360846910659189,
       "probabilityPct": 36,
       "totalOdds": 2.41,
       "status": "pending",
@@ -36457,8 +37673,8 @@
           "odds": 1.34,
           "confidence": 71,
           "status": "pending",
-          "probability": 0.7122765254751267,
-          "valueGap": 0.1622765254751266,
+          "probability": 0.7122746820627168,
+          "valueGap": 0.16227468206271678,
           "home": "Brooklyn Nets",
           "away": "San Antonio Spurs",
           "kickoff": "00:30",
@@ -36476,8 +37692,8 @@
             "consensus": 1.33,
             "probability": 71,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.566Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.319Z",
+            "observedTime": "13:00",
             "explanation": "Moins de (231.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.34.",
             "marketLabel": "Total"
           }
@@ -36491,8 +37707,8 @@
           "odds": 1.34,
           "confidence": 71,
           "status": "pending",
-          "probability": 0.7121604435484479,
-          "valueGap": 0.16216044354844783,
+          "probability": 0.7121601140593279,
+          "valueGap": 0.16216011405932784,
           "home": "LA Clippers",
           "away": "Golden State Warriors",
           "kickoff": "03:30",
@@ -36510,8 +37726,8 @@
             "consensus": 1.33,
             "probability": 71,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.566Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.319Z",
+            "observedTime": "13:00",
             "explanation": "Moins de (235.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.34.",
             "marketLabel": "Total"
           }
@@ -36525,8 +37741,8 @@
           "odds": 1.34,
           "confidence": 71,
           "status": "pending",
-          "probability": 0.7113772462576302,
-          "valueGap": 0.16137724625763017,
+          "probability": 0.7113737532303234,
+          "valueGap": 0.16137375323032332,
           "home": "New York Knicks",
           "away": "Utah Jazz",
           "kickoff": "00:30",
@@ -36544,8 +37760,8 @@
             "consensus": 1.33,
             "probability": 71,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.566Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.319Z",
+            "observedTime": "13:00",
             "explanation": "Moins de (230.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.34.",
             "marketLabel": "Total"
           }
@@ -36559,7 +37775,7 @@
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "confidence": 71,
-      "probability": 0.505600861416299,
+      "probability": 0.5055984833610412,
       "probabilityPct": 51,
       "totalOdds": 1.8,
       "status": "pending",
@@ -36576,8 +37792,8 @@
           "odds": 1.34,
           "confidence": 71,
           "status": "pending",
-          "probability": 0.7111636275871747,
-          "valueGap": 0.16116362758717462,
+          "probability": 0.7111638826557956,
+          "valueGap": 0.1611638826557955,
           "home": "Philadelphia 76ers",
           "away": "Houston Rockets",
           "kickoff": "00:30",
@@ -36595,8 +37811,8 @@
             "consensus": 1.33,
             "probability": 71,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.567Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.319Z",
+            "observedTime": "13:00",
             "explanation": "Moins de (235.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.34.",
             "marketLabel": "Total"
           }
@@ -36610,8 +37826,8 @@
           "odds": 1.34,
           "confidence": 71,
           "status": "pending",
-          "probability": 0.7109487068843693,
-          "valueGap": 0.16094870688436924,
+          "probability": 0.710945108000868,
+          "valueGap": 0.16094510800086792,
           "home": "Washington Wizards",
           "away": "Cleveland Cavaliers",
           "kickoff": "00:00",
@@ -36629,8 +37845,8 @@
             "consensus": 1.33,
             "probability": 71,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T12:48:14.567Z",
-            "observedTime": "12:48",
+            "observedAt": "2026-12-23T13:00:37.319Z",
+            "observedTime": "13:00",
             "explanation": "Plus de (219.5) retenu car la probabilité IA de 71 % offre une cote de marché de 1.34.",
             "marketLabel": "Total"
           }
@@ -36638,7 +37854,7 @@
       ]
     }
   ],
-  "combosGeneratedAt": "2026-12-23T12:46:35.277Z",
+  "combosGeneratedAt": "2026-12-23T12:58:59.028Z",
   "teamStats": {
     "olympiakos": {
       "team": "Olympiakos",
@@ -38959,5 +40175,5 @@
       "source": "football-data"
     }
   },
-  "durationMs": 99293
+  "durationMs": 98294
 }
