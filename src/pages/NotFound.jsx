@@ -11,7 +11,7 @@ export default function NotFound() {
       <div className="mt-6 flex gap-2">
         <Link
           to="/"
-          className="rounded-lg bg-accent-red px-4 py-2.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-white"
+          className="rounded-lg bg-accent-red px-4 py-2.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-dark-bg"
         >
           Accueil
         </Link>

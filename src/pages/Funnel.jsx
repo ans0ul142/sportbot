@@ -318,7 +318,7 @@ function CtaButton({ children, onClick, disabled }) {
     <button
       onClick={onClick}
       disabled={disabled}
-      className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-red to-accent-red-deep px-6 py-4 font-archivo text-[0.95rem] font-bold text-white shadow-[0_12px_40px_-14px_rgba(22,163,74,0.75)] transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-35"
+      className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-red to-accent-red-deep px-6 py-4 font-archivo text-[0.95rem] font-bold text-dark-bg shadow-[0_12px_40px_-14px_rgba(232,181,59,0.75)] transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-35"
     >
       {children}
     </button>

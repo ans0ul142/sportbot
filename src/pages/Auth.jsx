@@ -79,7 +79,7 @@ export default function Auth() {
                 key={t.id}
                 onClick={() => setMode(t.id)}
                 className={`flex-1 rounded-md py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] transition ${
-                  mode === t.id ? 'bg-accent-red text-white' : 'text-gray-400'
+                  mode === t.id ? 'bg-accent-red text-dark-bg' : 'text-gray-400'
                 }`}
               >
                 {t.label}
@@ -117,7 +117,7 @@ export default function Auth() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-xl bg-gradient-to-r from-accent-red to-accent-red-deep py-3 font-archivo text-[0.85rem] font-bold text-white transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-xl bg-gradient-to-r from-accent-red to-accent-red-deep py-3 font-archivo text-[0.85rem] font-bold text-dark-bg transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {busy
                 ? 'Patientez…'

@@ -1,20 +1,43 @@
 import { Link } from 'react-router-dom'
 import site from '../config/site'
 
-/** Logo texte SPORT|BOT — modifiable via src/config/site.js */
+/** Symbole Kôrô Kalkul : anneau or + deux chevrons montants (or puis vert). */
+export function LogoMark({ size = 28, className = '' }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 74 74"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="37" cy="37" r="32.9" fill="none" stroke="#e8b53b" strokeWidth="4" />
+      <path d="M19 45 L28 33 L37 45" fill="none" stroke="#e8b53b" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M37 45 L46 33 L55 45" fill="none" stroke="#2bb673" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/** Logo KÔRÔ / KALKUL — nom modifiable via src/config/site.js */
 export function Logo({ size = 'md', to = '/', className = '' }) {
   const sizes = {
-    sm: 'text-lg',
-    md: 'text-2xl',
-    lg: 'text-3xl',
-    xl: 'text-5xl',
+    sm: { mark: 22, top: 'text-base', bottom: 'text-[0.42rem]' },
+    md: { mark: 30, top: 'text-xl', bottom: 'text-[0.5rem]' },
+    lg: { mark: 36, top: 'text-2xl', bottom: 'text-[0.58rem]' },
+    xl: { mark: 56, top: 'text-4xl', bottom: 'text-[0.85rem]' },
   }
+  const s = sizes[size] || sizes.md
   const inner = (
     <span
-      className={`font-archivo font-black tracking-tight leading-none select-none ${sizes[size]} ${className}`}
+      className={`inline-flex items-center gap-2 leading-none select-none ${className}`}
+      aria-label={site.fullName}
     >
-      <span className="text-white">{site.brandPrefix}</span>
-      <span className="text-accent-red">{site.brandSuffix}</span>
+      <LogoMark size={s.mark} />
+      <span className="flex flex-col font-archivo font-extrabold" aria-hidden="true">
+        <span className={`text-off-white tracking-tight ${s.top}`}>{site.brandPrefix}</span>
+        <span className={`mt-0.5 text-accent-red tracking-[0.42em] ${s.bottom}`}>{site.brandSuffix}</span>
+      </span>
     </span>
   )
   return to ? <Link to={to}>{inner}</Link> : inner
@@ -101,7 +124,7 @@ export function SectionHead({ label, title, description, center = false, classNa
 }
 
 /** Jauge de confiance circulaire. */
-export function ConfidenceRing({ value, size = 44, stroke = 4, color = '#22c55e' }) {
+export function ConfidenceRing({ value, size = 44, stroke = 4, color = '#4fd597' }) {
   const r = (size - stroke) / 2
   const c = 2 * Math.PI * r
   const offset = c - (value / 100) * c
@@ -124,7 +147,7 @@ export function ConfidenceRing({ value, size = 44, stroke = 4, color = '#22c55e'
   )
 }
 
-export function Progress({ value, className = '', color = '#16a34a' }) {
+export function Progress({ value, className = '', color = '#2bb673' }) {
   return (
     <div className={`h-1 w-full overflow-hidden rounded-full bg-white/8 ${className}`}>
       <div

@@ -382,7 +382,7 @@ export default function Dashboard() {
               key={t.id}
               onClick={() => setTab(t.id)}
               className={`rounded-md px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.1em] transition ${
-                tab === t.id ? 'bg-accent-red text-white' : 'text-gray-400 hover:text-white'
+                tab === t.id ? 'bg-accent-red text-dark-bg' : 'text-gray-400 hover:text-white'
               }`}
             >
               {t.label}

@@ -1,15 +1,18 @@
 {
-  "name": "SPORTBOT — Pronostics multi-sport IA",
-  "short_name": "SPORTBOT",
-  "description": "Pronostics par IA sur 5 sports — football, basketball, volleyball, tennis et hockey sur glace. 67 combinés analysés chaque jour.",
+  "name": "Kôrô Kalkul — Le grand frère qui calcule tes matchs",
+  "short_name": "Kôrô",
+  "description": "Probabilités calculées sur les vrais résultats, expliquées simplement. Bilan publié, échecs compris.",
   "start_url": "/dashboard",
   "display": "standalone",
-  "background_color": "#07070C",
-  "theme_color": "#16a34a",
+  "background_color": "#111418",
+  "theme_color": "#111418",
   "orientation": "portrait-primary",
   "scope": "/",
   "id": "/",
-  "categories": ["sports", "entertainment"],
+  "categories": [
+    "sports",
+    "entertainment"
+  ],
   "icons": [
     {
       "src": "/icons/icon.svg",

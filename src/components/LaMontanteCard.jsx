@@ -58,7 +58,7 @@ function EvolutionCurve({ evolution = [] }) {
         />
         <polyline
           fill="none"
-          stroke={positive ? '#4ade80' : '#f87171'}
+          stroke={positive ? '#2bb673' : '#f87171'}
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -73,7 +73,7 @@ function EvolutionCurve({ evolution = [] }) {
               cx={x}
               cy={y}
               r={index === coords.length - 1 ? 3.4 : 2.2}
-              fill={point.status === 'lost' ? '#f87171' : point.status === 'won' ? '#4ade80' : '#f2a43a'}
+              fill={point.status === 'lost' ? '#f87171' : point.status === 'won' ? '#2bb673' : '#f2a43a'}
             />
           )
         })}
