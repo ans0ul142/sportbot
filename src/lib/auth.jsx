@@ -353,6 +353,21 @@ export function AuthProvider({ children }) {
     [loadAccount],
   )
 
+  /** Envoie le lien de réinitialisation ; il ouvre /nouveau-mot-de-passe. */
+  const requestPasswordReset = useCallback(async (email) => {
+    if (!supabase) throw new Error('Réinitialisation impossible en mode démo.')
+    const { error } = await supabase.auth.resetPasswordForEmail(String(email).trim(), {
+      redirectTo: `${window.location.origin}/nouveau-mot-de-passe`,
+    })
+    if (error) throw error
+  }, [])
+
+  const updatePassword = useCallback(async (password) => {
+    if (!supabase) throw new Error('Changement impossible en mode démo.')
+    const { error } = await supabase.auth.updateUser({ password })
+    if (error) throw error
+  }, [])
+
   const signOut = useCallback(async () => {
     if (isSupabaseEnabled && supabase) {
       try {
@@ -427,6 +442,8 @@ export function AuthProvider({ children }) {
       subscribe,
       updateOnboarding,
       refreshAccount,
+      requestPasswordReset,
+      updatePassword,
     }),
     [
       user,
@@ -439,6 +456,8 @@ export function AuthProvider({ children }) {
       subscribe,
       updateOnboarding,
       refreshAccount,
+      requestPasswordReset,
+      updatePassword,
     ],
   )
 

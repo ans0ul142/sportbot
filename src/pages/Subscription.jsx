@@ -40,7 +40,11 @@ export default function Subscription() {
   const hasAccess = hasFullAccess(user)
 
   const mode = paymentConfig.mode
-  const [planId, setPlanId] = useState('monthly')
+  // Formule déjà choisie à l'inscription (/abonnement?plan=weekly).
+  const [planId, setPlanId] = useState(() => {
+    const asked = new URLSearchParams(window.location.search).get('plan')
+    return site.plans.some((item) => item.id === asked) ? asked : 'monthly'
+  })
   const [method, setMethod] = useState('wave')
   const [reference, setReference] = useState('')
   const [phone, setPhone] = useState('')

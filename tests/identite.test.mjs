@@ -90,12 +90,13 @@ test('aucun ancien nom de produit affiché dans les pages', () => {
   assert.deepEqual(bad, [])
 })
 
-test("inscription : ni compteur inventé ni faux coupon « validé »", () => {
+test("inscription : 4 étapes, ni compteur, ni match, ni analyse inventés", () => {
   const funnel = readFileSync('src/pages/Funnel.jsx', 'utf8')
+  assert.match(funnel, /TOTAL_STEPS = 4/)
   assert.doesNotMatch(funnel, /22330|parieurs actifs/)
   assert.doesNotMatch(funnel, /l'IA a validé/)
   assert.doesNotMatch(funnel, /status: 'won'/)
-  assert.match(funnel, /Exemple de ticket/)
+  assert.doesNotMatch(funnel, /148 variables|Prototype|data\/matches|data\/combos/)
 })
 
 test('icônes : chaque fichier déclaré existe, PNG aux bonnes dimensions', () => {

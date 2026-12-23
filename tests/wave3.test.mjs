@@ -6,7 +6,7 @@ const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8')
 
 test('App lazy-load les pages et fournit un fallback sombre', async () => {
   const app = await read('src/App.jsx')
-  assert.match(app, /import \{ lazy, Suspense \} from 'react'/)
+  assert.match(app, /import \{ lazy, Suspense\b.*\} from 'react'/)
   for (const page of ['Analyse', 'Strategie', 'Matches', 'Funnel', 'History', 'Admin', 'Subscription', 'ComboDetail', 'Pronos', 'Partner', 'Blog']) {
     assert.match(app, new RegExp(`const ${page} = lazy\\(\\(\\) => import\\('\\./pages/${page}'\\)\\)`))
   }

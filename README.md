@@ -16,7 +16,7 @@ La barre mobile et la sidebar desktop ont **5 onglets** dans l’ordre : Combin�
 
 | Zone | Route | Contenu |
 |---|---|---|
-| Tunnel d'inscription | `/` | Les 10 étapes du funnel réel (sport, équipe, passion, profil, compétitions, match cible, analyse, révélation, compte, abonnement) |
+| Tunnel d'inscription | `/` | 4 étapes : accueil avec un vrai combiné du jour (paris masqués), goûts, compte, formule |
 | Connexion | `/login` | Connexion / inscription locale |
 | Dashboard | `/dashboard` | **LA MONTANTE** (1 match · cote 1.48–1.65, renouvellement auto, historique + courbe bankroll), jusqu'à **3 formats courts haute précision par sport** (SAFE DUO, ÉQUILIBRE TRIO, VALUE PICK), zéro remplissage forcé, cotes 1xBet/Betclic, filtre par sport, recherche, paywall |
 | Historique | `/historique` · `/dashboard/historique` | **Résultats vérifiés** des combinés (30 jours), bilan, filtres, tickets IA/personnels (Supabase `user_combos` pour les connectés, `localStorage` pour les visiteurs), **Stratégie 1xBet** avec sous-filtre par règle (`Safe 5`, `Fun 5`, règles 1.1–4.3), auto-vérification des scores via ESPN/TheSportsDB et actions Gagné/Perdu/Supprimer |

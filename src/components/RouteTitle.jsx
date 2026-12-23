@@ -9,6 +9,7 @@ import site from '../config/site'
 const TITLES = {
   '/': 'Pronostics multi-sport par IA',
   '/login': 'Connexion',
+  '/nouveau-mot-de-passe': 'Nouveau mot de passe',
   '/presentation': 'Le service',
   '/dashboard': 'Combinés du jour',
   '/dashboard/analyse': 'Analyse de match',
