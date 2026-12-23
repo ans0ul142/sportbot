@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T11:13:48.308Z",
+  "generatedAt": "2026-12-23T11:16:39.858Z",
   "season": "2026-27",
   "source": "openfootball+espn+thesportsdb",
   "leagues": {
@@ -3975,7 +3975,7 @@
         }
       ],
       "source": "espn+thesportsdb",
-      "error": "TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
+      "error": "TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
     }
   },
   "bySport": {
@@ -7953,7 +7953,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
+          "error": "TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
         }
       },
       "totals": {
@@ -8577,7 +8577,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
+          "error": "TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
         }
       },
       "totals": {
@@ -8689,7 +8689,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
+          "error": "TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
         }
       },
       "totals": {
@@ -8977,7 +8977,7 @@
             }
           ],
           "source": "espn+thesportsdb",
-          "error": "TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
+          "error": "TheSportsDB volleyball 2026-12-24 : HTTP 429 · TheSportsDB hockey 2026-12-24 : HTTP 429 · TheSportsDB basketball 2026-12-24 : HTTP 429 · TheSportsDB tennis 2026-12-24 : HTTP 429 · TheSportsDB football 2026-12-24 : HTTP 429"
         }
       },
       "totals": {
@@ -9042,8 +9042,8 @@
             "consensus": 1.2,
             "probability": 90,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.378Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.340Z",
+            "observedTime": "11:18",
             "explanation": "X2 retenu car la probabilité IA de 90 % offre une cote de marché de 1.12.",
             "marketLabel": "Double chance"
           }
@@ -9076,8 +9076,8 @@
             "consensus": 1.24,
             "probability": 85,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.379Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.340Z",
+            "observedTime": "11:18",
             "explanation": "1X retenu car la probabilité IA de 85 % offre une cote de marché de 1.18.",
             "marketLabel": "Double chance"
           }
@@ -9090,10 +9090,10 @@
       "label": "Trio Kôrô",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
-      "confidence": 81,
-      "probability": 0.5329074102193547,
-      "probabilityPct": 53,
-      "totalOdds": 1.87,
+      "confidence": 85,
+      "probability": 0.6061166080094381,
+      "probabilityPct": 61,
+      "totalOdds": 1.64,
       "status": "pending",
       "stake": 2000,
       "generated": true,
@@ -9127,97 +9127,12 @@
             "consensus": 1.23,
             "probability": 86,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.384Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.348Z",
+            "observedTime": "11:18",
             "explanation": "Plus de (2.5) retenu car la probabilité IA de 86 % offre une cote de marché de 1.16.",
             "marketLabel": "Total"
           }
         },
-        {
-          "matchId": "of-2027-01-13-1._FSV_Mainz_05-TSG_1899_Hoffenheim",
-          "market": "Total",
-          "selection": "Plus de (2.5)",
-          "marketFull": "Total",
-          "selectionFull": "Plus de (2.5)",
-          "odds": 1.26,
-          "confidence": 79,
-          "status": "pending",
-          "probability": 0.7930861905068579,
-          "valueGap": 0.21308619050685795,
-          "home": "1. FSV Mainz 05",
-          "away": "TSG 1899 Hoffenheim",
-          "kickoff": "00:00",
-          "kickoffISO": "2027-01-13T00:00:00",
-          "date": "2027-01-13T00:00:00",
-          "startTime": "2027-01-13T00:00:00",
-          "leagueId": "bundesliga",
-          "leagueName": "Bundesliga",
-          "country": "",
-          "competition": "Bundesliga",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.17,
-            "market": 1.26,
-            "consensus": 1.29,
-            "probability": 79,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.384Z",
-            "observedTime": "11:13",
-            "explanation": "Plus de (2.5) retenu car la probabilité IA de 79 % offre une cote de marché de 1.26.",
-            "marketLabel": "Total"
-          }
-        },
-        {
-          "matchId": "tsdb-2494704",
-          "market": "Total",
-          "selection": "Plus de (2.5)",
-          "marketFull": "Total",
-          "selectionFull": "Plus de (2.5)",
-          "odds": 1.28,
-          "confidence": 78,
-          "status": "pending",
-          "probability": 0.7799614479208683,
-          "valueGap": 0.19996144792086834,
-          "home": "Ross County",
-          "away": "Montrose",
-          "kickoff": "19:45",
-          "kickoffISO": "2026-12-23T19:45:00.000Z",
-          "date": "2026-12-23T19:45:00.000Z",
-          "startTime": "2026-12-23T19:45:00.000Z",
-          "leagueId": "thesportsdb-football-4669",
-          "leagueName": "Scottish League 1",
-          "country": "Écosse",
-          "competition": "Scottish League 1",
-          "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.19,
-            "market": 1.28,
-            "consensus": 1.31,
-            "probability": 78,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.385Z",
-            "observedTime": "11:13",
-            "explanation": "Plus de (2.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.28.",
-            "marketLabel": "Total"
-          }
-        }
-      ]
-    },
-    {
-      "id": "football-value-pick",
-      "sport": "football",
-      "label": "Pari Valeur",
-      "styleKey": "value-pick",
-      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
-      "confidence": 84,
-      "probability": 0.7035548311160202,
-      "probabilityPct": 70,
-      "totalOdds": 1.42,
-      "status": "pending",
-      "stake": 1500,
-      "generated": true,
-      "fallback": false,
-      "picks": [
         {
           "matchId": "of-2027-01-09-Hamburger_SV-Bayer_04_Leverkusen",
           "market": "Double chance",
@@ -9246,8 +9161,8 @@
             "consensus": 1.25,
             "probability": 84,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.391Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.348Z",
+            "observedTime": "11:18",
             "explanation": "X2 retenu car la probabilité IA de 84 % offre une cote de marché de 1.19.",
             "marketLabel": "Double chance"
           }
@@ -9280,9 +9195,94 @@
             "consensus": 1.25,
             "probability": 84,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.391Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.348Z",
+            "observedTime": "11:18",
             "explanation": "1X retenu car la probabilité IA de 84 % offre une cote de marché de 1.19.",
+            "marketLabel": "Double chance"
+          }
+        }
+      ]
+    },
+    {
+      "id": "football-value-pick",
+      "sport": "football",
+      "label": "Pari Valeur",
+      "styleKey": "value-pick",
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "confidence": 83,
+      "probability": 0.6840550961601287,
+      "probabilityPct": 68,
+      "totalOdds": 1.46,
+      "status": "pending",
+      "stake": 1500,
+      "generated": true,
+      "fallback": false,
+      "picks": [
+        {
+          "matchId": "of-2027-01-03-Real_Madrid_CF-Getafe_CF",
+          "market": "Double chance",
+          "selection": "1X",
+          "marketFull": "Double chance",
+          "selectionFull": "1X",
+          "odds": 1.2,
+          "confidence": 83,
+          "status": "pending",
+          "probability": 0.831230530318291,
+          "valueGap": 0.251230530318291,
+          "home": "Real Madrid CF",
+          "away": "Getafe CF",
+          "kickoff": "00:00",
+          "kickoffISO": "2027-01-03T00:00:00",
+          "date": "2027-01-03T00:00:00",
+          "startTime": "2027-01-03T00:00:00",
+          "leagueId": "liga",
+          "leagueName": "La Liga",
+          "country": "",
+          "competition": "La Liga",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.11,
+            "market": 1.2,
+            "consensus": 1.25,
+            "probability": 83,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-23T11:18:28.352Z",
+            "observedTime": "11:18",
+            "explanation": "1X retenu car la probabilité IA de 83 % offre une cote de marché de 1.20.",
+            "marketLabel": "Double chance"
+          }
+        },
+        {
+          "matchId": "of-2027-01-03-RCD_Espanyol_de_Barcelona-FC_Barcelona",
+          "market": "Double chance",
+          "selection": "X2",
+          "marketFull": "Double chance",
+          "selectionFull": "X2",
+          "odds": 1.22,
+          "confidence": 82,
+          "status": "pending",
+          "probability": 0.8229426990586998,
+          "valueGap": 0.2429426990586998,
+          "home": "RCD Espanyol de Barcelona",
+          "away": "FC Barcelona",
+          "kickoff": "00:00",
+          "kickoffISO": "2027-01-03T00:00:00",
+          "date": "2027-01-03T00:00:00",
+          "startTime": "2027-01-03T00:00:00",
+          "leagueId": "liga",
+          "leagueName": "La Liga",
+          "country": "",
+          "competition": "La Liga",
+          "oddsComparison": {
+            "oneXBet": 1.45,
+            "betclic": 1.12,
+            "market": 1.22,
+            "consensus": 1.26,
+            "probability": 82,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-23T11:18:28.352Z",
+            "observedTime": "11:18",
+            "explanation": "X2 retenu car la probabilité IA de 82 % offre une cote de marché de 1.22.",
             "marketLabel": "Double chance"
           }
         }
@@ -9331,8 +9331,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.399Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.361Z",
+            "observedTime": "11:18",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9365,8 +9365,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.399Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.361Z",
+            "observedTime": "11:18",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9416,8 +9416,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.403Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.365Z",
+            "observedTime": "11:18",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9450,8 +9450,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.403Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.365Z",
+            "observedTime": "11:18",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9484,8 +9484,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.403Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.365Z",
+            "observedTime": "11:18",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9535,8 +9535,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.409Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.367Z",
+            "observedTime": "11:18",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9569,8 +9569,8 @@
             "consensus": 1.33,
             "probability": 76,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.409Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.367Z",
+            "observedTime": "11:18",
             "explanation": "Moins de (232.5) retenu car la probabilité IA de 76 % offre une cote de marché de 1.32.",
             "marketLabel": "Total"
           }
@@ -9620,8 +9620,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.410Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.368Z",
+            "observedTime": "11:18",
             "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total"
           }
@@ -9654,8 +9654,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.410Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.368Z",
+            "observedTime": "11:18",
             "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total"
           }
@@ -9705,8 +9705,8 @@
             "consensus": 1.26,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.410Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.368Z",
+            "observedTime": "11:18",
             "explanation": "Plus de (173.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.21.",
             "marketLabel": "Total"
           }
@@ -9739,8 +9739,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.411Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.368Z",
+            "observedTime": "11:18",
             "explanation": "2 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -9773,8 +9773,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.411Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.369Z",
+            "observedTime": "11:18",
             "explanation": "2 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -9824,8 +9824,8 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.411Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.369Z",
+            "observedTime": "11:18",
             "explanation": "2 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
@@ -9875,8 +9875,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.413Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.370Z",
+            "observedTime": "11:18",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -9909,8 +9909,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.413Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.370Z",
+            "observedTime": "11:18",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -9960,8 +9960,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.413Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.371Z",
+            "observedTime": "11:18",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -9994,8 +9994,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.413Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.371Z",
+            "observedTime": "11:18",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -10028,8 +10028,8 @@
             "consensus": 1.31,
             "probability": 78,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.413Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.371Z",
+            "observedTime": "11:18",
             "explanation": "Moins de (29.5) retenu car la probabilité IA de 78 % offre une cote de marché de 1.29.",
             "marketLabel": "Total"
           }
@@ -10079,8 +10079,8 @@
             "consensus": 1.34,
             "probability": 75,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.414Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.372Z",
+            "observedTime": "11:18",
             "explanation": "+1.5 retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
             "marketLabel": "Handicap"
           }
@@ -10113,8 +10113,8 @@
             "consensus": 1.34,
             "probability": 75,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.414Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.372Z",
+            "observedTime": "11:18",
             "explanation": "+1.5 retenu car la probabilité IA de 75 % offre une cote de marché de 1.33.",
             "marketLabel": "Handicap"
           }
@@ -10164,8 +10164,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.415Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.373Z",
+            "observedTime": "11:18",
             "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total"
           }
@@ -10198,8 +10198,8 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.415Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.373Z",
+            "observedTime": "11:18",
             "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total"
           }
@@ -10212,10 +10212,10 @@
       "label": "Trio Kôrô",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
-      "confidence": 76,
-      "probability": 0.43046142299638285,
-      "probabilityPct": 43,
-      "totalOdds": 2.31,
+      "confidence": 72,
+      "probability": 0.34530899929509945,
+      "probabilityPct": 35,
+      "totalOdds": 2.89,
       "status": "pending",
       "stake": 2000,
       "generated": true,
@@ -10249,23 +10249,23 @@
             "consensus": 1.19,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.415Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.374Z",
+            "observedTime": "11:18",
             "explanation": "Oui retenu car la probabilité IA de 91 % offre une cote de marché de 1.10.",
             "marketLabel": "Total"
           }
         },
         {
           "matchId": "tsdb-2506955",
-          "market": "Handicap",
-          "selection": "+1.5",
-          "marketFull": "Handicap",
-          "selectionFull": "Ak Bars Kazan +1.5 (+1.5)",
-          "odds": 1.45,
-          "confidence": 69,
+          "market": "Période",
+          "selection": "Plus de (1.5)",
+          "marketFull": "Période",
+          "selectionFull": "Plus de 1.5 buts",
+          "odds": 1.62,
+          "confidence": 62,
           "status": "pending",
-          "probability": 0.6875197341814232,
-          "valueGap": 0.13751973418142316,
+          "probability": 0.6157749226785885,
+          "valueGap": 0.06577492267858842,
           "home": "Barys Nur-Sultan",
           "away": "Ak Bars Kazan",
           "kickoff": "14:00",
@@ -10277,29 +10277,29 @@
           "country": "Kazakhstan",
           "competition": "Russian KHL",
           "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.35,
-            "market": 1.45,
-            "consensus": 1.42,
-            "probability": 69,
+            "oneXBet": 1.55,
+            "betclic": 1.5,
+            "market": 1.62,
+            "consensus": 1.56,
+            "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.415Z",
-            "observedTime": "11:13",
-            "explanation": "+1.5 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
-            "marketLabel": "Handicap"
+            "observedAt": "2026-12-23T11:18:28.374Z",
+            "observedTime": "11:18",
+            "explanation": "Plus de (1.5) retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
+            "marketLabel": "Période"
           }
         },
         {
           "matchId": "tsdb-2506956",
-          "market": "Handicap",
-          "selection": "+1.5",
-          "marketFull": "Handicap",
-          "selectionFull": "Avangard Omsk +1.5 (+1.5)",
-          "odds": 1.45,
-          "confidence": 69,
+          "market": "Période",
+          "selection": "Plus de (1.5)",
+          "marketFull": "Période",
+          "selectionFull": "Plus de 1.5 buts",
+          "odds": 1.62,
+          "confidence": 62,
           "status": "pending",
-          "probability": 0.6875197341814232,
-          "valueGap": 0.13751973418142316,
+          "probability": 0.6157749226785885,
+          "valueGap": 0.06577492267858842,
           "home": "Severstal Cherepovets",
           "away": "Avangard Omsk",
           "kickoff": "16:00",
@@ -10311,16 +10311,16 @@
           "country": "Russie",
           "competition": "Russian KHL",
           "oddsComparison": {
-            "oneXBet": 1.45,
-            "betclic": 1.35,
-            "market": 1.45,
-            "consensus": 1.42,
-            "probability": 69,
+            "oneXBet": 1.55,
+            "betclic": 1.5,
+            "market": 1.62,
+            "consensus": 1.56,
+            "probability": 62,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.415Z",
-            "observedTime": "11:13",
-            "explanation": "+1.5 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
-            "marketLabel": "Handicap"
+            "observedAt": "2026-12-23T11:18:28.374Z",
+            "observedTime": "11:18",
+            "explanation": "Plus de (1.5) retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
+            "marketLabel": "Période"
           }
         }
       ]
@@ -10331,10 +10331,10 @@
       "label": "Pari Valeur",
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
-      "confidence": 66,
-      "probability": 0.4233574111555696,
-      "probabilityPct": 42,
-      "totalOdds": 2.35,
+      "confidence": 69,
+      "probability": 0.47268338488889483,
+      "probabilityPct": 47,
+      "totalOdds": 2.1,
       "status": "pending",
       "stake": 1500,
       "generated": true,
@@ -10368,23 +10368,23 @@
             "consensus": 1.42,
             "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.416Z",
-            "observedTime": "11:13",
+            "observedAt": "2026-12-23T11:18:28.375Z",
+            "observedTime": "11:18",
             "explanation": "+1.5 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
             "marketLabel": "Handicap"
           }
         },
         {
           "matchId": "tsdb-2506955",
-          "market": "Période",
-          "selection": "Plus de (1.5)",
-          "marketFull": "Période",
-          "selectionFull": "Plus de 1.5 buts",
-          "odds": 1.62,
-          "confidence": 62,
+          "market": "Handicap",
+          "selection": "+1.5",
+          "marketFull": "Handicap",
+          "selectionFull": "Ak Bars Kazan +1.5 (+1.5)",
+          "odds": 1.45,
+          "confidence": 69,
           "status": "pending",
-          "probability": 0.6157749226785885,
-          "valueGap": 0.06577492267858842,
+          "probability": 0.6875197341814232,
+          "valueGap": 0.13751973418142316,
           "home": "Barys Nur-Sultan",
           "away": "Ak Bars Kazan",
           "kickoff": "14:00",
@@ -10396,22 +10396,22 @@
           "country": "Kazakhstan",
           "competition": "Russian KHL",
           "oddsComparison": {
-            "oneXBet": 1.55,
-            "betclic": 1.5,
-            "market": 1.62,
-            "consensus": 1.56,
-            "probability": 62,
+            "oneXBet": 1.45,
+            "betclic": 1.35,
+            "market": 1.45,
+            "consensus": 1.42,
+            "probability": 69,
             "source": "Calibration marché",
-            "observedAt": "2026-12-23T11:13:49.416Z",
-            "observedTime": "11:13",
-            "explanation": "Plus de (1.5) retenu car la probabilité IA de 62 % offre une cote de marché de 1.62.",
-            "marketLabel": "Période"
+            "observedAt": "2026-12-23T11:18:28.375Z",
+            "observedTime": "11:18",
+            "explanation": "+1.5 retenu car la probabilité IA de 69 % offre une cote de marché de 1.45.",
+            "marketLabel": "Handicap"
           }
         }
       ]
     }
   ],
-  "combosGeneratedAt": "2026-12-23T11:13:48.308Z",
+  "combosGeneratedAt": "2026-12-23T11:16:39.858Z",
   "teamStats": {
     "aston villa": {
       "team": "Aston Villa FC",
@@ -12314,5 +12314,5 @@
       "source": "estimate"
     }
   },
-  "durationMs": 1110
+  "durationMs": 108518
 }
