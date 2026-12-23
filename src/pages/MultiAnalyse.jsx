@@ -13,7 +13,7 @@ import { buildOddsComparison } from '../lib/odds'
 import OddsComparisonNote from '../components/OddsComparisonNote'
 import TicketMatchRow from '../components/TicketMatchRow'
 import { frNumber } from '../lib/format'
-import { shortSelection } from '../lib/marketLabels'
+import { shortSelection, displayLabel } from '../lib/marketLabels'
 import { isFutureUpcomingMatch } from '../lib/matchFreshness.js'
 import { Badge } from '../components/ui'
 
@@ -74,7 +74,7 @@ export default function MultiAnalyse() {
   const couponText = () => {
     if (!coupon.picks.length) return ''
     return [
-      `🔥 ${coupon.label} — Sportbot`,
+      `🔥 ${displayLabel(coupon.label)} — Kôrô Kalkul`,
       '',
       ...coupon.picks.map(
         (pick) =>

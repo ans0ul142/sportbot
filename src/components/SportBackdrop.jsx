@@ -11,13 +11,13 @@ import { useId } from 'react'
  *  Contraintes :
  *    · aucune image, uniquement des primitives SVG ;
  *    · `pointer-events-none` + `aria-hidden` : jamais interactif ni lu ;
- *    · opacité globale 0.03–0.06, dégradé radial vert pelouse (#16a34a) ;
+ *    · opacité globale 0.03–0.06, dégradé radial vert pelouse (#2bb673) ;
  *    · position fixe derrière le contenu (utiliser dans un parent `isolate`).
  * ============================================================================
  */
 
-const PITCH = '#16a34a'
-const PITCH_SOFT = '#22c55e'
+const PITCH = '#2bb673'
+const PITCH_SOFT = '#4fd597'
 
 export const SPORT_BACKDROP_IDS = ['football', 'basketball', 'volleyball', 'tennis', 'hockey']
 
@@ -258,9 +258,9 @@ export default function SportBackdrop({ sport = null, className = '' }) {
 
           {/* Voile sombre en haut/bas pour préserver le contraste */}
           <linearGradient id={hazeId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#07070c" stopOpacity="0.25" />
-            <stop offset="45%" stopColor="#07070c" stopOpacity="0" />
-            <stop offset="100%" stopColor="#07070c" stopOpacity="0.55" />
+            <stop offset="0%" stopColor="#111418" stopOpacity="0.25" />
+            <stop offset="45%" stopColor="#111418" stopOpacity="0" />
+            <stop offset="100%" stopColor="#111418" stopOpacity="0.55" />
           </linearGradient>
         </defs>
 

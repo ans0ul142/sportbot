@@ -133,7 +133,7 @@ export function AuthProvider({ children }) {
     const subscription = pickActiveSubscription(subscriptionRows)
 
     if (profileResult.error) {
-      console.error('[Sportbot] Lecture du profil impossible :', {
+      console.error('[Kôrô] Lecture du profil impossible :', {
         message: profileResult.error.message,
         code: profileResult.error.code,
         schema: supabaseConfig.schema,
@@ -144,13 +144,13 @@ export function AuthProvider({ children }) {
       })
     } else if (!profile) {
       console.warn(
-        '[Sportbot] Aucune ligne de profil retournée pour ce compte — profil absent ou policy RLS manquante.',
+        '[Kôrô] Aucune ligne de profil retournée pour ce compte — profil absent ou policy RLS manquante.',
         { userId: authUser.id },
       )
     }
 
     if (subscriptionsResult.error) {
-      console.error('[Sportbot] Lecture des abonnements impossible :', {
+      console.error('[Kôrô] Lecture des abonnements impossible :', {
         message: subscriptionsResult.error.message,
         code: subscriptionsResult.error.code,
         schema: supabaseConfig.schema,
@@ -160,12 +160,12 @@ export function AuthProvider({ children }) {
         ),
       })
     } else if (subscriptionRows.length === 0) {
-      console.warn('[Sportbot] Aucun abonnement enregistré pour ce compte.', {
+      console.warn('[Kôrô] Aucun abonnement enregistré pour ce compte.', {
         userId: authUser.id,
       })
     } else if (!subscription) {
       console.warn(
-        '[Sportbot] Abonnements trouvés mais aucun actif :',
+        '[Kôrô] Abonnements trouvés mais aucun actif :',
         subscriptionRows.map((row) => ({
           plan: row.plan_id,
           status: row.status,
@@ -176,7 +176,7 @@ export function AuthProvider({ children }) {
 
     const mapped = mapProfileToUser({ authUser, profile, subscription })
 
-    console.info('[Sportbot] Compte chargé :', {
+    console.info('[Kôrô] Compte chargé :', {
       userId: authUser.id,
       profileLoaded: mapped.profileLoaded,
       isAdmin: mapped.isAdmin,
@@ -210,7 +210,7 @@ export function AuthProvider({ children }) {
       loadAccount(session.user)
         .catch((error) => {
           console.error(
-            '[Sportbot] Échec du chargement du profil/abonnement :',
+            '[Kôrô] Échec du chargement du profil/abonnement :',
             error?.message || error,
           )
           if (alive) setUser(mapProfileToUser({ authUser: session.user }))
@@ -224,7 +224,7 @@ export function AuthProvider({ children }) {
       .getSession()
       .then(({ data }) => applySession(data?.session))
       .catch((error) => {
-        console.error('[Sportbot] getSession a échoué :', error?.message || error)
+        console.error('[Kôrô] getSession a échoué :', error?.message || error)
         if (alive) setLoading(false)
       })
 
@@ -277,7 +277,7 @@ export function AuthProvider({ children }) {
         } catch (error) {
           // La connexion reste valide ; le prochain onAuthStateChange réessaiera.
           console.error(
-            '[Sportbot] Compte connecté mais profil/abonnement non chargé :',
+            '[Kôrô] Compte connecté mais profil/abonnement non chargé :',
             error?.message || error,
           )
         }
@@ -336,7 +336,7 @@ export function AuthProvider({ children }) {
           await loadAccount(data.session.user)
         } catch (error) {
           console.error(
-            '[Sportbot] Compte créé mais profil/abonnement non chargé :',
+            '[Kôrô] Compte créé mais profil/abonnement non chargé :',
             error?.message || error,
           )
         }

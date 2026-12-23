@@ -26,6 +26,7 @@ import CouponCard from '../components/CouponCard'
 import TeamCrest from '../components/TeamCrest'
 import { Badge, Button, ConfidenceRing, SectionHead } from '../components/ui'
 import { frNumber } from '../lib/format'
+import { displayLabel } from '../lib/marketLabels'
 
 export default function ComboDetail() {
   const { id } = useParams()
@@ -102,7 +103,7 @@ export default function ComboDetail() {
               className="font-archivo text-2xl font-black uppercase tracking-wide"
               style={{ color: style.accent }}
             >
-              {combo.label}
+              {displayLabel(combo.label)}
             </span>
             {combo.status === 'won' && (
               <Badge color="green">

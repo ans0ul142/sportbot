@@ -6,8 +6,8 @@ export default function PageLoader({ compact = false, label = 'Chargement…' })
       aria-live="polite"
       className={
         compact
-          ? 'flex min-h-[180px] items-center justify-center rounded-xl border border-white/8 bg-[#07070c]'
-          : 'flex min-h-dvh items-center justify-center bg-[#07070c]'
+          ? 'flex min-h-[180px] items-center justify-center rounded-xl border border-white/8 bg-[#111418]'
+          : 'flex min-h-dvh items-center justify-center bg-[#111418]'
       }
     >
       <div className="flex items-center gap-2.5">

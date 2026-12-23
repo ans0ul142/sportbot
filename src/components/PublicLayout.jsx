@@ -46,7 +46,7 @@ export default function PublicLayout() {
             </Link>
             <Link
               to="/"
-              className="rounded-lg bg-accent-red px-3.5 py-2 font-mono text-[0.62rem] font-bold uppercase tracking-[0.12em] text-white transition hover:brightness-110"
+              className="rounded-lg bg-accent-red px-3.5 py-2 font-mono text-[0.62rem] font-bold uppercase tracking-[0.12em] text-dark-bg transition hover:brightness-110"
             >
               Commencer
             </Link>
@@ -75,7 +75,7 @@ export default function PublicLayout() {
             ))}
             <Link
               to="/login"
-              className="mt-2 block rounded-lg bg-accent-red px-3 py-2 text-center font-mono text-[0.66rem] uppercase tracking-wide text-white"
+              className="mt-2 block rounded-lg bg-accent-red px-3 py-2 text-center font-mono text-[0.66rem] uppercase tracking-wide text-dark-bg"
             >
               Connexion
             </Link>
@@ -93,7 +93,7 @@ export default function PublicLayout() {
             <div>
               <Logo size="md" />
               <p className="mt-3 max-w-[220px] text-[0.72rem] leading-relaxed text-gray-500">
-                {site.tagline} · analyse statistique et cotes réelles du marché.
+                {site.tagline} · probabilités calculées, bilan publié.
               </p>
             </div>
 

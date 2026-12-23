@@ -35,7 +35,7 @@ const MOCK_USERS = [
 const MOCK_KPIS = [
   { icon: Users, label: 'Abonnés actifs', value: '1 284', delta: '+8,4 %' },
   { icon: CreditCard, label: 'Revenu du mois', value: '9,4 M FCFA', delta: '+12,1 %' },
-  { icon: TrendingUp, label: 'Taux de réussite', value: '67 %', delta: '+2,3 pts' },
+  { icon: TrendingUp, label: 'Taux de réussite', value: '—', delta: 'démo · aucun chiffre inventé' },
   { icon: Bell, label: 'Tickets personnalisés', value: '—', delta: 'démo' },
 ]
 

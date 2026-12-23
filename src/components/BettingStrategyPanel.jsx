@@ -165,9 +165,9 @@ export default function BettingStrategyPanel({ prediction }) {
                   <span className="font-mono text-[0.5rem] text-gray-500">
                     {signal.successRate}% ·{' '}
                     {signal.level === 'ultra-safe'
-                      ? 'ultra safe'
+                      ? 'très solide'
                       : signal.level === 'safe'
-                        ? 'safe'
+                        ? 'solide'
                         : 'faible'}
                   </span>
                 </div>

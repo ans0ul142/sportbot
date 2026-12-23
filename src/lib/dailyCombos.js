@@ -34,7 +34,7 @@ const norm = (value) =>
 export const DAILY_FAMILIES = [
   {
     id: 'safe-duo',
-    label: 'SAFE DUO',
+    label: 'Duo Kôrô',
     styleKey: 'safe-duo',
     tagline: '2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts',
     stake: 3000,
@@ -44,7 +44,7 @@ export const DAILY_FAMILIES = [
   },
   {
     id: 'equilibre-trio',
-    label: 'ÉQUILIBRE TRIO',
+    label: 'Trio Kôrô',
     styleKey: 'equilibre-trio',
     tagline: '3 sélections max · probabilité ≥ 66 %',
     stake: 2000,
@@ -54,7 +54,7 @@ export const DAILY_FAMILIES = [
   },
   {
     id: 'value-pick',
-    label: 'VALUE PICK',
+    label: 'Pari Valeur',
     styleKey: 'value-pick',
     tagline: '2 sélections max · probabilité ≥ 60 % · écart de valeur positif',
     stake: 1500,

@@ -18,7 +18,7 @@ import { fetchUserAnalyses } from '../lib/analysisStorage'
 import { isCurrentDailyCombo } from '../lib/previsions'
 import { loadSingleSurePickState, syncSingleSurePickLifecycle } from '../lib/singleSurePick'
 import { useWorldMatches } from '../hooks/useWorldMatches'
-import { shortMarketName } from '../lib/marketLabels'
+import { shortMarketName, displayLabel } from '../lib/marketLabels'
 import LaMontanteCard from '../components/LaMontanteCard'
 import {
   autoVerifyPendingCombos,
@@ -38,7 +38,7 @@ const STATUS_TABS = [
   { id: 'lost', label: 'Perdus ❌' },
   { id: 'pending', label: 'En cours ⏳' },
   { id: 'analyses', label: 'Mes Analyses' },
-  { id: 'montante', label: 'Suivi LA MONTANTE' },
+  { id: 'montante', label: "Suivi L'Escalier" },
 ]
 
 export default function History({ embedded = false }) {
@@ -121,7 +121,7 @@ export default function History({ embedded = false }) {
             : null,
       })
 
-      // Historique dynamique : archives + 67 combinés du jour + tickets personnels,
+      // Historique dynamique : archives + combinés du jour + tickets personnels,
       // évalués immédiatement sur les matchs terminés.
       const live = buildLiveDynamicHistory({
         archivedCombos: data?.combos || [],
@@ -316,7 +316,7 @@ export default function History({ embedded = false }) {
           </span>
           <div>
             <div className="font-archivo text-[0.82rem] font-bold text-white">
-              Rejoins le canal Telegram Sportbot
+              Rejoins le canal Telegram
             </div>
             <p className="text-[0.66rem] text-gray-400">
               Alertes, analyses et bilans partagés — gratuit, sans engagement.
@@ -616,7 +616,7 @@ function HistoryCombo({ combo, onStatus, onDelete }) {
     <div className="card overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-2.5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-archivo text-[0.85rem] font-bold text-white">{combo.label}</span>
+          <span className="font-archivo text-[0.85rem] font-bold text-white">{displayLabel(combo.label)}</span>
           <span className="text-[0.65rem] text-gray-500">
             {sport?.emoji || (isStrategy ? '🎯' : '')} {combo.date}
           </span>

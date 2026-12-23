@@ -17,7 +17,7 @@ export default function LegalDisclaimer({ variant = 'full', className = '' }) {
           <strong className="text-gray-300">
             18+ · Jeu responsable & limitation de responsabilité.
           </strong>{' '}
-          Sportbot est un outil indépendant d’aide à la décision statistique. Sportbot n’est pas un
+          Kôrô Kalkul est un outil indépendant d’aide à la décision statistique. Kôrô Kalkul n’est pas un
           opérateur de jeux d’argent et n’est affilié officiellement à aucun bookmaker cité à titre
           comparatif (1xBet, Betclic ou autres). Les analyses, probabilités et cotes indicatives ne
           garantissent aucun gain ; les cotes évoluent en temps réel et peuvent différer de celles

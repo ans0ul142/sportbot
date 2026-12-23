@@ -5,32 +5,33 @@
    Modifiez ces variables pour changer l'identité du prototype.
    ========================================================================= */
 @theme {
-  --color-dark-bg: #07070c;
-  --color-dark-card: #101018;
-  --color-dark-surface: #15151f;
-  --color-dark-border: #1e1e28;
+  --color-dark-bg: #111418;
+  --color-dark-card: #1c2128;
+  --color-dark-surface: #232a33;
+  --color-dark-border: #2a313b;
   --color-dark-line: #ffffff12;
 
-  /* Vert pelouse — le nom historique « accent-red » est conservé pour que
+  /* Or Kôrô Kalkul — le nom historique « accent-red » est conservé pour que
      toutes les classes existantes (bg-accent-red, border-accent-red/…)
-     basculent sans renommage massif. */
-  --color-accent-red: #16a34a; /* vert pelouse principal */
-  --color-accent-red-hi: #22c55e; /* accents lumineux */
-  --color-accent-red-dim: #14532d; /* bordures / fonds discrets */
-  --color-accent-red-deep: #15803d; /* survol / bas des dégradés */
-  --color-accent-green: #4ade80; /* cotes et gains, plus clairs */
-  --color-accent-green-hi: #86efac;
-  --color-accent-gold: #f2b01e;
-  --color-off-white: #c9c9c9;
+     basculent sans renommage massif. Texte sombre (#111418) sur fond or. */
+  --color-accent-red: #e8b53b; /* or Kôrô : marque, bouton principal */
+  --color-accent-red-hi: #f2c75c; /* or lumineux */
+  --color-accent-red-dim: #4a3a12; /* bordures / fonds discrets */
+  --color-accent-red-deep: #c99a2a; /* survol / bas des dégradés */
+  --color-accent-green: #2bb673; /* probabilités et gains */
+  --color-accent-green-hi: #4fd597;
+  --color-accent-gold: #e8b53b;
+  --color-off-white: #f4f4f2;
+  --color-muted: #8a919c;
 
   /* Vert pelouse — utilisé par l'arrière-plan sportif (SportBackdrop) */
-  --color-pitch: #16a34a;
-  --color-pitch-soft: #22c55e;
+  --color-pitch: #2bb673;
+  --color-pitch-soft: #4fd597;
 
-  --font-display: "Bebas Neue", ui-sans-serif, sans-serif;
+  --font-display: "Sora", ui-sans-serif, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-archivo: "Archivo", ui-sans-serif, sans-serif;
+  --font-mono: "Sora", ui-sans-serif, sans-serif;
+  --font-archivo: "Sora", ui-sans-serif, sans-serif;
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-live-pulse: live-pulse 1.8s ease-in-out infinite;
@@ -54,11 +55,11 @@
   0%,
   100% {
     opacity: 1;
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+    box-shadow: 0 0 0 0 rgba(43, 182, 115, 0.55);
   }
   50% {
     opacity: 0.55;
-    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 6px rgba(43, 182, 115, 0);
   }
 }
 @keyframes cursor-blink {
@@ -107,14 +108,14 @@
 
   body {
     background-color: var(--color-dark-bg);
-    color: #f2f3f7;
+    color: #f4f4f2;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: rgba(34, 197, 94, 0.35);
+    background: rgba(43, 182, 115, 0.35);
     color: #fff;
   }
 
@@ -149,19 +150,19 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #0b0b11;
+    background: #0d1014;
   }
   ::-webkit-scrollbar-thumb {
-    background: #23232f;
+    background: #2a313b;
     border-radius: 99px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #34344a;
+    background: #3a4350;
   }
 }
 
 /* =========================================================================
-   COMPOSANTS UTILITAIRES (repris du design Pronobot)
+   COMPOSANTS UTILITAIRES (charte Kôrô Kalkul)
    ========================================================================= */
 @layer components {
   .card {
@@ -198,11 +199,11 @@
     gap: 0.5rem;
     border-radius: 0.625rem;
     background: linear-gradient(135deg, var(--color-accent-red), var(--color-accent-red-deep));
-    color: #fff;
+    color: var(--color-dark-bg);
     font-weight: 600;
     padding: 0.8rem 1.5rem;
     transition: all 0.25s ease;
-    box-shadow: 0 10px 30px -12px rgba(22, 163, 74, 0.65);
+    box-shadow: 0 10px 30px -12px rgba(232, 181, 59, 0.55);
   }
   .btn-primary:hover {
     background: var(--color-accent-red-deep);
@@ -230,19 +231,19 @@
     width: 100%;
     border-radius: 0.625rem;
     border: 1px solid #ffffff14;
-    background: #0b0b12;
+    background: #0d1014;
     padding: 0.75rem 0.9rem;
-    color: #f2f3f7;
+    color: #f4f4f2;
     font-size: 0.9rem;
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .field::placeholder {
-    color: #5e6373;
+    color: #8a919c;
   }
   .field:focus {
-    border-color: rgba(34, 197, 94, 0.55);
-    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.14);
+    border-color: rgba(43, 182, 115, 0.55);
+    box-shadow: 0 0 0 3px rgba(43, 182, 115, 0.14);
   }
 }
 
@@ -256,8 +257,8 @@
   .pb-glow {
     background: radial-gradient(
       circle,
-      rgba(34, 197, 94, 0.2) 0%,
-      rgba(34, 197, 94, 0.04) 45%,
+      rgba(43, 182, 115, 0.2) 0%,
+      rgba(43, 182, 115, 0.04) 45%,
       transparent 70%
     );
   }

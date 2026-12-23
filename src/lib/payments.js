@@ -150,7 +150,7 @@ export function buildAggregatorPayload({
     amount_fcfa: Number(plan.price),
     currency: 'XOF',
     payment_method: String(method).toLowerCase(),
-    description: `Sportbot — ${plan.name}`,
+    description: `Kôrô Kalkul — ${plan.name}`,
     phone: String(phone || '').trim(),
     customer: {
       email: String(email || '').trim(),

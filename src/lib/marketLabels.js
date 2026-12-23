@@ -108,3 +108,26 @@ export function shortMarketLine({ market = '', selection = '', home = '', away =
 }
 
 export { same as sameLabel }
+
+/** Anciens noms de produits (archives, historique) → noms Kôrô Kalkul. */
+const PRODUCT_RENAMES = {
+  'SAFE DUO': 'Duo Kôrô',
+  'ÉQUILIBRE TRIO': 'Trio Kôrô',
+  'VALUE PICK': 'Pari Valeur',
+  'LA MONTANTE': "L'Escalier",
+  // combinés historiques encore présents dans les archives
+  'ULTRA SAFE': 'PRUDENT',
+  SAFE: 'SOLIDE',
+  EQUILIBRE: 'ÉQUILIBRÉ',
+  AGRESSIF: 'AUDACIEUX',
+  'DAILY COMBO': 'COMBINÉ DU JOUR',
+  'COMBINE IA': 'COMBINÉ IA',
+  'COUPON FUN': 'COUPON PLAISIR',
+}
+
+/** Libellé d'un combiné tel qu'affiché : traduit les anciens noms, laisse les autres intacts. */
+export function displayLabel(label) {
+  if (label == null) return ''
+  const text = String(label)
+  return PRODUCT_RENAMES[text.trim().toUpperCase()] || text
+}

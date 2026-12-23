@@ -546,7 +546,7 @@ export default function Matches() {
                 : 'Calendriers réels'
             }
             className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-[0.58rem] uppercase tracking-[0.1em] transition ${
-              effectiveMode === 'live' ? 'bg-accent-red text-white' : 'text-gray-400'
+              effectiveMode === 'live' ? 'bg-accent-red text-dark-bg' : 'text-gray-400'
             } ${liveLeagues.length === 0 ? 'cursor-not-allowed opacity-40' : ''}`}
           >
             <Wifi className="h-3 w-3" /> Données réelles
@@ -559,7 +559,7 @@ export default function Matches() {
               if (leagueId === 'world') setLeagueId('all')
             }}
             className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-[0.58rem] uppercase tracking-[0.1em] transition ${
-              effectiveMode === 'demo' ? 'bg-accent-red text-white' : 'text-gray-400'
+              effectiveMode === 'demo' ? 'bg-accent-red text-dark-bg' : 'text-gray-400'
             }`}
           >
             <Radio className="h-3 w-3" /> Démo (avec cotes)

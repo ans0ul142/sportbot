@@ -23,13 +23,13 @@ const FEATURES = [
     n: '02',
     icon: '🎯',
     title: 'Value betting',
-    text: "L'IA compare ses estimations aux cotes réelles du marché — 1X2, handicap, total, sets, jeux, périodes — et ne retient que les paris où l'opportunité est réelle.",
+    text: "Kôrô compare ses probabilités à des cotes repères estimées — 1X2, handicap, total, sets, jeux, périodes — et ne retient que les sélections les plus solides.",
   },
   {
     n: '03',
     icon: '⚡',
     title: 'Publication automatique',
-    text: 'Jusqu’à 3 formats courts haute précision par sport (SAFE DUO, ÉQUILIBRE TRIO, VALUE PICK), publiés uniquement si les matchs réels du jour sont assez qualifiés — zéro remplissage forcé.',
+    text: 'Jusqu’à 3 formats courts haute précision par sport (Duo Kôrô, Trio Kôrô, Pari Valeur), publiés uniquement si les matchs réels du jour sont assez qualifiés — zéro remplissage forcé.',
   },
   {
     n: '04',
@@ -50,7 +50,7 @@ const FAQ = [
   },
   {
     q: 'Combien de combinés par jour ?',
-    a: 'Jusqu’à 3 formats courts haute précision par sport : SAFE DUO (2 sélections max, ≥ 74 %), ÉQUILIBRE TRIO (3 max, ≥ 66 %) et VALUE PICK (2 max, ≥ 60 % avec écart de valeur positif). Aucun remplissage statique : un format n’est publié que si assez de matchs réels sont qualifiés.',
+    a: 'Jusqu’à 3 formats courts haute précision par sport : Duo Kôrô (2 sélections max, ≥ 74 %), Trio Kôrô (3 max, ≥ 66 %) et Pari Valeur (2 max, ≥ 60 % avec écart de valeur positif). Aucun remplissage statique : un format n’est publié que si assez de matchs réels sont qualifiés.',
   },
   {
     q: 'Quelles compétitions sont couvertes ?',
@@ -183,7 +183,7 @@ export default function Presentation() {
         <SectionHead
           label="Notre approche"
           title="Des pronostics prêts à jouer, en quelques secondes."
-          description="Sportbot analyse tous les matchs du jour, quel que soit le sport : performances récentes, confrontations passées, forme des joueurs, contexte global."
+          description="Kôrô Kalkul analyse tous les matchs du jour, quel que soit le sport : performances récentes, confrontations passées, forme des joueurs, contexte global."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f) => (
@@ -205,7 +205,7 @@ export default function Presentation() {
           <SectionHead
             label="Les coupons"
             title="3 formats courts haute précision par sport"
-            description="SAFE DUO, ÉQUILIBRE TRIO et VALUE PICK : moins de coupons, plus de sélectivité, uniquement sur des matchs réels qualifiés."
+            description="Duo Kôrô, Trio Kôrô et Pari Valeur : moins de coupons, plus de sélectivité, uniquement sur des matchs réels qualifiés."
           />
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {Object.entries(comboStyles).map(([key, s]) => (

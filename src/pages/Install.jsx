@@ -11,7 +11,7 @@ const TABS = {
       'Ouvre le site dans Chrome.',
       'Appuie sur le menu ⋮ en haut à droite.',
       'Choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',
-      'Confirme : l’icône Sportbot apparaît avec les autres applications.',
+      'Confirme : l’icône Kôrô apparaît avec les autres applications.',
     ],
   },
   ios: {
@@ -35,8 +35,8 @@ export default function Install() {
     <div className="mx-auto max-w-2xl px-5 py-12">
       <SectionHead
         label="Application"
-        title="Installer Sportbot sur ton téléphone"
-        description="Sportbot est une Progressive Web App : elle s’installe comme une application native, sans passer par un store — et couvre les 5 sports depuis le même écran d’accueil."
+        title="Installer Kôrô Kalkul sur ton téléphone"
+        description="Kôrô Kalkul est une Progressive Web App : elle s’installe comme une application native, sans passer par un store — et couvre les 5 sports depuis le même écran d’accueil."
         center
       />
 
@@ -47,7 +47,7 @@ export default function Install() {
               key={id}
               onClick={() => setTab(id)}
               className={`flex items-center gap-2 rounded-md px-4 py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] transition ${
-                tab === id ? 'bg-accent-red text-white' : 'text-gray-400'
+                tab === id ? 'bg-accent-red text-dark-bg' : 'text-gray-400'
               }`}
             >
               <t.icon className="h-3.5 w-3.5" /> {t.label}

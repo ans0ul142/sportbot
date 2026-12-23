@@ -29,6 +29,7 @@ import { competitionOf } from '../lib/pickCompetition.js'
 import { shortSelection } from '../lib/marketLabels.js'
 import { isFutureUpcomingMatch } from '../lib/matchFreshness.js'
 import { Badge } from '../components/ui'
+import { displayLabel } from '../lib/marketLabels'
 
 const CATEGORY_TITLES = {
   1: 'Catégorie 1 — Scores exacts 1xBet (Temps réglementaire)',
@@ -864,7 +865,7 @@ function StrategyHistoryCard({ combo, onStatus, onDelete }) {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-archivo text-[0.8rem] font-bold text-white">
-              {combo.label}
+              {displayLabel(combo.label)}
             </span>
             <Badge color={status.color}>{status.label}</Badge>
             {isUserCombo && <Badge color="muted">Combiné personnalisé</Badge>}

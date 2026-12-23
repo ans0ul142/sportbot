@@ -51,7 +51,7 @@ const LIVE_RE = /live|1h|2h|ht|halftime|in progress|en cours/i
 const FINISHED_RE = /finished|fulltime|full-time|ft|post|completed|aet|pen|termin/i
 
 /**
- * Carte de sélection structurée en 3 zones — charte Sportbot :
+ * Carte de sélection structurée en 3 zones — charte Kôrô Kalkul :
  * 1) en-tête discipline · pays · compétition + date/heure + pilule compétition ;
  * 2) confrontation centrée équipes + score (ou VS) + détail mi-temps/périodes ;
  * 3) cartouche marché/probabilité/cote + ligne Statut Gain / Perte / En cours.

@@ -231,7 +231,7 @@ export function aggregateAdminStats({
 } = {}) {
   const staticCombos = Array.isArray(history) ? history : []
   const userTickets = Array.isArray(userCombos) ? userCombos : []
-  // Les archivés + les 67 combinés du jour + les tickets personnels sont
+  // Les archivés + les combinés du jour + les tickets personnels sont
   // fusionnés et évalués en direct dès que des matchs sont terminés.
   const dynamic = buildLiveDynamicHistory({
     archivedCombos: staticCombos,

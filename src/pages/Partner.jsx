@@ -56,7 +56,7 @@ export default function Partner() {
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
 
-  const code = user?.referralCode || (isSupabaseEnabled ? null : 'SPORTBOT-DEMO')
+  const code = user?.referralCode || (isSupabaseEnabled ? null : 'KORO-DEMO')
   const origin = typeof window !== 'undefined' ? window.location.origin : ''
   const link = useMemo(() => buildReferralLink(code, origin), [code, origin])
 

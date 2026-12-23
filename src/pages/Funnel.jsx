@@ -37,7 +37,10 @@ const PROFILES = [
 /** Compétitions proposées à l'étape 5, filtrées par le sport choisi. */
 const funnelLeagues = (sportId) => leagues.filter((l) => l.sport === sportId)
 
-/** Combiné de démonstration affiché dès la première étape (un par sport). */
+/**
+ * Ticket d'exemple affiché à la première étape (un par sport).
+ * Simple illustration du format : jamais présenté comme un résultat gagné.
+ */
 function useYesterdayCoupon(sportId) {
   return useMemo(() => {
     const base = comboById(sportId === 'football' ? 'equilibre' : `${sportId}-equilibre`)
@@ -45,8 +48,8 @@ function useYesterdayCoupon(sportId) {
     return {
       ...base,
       id: `demo-${sportId}`,
-      status: 'won',
-      picks: base.picks.map((pick) => ({ ...pick, status: 'won' })),
+      status: 'pending',
+      picks: base.picks.map((pick) => ({ ...pick, status: 'pending' })),
     }
   }, [sportId])
 }
@@ -318,7 +321,7 @@ function CtaButton({ children, onClick, disabled }) {
     <button
       onClick={onClick}
       disabled={disabled}
-      className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-red to-accent-red-deep px-6 py-4 font-archivo text-[0.95rem] font-bold text-white shadow-[0_12px_40px_-14px_rgba(22,163,74,0.75)] transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-35"
+      className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-red to-accent-red-deep px-6 py-4 font-archivo text-[0.95rem] font-bold text-dark-bg shadow-[0_12px_40px_-14px_rgba(232,181,59,0.75)] transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-35"
     >
       {children}
     </button>
@@ -328,30 +331,16 @@ function CtaButton({ children, onClick, disabled }) {
 /* ---------------------------------------------------------------- Étape 1 */
 
 function StepHook({ coupon, sportId, onChangeSport }) {
-  const [count, setCount] = useState(22330)
   const sport = sportById(sportId)
-
-  useEffect(() => {
-    const id = setInterval(() => setCount((c) => c + Math.floor(Math.random() * 3)), 4000)
-    return () => clearInterval(id)
-  }, [])
-
-  const yesterday = useMemo(() => {
-    const d = new Date(Date.now() - 864e5)
-    return d
-      .toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: 'short' })
-      .toUpperCase()
-      .replace(/\./g, '')
-  }, [])
 
   return (
     <div className="animate-fade-up">
       <div className="section-label mb-3 text-[0.6rem]">IA · MULTI-SPORT</div>
 
       <h1 className="font-archivo text-[2.1rem] font-black leading-[1.05] tracking-tight text-white sm:text-[2.6rem]">
-        L'IA qui prédit
+        Ton grand frère qui
         <br />
-        tes matchs.
+        <span className="text-accent-red">calcule</span> tes matchs.
       </h1>
 
       <div className="mt-5">
@@ -362,17 +351,13 @@ function StepHook({ coupon, sportId, onChangeSport }) {
       </div>
 
       <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-accent-red/25 bg-accent-red/[0.07] px-3 py-1.5">
-        <LiveDot />
-        <span className="font-mono text-[0.72rem] font-bold text-white">
-          {count.toLocaleString('fr-FR')}
-        </span>
-        <span className="font-mono text-[0.6rem] uppercase tracking-wide text-gray-400">
-          parieurs actifs · CI/BJ/SN
+        <span className="font-mono text-[0.6rem] uppercase tracking-wide text-gray-300">
+          Bilan publié · échecs compris
         </span>
       </div>
 
       <p className="mt-5 text-[0.8rem] text-gray-400">
-        Hier soir ({yesterday}), en {sport?.name.toLowerCase()}, l'IA a validé :
+        Exemple de ticket en {sport?.name.toLowerCase()} (démonstration, pas un résultat réel) :
       </p>
 
       <div className="mt-3">{coupon && <CouponCard combo={coupon} />}</div>
@@ -688,7 +673,7 @@ function StepAnalyse({ club, passion, profile, matches: selectedIds, onDone }) {
     `Analyse en cours sur ${label}...`,
     'Croisement de 148 variables statistiques...',
     `Application du profil ${PROFILES.find((p) => p.id === profile)?.label || 'Équilibré'} · passion ${passion}/10`,
-    'Comparaison aux cotes réelles du marché...',
+    'Comparaison aux cotes repères estimées...',
     'Impression de ton 1er combiné...',
   ]
 

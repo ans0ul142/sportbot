@@ -335,7 +335,7 @@ function summaryToText(result, narrative) {
   if (result.sport && result.sport !== 'football') return sportSummaryToText(result, narrative)
   const { meta, result: r, goals, expected, halves, fouls, shots, corners, cards } = result
   const lines = [
-    `SPORTBOT — ${meta.home} vs ${meta.away} (${meta.competition})`,
+    `KÔRÔ KALKUL — ${meta.home} vs ${meta.away} (${meta.competition})`,
     '',
     `Score projeté : ${num(expected.homeGoals)} – ${num(expected.awayGoals)} (${num(expected.totalGoals)} buts)`,
     `1N2 : ${pct(r.home)} / ${pct(r.draw)} / ${pct(r.away)}`,
@@ -354,7 +354,7 @@ function summaryToText(result, narrative) {
 function sportSummaryToText(result, narrative) {
   const { meta, result: r, expected, sections } = result
   const lines = [
-    `SPORTBOT — ${sportName(result.sport)} — ${meta.home} vs ${meta.away} (${meta.competition})`,
+    `KÔRÔ KALKUL — ${sportName(result.sport)} — ${meta.home} vs ${meta.away} (${meta.competition})`,
     '',
     `Projection : ${num(expected.home, 1)} – ${num(expected.away, 1)} (${num(expected.total, 1)} ${expected.unit})`,
     `Vainqueur : ${meta.home} ${pct(r.home)} · ${meta.away} ${pct(r.away)}`,
@@ -1749,7 +1749,7 @@ export default function Analyse() {
             <button
               onClick={compute}
               disabled={!canSubmit}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-red to-accent-red-deep py-3 font-archivo text-[0.85rem] font-bold text-white shadow-[0_10px_30px_-14px_rgba(22,163,74,0.75)] transition active:scale-[0.99] disabled:opacity-35"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-red to-accent-red-deep py-3 font-archivo text-[0.85rem] font-bold text-dark-bg shadow-[0_10px_30px_-14px_rgba(232,181,59,0.75)] transition active:scale-[0.99] disabled:opacity-35"
             >
               <Zap className="h-4 w-4" /> Calculer les probabilités
             </button>
@@ -2152,7 +2152,7 @@ function Segmented({ label, options, value, onChange }) {
             key={o.id}
             onClick={() => onChange(o.id)}
             className={`flex-1 rounded-md py-1.5 text-[0.68rem] font-medium transition ${
-              value === o.id ? 'bg-accent-red text-white' : 'text-gray-400 hover:text-white'
+              value === o.id ? 'bg-accent-red text-dark-bg' : 'text-gray-400 hover:text-white'
             }`}
           >
             {o.label}

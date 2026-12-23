@@ -47,9 +47,9 @@ import { frNumber } from '../lib/format'
  */
 
 const PROFILES = {
-  prudent: { picks: 2, threshold: 0.68, targetOdds: 1.35, label: 'ULTRA SAFE', styleKey: 'ultra-safe' },
+  prudent: { picks: 2, threshold: 0.68, targetOdds: 1.35, label: 'PRUDENT', styleKey: 'ultra-safe' },
   equilibre: { picks: 3, threshold: 0.55, targetOdds: 1.7, label: 'ÉQUILIBRÉ', styleKey: 'equilibre' },
-  audacieux: { picks: 4, threshold: 0.42, targetOdds: 2.1, label: 'AGRESSIF', styleKey: 'agressif' },
+  audacieux: { picks: 4, threshold: 0.42, targetOdds: 2.1, label: 'AUDACIEUX', styleKey: 'agressif' },
 }
 
 /** Toutes les sélections possibles d'un match de football, avec leur probabilité. */
@@ -254,8 +254,8 @@ export default function Pronos() {
       const saved = await saveGeneratedCombo({
         combo: nextCombo,
         sport: nextSportId,
-        aiAdvice: `Combiné ${nextCombo.label} généré sur mesure par le moteur Sportbot.`,
-        providerUsed: 'Moteur local Sportbot',
+        aiAdvice: `Combiné ${nextCombo.label} généré sur mesure par le moteur Kôrô Kalkul.`,
+        providerUsed: 'Moteur local Kôrô Kalkul',
         userId: user?.id,
       })
       setSaveState({ saving: false, saved: Boolean(saved), error: null })
@@ -447,7 +447,7 @@ export default function Pronos() {
       </h1>
       <p className="mt-1 max-w-xl text-[0.8rem] text-gray-500">
         {sportId === 'football'
-          ? "Le générateur part des cotes réelles du marché, en déduit les buts attendus de chaque équipe, puis retient les sélections qui correspondent à ton profil."
+          ? "Le générateur part des cotes repères estimées, en déduit les buts attendus de chaque équipe, puis retient les sélections qui correspondent à ton profil."
           : `Le générateur retient les marchés statistiques ${sport?.name.toLowerCase()} du jour (handicap, total, période…) les plus proches de la cote cible de ton profil.`}
       </p>
 

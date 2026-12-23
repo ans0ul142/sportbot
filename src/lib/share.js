@@ -8,7 +8,7 @@ import { leagueById } from '../data/leagues.js'
 import { competitionOf } from './pickCompetition.js'
 import { formatKickoffInUserTimezone } from './timezone.js'
 import { probabilityLabel } from './probability.js'
-import { shortSelection } from './marketLabels.js'
+import { shortSelection, displayLabel } from './marketLabels.js'
 export { probabilityLabel }
 
 export const SHARE_BASE_URL = 'https://sportbot-nine.vercel.app'
@@ -64,7 +64,7 @@ function ticketUrl(combo) {
 }
 
 function header(combo) {
-  return `🔥 ${combo?.label || 'Combiné'} — Sportbot`
+  return `🔥 ${displayLabel(combo?.label) || 'Combiné'} — Kôrô Kalkul`
 }
 
 function footer(combo) {

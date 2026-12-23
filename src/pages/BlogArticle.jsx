@@ -81,11 +81,11 @@ export default function BlogArticle() {
           Les combinés du jour sont déjà prêts.
         </h3>
         <p className="mt-1 text-[0.78rem] text-gray-400">
-          13 coupons par sport + 2 stratégies football (67 au total) analysés chaque nuit, publiés à 02:00 UTC dans ton
+          Duo Kôrô, Trio Kôrô et Pari Valeur, calculés chaque nuit et publiés à 02:00 UTC dans ton
           tableau de bord.
         </p>
         <Button to="/" className="mt-4 !py-2.5 !text-[0.78rem]">
-          Découvrir Sportbot
+          Découvrir Kôrô Kalkul
         </Button>
       </div>
 

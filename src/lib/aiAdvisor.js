@@ -553,7 +553,7 @@ export async function auditHistoryWithAI(summary, recentCombos = [], userId = 'l
       id: cacheId,
       name: 'Audit des performances historiques',
       discipline: 'general',
-      league: 'Sportbot',
+      league: 'Kôrô Kalkul',
       stats: auditContext,
     },
     available_markets: [

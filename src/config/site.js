@@ -11,17 +11,18 @@
 
 export const site = {
   // --- Identité -------------------------------------------------------------
-  brandPrefix: 'SPORT', // affiché en blanc
-  brandSuffix: 'BOT', // affiché en vert pelouse
-  fullName: 'Sportbot',
-  tagline: 'Pronostics multi-sport par IA',
-  claim: "L'IA qui analyse. Vous pariez avec méthode.",
+  brandPrefix: 'KÔRÔ', // ligne principale du logo
+  brandSuffix: 'KALKUL', // ligne secondaire, en or
+  fullName: 'Kôrô Kalkul',
+  tagline: 'Le grand frère qui calcule tes matchs',
+  claim: "Des probabilités calculées, expliquées simplement. Bilan publié, échecs compris.",
   shareUrl: 'https://sportbot-nine.vercel.app',
   description:
-    "Sportbot génère chaque jour des combinés sur 5 sports — football, basketball, volleyball, tennis et hockey sur glace — à partir de l'intelligence artificielle, des cotes réelles du marché et de l'analyse statistique de centaines de matchs.",
+    "Kôrô Kalkul calcule chaque jour des probabilités sur 5 sports — football, basketball, volleyball, tennis et hockey sur glace — à partir des vrais résultats des équipes, et les explique simplement. Les cotes affichées sont des repères estimés, pas les cotes des bookmakers.",
   sportsLine: 'Football · Basketball · Volleyball · Tennis · Hockey sur glace',
 
   // --- Contact & réseaux ----------------------------------------------------
+  // ⚠️ Comptes hérités de l’ancienne marque : à remplacer par les comptes Kôrô Kalkul.
   email: 'contact@sportbot.ai',
   socials: [
     { label: 'Facebook', href: 'https://www.facebook.com/people/SportBot-ai/61590909931910/' },
@@ -33,13 +34,13 @@ export const site = {
   // --- Chiffres affichés sur la landing ------------------------------------
   stats: [
     { value: '5', label: 'Sports couverts' },
-    { value: '67 %', label: '% Taux de réussite' },
-    { value: '67', label: 'Combinés analysés / jour' },
+    { value: 'Public', label: 'Bilan publié, échecs compris' },
+    { value: '3', label: 'Produits clairs : Duo, Trio, Pari Valeur' },
   ],
 
   heroBadges: [
     '5 sports analysés',
-    '67 coupons / jour',
+    'Bilan publié',
     'Mis à jour chaque jour',
   ],
 
@@ -56,7 +57,7 @@ export const site = {
       highlight: false,
       features: [
         'Tous les combinés des 5 sports',
-        '67 coupons (13 par sport + 2 stratégies)',
+        'Duo Kôrô, Trio Kôrô et Pari Valeur chaque jour',
         'Analyse LIVE en temps réel',
         'Sans engagement',
       ],
@@ -71,7 +72,7 @@ export const site = {
       badge: 'Le plus choisi',
       features: [
         'Tous les combinés des 5 sports',
-        '67 coupons (13 par sport + 2 stratégies)',
+        'Duo Kôrô, Trio Kôrô et Pari Valeur chaque jour',
         'Analyse LIVE en temps réel',
         'Historique & statistiques',
         'Programme partenaire',
@@ -88,7 +89,7 @@ export const site = {
 
   // --- Réseaux / mentions légales ------------------------------------------
   legal: {
-    company: 'Sportbot SAS',
+    company: 'Kôrô Kalkul (raison sociale à compléter)',
     country: "Côte d'Ivoire",
     warning: '18+ · Jouer comporte des risques · Pronostics indicatifs sans garantie',
   },

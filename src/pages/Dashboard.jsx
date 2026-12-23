@@ -11,7 +11,7 @@ import { useWorldMatches } from '../hooks/useWorldMatches'
 import { syncSingleSurePickLifecycle } from '../lib/singleSurePick'
 import LaMontanteCard from '../components/LaMontanteCard'
 import { generateDailyCombos } from '../lib/dailyCombos'
-import { buildLiveDynamicHistory, marketWeightsFromHistory } from '../lib/comboHistory'
+import { buildLiveDynamicHistory, marketWeightsFromHistory, summarizeHistory } from '../lib/comboHistory'
 import { analyzeWorldMatch } from '../lib/strategyBoard'
 import { normalizeTeamName } from '../lib/predictions'
 import CouponCard from '../components/CouponCard'
@@ -19,11 +19,14 @@ import SportBackdrop from '../components/SportBackdrop'
 import SportSelector from '../components/SportSelector'
 import { Button, LiveDot } from '../components/ui'
 
+/** Nombre minimal de combinés terminés avant d'afficher un taux de réussite. */
+const MIN_SETTLED = 30
+
 const TABS = [
   { id: 'all', label: 'Tous' },
-  { id: 'safe-duo', label: 'SAFE DUO' },
-  { id: 'equilibre-trio', label: 'ÉQUILIBRE TRIO' },
-  { id: 'value-pick', label: 'VALUE PICK' },
+  { id: 'safe-duo', label: 'Duo Kôrô' },
+  { id: 'equilibre-trio', label: 'Trio Kôrô' },
+  { id: 'value-pick', label: 'Pari Valeur' },
 ]
 
 /** Aplatit les prévisions du fichier et déduplique les matchs. */
@@ -106,7 +109,7 @@ export default function Dashboard() {
   const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
   // Repli instantané sur les combinés statiques, remplacés dès que le fichier
-  // du jour (`previsions.json`) expose les 67 combinés générés.
+  // du jour (`previsions.json`) expose les combinés générés.
   const [catalog, setCatalog] = useState([])
   const [montante, setMontante] = useState({
     loading: true,
@@ -115,6 +118,8 @@ export default function Dashboard() {
     stats: null,
   })
   const [refreshing, setRefreshing] = useState(false)
+  // Bilan réel des combinés archivés (aucun chiffre affiché sous MIN_SETTLED résultats).
+  const [historySummary, setHistorySummary] = useState(null)
   const [lastRefresh, setLastRefresh] = useState(null)
 
   const loadMontante = async (matches = []) => {
@@ -143,6 +148,7 @@ export default function Dashboard() {
       const historyData =
         historyResult.status === 'fulfilled' ? historyResult.value : { combos: [] }
       const marketWeights = marketWeightsFromHistory(historyData?.combos || [])
+      setHistorySummary(summarizeHistory(historyData?.combos || []))
 
       const bySport = previsions ? predictionsFromPrevisions(previsions) : predictionsFromPrevisions(null)
       const merged = mergeWorldFootball(bySport, nextWorldMatches)
@@ -279,7 +285,13 @@ export default function Dashboard() {
               Réussite 30j
             </div>
             <div className="flex items-center gap-1 font-archivo text-lg font-black leading-tight text-accent-green">
-              67% <TrendingUp className="h-3 w-3" />
+              {historySummary && historySummary.won + historySummary.lost >= MIN_SETTLED ? (
+                <>
+                  {historySummary.winRate}% <TrendingUp className="h-3 w-3" />
+                </>
+              ) : (
+                <span className="text-sm font-semibold text-gray-400">Bilan en cours</span>
+              )}
             </div>
           </div>
         </div>
@@ -382,7 +394,7 @@ export default function Dashboard() {
               key={t.id}
               onClick={() => setTab(t.id)}
               className={`rounded-md px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.1em] transition ${
-                tab === t.id ? 'bg-accent-red text-white' : 'text-gray-400 hover:text-white'
+                tab === t.id ? 'bg-accent-red text-dark-bg' : 'text-gray-400 hover:text-white'
               }`}
             >
               {t.label}

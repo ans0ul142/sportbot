@@ -4,7 +4,7 @@
  * ============================================================================
  *  Familles historiques conservées pour les archives et le funnel.
  *  La génération quotidienne épurée (3 formats) vit dans src/lib/dailyCombos.js.
- *    5 classiques historiques : ULTRA SAFE, SAFE, EQUILIBRE, AGRESSIF, DAILY COMBO
+ *    5 classiques historiques : Prudent, Solide, Équilibré, Audacieux, Combiné du jour
  *     3 premium IA : COMBINE IA, COUPON FUN, « BUTS / POINTS / SETS / JEUX MATCH »
  *
  *  Les combinés de football sont rédigés à la main (données historiques).
@@ -23,56 +23,56 @@ export const comboStyles = {
     accent: '#2ECC71',
     glow: 'rgba(46,204,113,0.18)',
     icon: 'shield',
-    label: 'ULTRA SAFE',
+    label: 'PRUDENT',
     description: '1 pari à la confiance maximale. Pour sécuriser un gain quotidien à faible risque.',
   },
   safe: {
     accent: '#2ECC71',
     glow: 'rgba(46,204,113,0.14)',
     icon: 'shield-check',
-    label: 'SAFE',
+    label: 'SOLIDE',
     description: '2 paris combinés à haute probabilité. L’équilibre fiabilité / gain.',
   },
   equilibre: {
     accent: '#F2B01E',
     glow: 'rgba(242,176,30,0.16)',
     icon: 'scale',
-    label: 'EQUILIBRE',
+    label: 'ÉQUILIBRÉ',
     description: 'Paris combinés à cote moyenne. Pour les amateurs de paris diversifiés.',
   },
   agressif: {
     accent: '#22C55E',
     glow: 'rgba(34,197,94,0.18)',
     icon: 'flame',
-    label: 'AGRESSIF',
+    label: 'AUDACIEUX',
     description: 'Combinés à plus forte cote. Pour les gros gains potentiels.',
   },
   'daily-combo': {
     accent: '#16A34A',
     glow: 'rgba(22,163,74,0.2)',
     icon: 'dice',
-    label: 'DAILY COMBO',
+    label: 'COMBINÉ DU JOUR',
     description: 'Combiné à très forte cote. Le combo de la chance.',
   },
   'safe-duo': {
     accent: '#2ECC71',
     glow: 'rgba(46,204,113,0.16)',
     icon: 'shield-check',
-    label: 'SAFE DUO',
+    label: 'Duo Kôrô',
     description: '2 sélections max à très haute probabilité (≥ 74 %), priorité Double Chance et +1,5 buts.',
   },
   'equilibre-trio': {
     accent: '#F2B01E',
     glow: 'rgba(242,176,30,0.16)',
     icon: 'scale',
-    label: 'ÉQUILIBRE TRIO',
+    label: 'Trio Kôrô',
     description: '3 sélections max à probabilité ≥ 66 %, compromis maîtrisé.',
   },
   'value-pick': {
     accent: '#84CC16',
     glow: 'rgba(132,204,22,0.18)',
     icon: 'sparkles',
-    label: 'VALUE PICK',
+    label: 'Pari Valeur',
     description: '2 sélections max à probabilité ≥ 60 % avec écart de valeur positif.',
   },
   ia: {
@@ -90,7 +90,7 @@ const FOOTBALL_COMBOS_RAW = [
   {
     id: 'ultra-safe',
     sport: 'football',
-    label: 'ULTRA SAFE',
+    label: 'PRUDENT',
     styleKey: 'ultra-safe',
     tagline: 'Le pari de la journée, confiance maximale',
     confidence: 88,
@@ -104,7 +104,7 @@ const FOOTBALL_COMBOS_RAW = [
   {
     id: 'safe',
     sport: 'football',
-    label: 'SAFE',
+    label: 'SOLIDE',
     styleKey: 'safe',
     tagline: 'Deux paris à haute probabilité',
     confidence: 79,
@@ -119,7 +119,7 @@ const FOOTBALL_COMBOS_RAW = [
   {
     id: 'equilibre',
     sport: 'football',
-    label: 'EQUILIBRE',
+    label: 'ÉQUILIBRÉ',
     styleKey: 'equilibre',
     tagline: 'Le bon compromis cote / sécurité',
     confidence: 71,
@@ -135,7 +135,7 @@ const FOOTBALL_COMBOS_RAW = [
   {
     id: 'agressif',
     sport: 'football',
-    label: 'AGRESSIF',
+    label: 'AUDACIEUX',
     styleKey: 'agressif',
     tagline: 'Grosse cote, gros frisson',
     confidence: 54,
@@ -151,7 +151,7 @@ const FOOTBALL_COMBOS_RAW = [
   {
     id: 'daily-combo',
     sport: 'football',
-    label: 'DAILY COMBO',
+    label: 'COMBINÉ DU JOUR',
     styleKey: 'daily-combo',
     tagline: 'Le coupon de la chance',
     confidence: 38,
@@ -168,7 +168,7 @@ const FOOTBALL_COMBOS_RAW = [
   {
     id: 'combine-ia',
     sport: 'football',
-    label: 'COMBINE IA',
+    label: 'COMBINÉ IA',
     styleKey: 'ia',
     tagline: 'Sélection algorithmique premium',
     confidence: 81,
@@ -184,7 +184,7 @@ const FOOTBALL_COMBOS_RAW = [
   {
     id: 'coupon-fun',
     sport: 'football',
-    label: 'COUPON FUN',
+    label: 'COUPON PLAISIR',
     styleKey: 'ia',
     tagline: 'Le fun coupon : petit prix, grosse cote',
     confidence: 33,
@@ -260,7 +260,7 @@ const pickBy = (filter, score, count) => (entries) => {
 const GENERATED_FAMILIES = [
   {
     id: 'ultra-safe',
-    label: 'ULTRA SAFE',
+    label: 'PRUDENT',
     styleKey: 'ultra-safe',
     tagline: 'Le pari de la journée, confiance maximale',
     stake: 5000,
@@ -268,7 +268,7 @@ const GENERATED_FAMILIES = [
   },
   {
     id: 'safe',
-    label: 'SAFE',
+    label: 'SOLIDE',
     styleKey: 'safe',
     tagline: 'Deux paris à haute probabilité',
     stake: 3000,
@@ -276,7 +276,7 @@ const GENERATED_FAMILIES = [
   },
   {
     id: 'equilibre',
-    label: 'EQUILIBRE',
+    label: 'ÉQUILIBRÉ',
     styleKey: 'equilibre',
     tagline: 'Le bon compromis cote / sécurité',
     stake: 3000,
@@ -284,7 +284,7 @@ const GENERATED_FAMILIES = [
   },
   {
     id: 'agressif',
-    label: 'AGRESSIF',
+    label: 'AUDACIEUX',
     styleKey: 'agressif',
     tagline: 'Grosse cote, gros frisson',
     stake: 2000,
@@ -292,7 +292,7 @@ const GENERATED_FAMILIES = [
   },
   {
     id: 'daily-combo',
-    label: 'DAILY COMBO',
+    label: 'COMBINÉ DU JOUR',
     styleKey: 'daily-combo',
     tagline: 'Le coupon de la chance',
     stake: 1000,
@@ -300,7 +300,7 @@ const GENERATED_FAMILIES = [
   },
   {
     id: 'combine-ia',
-    label: 'COMBINE IA',
+    label: 'COMBINÉ IA',
     styleKey: 'ia',
     tagline: 'Sélection algorithmique premium',
     stake: 4000,
@@ -308,7 +308,7 @@ const GENERATED_FAMILIES = [
   },
   {
     id: 'coupon-fun',
-    label: 'COUPON FUN',
+    label: 'COUPON PLAISIR',
     styleKey: 'ia',
     tagline: 'Le fun coupon : petit prix, grosse cote',
     stake: 500,
