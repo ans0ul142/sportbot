@@ -63,7 +63,7 @@ test('noms des produits : anciens libellés traduits, autres inchangés', () => 
   assert.equal(displayLabel('SAFE DUO'), 'Duo Kôrô')
   assert.equal(displayLabel('ÉQUILIBRE TRIO'), 'Trio Kôrô')
   assert.equal(displayLabel('VALUE PICK'), 'Pari Valeur')
-  assert.equal(displayLabel('LA MONTANTE'), "Dony-dony")
+  assert.equal(displayLabel('LA MONTANTE'), "Dôni Dôni")
   assert.equal(displayLabel('Duo Kôrô'), 'Duo Kôrô')
   assert.equal(displayLabel('ULTRA SAFE'), 'PRUDENT')
   assert.equal(displayLabel('COUPON FUN'), 'COUPON PLAISIR')

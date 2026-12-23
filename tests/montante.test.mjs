@@ -415,7 +415,7 @@ test('UI : carte LA MONTANTE, Dashboard et History branchés (historique en bas,
   assert.match(card, /Copier 1xBet/)
   assert.match(card, /\+ Panier/)
   assert.match(card, /Voir tout l’historique/)
-  assert.match(card, /Évolution de la bankroll Dony-dony/)
+  assert.match(card, /Évolution de la bankroll Dôni Dôni/)
   assert.match(card, /<svg/)
   assert.match(card, /TicketMatchRow/)
   assert.match(card, /data-montante-sport/)
@@ -429,7 +429,7 @@ test('UI : carte LA MONTANTE, Dashboard et History branchés (historique en bas,
   assert.match(dashboard, /data-la-montante|state=\{montante\}/)
 
   const history = await read('src/pages/History.jsx')
-  assert.match(history, /Suivi Dony-dony/)
+  assert.match(history, /Suivi Dôni Dôni/)
   assert.match(history, /LaMontanteCard/)
   assert.match(history, /historyOnly/)
   assert.match(history, /loadSingleSurePickState/)

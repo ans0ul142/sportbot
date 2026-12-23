@@ -114,8 +114,8 @@ const PRODUCT_RENAMES = {
   'SAFE DUO': 'Duo Kôrô',
   'ÉQUILIBRE TRIO': 'Trio Kôrô',
   'VALUE PICK': 'Pari Valeur',
-  'LA MONTANTE': 'Dony-dony',
-  "L'ESCALIER": 'Dony-dony',
+  'LA MONTANTE': 'Dôni Dôni',
+  "L'ESCALIER": 'Dôni Dôni',
   // combinés historiques encore présents dans les archives
   'ULTRA SAFE': 'PRUDENT',
   SAFE: 'SOLIDE',

@@ -56,6 +56,7 @@ jobs:
       - name: Committer si les fichiers ont changé
         run: |
           git add public/data/previsions.json public/data/history.json public/data/foot
+          if [ -d public/data/scores ]; then git add public/data/scores; fi
           if git diff --cached --quiet; then
             echo "Aucun changement : rien à committer."
             exit 0

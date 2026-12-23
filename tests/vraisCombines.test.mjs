@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
+import { updateEspnSeason } from '../src/lib/api.js'
 import { evaluateCombo, buildResultsMap } from '../src/lib/comboHistory.js'
 import { unpackMatches } from '../src/lib/footballData.js'
 import { buildFootballPredictions, footballResults } from '../src/lib/footballPredictions.js'
@@ -50,9 +51,16 @@ function season({ biased = false, games = 900 } = {}) {
   return Array.from({ length: games }, (_, n) => {
     const h = Math.floor(random() * 30)
     const a = (h + 1 + Math.floor(random() * 29)) % 30
-    // `biased` : la hiérarchie s'inverse chaque mois, les favoris déçoivent.
-    const strength = (i) => (biased && Math.floor(n / 240) % 2 ? -1 : 1) * (15 - i)
+    const strength = (i) => 15 - i
     const at = new Date(Date.parse('2026-10-20') + Math.floor(n / 8) * 864e5).toISOString()
+    // `biased` : le favori écrase ses matchs gagnés mais en perd beaucoup de peu.
+    if (biased) {
+      const favourite = h < a
+      const upset = random() < 0.5
+      const [win, lose] = upset ? [113, 112] : [130, 95]
+      const homeWins = favourite !== upset
+      return { date: at, home: teams[h], away: teams[a], hg: homeWins ? win : lose, ag: homeWins ? lose : win }
+    }
     return { date: at, home: teams[h], away: teams[a], hg: Math.round(114 + strength(h) + normal() * 11), ag: Math.round(111 + strength(a) + normal() * 11) }
   })
 }
@@ -72,8 +80,8 @@ test('sport dont les promesses ne tiennent pas : rien n’est publié', () => {
   assert.equal(checkSport('hockey', []).reliable, false)
 })
 
-test('Dony-dony : nom traduit et aucun marché sans vraie prévision', () => {
-  assert.equal(displayLabel("L'Escalier"), 'Dony-dony')
+test('Dôni Dôni : nom traduit et aucun marché sans vraie prévision', () => {
+  assert.equal(displayLabel("L'Escalier"), 'Dôni Dôni')
   assert.deepEqual(buildSingleSurePickMarkets(world('Huntly', 'Formartine United')), [])
   const markets = buildSingleSurePickMarkets({ ...world('A', 'B'), prediction: { probs: { home: 0.5, draw: 0.25, away: 0.25, over15: 0.7 } } })
   assert.ok(markets.some((market) => market.selection.startsWith('1X') && Math.abs(market.probability - 0.75) < 1e-9))
@@ -85,4 +93,26 @@ test('script nocturne et tableau de bord : plus d’estimation ni de démonstrat
   const dashboard = readFileSync('src/pages/Dashboard.jsx', 'utf8')
   assert.match(dashboard, /combosFromPrevisions\(previsions\)/)
   assert.doesNotMatch(dashboard, /generateDailyCombos|analyzeWorldMatch/)
+})
+
+test('scores ESPN : seuls les jours manquants et récents sont demandés', async () => {
+  const original = globalThis.fetch
+  const asked = []
+  globalThis.fetch = async (url) => {
+    const date = String(url).match(/dates=(\d{8})$/)?.[1]
+    asked.push(date)
+    if (date === '20261212') return new Response('', { status: 500 })
+    return new Response('{"events":[]}', { status: 200, headers: { 'content-type': 'application/json' } })
+  }
+  try {
+    const game = { id: 'g', date: '2026-12-11T01:00:00Z', home: 'A', away: 'B', hg: 1, ag: 0 }
+    const { failed, matches } = await updateEspnSeason({
+      sport: 'hockey', path: 'hockey/nhl', from: '2026-12-10', to: '2026-12-16', days: { '2026-12-10': [game], '2026-12-11': [game] },
+    })
+    assert.deepEqual(asked.sort(), ['20261212', '20261213', '20261214', '20261215', '20261216'])
+    assert.equal(failed.length, 1)
+    assert.equal(matches.length, 1)
+  } finally {
+    globalThis.fetch = original
+  }
 })

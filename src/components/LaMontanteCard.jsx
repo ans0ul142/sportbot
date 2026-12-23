@@ -46,7 +46,7 @@ function EvolutionCurve({ evolution = [] }) {
         viewBox={`0 0 ${width} ${height}`}
         className="h-[76px] w-full"
         role="img"
-        aria-label="Évolution de la bankroll Dony-dony"
+        aria-label="Évolution de la bankroll Dôni Dôni"
       >
         <line
           x1={padX}
@@ -149,11 +149,11 @@ export default function LaMontanteCard({
           </span>
           <div>
             <div className="font-archivo text-[1.02rem] font-black uppercase tracking-wide text-accent-gold">
-              DONY-DONY
+              DÔNI DÔNI
             </div>
             <div className="font-mono text-[0.46rem] uppercase tracking-[0.12em] text-gray-500">
               {historyOnly
-                ? "Suivi Dony-dony"
+                ? "Suivi Dôni Dôni"
                 : `Palier #${step} · 1 Match · Cote ${MONTANTE_MIN_ODDS.toFixed(2)}–${MONTANTE_MAX_ODDS.toFixed(2)}`}
             </div>
           </div>
@@ -166,7 +166,7 @@ export default function LaMontanteCard({
             <button
               type="button"
               onClick={onRefresh}
-              aria-label="Actualiser Dony-dony"
+              aria-label="Actualiser Dôni Dôni"
               className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-gray-400 transition hover:border-accent-gold/40 hover:text-accent-gold"
             >
               <RefreshCw className="h-3 w-3" />
@@ -274,7 +274,7 @@ export default function LaMontanteCard({
             </div>
           ) : (
             <div className="rounded-xl border border-dashed border-white/10 bg-black/10 p-4 text-[0.72rem] leading-relaxed text-gray-500">
-              Aucun palier qualifié pour le moment. Dony-dony attend un match à venir dont la
+              Aucun palier qualifié pour le moment. Dôni Dôni attend un match à venir dont la
               sélection la plus probable offre une cote 1xBet comprise entre 1.48 et 1.65.
             </div>
           )}
@@ -288,7 +288,7 @@ export default function LaMontanteCard({
       >
         <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2">
           <span className="flex items-center gap-1.5 font-mono text-[0.52rem] uppercase tracking-[0.12em] text-accent-gold">
-            <TrendingUp className="h-3 w-3" /> Historique & évolution de Dony-dony
+            <TrendingUp className="h-3 w-3" /> Historique & évolution de Dôni Dôni
           </span>
           <span className="font-mono text-[0.5rem] text-gray-500">
             {computed.winRateLabel} paliers validés · série {computed.currentStreak}
@@ -404,7 +404,7 @@ export default function LaMontanteCard({
           </div>
         )}
         <p className="mt-3 text-[0.54rem] leading-relaxed text-gray-600">
-          Dony-dony est une simulation statistique à mise fixe (1 000 FCFA), sans garantie de gain.
+          Dôni Dôni est une simulation statistique à mise fixe (1 000 FCFA), sans garantie de gain.
           18+ · Jouez de manière responsable. La cote 1xBet est un repère à vérifier avant validation.
         </p>
       </details>

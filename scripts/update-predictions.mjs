@@ -16,9 +16,9 @@ import { fileURLToPath } from 'node:url'
 
 import {
   currentSeason,
-  fetchEspnSeason,
   fetchWorldFixtures,
   fetchWorldResultsForDates,
+  updateEspnSeason,
   worldDates,
 } from '../src/lib/api.js'
 import { seasonStart, unpackMatches } from '../src/lib/footballData.js'
@@ -69,7 +69,13 @@ async function collectScoreSports(world, fullBySport, sportLeagues, now) {
     try {
       const day = now.toISOString().slice(0, 10)
       const from = `${seasonStart(day).slice(0, 4)}-${league.firstDay}`
-      const matches = await fetchEspnSeason({ sport: league.sport, path: league.path, from, to: day })
+      const file = resolve(ROOT, `public/data/scores/${league.name.toLowerCase()}.json`)
+      const known = await readFile(file, 'utf8').then(JSON.parse).catch(() => ({ days: {} }))
+      const { days, failed, matches } = await updateEspnSeason({ sport: league.sport, path: league.path, from, to: day, days: known.days })
+      await mkdir(dirname(file), { recursive: true })
+      await writeFile(file, JSON.stringify({ league: league.name, days }))
+      if (failed.length) console.warn(`  ⚠ [${league.name}] ${failed.length} jour(s) manquant(s) — ${failed.slice(0, 2).join(' · ')}`)
+      if (failed.length > 3) throw new Error('trop de jours manquants')
       const fixtures = (world.bySport?.[league.sport] || []).filter(
         (f) => f.status === 'upcoming' && f.leagueName === league.name && Date.parse(f.kickoffISO) > now.getTime(),
       )
