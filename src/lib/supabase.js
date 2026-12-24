@@ -198,6 +198,10 @@ export function pickActiveSubscription(rows, now = new Date()) {
   )
 }
 
+/** Garde seulement la formule : « … Pass Hebdomadaire » (ancien nom) → « Hebdomadaire ». */
+export const cleanPlanLabel = (label) =>
+  String(label || '').replace(/^.*\bpass\s+/i, '').replace(/^kôrô kalkul\s+/i, '').trim()
+
 /** Nom affiché déduit de l'e-mail. */
 export function nameFromEmail(email = '') {
   const local = String(email).split('@')[0] || ''
@@ -228,7 +232,7 @@ export function mapProfileToUser({
   const isSubscribed = isAdmin || active
   const plan = active ? subscription.plan_id || 'monthly' : isAdmin ? 'admin' : null
   const planLabel = active
-    ? subscription.plan_label || 'Abonné'
+    ? cleanPlanLabel(subscription.plan_label) || 'Abonné'
     : isAdmin
       ? 'Administrateur'
       : null

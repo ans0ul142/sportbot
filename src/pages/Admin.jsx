@@ -13,7 +13,7 @@ import site from '../config/site'
 import { formatDateFR, formatMoney, frNumber } from '../lib/format'
 import { useAuth } from '../lib/auth'
 import { aggregateAdminStats } from '../lib/adminStats'
-import { isSupabaseEnabled, sumCommissions, supabase } from '../lib/supabase'
+import { cleanPlanLabel, isSupabaseEnabled, sumCommissions, supabase } from '../lib/supabase'
 import { fetchWorldMatches } from '../lib/api'
 import { isCurrentDailyCombo } from '../lib/previsions'
 
@@ -338,7 +338,7 @@ export default function Admin() {
     return live.profiles.map((profile) => ({
       name: profile.full_name || profile.email || '—',
       email: profile.email || '—',
-      plan: byUser.get(profile.id)?.plan_label || 'Gratuit',
+      plan: cleanPlanLabel(byUser.get(profile.id)?.plan_label) || 'Gratuit',
       status: byUser.has(profile.id) ? 'Actif' : 'Gratuit',
       since: profile.created_at ? profile.created_at.slice(0, 10) : '—',
     }))
@@ -384,7 +384,7 @@ export default function Admin() {
     if (!isLive) return PLAN_FALLBACK
     const counts = new Map()
     for (const sub of live.activeSubscriptions) {
-      const label = sub.plan_label || sub.plan_id || 'Inconnu'
+      const label = cleanPlanLabel(sub.plan_label) || sub.plan_id || 'Inconnu'
       counts.set(label, (counts.get(label) || 0) + 1)
     }
     const total = live.activeSubscriptions.length || 1
@@ -614,7 +614,7 @@ export default function Admin() {
                           </div>
                         </td>
                         <td className="px-3 py-2.5 text-gray-400">
-                          {tx.plan_label || tx.plan_id}
+                          {cleanPlanLabel(tx.plan_label) || tx.plan_id}
                         </td>
                         <td className="px-3 py-2.5 text-gray-400">{methodLabel}</td>
                         <td className="px-3 py-2.5 font-mono font-semibold text-white">
