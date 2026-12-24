@@ -1,5 +1,5 @@
 /**
- * Articles du blog (contenu rédactionnel de démonstration).
+ * Articles du blog (contenu rédactionnel).
  * Ajoutez un objet pour publier un article : il apparaît automatiquement
  * dans la liste et dispose de sa page /blog/:slug.
  */
@@ -7,24 +7,24 @@ export const articles = [
   {
     slug: 'pronostic-football-ia-comment-ca-marche',
     sport: 'football',
-    title: 'Pronostic football par IA : pourquoi ça change tout',
+    title: 'Pronostic football par le calcul : comment ça marche',
     category: 'IA & Méthode',
     date: '2026-05-17',
     readTime: 7,
     excerpt:
-      "Le value betting, l'edge statistique, et pourquoi l'IA bat l'intuition humaine sur le long terme.",
+      "Ce qu’un modèle statistique apporte, ce qu’il ne sait pas faire, et comment lire une probabilité.",
     sections: [
       {
         heading: "L'intuition est un mauvais modèle probabiliste",
         paragraphs: [
           "Un parieur classique regarde la forme récente, la dernière confrontation et l'état d'esprit supposé d'une équipe. Trois variables, beaucoup de bruit, et une confiance qui n'a aucun rapport avec la probabilité réelle de l'événement.",
-          "Un modèle statistique fait l'inverse : il pondère des dizaines de variables mesurables (xG, xGA, rythme de jeu, absences, calendrier, fatigue, arbitre, contexte de déplacement) puis compare ses propres probabilités aux cotes proposées par le marché.",
+          "Un modèle statistique fait l'inverse : il part de données mesurables, comme les buts marqués et encaissés à domicile et à l’extérieur, et en tire une probabilité pour chaque pari. Kôrô Kalkul travaille ainsi, à partir des vrais résultats de la saison.",
         ],
       },
       {
         heading: 'Le value betting, seule source de rentabilité durable',
         paragraphs: [
-          "La cote d\'un bookmaker est une probabilité déguisée : 2,00 correspond à 50 % de chances, 1,50 à 66,7 %. Cette conversion inclut la marge du bookmaker, généralement 4 à 8 % sur le marché du 1X2.",
+          "La cote d\'un bookmaker est une probabilité déguisée : 2,00 correspond à 50 % de chances, 1,50 à 66,7 %. Cette conversion inclut la marge du bookmaker, souvent de l’ordre de quelques pourcents sur le 1X2.",
           "Il n'existe qu'une seule façon de gagner sur le long terme : miser quand votre probabilité estimée est supérieure à la probabilité implicite de la cote. On appelle ça l'expected value (EV). Un pari à EV positif peut perdre dix fois de suite et rester un bon pari.",
         ],
       },
@@ -80,7 +80,7 @@ export const articles = [
   {
     slug: 'combiné-football-5-erreurs-qui-te-font-perdre',
     sport: 'football',
-    title: 'Combiné football : 5 erreurs qui font perdre 90 % des parieurs',
+    title: 'Combiné football : 5 erreurs à éviter',
     category: 'Stratégie',
     date: '2026-05-18',
     readTime: 6,
@@ -89,7 +89,7 @@ export const articles = [
       {
         heading: '1. Empiler les sélections sans limite',
         paragraphs: [
-          "Chaque sélection ajoutée multiplie la cote... et divise la probabilité. Un combiné de 8 sélections à 70 % de chances chacune n'a plus que 5,7 % de chances de passer.",
+          "Chaque sélection ajoutée multiplie la cote... et divise la probabilité. Un combiné de 8 sélections à 70 % de chances chacune n’a plus que 5,8 % de chances de passer.",
           "Règle pratique : au-delà de 3 sélections, vous ne faites plus du value betting, vous achetez un ticket de loterie. C'est acceptable pour le fun coupon, pas pour votre bankroll principale.",
         ],
       },
@@ -122,7 +122,7 @@ export const articles = [
     category: 'Bankroll',
     date: '2026-05-18',
     readTime: 7,
-    excerpt: 'Règle du 1 %, Kelly Criterion, plafond mensuel : la méthode qui protège votre capital.',
+    excerpt: 'Règle du 1 à 2 %, critère de Kelly, plafond mensuel : limiter ses pertes avec méthode.',
     sections: [
       {
         heading: 'Définir sa bankroll, vraiment',
@@ -134,7 +134,7 @@ export const articles = [
       {
         heading: 'La règle du 1 à 2 %',
         paragraphs: [
-          'La mise standard est de 1 à 2 % de la bankroll. Cette fourchette permet d\'absorber une série de 20 pertes consécutives sans être éliminé, ce qui arrive statistiquement à tout le monde.',
+          'La mise standard est de 1 à 2 % de la bankroll. Cette fourchette permet d\'absorber une série de 20 pertes consécutives sans tout perdre.',
           "Quand votre bankroll baisse, la mise diminue automatiquement. C'est une protection intégrée contre la spirale de la perte.",
         ],
       },
@@ -147,7 +147,7 @@ export const articles = [
       {
         heading: 'Le plafond mensuel',
         paragraphs: [
-          "Fixez un montant maximal par mois avant de commencer, et arrêtez-vous dès qu'il est atteint. Cette règle unique évite 90 % des dérives constatées chez les parieurs réguliers.",
+          "Fixez un montant maximal par mois avant de commencer, et arrêtez-vous dès qu'il est atteint. C’est la protection la plus simple contre les pertes qui s’accumulent.",
         ],
       },
     ],
@@ -155,7 +155,7 @@ export const articles = [
   {
     slug: 'pronostic-premier-league-strategie',
     sport: 'football',
-    title: 'Pronostic Premier League : la stratégie qui rentre en 2026',
+    title: 'Pronostic Premier League : ce qu’il faut regarder',
     category: 'Championnats',
     date: '2026-05-18',
     readTime: 6,
@@ -171,8 +171,8 @@ export const articles = [
       {
         heading: 'Le rythme des matchs comme variable clé',
         paragraphs: [
-          "Décembre et janvier concentrent les matchs tous les trois jours : rotations massives, blessures, baisse de qualité. Les équipes à effectif court y perdent 8 à 12 points en moyenne par rapport à l'automne.",
-          "Les modèles qui n'intègrent pas le calendrier surévaluent systématiquement ces équipes en hiver.",
+          "Décembre et janvier concentrent les matchs tous les trois jours : rotations massives, blessures, baisse de qualité. Les équipes à effectif court peuvent en souffrir davantage.",
+          "Les modèles qui n'intègrent pas le calendrier peuvent surévaluer ces équipes en hiver.",
         ],
       },
       {
@@ -195,7 +195,7 @@ export const articles = [
       {
         heading: 'Ce que Wave change pour les parieurs',
         paragraphs: [
-          "Wave a rendu les transferts instantanés et gratuits pour la majorité des montants. Pour un parieur, cela signifie des dépôts immédiats et des retraits rapides, sans passer par un guichet.",
+          "Wave permet d’envoyer de l’argent depuis son téléphone, en quelques secondes. Les transferts entre personnes sont en général facturés 1 % ; vérifiez les frais affichés dans l’application avant de valider.",
         ],
       },
       {
@@ -216,23 +216,23 @@ export const articles = [
   {
     slug: 'paris-sportif-cote-divoire-wave-genius',
     sport: 'multi',
-    title: "Paris sportif en Côte d'Ivoire : Wave, Genius CI et le cadre légal",
+    title: "Paris sportif en Côte d’Ivoire : le cadre légal et les paiements",
     category: 'Légal',
     date: '2026-05-17',
     readTime: 6,
-    excerpt: "LONACI, opérateurs agréés, moyens de paiement : ce qu'il faut savoir avant de miser.",
+    excerpt: "ARJH, LONACI, opérateurs agréés : ce qu'il faut savoir avant de miser.",
     sections: [
       {
         heading: 'Le cadre légal ivoirien',
         paragraphs: [
-          "Les paris sportifs en Côte d'Ivoire sont encadrés par la LONACI (Loterie Nationale de Côte d'Ivoire). Seuls les opérateurs agréés peuvent légalement proposer des paris sur le territoire.",
+          "Les jeux de hasard sont encadrés par la loi n° 2020-480 du 27 mai 2020. L’ARJH (Autorité de régulation des jeux de hasard) contrôle le secteur, et la LONACI exploite les paris sportifs par concession de l’État. Seuls les opérateurs agréés peuvent légalement proposer des paris.",
           "Jouer chez un opérateur non agréé vous prive de toute protection en cas de litige sur un paiement ou un gain.",
         ],
       },
       {
         heading: 'Les moyens de paiement dominants',
         paragraphs: [
-          'Wave et Orange Money couvrent la majorité des transactions. Genius CI propose une passerelle de paiement intégrée à de nombreuses plateformes, avec confirmation par l\'opérateur mobile.',
+          'Le Mobile Money (Wave, Orange Money, MTN, Moov) est le moyen le plus courant. Vérifiez toujours le nom du destinataire et le montant avant de confirmer.',
         ],
       },
       {
@@ -255,7 +255,7 @@ export const articles = [
       {
         heading: 'Les signaux qui doivent alerter',
         paragraphs: [
-          "Miser plus que prévu, emprunter pour jouer, mentir sur ses pertes, jouer pour « se refaire », ressentir de l'irritabilité quand on ne peut pas parier : ces comportements sont documentés et mesurables.",
+          "Miser plus que prévu, emprunter pour jouer, mentir sur ses pertes, jouer pour « se refaire », ressentir de l'irritabilité quand on ne peut pas parier : ce sont des signaux à prendre au sérieux.",
           "Ils n'ont rien à voir avec la force de caractère. Le jeu pathologique est reconnu comme un trouble comportemental, et il se soigne.",
         ],
       },
@@ -278,7 +278,7 @@ export const articles = [
   {
     slug: 'paris-basketball-totals-handicap',
     sport: 'basketball',
-    title: 'Paris basketball : totals et handicap, les deux marchés qui rentrent',
+    title: 'Paris basketball : totals et handicap, deux marchés à comprendre',
     category: 'Basketball',
     date: '2026-05-19',
     readTime: 6,
@@ -295,15 +295,15 @@ export const articles = [
       {
         heading: 'Le handicap points, plus lisible que le moneyline',
         paragraphs: [
-          "Le moneyline d'un favori à 1,30 n'offre presque aucune marge : 77 % de probabilité implicite, une fois la marge retirée. Le handicap à -4,5 se situe souvent autour de 50/50, ce qui laisse beaucoup plus de place à un edge réel.",
+          "Le moneyline d'un favori à 1,30 n'offre presque aucune marge : 77 % de probabilité implicite, marge comprise. Le handicap à -4,5 se situe souvent autour de 50/50, ce qui laisse beaucoup plus de place à un edge réel.",
           "C'est le marché où l'information (blessures, rotation, back-to-back) se paie le mieux : les books ajustent le vainqueur, moins le nombre exact de points d'écart.",
         ],
       },
       {
         heading: 'Les pièges à connaître',
         paragraphs: [
-          "Le back-to-back — deux matchs en deux soirs — coûte en moyenne 3 à 5 points d'efficacité à l'équipe qui voyage. Sur un total, cela vaut plusieurs points.",
-          "Enfin, un blowout (écart de 25 points) fait souvent exploser le total en fin de match : les remplaçants jouent vite et mal. Ce n'est pas un hasard si les totaux NBA sont si volatils.",
+          "Le back-to-back — deux matchs en deux soirs — peut fatiguer l’équipe qui voyage. C’est un point à vérifier avant de jouer un total.",
+          "Enfin, quand l’écart devient très grand, les remplaçants terminent le match et le rythme change. Le total devient alors difficile à prévoir.",
         ],
       },
     ],
@@ -327,15 +327,15 @@ export const articles = [
       {
         heading: 'Service et réception : les deux variables qui décident',
         paragraphs: [
-          "Au haut niveau, l'écart se fait au service : une équipe qui sert fort et bien casse la réception adverse et enchaîne les side-outs. Les statistiques de blocs et d'aces sur les cinq derniers matchs sont plus prédictives que le classement.",
-          "La réception, elle, explique les séries : une équipe qui passe de 55 % à 45 % de réception positive perd un set de plus sur trois matchs en moyenne.",
+          "Au haut niveau, l'écart se fait au service : une équipe qui sert fort et bien casse la réception adverse et enchaîne les side-outs. Les statistiques de blocs et d'aces sur les cinq derniers matchs complètent utilement le classement.",
+          "La réception, elle, explique les séries : une équipe dont la réception baisse attaque dans de moins bonnes conditions.",
         ],
       },
       {
         heading: 'Le 3-0 du favori, un pari à éviter',
         paragraphs: [
-          "Le score exact en sets est le marché le plus cher en marge. Un 3-0 supposé coûte souvent 4,00 à 5,50 alors que sa probabilité réelle tourne autour de 20 à 25 %.",
-          "Mieux vaut combiner un handicap de sets avec un total : deux marchés peu corrélés, une marge plus faible, et un raisonnement qui reste lisible.",
+          "Le score exact en sets est le marché le plus cher en marge. Un favori peut très bien gagner en laissant un set : le 3-0 exact est donc plus risqué qu’il n’y paraît.",
+          "Le handicap de sets ou le total sont plus faciles à raisonner. Évitez de les combiner sur le même match : ils dépendent l’un de l’autre.",
         ],
       },
     ],
@@ -359,8 +359,8 @@ export const articles = [
       {
         heading: 'Le handicap sets protège du tie-break',
         paragraphs: [
-          "Un tie-break est une loterie de dix points. Le handicap de sets (+1,5) offre une protection contre cet aléa : le joueur peut perdre le match et le pari reste gagnant.",
-          "C'est aussi le marché le moins cher du tennis, avec une marge souvent inférieure à 5 %.",
+          "Un tie-break se joue sur quelques points. Le handicap de sets (+1,5) offre une protection contre cet aléa : le joueur peut perdre le match et le pari reste gagnant.",
+          "En contrepartie, la cote est plus basse que celle du vainqueur.",
         ],
       },
       {
@@ -389,17 +389,17 @@ export const articles = [
         ],
       },
       {
-        heading: 'Le handicap +1,5, le marché le plus fréquenté',
+        heading: 'Le handicap +1,5, une protection d’un but',
         paragraphs: [
-          "Le handicap de buts (+1,5 pour l'outsider) permet de gagner même en perdant d'un but. C'est le marché le plus liquide du hockey, donc celui où la marge est la plus faible.",
-          "Il se combine bien avec le total de buts : un match fermé favorise l'outsider +1,5 et le sous 5,5.",
+          "Le handicap de buts (+1,5 pour l'outsider) permet de gagner même en perdant d'un but. En contrepartie, sa cote est plus basse.",
+          "Un match fermé favorise à la fois l’outsider +1,5 et le sous 5,5 : ces deux paris sont liés, il ne faut pas les compter comme deux chances séparées.",
         ],
       },
       {
         heading: 'Périodes et gardiens',
         paragraphs: [
           "Le vainqueur d'une période est un marché très dépendant du gardien titulaire et de la fatigue du voyage. Un gardien remplaçant change radicalement la probabilité d'une première période ouverte.",
-          "Sur les back-to-back NHL, l'équipe qui voyage encaisse en moyenne un but de plus par match. C'est l'un des rares signaux vraiment exploitables à court terme.",
+          "Sur les back-to-back NHL, l’équipe qui voyage peut être fatiguée ou changer de gardien. Vérifiez le gardien titulaire avant de jouer.",
         ],
       },
     ],

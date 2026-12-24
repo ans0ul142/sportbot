@@ -3,7 +3,7 @@ import site from '../config/site'
 import { SectionHead } from '../components/ui'
 import LegalDisclaimer from '../components/LegalDisclaimer'
 
-const UPDATED = '25 novembre 2026'
+const UPDATED = '24 décembre 2026'
 
 /** Contenu des pages légales — modifiez librement les textes ci-dessous. */
 const PAGES = {
@@ -18,7 +18,7 @@ const PAGES = {
         h: '1. Objet du service',
         p: [
           "Le service fournit des analyses statistiques et des pronostics sportifs à titre informatif. Il ne constitue ni une incitation à parier, ni une garantie de résultat.",
-          "Les pronostics couvrent cinq disciplines : football, basketball, volleyball, tennis et hockey sur glace. Des combinés ne sont publiés que pour les disciplines et les jours où les données disponibles sont suffisantes.",
+          "Les combinés portent principalement sur le football, la NBA et la NHL. Ils ne sont publiés que pour les sports et les jours où les données disponibles sont suffisantes.",
           "Aucun gain n'est promis ni garanti. Les performances passées ne préjugent pas des performances futures.",
         ],
       },
@@ -30,9 +30,10 @@ const PAGES = {
         ],
       },
       {
-        h: '3. Abonnement et résiliation',
+        h: '3. Abonnement',
         p: [
-          "L'abonnement est souscrit pour la durée choisie (hebdomadaire ou mensuelle). Il est résiliable à tout moment depuis l'espace personnel, sans frais, et prend effet à la fin de la période en cours.",
+          "L'abonnement est payé en une fois pour la durée choisie : 7 jours (hebdomadaire) ou 30 jours (mensuel). Il n'y a ni prélèvement ni renouvellement automatique : l'accès s'arrête à la fin de la période, sans démarche.",
+          "Un nouveau paiement effectué avant la fin ajoute les nouveaux jours aux jours restants.",
         ],
       },
       {
@@ -42,7 +43,7 @@ const PAGES = {
         ],
       },
       {
-        h: '6. Droit applicable',
+        h: '5. Droit applicable',
         p: [
           `Les présentes conditions sont soumises au droit ivoirien. Tout litige relève des tribunaux compétents d'Abidjan, après tentative de résolution amiable.`,
         ],
@@ -57,19 +58,27 @@ const PAGES = {
       {
         h: 'Données collectées',
         p: [
-          "Adresse e-mail, mot de passe (stocké sous forme de hachage), préférences déclarées lors du questionnaire (sport, équipe favorite, compétitions suivies, profil de parieur) et données techniques de connexion.",
+          "Adresse e-mail, nom s'il est renseigné, mot de passe (stocké sous forme de hachage), préférences choisies (sports, compétitions, profil de jeu), combinés et analyses enregistrés, code de parrainage et données techniques de connexion.",
+          "Pour un paiement : numéro Mobile Money, montant, formule et référence de la transaction. Votre code secret Mobile Money n'est jamais demandé ni conservé.",
         ],
       },
       {
         h: 'Finalités',
         p: [
-          "Authentification, personnalisation des pronostics, envoi des combinés du jour, support client et prévention de la fraude.",
+          "Connexion au compte, personnalisation des pronostics, gestion des paiements et du parrainage, assistance et prévention de la fraude.",
+        ],
+      },
+      {
+        h: 'Prestataires',
+        p: [
+          "Les données sont traitées par nos prestataires techniques, uniquement pour faire fonctionner le service : Vercel (hébergement du site), Supabase (comptes et base de données), GeniusPay (paiements) et Google (envoi des e-mails). Elles peuvent être hébergées hors de Côte d'Ivoire.",
+          "Si vous vous inscrivez avec un lien de parrainage, votre parrain est informé de votre inscription et de vos abonnements.",
         ],
       },
       {
         h: 'Durée de conservation',
         p: [
-          "Les données de compte sont conservées pendant la durée de l'abonnement, puis 12 mois après la dernière connexion, avant suppression définitive.",
+          "Les données sont conservées tant que le compte existe. Vous pouvez demander sa suppression à tout moment ; les preuves de paiement peuvent être gardées plus longtemps si la loi l'exige.",
         ],
       },
       {
@@ -79,9 +88,9 @@ const PAGES = {
         ],
       },
       {
-        h: 'Cookies',
+        h: 'Cookies et stockage local',
         p: [
-          "Seuls des cookies techniques et de mesure d'audience anonymisée sont utilisés. Aucun cookie publicitaire tiers n'est déposé sans consentement.",
+          "Le site garde dans votre navigateur ce qui est nécessaire à son fonctionnement : connexion, préférences, combinés enregistrés. Il n'utilise ni publicité ni mesure d'audience.",
         ],
       },
     ],
@@ -94,12 +103,11 @@ const PAGES = {
         h: 'Éditeur',
         p: [
           `${site.legal.company} — ${site.legal.country}. Contact : ${site.email}.`,
-          "Responsable de la publication : la direction de la publication.",
         ],
       },
       {
         h: 'Hébergement',
-        p: ['Le site est hébergé sur une infrastructure cloud (edge network), avec certificat TLS.'],
+        p: ['Site : Vercel Inc., États-Unis (vercel.com). Comptes et base de données : Supabase Inc. (supabase.com).'],
       },
       {
         h: 'Propriété intellectuelle',
@@ -121,9 +129,9 @@ const PAGES = {
         ],
       },
       {
-        h: 'Renouvellements',
+        h: 'Paiements suivants',
         p: [
-          "Les renouvellements ne sont pas remboursables, sauf erreur de facturation ou double prélèvement. La résiliation reste possible à tout moment.",
+          "Les paiements suivants ne sont pas remboursables, sauf erreur ou double paiement. Rien n'est prélevé automatiquement : il suffit de ne pas repayer pour arrêter.",
         ],
       },
       {
@@ -142,13 +150,14 @@ const PAGES = {
       {
         h: 'Commission',
         p: [
-          "La commission est de 25 % du montant net de chaque abonnement souscrit par un filleul, pendant les 12 premiers mois : 563 FCFA pour un abonnement hebdomadaire (2 250 FCFA) et 1 875 FCFA pour un abonnement mensuel (7 500 FCFA).",
+          "La commission est de 25 % du prix de chaque abonnement souscrit par un filleul, pendant les 12 premiers mois : 563 FCFA pour un abonnement hebdomadaire (2 250 FCFA) et 1 875 FCFA pour un abonnement mensuel (7 500 FCFA).",
         ],
       },
       {
         h: 'Paiement',
         p: [
           'Les retraits sont effectués via Wave, Orange Money, MTN Money ou Moov Money. Le traitement intervient sous 48 heures après demande.',
+          `Pour demander un retrait, écrivez à ${site.email} depuis l'adresse de votre compte.`,
         ],
       },
       {

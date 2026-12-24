@@ -4,7 +4,7 @@ import site from '../config/site'
 import { Badge, Button, SectionHead } from '../components/ui'
 import { comboStyles } from '../data/combos'
 import { SPORTS } from '../data/sports'
-import { leagues } from '../data/leagues'
+import { CURRENT_COMBO_STYLE_KEYS } from '../lib/previsions'
 
 const commissionFor = (planId) => {
   const plan = site.plans.find((item) => item.id === planId)
@@ -12,61 +12,66 @@ const commissionFor = (planId) => {
   return `${new Intl.NumberFormat('fr-FR').format(amount)} FCFA`
 }
 
+/** Couverture réelle : à mettre à jour quand un sport reçoit de vraies données. */
+const COVERAGE = {
+  football: ['13 championnats', 'Premier League, Liga, Serie A, Bundesliga, Ligue 1 et 8 autres. Buts, corners, tirs et cartons calculés sur les vrais matchs.'],
+  basketball: ['NBA', 'Vainqueur, écart et total de points, calculés sur les scores de la saison.'],
+  hockey: ['NHL', 'Publié seulement quand le contrôle sur les matchs passés est bon.'],
+  volleyball: ['En préparation', 'Pas encore de combinés : nous n’avons pas de source assez fiable.'],
+  tennis: ['En préparation', 'Pas encore de combinés : nous n’avons pas de source assez fiable.'],
+}
+
 const FEATURES = [
   {
     n: '01',
-    icon: '🤖',
-    title: 'Analyse tous sports',
-    text: 'Football, basketball, volleyball, tennis et hockey sur glace : chaque match est passé au crible (forme, xG, pace, service, power-play, absences).',
+    icon: '📊',
+    title: 'De vrais résultats',
+    text: 'Chaque nuit, Kôrô récupère les résultats de la saison et recalcule la force de chaque équipe, en attaque et en défense.',
   },
   {
     n: '02',
     icon: '🎯',
-    title: 'Value betting',
-    text: "Kôrô compare ses probabilités à des cotes repères estimées — 1X2, handicap, total, sets, jeux, périodes — et ne retient que les sélections les plus solides.",
+    title: 'Des probabilités vérifiées',
+    text: 'Le calcul est testé sur les matchs déjà joués. Les cotes affichées sont des repères estimés : compare toujours avec ton bookmaker.',
   },
   {
     n: '03',
-    icon: '⚡',
-    title: 'Publication automatique',
-    text: 'Jusqu’à 3 formats courts haute précision par sport (Duo Kôrô, Trio Kôrô, Pari Valeur), publiés uniquement si les matchs réels du jour sont assez qualifiés — zéro remplissage forcé.',
+    icon: '✋',
+    title: 'Rien de forcé',
+    text: 'Si les matchs du jour ne sont pas assez solides, aucun combiné n’est publié pour ce sport.',
   },
   {
     n: '04',
     icon: '📡',
-    title: 'Analyse LIVE',
-    text: "Pendant les matchs de football, l'analyse continue : possession, tirs, pression, opportunités recalculées en temps réel.",
+    title: 'Direct football',
+    text: 'Pendant les matchs, l’analyse suit le score et les statistiques en direct, quand elles sont disponibles.',
   },
 ]
 
 const FAQ = [
   {
-    q: "L'IA garantit-elle des gains ?",
-    a: "Non. Aucun système de paris sportifs ne peut garantir des gains. Nous maximisons les probabilités via l'analyse statistique et le value betting, mais le risque zéro n'existe pas.",
+    q: 'Kôrô Kalkul garantit-il des gains ?',
+    a: 'Non. Personne ne peut garantir un gain aux paris sportifs. Kôrô calcule des probabilités et publie son bilan, échecs compris.',
   },
   {
     q: 'Quels sports sont couverts ?',
-    a: "Cinq disciplines : football, basketball, volleyball, tennis et hockey sur glace. Chacune a ses propres marchés statistiques (buts, points, sets, jeux, périodes) et ses propres combinés.",
+    a: 'Les combinés portent aujourd’hui sur le football (13 championnats) et la NBA, et sur la NHL quand les données sont assez fiables. Le volleyball et le tennis sont en préparation.',
   },
   {
     q: 'Combien de combinés par jour ?',
-    a: 'Jusqu’à 3 formats courts haute précision par sport : Duo Kôrô (2 sélections max, ≥ 74 %), Trio Kôrô (3 max, ≥ 66 %) et Pari Valeur (2 max, ≥ 60 % avec écart de valeur positif). Aucun remplissage statique : un format n’est publié que si assez de matchs réels sont qualifiés.',
-  },
-  {
-    q: 'Quelles compétitions sont couvertes ?',
-    a: `${leagues.length} compétitions : Premier League, La Liga, Bundesliga, Ligue 1, Serie A, Champions League, CAN, NBA, EuroLigue, Betclic Élite, Ligue A, SuperLega, ATP/WTA, NHL, KHL, SHL, Ligue Magnus…`,
+    a: 'Jusqu’à 3 par sport : Duo Kôrô, Trio Kôrô et Pari Valeur. Deux combinés du jour sont visibles gratuitement ; les autres sont réservés aux abonnés.',
   },
   {
     q: 'Comment payer ?',
-    a: 'Mobile Money : Wave, Orange Money, MTN Money et Moov Money. Le paiement est confirmé rapidement, sans engagement.',
+    a: `Par Mobile Money : ${site.paymentMethods.map((method) => method.name).join(', ')}. L’accès s’ouvre dès que le paiement est confirmé.`,
   },
   {
-    q: 'Comment fonctionne le programme partenaire ?',
-    a: `Tu touches 25 % du montant net sur chaque filleul abonné, pendant 12 mois — soit ${commissionFor('weekly')} / semaine et ${commissionFor('monthly')} / mois, avec un tableau de bord dédié et des retraits via Wave, Orange Money, MTN Money ou Moov Money sous 48 h. Les conditions complètes sont détaillées dans la page Partenaires.`,
+    q: 'Mon abonnement se renouvelle-t-il tout seul ?',
+    a: 'Non. Tu paies une fois pour 7 ou 30 jours, puis l’accès s’arrête. Si tu repaies avant la fin, les nouveaux jours s’ajoutent aux jours restants.',
   },
   {
-    q: 'Que se passe-t-il si aucun coupon n’est disponible ?',
-    a: "L'IA ne force aucune sélection. Si les conditions ne sont pas réunies pour un sport, aucun coupon n'est publié pour ce sport ce jour-là.",
+    q: 'Comment fonctionne le parrainage ?',
+    a: `Tu touches 25 % du prix de chaque abonnement pris par tes filleuls pendant 12 mois : ${commissionFor('weekly')} pour une semaine, ${commissionFor('monthly')} pour un mois. Il suffit de créer un compte pour avoir ton lien.`,
   },
 ]
 
@@ -81,7 +86,7 @@ export default function Presentation() {
         <div className="relative mx-auto max-w-3xl text-center">
           <div className="section-label mb-4 justify-center">
             <span className="h-px w-6 bg-accent-red/60" />
-            IA · 5 sports · Value betting
+            Football · NBA · NHL
           </div>
           <h1 className="font-archivo text-[2.4rem] font-black leading-[1.03] tracking-tight text-white sm:text-6xl">
             {site.claim}
@@ -127,12 +132,12 @@ export default function Presentation() {
         </div>
       </section>
 
-      {/* Les 5 sports */}
+      {/* Sports couverts */}
       <section id="sports" className="mx-auto max-w-6xl px-5 py-20">
         <SectionHead
           label="Les disciplines"
-          title="Cinq sports, un seul moteur d'analyse."
-          description="Chaque sport a ses marchés statistiques propres : les combinés sont construits avec les cotes du marché correspondant, pas avec une formule générique."
+          title="Ce que Kôrô calcule vraiment."
+          description="Un sport n’a de combinés que si ses résultats sont fiables."
         />
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SPORTS.map((sport) => (
@@ -151,28 +156,11 @@ export default function Presentation() {
                 <div>
                   <div className="font-archivo text-[0.98rem] font-bold text-white">{sport.name}</div>
                   <div className="font-mono text-[0.52rem] uppercase tracking-[0.12em] text-gray-500">
-                    {sport.markets.length} marchés · {sport.participants}
+                    {COVERAGE[sport.id][0]}
                   </div>
                 </div>
               </div>
-              <ul className="mt-4 space-y-1">
-                {sport.markets.slice(0, 4).map((market) => (
-                  <li key={market.key} className="flex items-center gap-2 text-[0.7rem] text-gray-400">
-                    <span className="h-1 w-1 rounded-full" style={{ background: sport.accent }} />
-                    {market.label}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 flex flex-wrap gap-1">
-                {sport.highlights.slice(0, 2).map((h) => (
-                  <span
-                    key={h}
-                    className="rounded border border-white/8 px-1.5 py-0.5 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-gray-500"
-                  >
-                    {h}
-                  </span>
-                ))}
-              </div>
+              <p className="mt-4 text-[0.78rem] leading-relaxed text-gray-400">{COVERAGE[sport.id][1]}</p>
             </div>
           ))}
         </div>
@@ -182,8 +170,8 @@ export default function Presentation() {
       <section id="comment" className="mx-auto max-w-6xl px-5 py-20">
         <SectionHead
           label="Notre approche"
-          title="Des pronostics prêts à jouer, en quelques secondes."
-          description="Kôrô Kalkul analyse tous les matchs du jour, quel que soit le sport : performances récentes, confrontations passées, forme des joueurs, contexte global."
+          title="Des calculs, pas des impressions."
+          description="Tout part des vrais résultats de la saison, mis à jour chaque nuit."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f) => (
@@ -204,11 +192,11 @@ export default function Presentation() {
         <div className="mx-auto max-w-6xl">
           <SectionHead
             label="Les coupons"
-            title="3 formats courts haute précision par sport"
+            title="3 formats courts par sport"
             description="Duo Kôrô, Trio Kôrô et Pari Valeur : moins de coupons, plus de sélectivité, uniquement sur des matchs réels qualifiés."
           />
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {Object.entries(comboStyles).map(([key, s]) => (
+          <div className="mt-10 grid gap-3 sm:grid-cols-3">
+            {CURRENT_COMBO_STYLE_KEYS.map((key) => [key, comboStyles[key]]).map(([key, s]) => (
               <div
                 key={key}
                 className="rounded-xl border border-white/8 bg-dark-bg p-5 transition hover:-translate-y-1 hover:border-accent-red/25"
@@ -234,7 +222,7 @@ export default function Presentation() {
         <SectionHead
           label="Tarif"
           title="Un abonnement, tous les combinés"
-          description="Paiement Mobile Money. Sans engagement, résiliable à tout moment."
+          description="Paiement Mobile Money, une seule fois. Aucun renouvellement automatique."
           center
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
@@ -349,7 +337,7 @@ export default function Presentation() {
             Rejoindre maintenant
           </div>
           <h2 className="mt-4 font-archivo text-4xl font-black leading-tight text-white sm:text-5xl">
-            Pariez avec méthode.
+            Joue avec méthode, ou ne joue pas.
           </h2>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Button to="/">Commencer</Button>

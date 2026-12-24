@@ -300,7 +300,7 @@ export default function Subscription() {
           ? 'Accès administrateur actif : aucun abonnement requis.'
           : hasAccess
             ? `Tu es déjà abonné (${user.planLabel}). Tu peux changer de formule ci-dessous.`
-            : 'Sans engagement, résiliable à tout moment.'}
+            : 'Tu paies une seule fois : aucun prélèvement ni renouvellement automatique.'}
       </p>
 
       <div className="mt-6 space-y-3">
