@@ -17,7 +17,7 @@ import {
   recordPostMatchLessonWithAI,
 } from '../lib/aiAdvisor'
 import { fetchUserAnalyses } from '../lib/analysisStorage'
-import { isCurrentDailyCombo } from '../lib/previsions'
+import { isCurrentDailyCombo, loadHistory, loadPrevisions } from '../lib/previsions'
 import { loadSingleSurePickState, syncSingleSurePickLifecycle } from '../lib/singleSurePick'
 import { useWorldMatches } from '../hooks/useWorldMatches'
 import { shortMarketName, displayLabel } from '../lib/marketLabels'
@@ -78,13 +78,9 @@ export default function History({ embedded = false }) {
       setVerification((current) => ({ ...current, checking: true, updated: 0, error: null }))
       const [historyResult, userResult, previsionsResult, analysesResult, montanteResult] =
         await Promise.allSettled([
-        fetch('/data/history.json', { cache: 'no-cache' }).then((response) =>
-          response.ok ? response.json() : { combos: [] },
-        ),
+        loadHistory(),
         fetchUserCombos(user?.id),
-        fetch('/data/previsions.json', { cache: 'no-cache' }).then((response) =>
-          response.ok ? response.json() : { combos: [] },
-        ),
+        loadPrevisions(),
         fetchUserAnalyses(user?.id, { limit: 50 }),
         loadSingleSurePickState(),
       ])

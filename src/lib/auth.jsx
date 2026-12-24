@@ -11,6 +11,7 @@ import {
   supabase,
   supabaseConfig,
 } from './supabase'
+import { setDataAccess } from './previsions'
 
 /**
  * ============================================================================
@@ -185,6 +186,7 @@ export function AuthProvider({ children }) {
       subscriptions: subscriptionRows.length,
     })
 
+    setDataAccess(mapped.isSubscribed)
     setUser(mapped)
     return mapped
   }, [])

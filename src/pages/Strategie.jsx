@@ -13,6 +13,7 @@ import { STRATEGY_RULE_CATALOG } from '../lib/bettingStrategy'
 import { buildStrategyBoard } from '../lib/strategyBoard'
 import { UNVERIFIED_CODES, parseOdds } from '../lib/strategyOdds'
 import { findRealPrediction, realFootballMatches } from '../lib/realPrediction'
+import { loadHistory } from '../lib/previsions'
 import { usePrevisions } from '../hooks/usePrevisions'
 import { copyText, formatTicketFor1xBet } from '../lib/share'
 import TicketMatchRow from '../components/TicketMatchRow'
@@ -124,9 +125,7 @@ export default function Strategie({ embedded = false }) {
 
   const loadStrategyHistory = async () => {
     try {
-      const staticRequest = fetch('/data/history.json', { cache: 'no-cache' })
-        .then((response) => (response.ok ? response.json() : { combos: [] }))
-        .catch(() => ({ combos: [] }))
+      const staticRequest = loadHistory()
       const userRequest = fetchUserCombos(user?.id).catch(() => [])
       const [data, userCombos] = await Promise.all([staticRequest, userRequest])
       const combos = [...userCombos, ...(data.combos || [])].filter(

@@ -15,7 +15,7 @@ import { useAuth } from '../lib/auth'
 import { aggregateAdminStats } from '../lib/adminStats'
 import { cleanPlanLabel, isSupabaseEnabled, sumCommissions, supabase } from '../lib/supabase'
 import { fetchWorldMatches } from '../lib/api'
-import { isCurrentDailyCombo } from '../lib/previsions'
+import { isCurrentDailyCombo, loadHistory, loadPrevisions } from '../lib/previsions'
 
 const TABS = [
   { id: 'overview', label: 'Vue d’ensemble' },
@@ -75,8 +75,7 @@ export default function Admin() {
 
   useEffect(() => {
     let alive = true
-    fetch('/data/history.json', { cache: 'no-cache' })
-      .then((response) => (response.ok ? response.json() : { combos: [] }))
+    loadHistory()
       .then((data) => {
         if (alive) setHistory({ combos: data?.combos || [], loading: false, error: '' })
       })
@@ -150,9 +149,7 @@ export default function Admin() {
           .from('user_combos')
           .select('sport, label, provider_used, status, total_odds, picks, created_at, combo_date')
           .limit(5000),
-        fetch('/data/previsions.json', { cache: 'no-cache' })
-          .then((response) => (response.ok ? response.json() : { combos: [] }))
-          .catch(() => ({ combos: [] })),
+        loadPrevisions(),
         fetchWorldMatches().catch(() => ({ matches: [] })),
       ])
 

@@ -6,7 +6,7 @@ import { DEFAULT_SPORT, SPORTS, sportById } from '../data/sports'
 import { useAuth } from '../lib/auth'
 import { hasFullAccess } from '../lib/supabase'
 import { FREE_COMBOS, canSeeCombo } from '../lib/access'
-import { combosFromPrevisions, fixturesForSport, loadPrevisions } from '../lib/previsions'
+import { combosFromPrevisions, fixturesForSport, loadHistory, loadPrevisions } from '../lib/previsions'
 import { useBasket } from '../lib/basket'
 import { useWorldMatches } from '../hooks/useWorldMatches'
 import { syncSingleSurePickLifecycle } from '../lib/singleSurePick'
@@ -39,7 +39,7 @@ function montanteMatchesFromPredictions(bySport) {
   const out = []
   for (const [sport, predictions] of Object.entries(bySport || {})) {
     for (const prediction of predictions || []) {
-      if (!prediction?.home || !prediction?.away) continue
+      if (!prediction?.home || !prediction?.away || prediction.locked) continue
       const id = prediction.fixtureId || prediction.id || `${sport}-${prediction.home}-${prediction.away}`
       if (seen.has(id)) continue
       seen.add(id)
@@ -63,6 +63,7 @@ function montanteMatchesFromPredictions(bySport) {
 
 export default function Dashboard() {
   const { user } = useAuth()
+  const hasAccess = hasFullAccess(user)
   const { add: addToBasket } = useBasket()
   const {
     matches: worldMatches,
@@ -83,6 +84,7 @@ export default function Dashboard() {
     stats: null,
   })
   const [refreshing, setRefreshing] = useState(false)
+  const [restricted, setRestricted] = useState(false)
   // Bilan réel des combinés archivés (aucun chiffre affiché sous MIN_SETTLED résultats).
   const [historySummary, setHistorySummary] = useState(null)
   const [lastRefresh, setLastRefresh] = useState(null)
@@ -102,9 +104,7 @@ export default function Dashboard() {
     try {
       const [previsionsResult, historyResult] = await Promise.allSettled([
         loadPrevisions({ force }),
-        fetch('/data/history.json', { cache: 'no-cache' }).then((response) =>
-          response.ok ? response.json() : { combos: [] },
-        ),
+        loadHistory({ force }),
       ])
       const previsions = previsionsResult.status === 'fulfilled' ? previsionsResult.value : null
       // Le hook useWorldMatches fournit J-1 + J + J+1 et se rafraîchit seul
@@ -140,7 +140,9 @@ export default function Dashboard() {
         evaluated = generated
       }
       setCatalog(evaluated)
-      await loadMontante([
+      setRestricted(Boolean(previsions?.restricted))
+      // Sans abonnement, Dôni Dôni reste fermé : inutile de le calculer.
+      if (hasAccess) await loadMontante([
         ...nextWorldMatches,
         ...montanteMatchesFromPredictions(bySport),
       ])
@@ -161,9 +163,8 @@ export default function Dashboard() {
   useEffect(() => {
     refreshCatalog()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lastUpdatedAt])
+  }, [lastUpdatedAt, hasAccess])
 
-  const hasAccess = hasFullAccess(user)
   const sport = sportById(sportId)
 
   const sportCombos = useMemo(
@@ -274,6 +275,12 @@ export default function Dashboard() {
         </div>
         <SportSelector value={sportId} onChange={setSportId} />
       </div>
+
+      {hasAccess && restricted && (
+        <p role="status" className="mt-5 rounded-xl border border-accent-gold/30 px-4 py-3 text-[0.9rem] text-gray-200">
+          Tes combinés complets n’ont pas pu être chargés. Touche « Actualiser les pronostics ».
+        </p>
+      )}
 
       {/* Bandeau abonnement */}
       {!hasAccess && (

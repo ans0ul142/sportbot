@@ -35,6 +35,9 @@ jobs:
         env:
           # Secret facultatif : active le connecteur API-Sports (basket/volley/hockey).
           APISPORTS_KEY: ${{ secrets.APISPORTS_KEY }}
+          # Versions complètes réservées aux abonnés (table premium_data).
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           MAX_PER_LEAGUE: 10
           RESULT_LIMIT: 20
         run: npm run update:predictions

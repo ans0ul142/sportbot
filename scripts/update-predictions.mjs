@@ -28,6 +28,8 @@ import { buildSportPredictions } from '../src/lib/scoreModel.js'
 import { normalizeTeamProfile, teamProfileSummary } from '../src/lib/teamStats.js'
 import { buildPrevisionsDocument, compactPrediction } from '../src/lib/previsionsBuild.js'
 import { generateDailyCombos } from '../src/lib/dailyCombos.js'
+import { publicHistory, publicPrevisions } from '../src/lib/publicData.js'
+import { premiumStore } from './premium-store.mjs'
 import {
   appendHistory,
   buildResultsMap,
@@ -102,12 +104,24 @@ async function collectScoreSports(world, fullBySport, sportLeagues, now) {
 
 /* ---------------------------------------------------------------------- main */
 
-async function loadHistory() {
+class RestrictedHistory extends Error {
+  constructor() {
+    super('Historique complet introuvable : vérifiez les secrets SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY.')
+  }
+}
+
+async function loadHistory(store) {
+  // Une erreur Supabase arrête tout : repartir de la version publique ferait
+  // perdre les paris en cours.
+  const premium = store && (await store.read('history'))
+  if (premium) return { generatedAt: premium.generatedAt || null, combos: premium.combos || [] }
   try {
     const raw = await readFile(HISTORY, 'utf8')
     const parsed = JSON.parse(raw)
+    if (parsed.restricted) throw new RestrictedHistory()
     return { generatedAt: parsed.generatedAt || null, combos: Array.isArray(parsed.combos) ? parsed.combos : [] }
-  } catch {
+  } catch (error) {
+    if (error instanceof RestrictedHistory) throw error
     return { generatedAt: null, combos: [] }
   }
 }
@@ -143,6 +157,8 @@ function collectTeamStatProfiles(fullBySport) {
 
 async function main() {
   const startedAt = new Date()
+  const store = premiumStore()
+  console.log(store ? 'Versions complètes : Supabase (abonnés)' : '⚠ Secrets Supabase absents : fichiers complets publics')
   const footballLeagues = {}
   const football = await loadFootball()
   const sportLeagues = Object.fromEntries(OTHER_SPORTS.map((sport) => [sport, {}]))
@@ -159,7 +175,7 @@ async function main() {
 
   // Résultats d'abord : la collecte des affiches épuise ensuite le quota par
   // minute de TheSportsDB, seule source pour le volley et le hockey européen.
-  let history = await loadHistory()
+  let history = await loadHistory(store)
   const pendingDates = pendingResultDates(history.combos, { now: startedAt })
   let historyFailure = null
   try {
@@ -248,15 +264,20 @@ async function main() {
   output.teamStats = collectTeamStatProfiles(fullBySport)
   output.durationMs = Date.now() - startedAt.getTime()
 
-  await mkdir(dirname(OUTPUT), { recursive: true })
-  await writeFile(OUTPUT, JSON.stringify(output, null, 2), 'utf8')
-
   // ---------------------------------------------------------- historique
   history = appendHistory(history, dailyCombos, {
     date: startedAt.toISOString().slice(0, 10),
   })
 
-  await writeFile(HISTORY, JSON.stringify(history, null, 2), 'utf8')
+  // Les abonnés d'abord : si l'envoi échoue, les fichiers publics ne changent pas.
+  if (store) {
+    await store.write('previsions', output)
+    await store.write('history', history)
+    console.log('  ✓ versions complètes envoyées à Supabase')
+  }
+  await mkdir(dirname(OUTPUT), { recursive: true })
+  await writeFile(OUTPUT, JSON.stringify(store ? publicPrevisions(output) : output, null, 2), 'utf8')
+  await writeFile(HISTORY, JSON.stringify(store ? publicHistory(history) : history, null, 2), 'utf8')
   if (historyFailure) {
     console.error(
       `  ✗ historique : ${history.combos.length} combinés conservés en attente ; nouvelle tentative au prochain passage.`,

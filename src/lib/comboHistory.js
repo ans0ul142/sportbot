@@ -398,6 +398,8 @@ function evaluateStrategyRule(pick, result) {
 
 /** Évalue une sélection face à un score final. */
 export function evaluateSelection(rawPick, rawResult) {
+  // Pari masqué (version publique) : son contenu est inconnu, on ne juge pas.
+  if (rawPick?.locked) return { status: 'pending', reason: 'Pari réservé aux abonnés.' }
   const result = normalizeResult(rawResult)
   if (!result || !result.finished || result.home === null || result.away === null) {
     return { status: 'pending', reason: 'Résultat non disponible ou match en cours.' }
