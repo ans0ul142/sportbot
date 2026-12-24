@@ -48,8 +48,7 @@ test('aucun texte visible Sportbot / pronobot / promesse non vérifiée dans src
         .replace(/console\.\w+\([^)]*/g, '') // journaux techniques
         .replace(/sportbot-(ai|nine)[\w.\-/]*/gi, '') // adresses du site actuel (à changer avec le domaine)
         .replace(/sportbot:[\w:-]+/gi, '')
-        // comptes sociaux hérités, conservés jusqu'à la création des comptes Kôrô Kalkul
-        .replace(/t\.me\/sportbotai/gi, '')
+
       if (/sportbot|pronobot|cotes réelles|\b67 ?%|67 coupons|67 combinés|\(67\)|L'IA qui prédit|ULTRA SAFE/i.test(visible)) bad.push(`${file}:${i + 1}: ${line.trim()}`)
     })
   }

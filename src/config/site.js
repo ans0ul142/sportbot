@@ -25,8 +25,8 @@ export const site = {
   // Facebook et TikTok : à ajouter quand les comptes Kôrô Kalkul existeront.
   email: 'korokalkul@gmail.com',
   socials: [
-    { label: 'WhatsApp', href: 'https://whatsapp.com/channel/0029VbBwoTE6LwHbYWGCI611' },
-    { label: 'Telegram', href: 'https://t.me/sportbotai' },
+    { label: 'WhatsApp', href: 'https://whatsapp.com/channel/0029VbAIXUvBVJl5pINyML1X' },
+    { label: 'Telegram', href: 'https://t.me/korokalkul' },
   ],
 
   // --- Chiffres affichés sur la landing ------------------------------------
