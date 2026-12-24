@@ -768,7 +768,8 @@ function NoMatches({ filtered }) {
 
 /* -------------------------------------------------- carte avec pronostics */
 
-function FixtureCard({ match, locked, onAnalyse }) {
+function FixtureCard({ match, locked: noAccess, onAnalyse }) {
+  const locked = noAccess || match.prediction?.locked
   const league = leagues.find((l) => l.id === match.leagueId)
   const prediction = match.prediction
   const isFootballPrediction = (match.sport || prediction?.sport || 'football') === 'football'

@@ -374,7 +374,7 @@ test('Analyse/History : recommandations par profil, repli et Actualiser les scor
   assert.match(history, /Actualiser les scores/)
   assert.match(history, /recordPostMatchLesson/)
   assert.match(history, /persistUserCombo/)
-  assert.match(history, /previsions\.json/)
+  assert.match(history, /loadPrevisions\(\)/)
 
   const adminStats = await read('src/lib/adminStats.js')
   assert.match(adminStats, /buildLiveDynamicHistory/)

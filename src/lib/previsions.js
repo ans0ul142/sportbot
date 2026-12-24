@@ -6,29 +6,53 @@
  * indisponibles ou limitées en débit — aucun appel réseau au chargement.
  */
 
-const PREVISIONS_URL = '/data/previsions.json'
+import { supabase } from './supabase.js'
+
 const MEMORY_TTL = 10 * 60 * 1000
+const memory = new Map()
+let access = false
 
-let memory = null
-let memoryAt = 0
+/** Appelé au chargement du compte : un nouvel accès vide les copies publiques. */
+export function setDataAccess(next) {
+  if (Boolean(next) !== access) memory.clear()
+  access = Boolean(next)
+}
 
-/** Renvoie le JSON des prévisions, ou null s'il est absent (build single-file, hors ligne). */
-export async function loadPrevisions({ force = false } = {}) {
-  if (!force && memory && Date.now() - memoryAt < MEMORY_TTL) return memory
+/** Version complète, délivrée par Supabase aux seuls abonnés actifs. */
+async function loadPremium(name) {
+  if (!access || !supabase) return null
+  const { data, error } = await supabase.from('premium_data').select('data').eq('name', name).maybeSingle()
+  return error ? null : data?.data || null
+}
 
+async function loadPublic(name) {
+  const res = await fetch(`/data/${name}.json`, { cache: 'no-cache' })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  return res.json()
+}
+
+async function loadDocument(name, { force, valid }) {
+  const known = memory.get(name)
+  if (!force && known && Date.now() - known.at < MEMORY_TTL) return known.data
   try {
-    const res = await fetch(PREVISIONS_URL, { cache: 'no-cache' })
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const data = await res.json()
-    // Nouveau format (`bySport`) ou ancien (`leagues`).
-    if (!data?.leagues && !data?.bySport) throw new Error('format inattendu')
-    memory = data
-    memoryAt = Date.now()
+    const premium = await loadPremium(name).catch(() => null)
+    const data = valid(premium) ? premium : await loadPublic(name)
+    if (!valid(data)) throw new Error('format inattendu')
+    // Un abonné qui n'a reçu que la version publique réessaie au prochain appel.
+    if (!(access && data.restricted)) memory.set(name, { at: Date.now(), data })
     return data
   } catch {
-    return null
+    return known?.data || null
   }
 }
+
+/** Renvoie le JSON des prévisions, ou null s'il est absent (build single-file, hors ligne). */
+export const loadPrevisions = ({ force = false } = {}) =>
+  loadDocument('previsions', { force, valid: (data) => Boolean(data?.leagues || data?.bySport) })
+
+/** Historique des combinés ; liste vide s'il est indisponible. */
+export const loadHistory = async ({ force = false } = {}) =>
+  (await loadDocument('history', { force, valid: (data) => Array.isArray(data?.combos) })) || { combos: [] }
 
 const SPORT_IDS = ['football', 'basketball', 'volleyball', 'tennis', 'hockey']
 
