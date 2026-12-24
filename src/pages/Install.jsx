@@ -36,7 +36,7 @@ export default function Install() {
       <SectionHead
         label="Application"
         title="Installer Kôrô Kalkul sur ton téléphone"
-        description="Kôrô Kalkul est une Progressive Web App : elle s’installe comme une application native, sans passer par un store — et couvre les 5 sports depuis le même écran d’accueil."
+        description="Kôrô Kalkul s’installe directement depuis le site, sans Play Store ni App Store. L’icône s’ajoute à côté de tes autres applications."
         center
       />
 

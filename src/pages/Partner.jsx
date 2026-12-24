@@ -36,9 +36,9 @@ const commissionFor = (planId) => Math.round(planPrice(planId) * COMMISSION_RATE
  */
 
 const DEMO_FOLLOWERS = [
-  { id: 'demo-1', full_name: 'Aïcha K.', email: 'aicha@example.com', created_at: '2026-11-02T10:12:00Z' },
-  { id: 'demo-2', full_name: 'Moussa D.', email: 'moussa@example.com', created_at: '2026-11-20T18:40:00Z' },
-  { id: 'demo-3', full_name: 'Yao K.', email: 'yao@example.com', created_at: '2026-11-24T09:05:00Z' },
+  { id: 'demo-1', full_name: 'Aïcha K.', created_at: '2026-11-02T10:12:00Z' },
+  { id: 'demo-2', full_name: 'Moussa D.', created_at: '2026-11-20T18:40:00Z' },
+  { id: 'demo-3', full_name: 'Yao K.', created_at: '2026-11-24T09:05:00Z' },
 ]
 
 const DEMO_COMMISSIONS = [
@@ -53,7 +53,6 @@ export default function Partner() {
   const { user } = useAuth()
   const [rows, setRows] = useState({ followers: DEMO_FOLLOWERS, commissions: DEMO_COMMISSIONS })
   const [status, setStatus] = useState(isSupabaseEnabled && user ? 'loading' : 'demo')
-  const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
 
   const code = user?.referralCode || (isSupabaseEnabled ? null : 'KORO-DEMO')
@@ -74,12 +73,11 @@ export default function Partner() {
 
     const load = async () => {
       setStatus('loading')
-      setError('')
 
       const [followersResult, commissionsResult] = await Promise.all([
         supabase
           .from('profiles')
-          .select('id, full_name, email, created_at')
+          .select('id, full_name, created_at')
           .eq('referred_by', code)
           .order('created_at', { ascending: false }),
         supabase
@@ -92,9 +90,7 @@ export default function Partner() {
       if (!alive) return
 
       if (followersResult.error && commissionsResult.error) {
-        setError(
-          `${followersResult.error.message} — vérifiez que les tables profiles / affiliate_commissions et leurs policies RLS sont déployées.`,
-        )
+        console.error('Parrainage :', followersResult.error.message)
         setStatus('error')
         return
       }
@@ -145,7 +141,7 @@ export default function Partner() {
 
         <div className="flex flex-wrap items-center gap-2">
           <Badge color={isSupabaseEnabled ? 'green' : 'muted'}>
-            {isSupabaseEnabled ? 'Supabase' : 'Mode démo'}
+            {isSupabaseEnabled ? 'Compte actif' : 'Mode démo'}
           </Badge>
           {user?.isAdmin && (
             <Link
@@ -160,22 +156,20 @@ export default function Partner() {
 
       {isDemo && (
         <div className="mt-4 rounded-xl border border-accent-gold/25 bg-accent-gold/[0.06] p-3 text-[0.72rem] leading-relaxed text-gray-300">
-          Mode démonstration : Supabase n'est pas configuré (ou aucun profil affilié n'est chargé).
-          Le lien de parrainage reste fonctionnel et les chiffres ci-dessous sont fictifs.
+          Mode démonstration : les chiffres ci-dessous sont fictifs.
         </div>
       )}
 
       {status === 'nocode' && (
         <div className="mt-4 rounded-xl border border-accent-gold/25 bg-accent-gold/[0.06] p-3 text-[0.72rem] leading-relaxed text-gray-300">
-          Aucun code de parrainage n'est associé à ce profil. Vérifiez la colonne{' '}
-          <code className="rounded bg-white/5 px-1">profiles.referral_code</code> (elle est générée
-          par le trigger d'inscription).
+          Ton code de parrainage n’est pas encore disponible. Déconnecte-toi puis reconnecte-toi ; si
+          rien ne change, écris à {site.email}.
         </div>
       )}
 
       {status === 'error' && (
         <div className="mt-4 rounded-xl border border-accent-red/25 bg-accent-red/[0.06] p-3 text-[0.72rem] leading-relaxed text-gray-300">
-          Lecture Supabase impossible : {error}
+          Tes filleuls n’ont pas pu être chargés. Actualise la page ou réessaie plus tard.
         </div>
       )}
 
@@ -262,24 +256,19 @@ export default function Partner() {
             <Users className="h-3.5 w-3.5 text-accent-red" />
             <span className="font-archivo text-[0.86rem] font-bold text-white">Filleuls inscrits</span>
           </div>
-          <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-600">
-            profiles.referred_by
-          </span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[0.74rem]">
             <thead>
               <tr className="border-b border-white/8 font-mono text-[0.5rem] uppercase tracking-[0.12em] text-gray-500">
                 <th className="px-4 py-2.5">Filleul</th>
-                <th className="px-4 py-2.5">E-mail</th>
                 <th className="px-4 py-2.5">Inscription</th>
               </tr>
             </thead>
             <tbody>
               {rows.followers.map((follower) => (
                 <tr key={follower.id} className="border-b border-white/[0.05] last:border-0">
-                  <td className="px-4 py-2.5 text-white">{follower.full_name || '—'}</td>
-                  <td className="px-4 py-2.5 text-gray-400">{follower.email || '—'}</td>
+                  <td className="px-4 py-2.5 text-white">{follower.full_name || 'Filleul'}</td>
                   <td className="px-4 py-2.5 font-mono text-[0.6rem] text-gray-500">
                     {follower.created_at ? formatDateFR(follower.created_at) : '—'}
                   </td>
@@ -302,9 +291,6 @@ export default function Partner() {
             <Wallet className="h-3.5 w-3.5 text-accent-green" />
             <span className="font-archivo text-[0.86rem] font-bold text-white">Commissions</span>
           </div>
-          <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-gray-600">
-            affiliate_commissions
-          </span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[0.74rem]">
@@ -351,10 +337,10 @@ export default function Partner() {
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-xl text-[0.68rem] leading-relaxed text-gray-500">
-          Commission de {Math.round(COMMISSION_RATE * 100)} % du montant net de chaque abonnement
+          Commission de {Math.round(COMMISSION_RATE * 100)} % du prix de chaque abonnement
           souscrit par un filleul, pendant 12 mois — soit {formatMoney(commissionFor('weekly'), 'FCFA')}{' '}
-          / semaine et {formatMoney(commissionFor('monthly'), 'FCFA')} / mois. Retraits via Wave,
-          Orange Money, MTN Money ou Moov Money sous 48 h.
+          par abonnement hebdomadaire et {formatMoney(commissionFor('monthly'), 'FCFA')} par abonnement mensuel. Retraits via Wave,
+          Orange Money, MTN Money ou Moov Money, sur demande à {site.email}, sous 48 h.
         </p>
         <Button to="/partenaires/conditions" variant="ghost">
           Conditions du programme

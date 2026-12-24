@@ -19,7 +19,6 @@ export const site = {
   shareUrl: 'https://koro-kalkul.vercel.app',
   description:
     "Kôrô Kalkul calcule chaque jour des probabilités à partir des vrais résultats des équipes, et les explique simplement. Les cotes affichées sont des repères estimés, pas les cotes des bookmakers.",
-  sportsLine: 'Football · Basketball · Volleyball · Tennis · Hockey sur glace',
 
   // --- Contact & réseaux ----------------------------------------------------
   // Facebook et TikTok : à ajouter quand les comptes Kôrô Kalkul existeront.
@@ -31,7 +30,7 @@ export const site = {
 
   // --- Chiffres affichés sur la landing ------------------------------------
   stats: [
-    { value: '5', label: 'Sports couverts' },
+    { value: '13', label: 'Championnats de football' },
     { value: 'Public', label: 'Bilan publié, échecs compris' },
     { value: '3', label: 'Produits clairs : Duo, Trio, Pari Valeur' },
   ],
@@ -43,7 +42,7 @@ export const site = {
   ],
 
   // --- Abonnements ----------------------------------------------------------
-  // Commission partenaires : 25 % du montant net (≈563 FCFA/semaine, 1 875 FCFA/mois).
+  // Commission partenaires : 25 % du prix payé (≈563 FCFA/semaine, 1 875 FCFA/mois).
   affiliateRate: 0.25,
   plans: [
     {
@@ -55,9 +54,9 @@ export const site = {
       highlight: false,
       features: [
         'Tous les combinés du jour',
-        'Duo Kôrô, Trio Kôrô et Pari Valeur chaque jour',
-        'Analyse LIVE en temps réel',
-        'Sans engagement',
+        'Duo Kôrô, Trio Kôrô et Pari Valeur quand les données suffisent',
+        'Analyses, stratégie et direct football',
+        '7 jours d’accès, sans renouvellement automatique',
       ],
     },
     {
@@ -67,13 +66,12 @@ export const site = {
       currency: 'FCFA',
       period: 'mois',
       highlight: true,
-      badge: 'Le plus choisi',
+      badge: 'Meilleur prix par jour',
       features: [
         'Tous les combinés du jour',
-        'Duo Kôrô, Trio Kôrô et Pari Valeur chaque jour',
-        'Analyse LIVE en temps réel',
-        'Historique & statistiques',
-        'Programme partenaire',
+        'Duo Kôrô, Trio Kôrô et Pari Valeur quand les données suffisent',
+        'Analyses, stratégie et direct football',
+        '30 jours d’accès, sans renouvellement automatique',
       ],
     },
   ],
@@ -87,7 +85,7 @@ export const site = {
 
   // --- Réseaux / mentions légales ------------------------------------------
   legal: {
-    company: 'Kôrô Kalkul (raison sociale à compléter)',
+    company: 'Kôrô Kalkul',
     country: "Côte d'Ivoire",
     warning: '18+ · Jouer comporte des risques · Pronostics indicatifs sans garantie',
   },
