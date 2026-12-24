@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Check, ChevronDown, Clock, Filter, RefreshCw, Send, Sparkles, Trash2, Trophy, X } from 'lucide-react'
 import site from '../config/site'
+import TicketToggle from '../components/TicketToggle'
+import { useSingleOpen } from '../hooks/useSingleOpen'
 import { useAuth } from '../lib/auth'
 import { canSeeHistoryCombo } from '../lib/access'
 import { hasFullAccess } from '../lib/supabase'
@@ -45,6 +47,7 @@ const STATUS_TABS = [
 ]
 
 export default function History({ embedded = false }) {
+  const [openTicket, toggleTicket] = useSingleOpen()
   const { user } = useAuth()
   const hasAccess = hasFullAccess(user)
   const {
@@ -569,15 +572,20 @@ export default function History({ embedded = false }) {
         </div>
       ) : (
         <div className="mt-5 space-y-3">
-          {filtered.map((combo) => (
+          {filtered.map((combo) => {
+            const key = combo.historyId || `${combo.date}-${combo.id}`
+            return (
             <HistoryCombo
-              key={combo.historyId || `${combo.date}-${combo.id}`}
+              key={key}
               combo={combo}
+              open={openTicket === key}
+              onToggle={(event) => toggleTicket(key, event)}
               locked={!canSeeHistoryCombo(combo, hasAccess)}
               onStatus={changeUserComboStatus}
               onDelete={removeUserCombo}
             />
-          ))}
+            )
+          })}
         </div>
       )}
     </div>
@@ -596,7 +604,9 @@ function Stat({ label, value, hint, color = 'text-white' }) {
   )
 }
 
-function HistoryCombo({ combo, locked, onStatus, onDelete }) {
+function HistoryCombo({ combo, locked, open, onToggle, onStatus, onDelete }) {
+  const panelId = useId()
+  const count = combo.picks?.length || 0
   const sport = sportById(combo.sport)
   const isUserCombo = combo.isUserCombo === true
   const isStrategy = combo.sport === 'strategie-1xbet'
@@ -621,7 +631,7 @@ function HistoryCombo({ combo, locked, onStatus, onDelete }) {
   const wonPicks = evaluatedPicks.filter(({ evaluation }) => evaluation.status === 'won').length
   return (
     <div className="card overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-archivo text-[0.85rem] font-bold text-white">{displayLabel(combo.label)}</span>
           <span className="text-[0.65rem] text-gray-500">
@@ -634,9 +644,6 @@ function HistoryCombo({ combo, locked, onStatus, onDelete }) {
           {isUserCombo && <Badge color="muted">Mon ticket IA</Badge>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[0.55rem] text-gray-500">
-            {combo.picks?.length || 0} sélection(s)
-          </span>
           <span className="font-mono text-[0.75rem] font-bold text-accent-green">
             {locked ? '??' : frNumber(combo.totalOdds)}
           </span>
@@ -667,74 +674,87 @@ function HistoryCombo({ combo, locked, onStatus, onDelete }) {
           )}
         </div>
       </div>
-      {evaluatedPicks.length > 0 && (
-        <div
-          className="border-b border-white/[0.04] px-4 py-2.5"
-          data-market-breakdown="true"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-500">
-              Bilan détaillé par marché
-            </span>
-            <span className="font-mono text-[0.58rem] font-bold text-accent-green">
-              {wonPicks} / {evaluatedPicks.length} marchés validés
-            </span>
-          </div>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {evaluatedPicks.map(({ pick, evaluation }, index) => {
-              const won = evaluation.status === 'won'
-              return (
-                <span
-                  key={`${pick.matchId || 'match'}-${pick.market || index}-${index}`}
-                  className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[0.46rem] uppercase tracking-wide ${
-                    won
-                      ? 'border-accent-green/30 bg-accent-green/[0.06] text-accent-green'
-                      : 'border-accent-red/30 bg-accent-red/[0.06] text-accent-red'
-                  }`}
-                  title={evaluation.detail || ''}
-                >
-                  {won ? '✓' : '✗'}{' '}
-                  {shortMarketName(pick.marketLabel || pick.market || 'Marché')}
+      {count > 0 && (
+        <TicketToggle
+          open={open}
+          onToggle={onToggle}
+          count={count}
+          panelId={panelId}
+          note={evaluatedPicks.length > 0 ? `${wonPicks} sur ${evaluatedPicks.length} validée${wonPicks > 1 ? 's' : ''}` : ''}
+        />
+      )}
+      {open && (
+        <div id={panelId} className="border-t border-white/[0.06]">
+          {evaluatedPicks.length > 0 && (
+            <div
+              className="border-b border-white/[0.04] px-4 py-2.5"
+              data-market-breakdown="true"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-gray-500">
+                  Bilan détaillé par marché
                 </span>
+                <span className="font-mono text-[0.58rem] font-bold text-accent-green">
+                  {wonPicks} / {evaluatedPicks.length} marchés validés
+                </span>
+              </div>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {evaluatedPicks.map(({ pick, evaluation }, index) => {
+                  const won = evaluation.status === 'won'
+                  return (
+                    <span
+                      key={`${pick.matchId || 'match'}-${pick.market || index}-${index}`}
+                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[0.46rem] uppercase tracking-wide ${
+                        won
+                          ? 'border-accent-green/30 bg-accent-green/[0.06] text-accent-green'
+                          : 'border-accent-red/30 bg-accent-red/[0.06] text-accent-red'
+                      }`}
+                      title={evaluation.detail || ''}
+                    >
+                      {won ? '✓' : '✗'}{' '}
+                      {shortMarketName(pick.marketLabel || pick.market || 'Marché')}
+                    </span>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+                {isUserCombo && combo.aiAdvice && (
+            <div className="border-b border-white/[0.04] px-4 py-1.5 text-[0.62rem] leading-relaxed text-gray-500">
+              <Sparkles className="mr-1 inline h-2.5 w-2.5 text-accent-gold" />
+              {combo.aiAdvice}
+              {combo.providerUsed && (
+                <span className="ml-1.5 font-mono text-[0.46rem] uppercase text-gray-600">
+                  · {combo.providerUsed}
+                </span>
+              )}
+            </div>
+          )}
+          {locked && (
+            <p className="border-b border-white/[0.06] px-4 py-2.5 text-[0.85rem] text-gray-300">
+              Paris en cours réservés aux abonnés.{' '}
+              <Link to="/abonnement" className="font-semibold text-accent-gold underline underline-offset-4">
+                Débloquer
+              </Link>
+            </p>
+          )}
+          <div className="divide-y divide-white/[0.04]">
+            {(combo.picks || []).map((pick, index) => {
+              const evaluation = pick.evaluation || { status: 'pending' }
+              return (
+                <TicketMatchRow
+                  key={`${pick.matchId}-${index}`}
+                  pick={pick}
+                  sport={combo.sport}
+                  locked={locked}
+                  evaluation={evaluation}
+                  showSeparator={index < (combo.picks?.length || 0) - 1}
+                />
               )
             })}
           </div>
         </div>
       )}
-            {isUserCombo && combo.aiAdvice && (
-        <div className="border-b border-white/[0.04] px-4 py-1.5 text-[0.62rem] leading-relaxed text-gray-500">
-          <Sparkles className="mr-1 inline h-2.5 w-2.5 text-accent-gold" />
-          {combo.aiAdvice}
-          {combo.providerUsed && (
-            <span className="ml-1.5 font-mono text-[0.46rem] uppercase text-gray-600">
-              · {combo.providerUsed}
-            </span>
-          )}
-        </div>
-      )}
-      {locked && (
-        <p className="border-b border-white/[0.06] px-4 py-2.5 text-[0.85rem] text-gray-300">
-          Paris en cours réservés aux abonnés.{' '}
-          <Link to="/abonnement" className="font-semibold text-accent-gold underline underline-offset-4">
-            Débloquer
-          </Link>
-        </p>
-      )}
-      <div className="divide-y divide-white/[0.04]">
-        {(combo.picks || []).map((pick, index) => {
-          const evaluation = pick.evaluation || { status: 'pending' }
-          return (
-            <TicketMatchRow
-              key={`${pick.matchId}-${index}`}
-              pick={pick}
-              sport={combo.sport}
-              locked={locked}
-              evaluation={evaluation}
-              showSeparator={index < (combo.picks?.length || 0) - 1}
-            />
-          )
-        })}
-      </div>
     </div>
   )
 }

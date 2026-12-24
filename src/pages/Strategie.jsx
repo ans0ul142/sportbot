@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -8,6 +8,8 @@ import {
   Trash2,
   Trophy,
 } from 'lucide-react'
+import TicketToggle from '../components/TicketToggle'
+import { useSingleOpen } from '../hooks/useSingleOpen'
 import { useWorldMatches } from '../hooks/useWorldMatches'
 import { STRATEGY_RULE_CATALOG } from '../lib/bettingStrategy'
 import { buildStrategyBoard } from '../lib/strategyBoard'
@@ -110,7 +112,8 @@ export default function Strategie({ embedded = false }) {
   const { previsions, loading: previsionsLoading } = usePrevisions()
   const [selectedPicks, setSelectedPicks] = useState([])
   const [typedOdds, setTypedOdds] = useState({})
-  const [openRules, setOpenRules] = useState({})
+  const [openRule, toggleRule] = useSingleOpen()
+  const [openTicket, toggleTicket] = useSingleOpen()
   const [builderError, setBuilderError] = useState(null)
   const [strategyAudits, setStrategyAudits] = useState({})
   const [customCopied, setCustomCopied] = useState(false)
@@ -232,9 +235,6 @@ export default function Strategie({ embedded = false }) {
     }),
     [activeTotalOdds, activeAverage, selectedPicks],
   )
-
-  const toggleRule = (code) =>
-    setOpenRules((current) => ({ ...current, [code]: !current[code] }))
 
   const oddsKey = (signal) => `${signal.code}|${matchKey(signal.match)}`
 
@@ -531,14 +531,15 @@ export default function Strategie({ embedded = false }) {
                   </div>
                   <div className="space-y-2">
                     {category.groups.map((group) => {
-                      const open = Boolean(openRules[group.code])
+                      const open = openRule === group.code
                       return (
                         <div
                           key={group.code}
                           className="overflow-hidden rounded-xl border border-white/8 bg-white/[0.015]"
                         >
                           <button
-                            onClick={() => toggleRule(group.code)}
+                            onClick={(event) => toggleRule(group.code, event)}
+                            aria-expanded={open}
                             className="flex w-full flex-wrap items-center gap-2 px-3 py-2.5 text-left"
                           >
                             <span className="rounded bg-accent-gold/10 px-1.5 py-0.5 font-mono text-[0.55rem] font-bold text-accent-gold">
@@ -844,6 +845,8 @@ export default function Strategie({ embedded = false }) {
             {strategyHistory.map((combo) => (
               <StrategyHistoryCard
                 key={combo.historyId || `${combo.date}-${combo.id}`}
+                open={openTicket === (combo.historyId || `${combo.date}-${combo.id}`)}
+                onToggle={(event) => toggleTicket(combo.historyId || `${combo.date}-${combo.id}`, event)}
                 combo={combo}
                 onStatus={changeStatus}
                 onDelete={removeUserCombo}
@@ -936,7 +939,8 @@ function Mini({ label, value }) {
   )
 }
 
-function StrategyHistoryCard({ combo, onStatus, onDelete }) {
+function StrategyHistoryCard({ combo, open, onToggle, onStatus, onDelete }) {
+  const panelId = useId()
   const isUserCombo = combo.isUserCombo === true
   const status =
     combo.status === 'won'
@@ -945,8 +949,8 @@ function StrategyHistoryCard({ combo, onStatus, onDelete }) {
         ? { color: 'red', label: 'Perdu' }
         : { color: 'gold', label: 'En cours' }
   return (
-    <div className="rounded-xl border border-white/8 bg-white/[0.015] p-3">
-      <div className="flex flex-wrap items-start justify-between gap-2">
+    <div className="overflow-hidden rounded-xl border border-white/8 bg-white/[0.015]">
+      <div className="flex flex-wrap items-start justify-between gap-2 p-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-archivo text-[0.8rem] font-bold text-white">
@@ -984,11 +988,11 @@ function StrategyHistoryCard({ combo, onStatus, onDelete }) {
           </div>
         )}
       </div>
-      <details className="mt-2">
-        <summary className="cursor-pointer font-mono text-[0.5rem] uppercase tracking-wide text-gray-500">
-          Voir les {combo.picks?.length || 0} sélections
-        </summary>
-        <div className="mt-1.5 overflow-hidden rounded-xl border border-[#1e2433]">
+      {combo.picks?.length > 0 && (
+        <TicketToggle open={open} onToggle={onToggle} count={combo.picks.length} panelId={panelId} />
+      )}
+      {open && (
+        <div id={panelId} className="border-t border-[#1e2433]">
           {(combo.picks || []).map((pick, index) => {
             const evaluation = pick.evaluation || { status: 'pending' }
             return (
@@ -1002,7 +1006,7 @@ function StrategyHistoryCard({ combo, onStatus, onDelete }) {
             )
           })}
         </div>
-      </details>
+      )}
     </div>
   )
 }
