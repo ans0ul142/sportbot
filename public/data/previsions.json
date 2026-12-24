@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-24T01:00:37.667Z",
+  "generatedAt": "2026-12-24T08:45:36.976Z",
   "season": "2026-27",
   "source": "football-data+espn",
   "totals": {
-    "fixtures": 131,
+    "fixtures": 127,
     "leagues": 8,
     "bySport": {
       "football": 124,
-      "basketball": 7,
+      "basketball": 3,
       "volleyball": 0,
       "tennis": 0,
       "hockey": 0
     },
     "combos": 6
   },
-  "combosGeneratedAt": "2026-12-24T01:00:37.667Z",
+  "combosGeneratedAt": "2026-12-24T08:45:36.976Z",
   "restricted": true,
   "leagues": {
     "epl": {
@@ -2869,52 +2869,8 @@
       "leagues": {
         "nba": {
           "name": "NBA",
-          "playedMatches": 438,
+          "playedMatches": 453,
           "fixtures": [
-            {
-              "fixtureId": "espn-basketball-401910183",
-              "sport": "basketball",
-              "home": "Phoenix Suns",
-              "away": "Indiana Pacers",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-24T02:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910184",
-              "sport": "basketball",
-              "home": "Los Angeles Lakers",
-              "away": "Denver Nuggets",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-24T03:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910185",
-              "sport": "basketball",
-              "home": "Sacramento Kings",
-              "away": "Dallas Mavericks",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-24T03:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910186",
-              "sport": "basketball",
-              "home": "LA Clippers",
-              "away": "Golden State Warriors",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-24T03:30:00.000Z",
-              "locked": true
-            },
             {
               "fixtureId": "espn-basketball-401909097",
               "sport": "basketball",
@@ -2954,7 +2910,7 @@
         }
       },
       "totals": {
-        "fixtures": 7,
+        "fixtures": 3,
         "leagues": 1
       }
     },
@@ -3024,8 +2980,8 @@
             "consensus": 1.03,
             "probability": 92,
             "source": "Calibration marché",
-            "observedAt": "2026-12-24T01:02:26.818Z",
-            "observedTime": "01:02",
+            "observedAt": "2026-12-24T08:47:38.204Z",
+            "observedTime": "08:47",
             "explanation": "1X retenu car la probabilité IA de 92 % offre une cote de marché de 1.04.",
             "marketLabel": "Double chance"
           }
@@ -3058,8 +3014,8 @@
             "consensus": 1.11,
             "probability": 85,
             "source": "Calibration marché",
-            "observedAt": "2026-12-24T01:02:26.818Z",
-            "observedTime": "01:02",
+            "observedAt": "2026-12-24T08:47:38.204Z",
+            "observedTime": "08:47",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 85 % offre une cote de marché de 1.12.",
             "marketLabel": "Total"
           }
@@ -3109,8 +3065,8 @@
             "consensus": 1.12,
             "probability": 85,
             "source": "Calibration marché",
-            "observedAt": "2026-12-24T01:02:26.821Z",
-            "observedTime": "01:02",
+            "observedAt": "2026-12-24T08:47:38.207Z",
+            "observedTime": "08:47",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 85 % offre une cote de marché de 1.13.",
             "marketLabel": "Total"
           }
@@ -3143,8 +3099,8 @@
             "consensus": 1.13,
             "probability": 84,
             "source": "Calibration marché",
-            "observedAt": "2026-12-24T01:02:26.821Z",
-            "observedTime": "01:02",
+            "observedAt": "2026-12-24T08:47:38.207Z",
+            "observedTime": "08:47",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 84 % offre une cote de marché de 1.14.",
             "marketLabel": "Total"
           }
@@ -3177,8 +3133,8 @@
             "consensus": 1.14,
             "probability": 83,
             "source": "Calibration marché",
-            "observedAt": "2026-12-24T01:02:26.821Z",
-            "observedTime": "01:02",
+            "observedAt": "2026-12-24T08:47:38.207Z",
+            "observedTime": "08:47",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 83 % offre une cote de marché de 1.15.",
             "marketLabel": "Total"
           }
@@ -3231,16 +3187,16 @@
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "status": "pending",
-      "confidence": 72,
+      "confidence": 71,
       "generated": true,
       "picks": [
         {
-          "home": "Sacramento Kings",
-          "away": "Dallas Mavericks",
-          "kickoff": "03:00",
-          "kickoffISO": "2026-12-24T03:00:00.000Z",
-          "date": "2026-12-24T03:00:00.000Z",
-          "startTime": "2026-12-24T03:00:00.000Z",
+          "home": "New York Knicks",
+          "away": "San Antonio Spurs",
+          "kickoff": "17:00",
+          "kickoffISO": "2026-12-25T17:00:00.000Z",
+          "date": "2026-12-25T17:00:00.000Z",
+          "startTime": "2026-12-25T17:00:00.000Z",
           "leagueId": "espn-basketball-basketball-nba",
           "leagueName": "NBA",
           "competition": "NBA",
@@ -3248,12 +3204,12 @@
           "locked": true
         },
         {
-          "home": "LA Clippers",
-          "away": "Golden State Warriors",
-          "kickoff": "03:30",
-          "kickoffISO": "2026-12-24T03:30:00.000Z",
-          "date": "2026-12-24T03:30:00.000Z",
-          "startTime": "2026-12-24T03:30:00.000Z",
+          "home": "Boston Celtics",
+          "away": "Miami Heat",
+          "kickoff": "19:30",
+          "kickoffISO": "2026-12-25T19:30:00.000Z",
+          "date": "2026-12-25T19:30:00.000Z",
+          "startTime": "2026-12-25T19:30:00.000Z",
           "leagueId": "espn-basketball-basketball-nba",
           "leagueName": "NBA",
           "competition": "NBA",
@@ -3270,9 +3226,22 @@
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
       "status": "pending",
-      "confidence": 71,
+      "confidence": 67,
       "generated": true,
       "picks": [
+        {
+          "home": "Los Angeles Lakers",
+          "away": "Philadelphia 76ers",
+          "kickoff": "22:00",
+          "kickoffISO": "2026-12-25T22:00:00.000Z",
+          "date": "2026-12-25T22:00:00.000Z",
+          "startTime": "2026-12-25T22:00:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "country": "États-Unis",
+          "locked": true
+        },
         {
           "home": "Boston Celtics",
           "away": "Miami Heat",
@@ -3298,19 +3267,6 @@
           "competition": "NBA",
           "country": "États-Unis",
           "locked": true
-        },
-        {
-          "home": "Los Angeles Lakers",
-          "away": "Denver Nuggets",
-          "kickoff": "03:00",
-          "kickoffISO": "2026-12-24T03:00:00.000Z",
-          "date": "2026-12-24T03:00:00.000Z",
-          "startTime": "2026-12-24T03:00:00.000Z",
-          "leagueId": "espn-basketball-basketball-nba",
-          "leagueName": "NBA",
-          "competition": "NBA",
-          "country": "États-Unis",
-          "locked": true
         }
       ],
       "locked": true
@@ -3322,22 +3278,9 @@
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "status": "pending",
-      "confidence": 70,
+      "confidence": 65,
       "generated": true,
       "picks": [
-        {
-          "home": "Phoenix Suns",
-          "away": "Indiana Pacers",
-          "kickoff": "02:00",
-          "kickoffISO": "2026-12-24T02:00:00.000Z",
-          "date": "2026-12-24T02:00:00.000Z",
-          "startTime": "2026-12-24T02:00:00.000Z",
-          "leagueId": "espn-basketball-basketball-nba",
-          "leagueName": "NBA",
-          "competition": "NBA",
-          "country": "États-Unis",
-          "locked": true
-        },
         {
           "home": "Los Angeles Lakers",
           "away": "Philadelphia 76ers",
