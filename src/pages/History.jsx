@@ -2,6 +2,8 @@ import { useEffect, useId, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Check, ChevronDown, Clock, Filter, RefreshCw, Send, Sparkles, Trash2, Trophy, X } from 'lucide-react'
 import site from '../config/site'
+import TicketToggle from '../components/TicketToggle'
+import { useSingleOpen } from '../hooks/useSingleOpen'
 import { useAuth } from '../lib/auth'
 import { canSeeHistoryCombo } from '../lib/access'
 import { hasFullAccess } from '../lib/supabase'
@@ -45,6 +47,7 @@ const STATUS_TABS = [
 ]
 
 export default function History({ embedded = false }) {
+  const [openTicket, toggleTicket] = useSingleOpen()
   const { user } = useAuth()
   const hasAccess = hasFullAccess(user)
   const {
@@ -569,15 +572,20 @@ export default function History({ embedded = false }) {
         </div>
       ) : (
         <div className="mt-5 space-y-3">
-          {filtered.map((combo) => (
+          {filtered.map((combo) => {
+            const key = combo.historyId || `${combo.date}-${combo.id}`
+            return (
             <HistoryCombo
-              key={combo.historyId || `${combo.date}-${combo.id}`}
+              key={key}
               combo={combo}
+              open={openTicket === key}
+              onToggle={(event) => toggleTicket(key, event)}
               locked={!canSeeHistoryCombo(combo, hasAccess)}
               onStatus={changeUserComboStatus}
               onDelete={removeUserCombo}
             />
-          ))}
+            )
+          })}
         </div>
       )}
     </div>
@@ -596,8 +604,7 @@ function Stat({ label, value, hint, color = 'text-white' }) {
   )
 }
 
-function HistoryCombo({ combo, locked, onStatus, onDelete }) {
-  const [open, setOpen] = useState(false)
+function HistoryCombo({ combo, locked, open, onToggle, onStatus, onDelete }) {
   const panelId = useId()
   const count = combo.picks?.length || 0
   const sport = sportById(combo.sport)
@@ -668,23 +675,13 @@ function HistoryCombo({ combo, locked, onStatus, onDelete }) {
         </div>
       </div>
       {count > 0 && (
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          aria-expanded={open}
-          aria-controls={panelId}
-          className="flex min-h-11 w-full items-center justify-between gap-3 border-t border-white/[0.06] px-4 py-2 text-left text-[0.85rem] font-medium text-gray-200 transition hover:bg-white/[0.03]"
-        >
-          <span>
-            {open ? 'Masquer' : 'Voir'} {count > 1 ? `les ${count} sélections` : 'la sélection'}
-            {evaluatedPicks.length > 0 && (
-              <span className="ml-2 font-normal text-gray-400">
-                {wonPicks} sur {evaluatedPicks.length} validée{wonPicks > 1 ? 's' : ''}
-              </span>
-            )}
-          </span>
-          <ChevronDown className={`h-4 w-4 shrink-0 text-accent-gold transition-transform ${open ? 'rotate-180' : ''}`} />
-        </button>
+        <TicketToggle
+          open={open}
+          onToggle={onToggle}
+          count={count}
+          panelId={panelId}
+          note={evaluatedPicks.length > 0 ? `${wonPicks} sur ${evaluatedPicks.length} validée${wonPicks > 1 ? 's' : ''}` : ''}
+        />
       )}
       {open && (
         <div id={panelId} className="border-t border-white/[0.06]">
