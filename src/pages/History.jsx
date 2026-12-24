@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Check, ChevronDown, Clock, Filter, RefreshCw, Send, Sparkles, Trash2, Trophy, X } from 'lucide-react'
+import site from '../config/site'
 import { useAuth } from '../lib/auth'
 import { canSeeHistoryCombo } from '../lib/access'
 import { hasFullAccess } from '../lib/supabase'
@@ -304,7 +305,7 @@ export default function History({ embedded = false }) {
       </div>
 
       <a
-        href="https://t.me/sportbotai"
+        href={site.socials.find((item) => item.label === 'Telegram')?.href}
         target="_blank"
         rel="noreferrer"
         className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#229ED9]/30 bg-gradient-to-r from-[#229ED9]/[0.12] to-transparent px-4 py-3 transition hover:border-[#229ED9]/50"

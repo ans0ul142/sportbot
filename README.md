@@ -162,7 +162,7 @@ autre schéma de fichier temporaire, ajoutez son motif dans `server.watch.ignore
 ```js
 brandPrefix: 'SPORT',      // partie blanche du logo
 brandSuffix: 'BOT',        // partie verte
-email: 'contact@sportbot.ai',
+email: 'korokalkul@gmail.com',
 plans: [...],              // formules d'abonnement
 paymentMethods: [...],     // Wave, Orange Money, MTN, Moov
 ```

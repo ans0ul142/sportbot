@@ -22,13 +22,11 @@ export const site = {
   sportsLine: 'Football · Basketball · Volleyball · Tennis · Hockey sur glace',
 
   // --- Contact & réseaux ----------------------------------------------------
-  // ⚠️ Comptes hérités de l’ancienne marque : à remplacer par les comptes Kôrô Kalkul.
-  email: 'contact@sportbot.ai',
+  // Facebook et TikTok : à ajouter quand les comptes Kôrô Kalkul existeront.
+  email: 'korokalkul@gmail.com',
   socials: [
-    { label: 'Facebook', href: 'https://www.facebook.com/people/SportBot-ai/61590909931910/' },
-    { label: 'WhatsApp', href: 'https://whatsapp.com/channel/0029VbBwoTE6LwHbYWGCI611' },
-    { label: 'Telegram', href: 'https://t.me/sportbotai' },
-    { label: 'TikTok', href: 'https://www.tiktok.com/@sportbot.ai' },
+    { label: 'WhatsApp', href: 'https://whatsapp.com/channel/0029VbAIXUvBVJl5pINyML1X' },
+    { label: 'Telegram', href: 'https://t.me/korokalkul' },
   ],
 
   // --- Chiffres affichés sur la landing ------------------------------------
