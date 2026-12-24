@@ -12,7 +12,7 @@ import {
 import { useAuth } from '../lib/auth'
 import { copyText } from '../lib/share'
 import site from '../config/site'
-import { buildReferralLink, isSupabaseEnabled, sumCommissions, supabase } from '../lib/supabase'
+import { cleanPlanLabel, buildReferralLink, isSupabaseEnabled, sumCommissions, supabase } from '../lib/supabase'
 import { Badge, Button } from '../components/ui'
 import { formatDateFR, formatMoney } from '../lib/format'
 
@@ -322,7 +322,7 @@ export default function Partner() {
                   <td className="px-4 py-2.5 font-mono text-[0.6rem] text-gray-500">
                     {commission.created_at ? formatDateFR(commission.created_at) : '—'}
                   </td>
-                  <td className="px-4 py-2.5 text-gray-400">{commission.plan_label || '—'}</td>
+                  <td className="px-4 py-2.5 text-gray-400">{cleanPlanLabel(commission.plan_label) || '—'}</td>
                   <td className="px-4 py-2.5 font-mono font-bold text-white">
                     {formatMoney(Math.round(Number(commission.amount) || 0), commission.currency || 'FCFA')}
                   </td>

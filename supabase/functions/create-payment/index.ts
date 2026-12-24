@@ -19,8 +19,8 @@ const corsHeaders = {
 }
 
 const PLANS: Record<string, { amount: number; label: string; days: number }> = {
-  weekly: { amount: 2250, label: 'Sportbot Pass Hebdomadaire', days: 7 },
-  monthly: { amount: 7500, label: 'Sportbot Pass Mensuel', days: 30 },
+  weekly: { amount: 2250, label: 'Kôrô Kalkul Hebdomadaire', days: 7 },
+  monthly: { amount: 7500, label: 'Kôrô Kalkul Mensuel', days: 30 },
 }
 
 const PAYMENT_METHODS: Record<string, string> = {

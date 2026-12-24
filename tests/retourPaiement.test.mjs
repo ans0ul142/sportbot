@@ -32,3 +32,12 @@ test('erreur de paiement : la vraie raison est affichée', async () => {
   assert.match(await functionErrorMessage(answer('oups', 500)), /code 500/)
   assert.match(await functionErrorMessage({ message: 'Failed to send a request to the Edge Function' }), /réseau/)
 })
+
+test('formule : l’ancien nom Sportbot n’est plus affiché', async () => {
+  const { cleanPlanLabel, mapProfileToUser } = await import('../src/lib/supabase.js')
+  assert.equal(cleanPlanLabel('Sportbot Pass Hebdomadaire'), 'Hebdomadaire')
+  assert.equal(cleanPlanLabel('Kôrô Kalkul Mensuel'), 'Mensuel')
+  assert.equal(cleanPlanLabel('Mensuel'), 'Mensuel')
+  const user = mapProfileToUser({ authUser: { id: 'u', email: 'a@b.c' }, subscription: { status: 'active', plan_id: 'weekly', plan_label: 'Sportbot Pass Hebdomadaire', expires_at: '2099-01-01T00:00:00Z' } })
+  assert.equal(user.planLabel, 'Hebdomadaire')
+})
