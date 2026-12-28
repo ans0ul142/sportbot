@@ -1,6 +1,372 @@
 {
-  "generatedAt": "2026-12-27T08:44:34.584Z",
+  "generatedAt": "2026-12-28T09:43:54.708Z",
   "combos": [
+    {
+      "id": "football-safe-duo",
+      "historyId": "2026-12-28|football-safe-duo",
+      "date": "2026-12-28",
+      "sport": "football",
+      "label": "Duo Kôrô",
+      "styleKey": "safe-duo",
+      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
+      "status": "pending",
+      "confidence": 92,
+      "picks": [
+        {
+          "home": "Porto",
+          "away": "Nacional",
+          "kickoff": "20:45",
+          "kickoffISO": "2026-12-28T20:45:00.000Z",
+          "date": "2026-12-28T20:45:00.000Z",
+          "startTime": "2026-12-28T20:45:00.000Z",
+          "leagueId": "P1",
+          "leagueName": "Primeira Liga",
+          "competition": "Primeira Liga",
+          "locked": true
+        },
+        {
+          "home": "Southampton",
+          "away": "Cardiff",
+          "kickoff": "00:00",
+          "kickoffISO": "2027-01-01T00:00:00",
+          "date": "2027-01-01T00:00:00",
+          "startTime": "2027-01-01T00:00:00",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "competition": "Championship",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "football-equilibre-trio",
+      "historyId": "2026-12-28|football-equilibre-trio",
+      "date": "2026-12-28",
+      "sport": "football",
+      "label": "Trio Kôrô",
+      "styleKey": "equilibre-trio",
+      "tagline": "3 sélections max · probabilité ≥ 66 %",
+      "status": "pending",
+      "confidence": 86,
+      "picks": [
+        {
+          "home": "Birmingham",
+          "away": "Cardiff",
+          "kickoff": "19:45",
+          "kickoffISO": "2026-12-29T19:45:00.000Z",
+          "date": "2026-12-29T19:45:00.000Z",
+          "startTime": "2026-12-29T19:45:00.000Z",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "competition": "Championship",
+          "locked": true
+        },
+        {
+          "home": "Middlesbrough",
+          "away": "Preston",
+          "kickoff": "00:00",
+          "kickoffISO": "2027-01-01T00:00:00",
+          "date": "2027-01-01T00:00:00",
+          "startTime": "2027-01-01T00:00:00",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "competition": "Championship",
+          "locked": true
+        },
+        {
+          "home": "Southampton",
+          "away": "West Ham",
+          "kickoff": "20:15",
+          "kickoffISO": "2026-12-29T20:15:00.000Z",
+          "date": "2026-12-29T20:15:00.000Z",
+          "startTime": "2026-12-29T20:15:00.000Z",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "competition": "Championship",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "football-value-pick",
+      "historyId": "2026-12-28|football-value-pick",
+      "date": "2026-12-28",
+      "sport": "football",
+      "label": "Pari Valeur",
+      "styleKey": "value-pick",
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "status": "pending",
+      "confidence": 84,
+      "picks": [
+        {
+          "home": "Middlesbrough",
+          "away": "Bolton",
+          "kickoff": "19:45",
+          "kickoffISO": "2026-12-29T19:45:00.000Z",
+          "date": "2026-12-29T19:45:00.000Z",
+          "startTime": "2026-12-29T19:45:00.000Z",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "competition": "Championship",
+          "locked": true
+        },
+        {
+          "home": "Ipswich",
+          "away": "Chelsea",
+          "kickoff": "20:15",
+          "kickoffISO": "2026-12-30T20:15:00.000Z",
+          "date": "2026-12-30T20:15:00.000Z",
+          "startTime": "2026-12-30T20:15:00.000Z",
+          "leagueId": "E0",
+          "leagueName": "Premier League",
+          "competition": "Premier League",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "basketball-safe-duo",
+      "historyId": "2026-12-28|basketball-safe-duo",
+      "date": "2026-12-28",
+      "sport": "basketball",
+      "label": "Duo Kôrô",
+      "styleKey": "safe-duo",
+      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
+      "status": "pending",
+      "confidence": 73,
+      "picks": [
+        {
+          "home": "Boston Celtics",
+          "away": "Cleveland Cavaliers",
+          "kickoff": "01:00",
+          "kickoffISO": "2026-12-29T01:00:00.000Z",
+          "date": "2026-12-29T01:00:00.000Z",
+          "startTime": "2026-12-29T01:00:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "locked": true
+        },
+        {
+          "home": "Phoenix Suns",
+          "away": "Golden State Warriors",
+          "kickoff": "02:00",
+          "kickoffISO": "2026-12-29T02:00:00.000Z",
+          "date": "2026-12-29T02:00:00.000Z",
+          "startTime": "2026-12-29T02:00:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "basketball-equilibre-trio",
+      "historyId": "2026-12-28|basketball-equilibre-trio",
+      "date": "2026-12-28",
+      "sport": "basketball",
+      "label": "Trio Kôrô",
+      "styleKey": "equilibre-trio",
+      "tagline": "3 sélections max · probabilité ≥ 66 %",
+      "status": "pending",
+      "confidence": 71,
+      "picks": [
+        {
+          "home": "Denver Nuggets",
+          "away": "Minnesota Timberwolves",
+          "kickoff": "03:30",
+          "kickoffISO": "2026-12-29T03:30:00.000Z",
+          "date": "2026-12-29T03:30:00.000Z",
+          "startTime": "2026-12-29T03:30:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "locked": true
+        },
+        {
+          "home": "Toronto Raptors",
+          "away": "New Orleans Pelicans",
+          "kickoff": "00:30",
+          "kickoffISO": "2026-12-29T00:30:00.000Z",
+          "date": "2026-12-29T00:30:00.000Z",
+          "startTime": "2026-12-29T00:30:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "locked": true
+        },
+        {
+          "home": "Boston Celtics",
+          "away": "Cleveland Cavaliers",
+          "kickoff": "01:00",
+          "kickoffISO": "2026-12-29T01:00:00.000Z",
+          "date": "2026-12-29T01:00:00.000Z",
+          "startTime": "2026-12-29T01:00:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "basketball-value-pick",
+      "historyId": "2026-12-28|basketball-value-pick",
+      "date": "2026-12-28",
+      "sport": "basketball",
+      "label": "Pari Valeur",
+      "styleKey": "value-pick",
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "status": "pending",
+      "confidence": 62,
+      "picks": [
+        {
+          "home": "Toronto Raptors",
+          "away": "New Orleans Pelicans",
+          "kickoff": "00:30",
+          "kickoffISO": "2026-12-29T00:30:00.000Z",
+          "date": "2026-12-29T00:30:00.000Z",
+          "startTime": "2026-12-29T00:30:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "hockey-safe-duo",
+      "historyId": "2026-12-28|hockey-safe-duo",
+      "date": "2026-12-28",
+      "sport": "hockey",
+      "label": "Duo Kôrô",
+      "styleKey": "safe-duo",
+      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
+      "status": "pending",
+      "confidence": 78,
+      "picks": [
+        {
+          "home": "Winnipeg Jets",
+          "away": "San Jose Sharks",
+          "kickoff": "01:00",
+          "kickoffISO": "2026-12-29T01:00:00.000Z",
+          "date": "2026-12-29T01:00:00.000Z",
+          "startTime": "2026-12-29T01:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        },
+        {
+          "home": "Washington Capitals",
+          "away": "Edmonton Oilers",
+          "kickoff": "00:00",
+          "kickoffISO": "2026-12-29T00:00:00.000Z",
+          "date": "2026-12-29T00:00:00.000Z",
+          "startTime": "2026-12-29T00:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "hockey-equilibre-trio",
+      "historyId": "2026-12-28|hockey-equilibre-trio",
+      "date": "2026-12-28",
+      "sport": "hockey",
+      "label": "Trio Kôrô",
+      "styleKey": "equilibre-trio",
+      "tagline": "3 sélections max · probabilité ≥ 66 %",
+      "status": "pending",
+      "confidence": 76,
+      "picks": [
+        {
+          "home": "Vancouver Canucks",
+          "away": "Los Angeles Kings",
+          "kickoff": "02:30",
+          "kickoffISO": "2026-12-29T02:30:00.000Z",
+          "date": "2026-12-29T02:30:00.000Z",
+          "startTime": "2026-12-29T02:30:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        },
+        {
+          "home": "Minnesota Wild",
+          "away": "Vegas Golden Knights",
+          "kickoff": "19:00",
+          "kickoffISO": "2026-12-28T19:00:00.000Z",
+          "date": "2026-12-28T19:00:00.000Z",
+          "startTime": "2026-12-28T19:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        },
+        {
+          "home": "Florida Panthers",
+          "away": "Nashville Predators",
+          "kickoff": "00:00",
+          "kickoffISO": "2026-12-29T00:00:00.000Z",
+          "date": "2026-12-29T00:00:00.000Z",
+          "startTime": "2026-12-29T00:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "hockey-value-pick",
+      "historyId": "2026-12-28|hockey-value-pick",
+      "date": "2026-12-28",
+      "sport": "hockey",
+      "label": "Pari Valeur",
+      "styleKey": "value-pick",
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "status": "pending",
+      "confidence": 73,
+      "picks": [
+        {
+          "home": "Carolina Hurricanes",
+          "away": "Tampa Bay Lightning",
+          "kickoff": "00:00",
+          "kickoffISO": "2026-12-29T00:00:00.000Z",
+          "date": "2026-12-29T00:00:00.000Z",
+          "startTime": "2026-12-29T00:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        },
+        {
+          "home": "Buffalo Sabres",
+          "away": "Detroit Red Wings",
+          "kickoff": "00:00",
+          "kickoffISO": "2026-12-29T00:00:00.000Z",
+          "date": "2026-12-29T00:00:00.000Z",
+          "startTime": "2026-12-29T00:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
     {
       "id": "football-safe-duo",
       "historyId": "2026-12-27|football-safe-duo",
@@ -129,217 +495,711 @@
     },
     {
       "id": "basketball-safe-duo",
-      "historyId": "2026-12-27|basketball-safe-duo",
       "date": "2026-12-27",
-      "sport": "basketball",
+      "rule": null,
       "label": "Duo Kôrô",
-      "styleKey": "safe-duo",
-      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
-      "status": "pending",
-      "confidence": 71,
       "picks": [
         {
-          "home": "Houston Rockets",
           "away": "Oklahoma City Thunder",
-          "kickoff": "20:30",
-          "kickoffISO": "2026-12-27T20:30:00.000Z",
+          "code": null,
           "date": "2026-12-27T20:30:00.000Z",
-          "startTime": "2026-12-27T20:30:00.000Z",
+          "home": "Houston Rockets",
+          "odds": 1.34,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "20:30",
+          "matchId": "espn-basketball-401910195",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-basketball-basketball-nba",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Plus de (215.5)",
+          "startTime": "2026-12-27T20:30:00.000Z",
+          "confidence": 71,
+          "evaluation": {
+            "status": "won",
+            "actual": "221",
+            "expected": "> 215.5"
+          },
+          "kickoffISO": "2026-12-27T20:30:00.000Z",
           "leagueName": "NBA",
+          "marketFull": "Total points",
           "competition": "NBA",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Plus de 215.5 pts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 102,
+            "away": 119
+          },
+          "halfScore": {
+            "home": 27,
+            "away": 31
+          }
         },
         {
-          "home": "Orlando Magic",
           "away": "Milwaukee Bucks",
-          "kickoff": "23:00",
-          "kickoffISO": "2026-12-27T23:00:00.000Z",
+          "code": null,
           "date": "2026-12-27T23:00:00.000Z",
-          "startTime": "2026-12-27T23:00:00.000Z",
+          "home": "Orlando Magic",
+          "odds": 1.34,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "1X2",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "23:00",
+          "matchId": "espn-basketball-401910199",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-basketball-basketball-nba",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "V1",
+          "startTime": "2026-12-27T23:00:00.000Z",
+          "confidence": 71,
+          "evaluation": {
+            "status": "won",
+            "actual": "home",
+            "expected": "home"
+          },
+          "kickoffISO": "2026-12-27T23:00:00.000Z",
           "leagueName": "NBA",
+          "marketFull": "Vainqueur",
           "competition": "NBA",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Orlando Magic gagne (1)",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 113,
+            "away": 92
+          },
+          "halfScore": {
+            "home": 31,
+            "away": 24
+          }
         }
       ],
-      "locked": true
+      "sport": "basketball",
+      "stake": 3000,
+      "ruleId": null,
+      "status": "won",
+      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
+      "ruleCode": null,
+      "strategy": false,
+      "styleKey": "safe-duo",
+      "historyId": "2026-12-27|basketball-safe-duo",
+      "qualified": null,
+      "ruleLabel": null,
+      "totalOdds": 1.8,
+      "archivedAt": "2026-12-27T08:45:41.003Z",
+      "confidence": 71,
+      "averageSuccessRate": 71,
+      "settledAt": "2026-12-28T09:43:54.710Z"
     },
     {
       "id": "basketball-equilibre-trio",
-      "historyId": "2026-12-27|basketball-equilibre-trio",
       "date": "2026-12-27",
-      "sport": "basketball",
+      "rule": null,
       "label": "Trio Kôrô",
-      "styleKey": "equilibre-trio",
-      "tagline": "3 sélections max · probabilité ≥ 66 %",
-      "status": "pending",
-      "confidence": 71,
       "picks": [
         {
-          "home": "Miami Heat",
           "away": "Charlotte Hornets",
-          "kickoff": "23:00",
-          "kickoffISO": "2026-12-27T23:00:00.000Z",
+          "code": null,
           "date": "2026-12-27T23:00:00.000Z",
+          "home": "Miami Heat",
+          "odds": 1.34,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "23:00",
+          "matchId": "espn-basketball-401910197",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
+          "leagueId": "espn-basketball-basketball-nba",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Plus de (213.5)",
           "startTime": "2026-12-27T23:00:00.000Z",
-          "leagueId": "espn-basketball-basketball-nba",
+          "confidence": 71,
+          "evaluation": {
+            "status": "won",
+            "actual": "252",
+            "expected": "> 213.5"
+          },
+          "kickoffISO": "2026-12-27T23:00:00.000Z",
           "leagueName": "NBA",
+          "marketFull": "Total points",
           "competition": "NBA",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Plus de 213.5 pts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 123,
+            "away": 129
+          },
+          "halfScore": {
+            "home": 38,
+            "away": 27
+          }
         },
         {
-          "home": "San Antonio Spurs",
           "away": "Atlanta Hawks",
-          "kickoff": "00:00",
-          "kickoffISO": "2026-12-28T00:00:00.000Z",
+          "code": null,
           "date": "2026-12-28T00:00:00.000Z",
-          "startTime": "2026-12-28T00:00:00.000Z",
+          "home": "San Antonio Spurs",
+          "odds": 1.35,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "00:00",
+          "matchId": "espn-basketball-401910202",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-basketball-basketball-nba",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Plus de (208.5)",
+          "startTime": "2026-12-28T00:00:00.000Z",
+          "confidence": 71,
+          "evaluation": {
+            "status": "won",
+            "actual": "228",
+            "expected": "> 208.5"
+          },
+          "kickoffISO": "2026-12-28T00:00:00.000Z",
           "leagueName": "NBA",
+          "marketFull": "Total points",
           "competition": "NBA",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Plus de 208.5 pts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 132,
+            "away": 96
+          },
+          "halfScore": {
+            "home": 28,
+            "away": 19
+          }
         },
         {
-          "home": "Golden State Warriors",
           "away": "Minnesota Timberwolves",
-          "kickoff": "01:30",
-          "kickoffISO": "2026-12-28T01:30:00.000Z",
+          "code": null,
           "date": "2026-12-28T01:30:00.000Z",
-          "startTime": "2026-12-28T01:30:00.000Z",
+          "home": "Golden State Warriors",
+          "odds": 1.35,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "01:30",
+          "matchId": "espn-basketball-401910204",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-basketball-basketball-nba",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Moins de (235.5)",
+          "startTime": "2026-12-28T01:30:00.000Z",
+          "confidence": 71,
+          "evaluation": {
+            "status": "won",
+            "actual": "209",
+            "expected": "< 235.5"
+          },
+          "kickoffISO": "2026-12-28T01:30:00.000Z",
           "leagueName": "NBA",
+          "marketFull": "Total points",
           "competition": "NBA",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Moins de 235.5 pts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 105,
+            "away": 104
+          },
+          "halfScore": {
+            "home": 33,
+            "away": 16
+          }
         }
       ],
-      "locked": true
+      "sport": "basketball",
+      "stake": 2000,
+      "ruleId": null,
+      "status": "won",
+      "tagline": "3 sélections max · probabilité ≥ 66 %",
+      "ruleCode": null,
+      "strategy": false,
+      "styleKey": "equilibre-trio",
+      "historyId": "2026-12-27|basketball-equilibre-trio",
+      "qualified": null,
+      "ruleLabel": null,
+      "totalOdds": 2.44,
+      "archivedAt": "2026-12-27T08:45:41.003Z",
+      "confidence": 71,
+      "averageSuccessRate": 71,
+      "settledAt": "2026-12-28T09:43:54.710Z"
     },
     {
       "id": "basketball-value-pick",
-      "historyId": "2026-12-27|basketball-value-pick",
       "date": "2026-12-27",
-      "sport": "basketball",
+      "rule": null,
       "label": "Pari Valeur",
-      "styleKey": "value-pick",
-      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
-      "status": "pending",
-      "confidence": 71,
       "picks": [
         {
-          "home": "Cleveland Cavaliers",
           "away": "Washington Wizards",
-          "kickoff": "23:00",
-          "kickoffISO": "2026-12-27T23:00:00.000Z",
+          "code": null,
           "date": "2026-12-27T23:00:00.000Z",
-          "startTime": "2026-12-27T23:00:00.000Z",
+          "home": "Cleveland Cavaliers",
+          "odds": 1.35,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "23:00",
+          "matchId": "espn-basketball-401910196",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-basketball-basketball-nba",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Plus de (220.5)",
+          "startTime": "2026-12-27T23:00:00.000Z",
+          "confidence": 71,
+          "evaluation": {
+            "status": "won",
+            "actual": "227",
+            "expected": "> 220.5"
+          },
+          "kickoffISO": "2026-12-27T23:00:00.000Z",
           "leagueName": "NBA",
+          "marketFull": "Total points",
           "competition": "NBA",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Plus de 220.5 pts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 123,
+            "away": 104
+          },
+          "halfScore": {
+            "home": 30,
+            "away": 29
+          }
         },
         {
-          "home": "Denver Nuggets",
           "away": "Indiana Pacers",
-          "kickoff": "01:00",
-          "kickoffISO": "2026-12-28T01:00:00.000Z",
+          "code": null,
           "date": "2026-12-28T01:00:00.000Z",
-          "startTime": "2026-12-28T01:00:00.000Z",
+          "home": "Denver Nuggets",
+          "odds": 1.35,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "01:00",
+          "matchId": "espn-basketball-401910203",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-basketball-basketball-nba",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Moins de (239.5)",
+          "startTime": "2026-12-28T01:00:00.000Z",
+          "confidence": 71,
+          "evaluation": {
+            "status": "won",
+            "actual": "227",
+            "expected": "< 239.5"
+          },
+          "kickoffISO": "2026-12-28T01:00:00.000Z",
           "leagueName": "NBA",
+          "marketFull": "Total points",
           "competition": "NBA",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Moins de 239.5 pts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 125,
+            "away": 102
+          },
+          "halfScore": {
+            "home": 38,
+            "away": 23
+          }
         }
       ],
-      "locked": true
+      "sport": "basketball",
+      "stake": 1500,
+      "ruleId": null,
+      "status": "won",
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "ruleCode": null,
+      "strategy": false,
+      "styleKey": "value-pick",
+      "historyId": "2026-12-27|basketball-value-pick",
+      "qualified": null,
+      "ruleLabel": null,
+      "totalOdds": 1.82,
+      "archivedAt": "2026-12-27T08:45:41.003Z",
+      "confidence": 71,
+      "averageSuccessRate": 71,
+      "settledAt": "2026-12-28T09:43:54.711Z"
     },
     {
       "id": "hockey-safe-duo",
-      "historyId": "2026-12-27|hockey-safe-duo",
       "date": "2026-12-27",
-      "sport": "hockey",
+      "rule": null,
       "label": "Duo Kôrô",
-      "styleKey": "safe-duo",
-      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
-      "status": "pending",
-      "confidence": 83,
       "picks": [
         {
-          "home": "Anaheim Ducks",
           "away": "Colorado Avalanche",
-          "kickoff": "01:00",
-          "kickoffISO": "2026-12-28T01:00:00.000Z",
+          "code": null,
           "date": "2026-12-28T01:00:00.000Z",
-          "startTime": "2026-12-28T01:00:00.000Z",
+          "home": "Anaheim Ducks",
+          "odds": 1.16,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "01:00",
+          "matchId": "espn-hockey-401893011",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Plus de (4.5)",
+          "startTime": "2026-12-28T01:00:00.000Z",
+          "confidence": 83,
+          "evaluation": {
+            "status": "won",
+            "actual": "7",
+            "expected": "> 4.5"
+          },
+          "kickoffISO": "2026-12-28T01:00:00.000Z",
           "leagueName": "NHL",
+          "marketFull": "Total buts",
           "competition": "NHL",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Plus de 4.5 buts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 4,
+            "away": 3
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 0
+          }
         },
         {
-          "home": "New Jersey Devils",
           "away": "Boston Bruins",
-          "kickoff": "00:00",
-          "kickoffISO": "2026-12-28T00:00:00.000Z",
+          "code": null,
           "date": "2026-12-28T00:00:00.000Z",
-          "startTime": "2026-12-28T00:00:00.000Z",
+          "home": "New Jersey Devils",
+          "odds": 1.17,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "00:00",
+          "matchId": "espn-hockey-401893009",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Plus de (4.5)",
+          "startTime": "2026-12-28T00:00:00.000Z",
+          "confidence": 82,
+          "evaluation": {
+            "status": "won",
+            "actual": "5",
+            "expected": "> 4.5"
+          },
+          "kickoffISO": "2026-12-28T00:00:00.000Z",
           "leagueName": "NHL",
+          "marketFull": "Total buts",
           "competition": "NHL",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Plus de 4.5 buts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 1,
+            "away": 4
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 1
+          }
         }
       ],
-      "locked": true
+      "sport": "hockey",
+      "stake": 3000,
+      "ruleId": null,
+      "status": "won",
+      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
+      "ruleCode": null,
+      "strategy": false,
+      "styleKey": "safe-duo",
+      "historyId": "2026-12-27|hockey-safe-duo",
+      "qualified": null,
+      "ruleLabel": null,
+      "totalOdds": 1.36,
+      "archivedAt": "2026-12-27T08:45:41.003Z",
+      "confidence": 83,
+      "averageSuccessRate": 83,
+      "settledAt": "2026-12-28T09:43:54.711Z"
     },
     {
       "id": "hockey-equilibre-trio",
-      "historyId": "2026-12-27|hockey-equilibre-trio",
       "date": "2026-12-27",
-      "sport": "hockey",
+      "rule": null,
       "label": "Trio Kôrô",
-      "styleKey": "equilibre-trio",
-      "tagline": "3 sélections max · probabilité ≥ 66 %",
-      "status": "pending",
-      "confidence": 77,
       "picks": [
         {
-          "home": "Montreal Canadiens",
           "away": "Dallas Stars",
-          "kickoff": "00:00",
-          "kickoffISO": "2026-12-28T00:00:00.000Z",
+          "code": null,
           "date": "2026-12-28T00:00:00.000Z",
-          "startTime": "2026-12-28T00:00:00.000Z",
+          "home": "Montreal Canadiens",
+          "odds": 1.23,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "00:00",
+          "matchId": "espn-hockey-401893008",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Moins de (7.5)",
+          "startTime": "2026-12-28T00:00:00.000Z",
+          "confidence": 78,
+          "evaluation": {
+            "status": "won",
+            "actual": "5",
+            "expected": "< 7.5"
+          },
+          "kickoffISO": "2026-12-28T00:00:00.000Z",
           "leagueName": "NHL",
+          "marketFull": "Total buts",
           "competition": "NHL",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Moins de 7.5 buts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "halfScore": {
+            "home": 1,
+            "away": 1
+          }
         },
         {
-          "home": "New York Islanders",
           "away": "Ottawa Senators",
-          "kickoff": "00:00",
-          "kickoffISO": "2026-12-28T00:00:00.000Z",
+          "code": null,
           "date": "2026-12-28T00:00:00.000Z",
-          "startTime": "2026-12-28T00:00:00.000Z",
+          "home": "New York Islanders",
+          "odds": 1.24,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "00:00",
+          "matchId": "espn-hockey-401893010",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Moins de (7.5)",
+          "startTime": "2026-12-28T00:00:00.000Z",
+          "confidence": 77,
+          "evaluation": {
+            "status": "won",
+            "actual": "3",
+            "expected": "< 7.5"
+          },
+          "kickoffISO": "2026-12-28T00:00:00.000Z",
           "leagueName": "NHL",
+          "marketFull": "Total buts",
           "competition": "NHL",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Moins de 7.5 buts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 1
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 1
+          }
         },
         {
-          "home": "St. Louis Blues",
           "away": "New York Rangers",
-          "kickoff": "22:00",
-          "kickoffISO": "2026-12-27T22:00:00.000Z",
+          "code": null,
           "date": "2026-12-27T22:00:00.000Z",
-          "startTime": "2026-12-27T22:00:00.000Z",
+          "home": "St. Louis Blues",
+          "odds": 1.25,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "22:00",
+          "matchId": "espn-hockey-401893007",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Plus de (4.5)",
+          "startTime": "2026-12-27T22:00:00.000Z",
+          "confidence": 77,
+          "evaluation": {
+            "status": "won",
+            "actual": "6",
+            "expected": "> 4.5"
+          },
+          "kickoffISO": "2026-12-27T22:00:00.000Z",
           "leagueName": "NHL",
+          "marketFull": "Total buts",
           "competition": "NHL",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Plus de 4.5 buts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 4
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 2
+          }
         }
       ],
-      "locked": true
+      "sport": "hockey",
+      "stake": 2000,
+      "ruleId": null,
+      "status": "won",
+      "tagline": "3 sélections max · probabilité ≥ 66 %",
+      "ruleCode": null,
+      "strategy": false,
+      "styleKey": "equilibre-trio",
+      "historyId": "2026-12-27|hockey-equilibre-trio",
+      "qualified": null,
+      "ruleLabel": null,
+      "totalOdds": 1.91,
+      "archivedAt": "2026-12-27T08:45:41.003Z",
+      "confidence": 77,
+      "averageSuccessRate": 77,
+      "settledAt": "2026-12-28T09:43:54.711Z"
     },
     {
       "id": "hockey-value-pick",
@@ -519,6 +1379,10 @@
           "odds": 1.34,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 107,
+            "away": 111
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -532,6 +1396,10 @@
           "category": null,
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
+          "halfScore": {
+            "home": 37,
+            "away": 36
+          },
           "ruleLabel": "",
           "selection": "Plus de (207.5)",
           "startTime": "2026-12-26T20:30:00.000Z",
@@ -546,19 +1414,11 @@
           "marketFull": "Total points",
           "competition": "NBA",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 207.5 pts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 107,
-            "away": 111
-          },
-          "halfScore": {
-            "home": 37,
-            "away": 36
-          }
+          "highConfidence": false
         },
         {
           "away": "Memphis Grizzlies",
@@ -568,6 +1428,10 @@
           "odds": 1.34,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 100,
+            "away": 122
+          },
           "aiTier": null,
           "market": "1X2",
           "palier": null,
@@ -581,6 +1445,10 @@
           "category": null,
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
+          "halfScore": {
+            "home": 19,
+            "away": 32
+          },
           "ruleLabel": "",
           "selection": "V2",
           "startTime": "2026-12-27T03:30:00.000Z",
@@ -595,19 +1463,11 @@
           "marketFull": "Vainqueur",
           "competition": "NBA",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Memphis Grizzlies gagne (2)",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 100,
-            "away": 122
-          },
-          "halfScore": {
-            "home": 19,
-            "away": 32
-          }
+          "highConfidence": false
         }
       ],
       "sport": "basketball",
@@ -621,99 +1481,304 @@
       "historyId": "2026-12-26|basketball-safe-duo",
       "qualified": null,
       "ruleLabel": null,
+      "settledAt": "2026-12-27T08:44:34.587Z",
       "totalOdds": 1.8,
       "archivedAt": "2026-12-26T08:37:12.229Z",
       "confidence": 71,
-      "averageSuccessRate": 71,
-      "settledAt": "2026-12-27T08:44:34.587Z"
+      "averageSuccessRate": 71
     },
     {
       "id": "basketball-equilibre-trio",
-      "historyId": "2026-12-26|basketball-equilibre-trio",
       "date": "2026-12-26",
-      "sport": "basketball",
+      "rule": null,
       "label": "Trio Kôrô",
-      "styleKey": "equilibre-trio",
-      "tagline": "3 sélections max · probabilité ≥ 66 %",
-      "status": "pending",
-      "confidence": 71,
       "picks": [
         {
-          "home": "Orlando Magic",
           "away": "Milwaukee Bucks",
-          "kickoff": "23:00",
-          "kickoffISO": "2026-12-27T23:00:00.000Z",
+          "code": null,
           "date": "2026-12-27T23:00:00.000Z",
+          "home": "Orlando Magic",
+          "odds": 1.34,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "23:00",
+          "matchId": "espn-basketball-401910199",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
+          "leagueId": "espn-basketball-basketball-nba",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Plus de (213.5)",
           "startTime": "2026-12-27T23:00:00.000Z",
-          "leagueId": "espn-basketball-basketball-nba",
+          "confidence": 71,
+          "evaluation": {
+            "status": "lost",
+            "actual": "205",
+            "expected": "> 213.5"
+          },
+          "kickoffISO": "2026-12-27T23:00:00.000Z",
           "leagueName": "NBA",
+          "marketFull": "Total points",
           "competition": "NBA",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Plus de 213.5 pts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 113,
+            "away": 92
+          },
+          "halfScore": {
+            "home": 31,
+            "away": 24
+          }
         },
         {
-          "home": "Dallas Mavericks",
           "away": "Phoenix Suns",
-          "kickoff": "01:00",
-          "kickoffISO": "2026-12-27T01:00:00.000Z",
+          "code": null,
           "date": "2026-12-27T01:00:00.000Z",
-          "startTime": "2026-12-27T01:00:00.000Z",
+          "home": "Dallas Mavericks",
+          "odds": 1.34,
+          "rule": null,
+          "level": null,
+          "score": {
+            "home": 117,
+            "away": 109
+          },
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "01:00",
+          "matchId": "espn-basketball-401910193",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-basketball-basketball-nba",
+          "ruleName": null,
+          "halfScore": {
+            "home": 29,
+            "away": 29
+          },
+          "ruleLabel": "",
+          "selection": "Moins de (236.5)",
+          "startTime": "2026-12-27T01:00:00.000Z",
+          "confidence": 71,
+          "evaluation": {
+            "status": "won",
+            "actual": "226",
+            "expected": "< 236.5"
+          },
+          "kickoffISO": "2026-12-27T01:00:00.000Z",
           "leagueName": "NBA",
+          "marketFull": "Total points",
           "competition": "NBA",
-          "locked": true
+          "marketLabel": "",
+          "matchStatus": "finished",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Moins de 236.5 pts",
+          "highConfidence": false
         },
         {
-          "home": "Houston Rockets",
           "away": "Oklahoma City Thunder",
-          "kickoff": "20:30",
-          "kickoffISO": "2026-12-27T20:30:00.000Z",
+          "code": null,
           "date": "2026-12-27T20:30:00.000Z",
-          "startTime": "2026-12-27T20:30:00.000Z",
+          "home": "Houston Rockets",
+          "odds": 1.34,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "20:30",
+          "matchId": "espn-basketball-401910195",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-basketball-basketball-nba",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Plus de (215.5)",
+          "startTime": "2026-12-27T20:30:00.000Z",
+          "confidence": 71,
+          "evaluation": {
+            "status": "won",
+            "actual": "221",
+            "expected": "> 215.5"
+          },
+          "kickoffISO": "2026-12-27T20:30:00.000Z",
           "leagueName": "NBA",
+          "marketFull": "Total points",
           "competition": "NBA",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Plus de 215.5 pts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 102,
+            "away": 119
+          },
+          "halfScore": {
+            "home": 27,
+            "away": 31
+          }
         }
       ],
-      "locked": true
+      "sport": "basketball",
+      "stake": 2000,
+      "ruleId": null,
+      "status": "lost",
+      "tagline": "3 sélections max · probabilité ≥ 66 %",
+      "ruleCode": null,
+      "strategy": false,
+      "styleKey": "equilibre-trio",
+      "historyId": "2026-12-26|basketball-equilibre-trio",
+      "qualified": null,
+      "ruleLabel": null,
+      "settledAt": "2026-12-28T09:43:54.712Z",
+      "totalOdds": 2.41,
+      "archivedAt": "2026-12-26T08:37:12.229Z",
+      "confidence": 71,
+      "averageSuccessRate": 71
     },
     {
       "id": "basketball-value-pick",
-      "historyId": "2026-12-26|basketball-value-pick",
       "date": "2026-12-26",
-      "sport": "basketball",
+      "rule": null,
       "label": "Pari Valeur",
-      "styleKey": "value-pick",
-      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
-      "status": "pending",
-      "confidence": 71,
       "picks": [
         {
-          "home": "Utah Jazz",
           "away": "Indiana Pacers",
-          "kickoff": "22:00",
-          "kickoffISO": "2026-12-26T22:00:00.000Z",
+          "code": null,
           "date": "2026-12-26T22:00:00.000Z",
-          "startTime": "2026-12-26T22:00:00.000Z",
+          "home": "Utah Jazz",
+          "odds": 1.34,
+          "rule": null,
+          "level": null,
+          "score": {
+            "home": 114,
+            "away": 118
+          },
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "22:00",
+          "matchId": "espn-basketball-401910189",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-basketball-basketball-nba",
+          "ruleName": null,
+          "halfScore": {
+            "home": 17,
+            "away": 27
+          },
+          "ruleLabel": "",
+          "selection": "Plus de (218.5)",
+          "startTime": "2026-12-26T22:00:00.000Z",
+          "confidence": 71,
+          "evaluation": {
+            "status": "won",
+            "actual": "232",
+            "expected": "> 218.5"
+          },
+          "kickoffISO": "2026-12-26T22:00:00.000Z",
           "leagueName": "NBA",
+          "marketFull": "Total points",
           "competition": "NBA",
-          "locked": true
+          "marketLabel": "",
+          "matchStatus": "finished",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Plus de 218.5 pts",
+          "highConfidence": false
         },
         {
-          "home": "Miami Heat",
           "away": "Charlotte Hornets",
-          "kickoff": "23:00",
-          "kickoffISO": "2026-12-27T23:00:00.000Z",
+          "code": null,
           "date": "2026-12-27T23:00:00.000Z",
-          "startTime": "2026-12-27T23:00:00.000Z",
+          "home": "Miami Heat",
+          "odds": 1.35,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "23:00",
+          "matchId": "espn-basketball-401910197",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-basketball-basketball-nba",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Plus de (213.5)",
+          "startTime": "2026-12-27T23:00:00.000Z",
+          "confidence": 71,
+          "evaluation": {
+            "status": "won",
+            "actual": "252",
+            "expected": "> 213.5"
+          },
+          "kickoffISO": "2026-12-27T23:00:00.000Z",
           "leagueName": "NBA",
+          "marketFull": "Total points",
           "competition": "NBA",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Plus de 213.5 pts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 123,
+            "away": 129
+          },
+          "halfScore": {
+            "home": 38,
+            "away": 27
+          }
         }
       ],
-      "locked": true
+      "sport": "basketball",
+      "stake": 1500,
+      "ruleId": null,
+      "status": "won",
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "ruleCode": null,
+      "strategy": false,
+      "styleKey": "value-pick",
+      "historyId": "2026-12-26|basketball-value-pick",
+      "qualified": null,
+      "ruleLabel": null,
+      "settledAt": "2026-12-28T09:43:54.712Z",
+      "totalOdds": 1.81,
+      "archivedAt": "2026-12-26T08:37:12.229Z",
+      "confidence": 71,
+      "averageSuccessRate": 71
     },
     {
       "id": "hockey-safe-duo",
@@ -729,6 +1794,10 @@
           "odds": 1.18,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 5,
+            "away": 1
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -742,6 +1811,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 2,
+            "away": 0
+          },
           "ruleLabel": "",
           "selection": "Plus de (4.5)",
           "startTime": "2026-12-27T00:00:00.000Z",
@@ -756,19 +1829,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 4.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 5,
-            "away": 1
-          },
-          "halfScore": {
-            "home": 2,
-            "away": 0
-          }
+          "highConfidence": false
         },
         {
           "away": "Vegas Golden Knights",
@@ -778,6 +1843,10 @@
           "odds": 1.22,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 4,
+            "away": 3
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -791,6 +1860,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 0,
+            "away": 2
+          },
           "ruleLabel": "",
           "selection": "Plus de (4.5)",
           "startTime": "2026-12-27T03:00:00.000Z",
@@ -805,19 +1878,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 4.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 4,
-            "away": 3
-          },
-          "halfScore": {
-            "home": 0,
-            "away": 2
-          }
+          "highConfidence": false
         }
       ],
       "sport": "hockey",
@@ -831,11 +1896,11 @@
       "historyId": "2026-12-26|hockey-safe-duo",
       "qualified": null,
       "ruleLabel": null,
+      "settledAt": "2026-12-27T08:44:34.587Z",
       "totalOdds": 1.44,
       "archivedAt": "2026-12-26T08:37:12.229Z",
       "confidence": 80,
-      "averageSuccessRate": 80,
-      "settledAt": "2026-12-27T08:44:34.587Z"
+      "averageSuccessRate": 80
     },
     {
       "id": "hockey-equilibre-trio",
@@ -851,6 +1916,10 @@
           "odds": 1.23,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 6,
+            "away": 4
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -864,6 +1933,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 1,
+            "away": 3
+          },
           "ruleLabel": "",
           "selection": "Plus de (4.5)",
           "startTime": "2026-12-27T01:00:00.000Z",
@@ -878,19 +1951,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 4.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 6,
-            "away": 4
-          },
-          "halfScore": {
-            "home": 1,
-            "away": 3
-          }
+          "highConfidence": false
         },
         {
           "away": "Utah Mammoth",
@@ -900,6 +1965,10 @@
           "odds": 1.24,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 4,
+            "away": 0
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -913,6 +1982,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 1,
+            "away": 0
+          },
           "ruleLabel": "",
           "selection": "Plus de (4.5)",
           "startTime": "2026-12-27T03:00:00.000Z",
@@ -927,19 +2000,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 4.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 4,
-            "away": 0
-          },
-          "halfScore": {
-            "home": 1,
-            "away": 0
-          }
+          "highConfidence": false
         },
         {
           "away": "New York Rangers",
@@ -967,8 +2032,9 @@
           "startTime": "2026-12-27T22:00:00.000Z",
           "confidence": 77,
           "evaluation": {
-            "status": "pending",
-            "reason": "Résultat non disponible ou match en cours."
+            "status": "won",
+            "actual": "6",
+            "expected": "> 4.5"
           },
           "kickoffISO": "2026-12-27T22:00:00.000Z",
           "leagueName": "NHL",
@@ -978,7 +2044,16 @@
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 4.5 buts",
-          "highConfidence": false
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 2,
+            "away": 4
+          },
+          "halfScore": {
+            "home": 0,
+            "away": 2
+          }
         }
       ],
       "sport": "hockey",
@@ -992,11 +2067,11 @@
       "historyId": "2026-12-26|hockey-equilibre-trio",
       "qualified": null,
       "ruleLabel": null,
+      "settledAt": "2026-12-27T08:44:34.587Z",
       "totalOdds": 1.91,
       "archivedAt": "2026-12-26T08:37:12.229Z",
       "confidence": 77,
-      "averageSuccessRate": 77,
-      "settledAt": "2026-12-27T08:44:34.587Z"
+      "averageSuccessRate": 77
     },
     {
       "id": "hockey-value-pick",
@@ -1012,6 +2087,10 @@
           "odds": 1.25,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 8,
+            "away": 2
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -1025,6 +2104,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 1,
+            "away": 1
+          },
           "ruleLabel": "",
           "selection": "Plus de (4.5)",
           "startTime": "2026-12-27T00:00:00.000Z",
@@ -1039,19 +2122,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 4.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 8,
-            "away": 2
-          },
-          "halfScore": {
-            "home": 1,
-            "away": 1
-          }
+          "highConfidence": false
         },
         {
           "away": "Toronto Maple Leafs",
@@ -1061,6 +2136,10 @@
           "odds": 1.27,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 3,
+            "away": 2
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -1074,6 +2153,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 1,
+            "away": 1
+          },
           "ruleLabel": "",
           "selection": "Moins de (7.5)",
           "startTime": "2026-12-27T00:00:00.000Z",
@@ -1088,19 +2171,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Moins de 7.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 3,
-            "away": 2
-          },
-          "halfScore": {
-            "home": 1,
-            "away": 1
-          }
+          "highConfidence": false
         }
       ],
       "sport": "hockey",
@@ -1114,11 +2189,11 @@
       "historyId": "2026-12-26|hockey-value-pick",
       "qualified": null,
       "ruleLabel": null,
+      "settledAt": "2026-12-27T08:44:34.587Z",
       "totalOdds": 1.59,
       "archivedAt": "2026-12-26T08:37:12.229Z",
       "confidence": 76,
-      "averageSuccessRate": 76,
-      "settledAt": "2026-12-27T08:44:34.587Z"
+      "averageSuccessRate": 76
     },
     {
       "id": "football-safe-duo",
@@ -1260,6 +2335,10 @@
           "odds": 1.34,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 107,
+            "away": 111
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -1273,6 +2352,10 @@
           "category": null,
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
+          "halfScore": {
+            "home": 37,
+            "away": 36
+          },
           "ruleLabel": "",
           "selection": "Plus de (207.5)",
           "startTime": "2026-12-26T20:30:00.000Z",
@@ -1287,19 +2370,11 @@
           "marketFull": "Total points",
           "competition": "NBA",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 207.5 pts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 107,
-            "away": 111
-          },
-          "halfScore": {
-            "home": 37,
-            "away": 36
-          }
+          "highConfidence": false
         },
         {
           "away": "San Antonio Spurs",
@@ -1431,6 +2506,10 @@
           "odds": 1.35,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 113,
+            "away": 110
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -1444,6 +2523,10 @@
           "category": null,
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
+          "halfScore": {
+            "home": 28,
+            "away": 27
+          },
           "ruleLabel": "",
           "selection": "Moins de (237.5)",
           "startTime": "2026-12-26T23:00:00.000Z",
@@ -1458,19 +2541,11 @@
           "marketFull": "Total points",
           "competition": "NBA",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Moins de 237.5 pts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 113,
-            "away": 110
-          },
-          "halfScore": {
-            "home": 28,
-            "away": 27
-          }
+          "highConfidence": false
         },
         {
           "away": "Indiana Pacers",
@@ -1480,6 +2555,10 @@
           "odds": 1.35,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 114,
+            "away": 118
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -1493,6 +2572,10 @@
           "category": null,
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
+          "halfScore": {
+            "home": 17,
+            "away": 27
+          },
           "ruleLabel": "",
           "selection": "Plus de (218.5)",
           "startTime": "2026-12-26T22:00:00.000Z",
@@ -1507,19 +2590,11 @@
           "marketFull": "Total points",
           "competition": "NBA",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 218.5 pts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 114,
-            "away": 118
-          },
-          "halfScore": {
-            "home": 17,
-            "away": 27
-          }
+          "highConfidence": false
         }
       ],
       "sport": "basketball",
@@ -1553,6 +2628,10 @@
           "odds": 1.35,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 123,
+            "away": 113
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -1566,6 +2645,10 @@
           "category": null,
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
+          "halfScore": {
+            "home": 36,
+            "away": 22
+          },
           "ruleLabel": "",
           "selection": "Moins de (233.5)",
           "startTime": "2026-12-26T18:00:00.000Z",
@@ -1580,19 +2663,11 @@
           "marketFull": "Total points",
           "competition": "NBA",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Moins de 233.5 pts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 123,
-            "away": 113
-          },
-          "halfScore": {
-            "home": 36,
-            "away": 22
-          }
+          "highConfidence": false
         },
         {
           "away": "Miami Heat",
@@ -1675,6 +2750,10 @@
           "odds": 1.28,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 4,
+            "away": 1
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -1688,6 +2767,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 1,
+            "away": 0
+          },
           "ruleLabel": "",
           "selection": "Plus de (4.5)",
           "startTime": "2026-12-26T23:00:00.000Z",
@@ -1702,19 +2785,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 4.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 4,
-            "away": 1
-          },
-          "halfScore": {
-            "home": 1,
-            "away": 0
-          }
+          "highConfidence": false
         }
       ],
       "sport": "hockey",
@@ -11151,6 +12226,10 @@
           "odds": 1.61,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 0,
+            "away": 0
+          },
           "aiTier": null,
           "market": "Les deux équipes marquent",
           "palier": null,
@@ -11164,6 +12243,7 @@
           "category": null,
           "leagueId": "epl",
           "ruleName": null,
+          "halfScore": null,
           "ruleLabel": "",
           "selection": "Oui",
           "startTime": "2026-12-26T15:00:00",
@@ -11177,15 +12257,10 @@
           "leagueName": "Premier League",
           "competition": "Premier League",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 0,
-            "away": 0
-          },
-          "halfScore": null
+          "highConfidence": false
         },
         {
           "away": "Atalanta BC",
