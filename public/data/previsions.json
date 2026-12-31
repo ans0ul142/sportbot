@@ -1,103 +1,26 @@
 {
-  "generatedAt": "2026-12-30T09:15:17.622Z",
+  "generatedAt": "2026-12-31T09:19:16.623Z",
   "season": "2026-27",
   "source": "football-data+espn",
   "totals": {
-    "fixtures": 164,
-    "leagues": 11,
+    "fixtures": 150,
+    "leagues": 10,
     "bySport": {
-      "football": 141,
-      "basketball": 12,
+      "football": 127,
+      "basketball": 10,
       "volleyball": 0,
       "tennis": 0,
-      "hockey": 11
+      "hockey": 13
     },
     "combos": 9
   },
-  "combosGeneratedAt": "2026-12-30T09:15:17.622Z",
+  "combosGeneratedAt": "2026-12-31T09:19:16.623Z",
   "restricted": true,
   "leagues": {
     "epl": {
       "name": "Premier League",
       "playedMatches": 170,
       "fixtures": [
-        {
-          "fixtureId": "fd-E0-2026-Coventry-Brentford",
-          "sport": "football",
-          "home": "Coventry",
-          "away": "Brentford",
-          "leagueId": "E0",
-          "leagueName": "Premier League",
-          "country": "Angleterre",
-          "kickoffISO": "2026-12-30T19:30:00.000Z",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E0-2026-Crystal_Palace-Bournemouth",
-          "sport": "football",
-          "home": "Crystal Palace",
-          "away": "Bournemouth",
-          "leagueId": "E0",
-          "leagueName": "Premier League",
-          "country": "Angleterre",
-          "kickoffISO": "2026-12-30T19:30:00.000Z",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E0-2026-Fulham-Arsenal",
-          "sport": "football",
-          "home": "Fulham",
-          "away": "Arsenal",
-          "leagueId": "E0",
-          "leagueName": "Premier League",
-          "country": "Angleterre",
-          "kickoffISO": "2026-12-30T19:30:00.000Z",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E0-2026-Man_United-Sunderland",
-          "sport": "football",
-          "home": "Manchester United",
-          "away": "Sunderland",
-          "leagueId": "E0",
-          "leagueName": "Premier League",
-          "country": "Angleterre",
-          "kickoffISO": "2026-12-30T19:30:00.000Z",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E0-2026-Newcastle-Nott'm_Forest",
-          "sport": "football",
-          "home": "Newcastle",
-          "away": "Nottingham Forest",
-          "leagueId": "E0",
-          "leagueName": "Premier League",
-          "country": "Angleterre",
-          "kickoffISO": "2026-12-30T19:30:00.000Z",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E0-2026-Aston_Villa-Liverpool",
-          "sport": "football",
-          "home": "Aston Villa",
-          "away": "Liverpool",
-          "leagueId": "E0",
-          "leagueName": "Premier League",
-          "country": "Angleterre",
-          "kickoffISO": "2026-12-30T20:15:00.000Z",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E0-2026-Ipswich-Chelsea",
-          "sport": "football",
-          "home": "Ipswich",
-          "away": "Chelsea",
-          "leagueId": "E0",
-          "leagueName": "Premier League",
-          "country": "Angleterre",
-          "kickoffISO": "2026-12-30T20:15:00.000Z",
-          "locked": true
-        },
         {
           "fixtureId": "fd-E0-2026-Leeds-Everton",
           "sport": "football",
@@ -1206,17 +1129,6 @@
       "playedMatches": 138,
       "fixtures": [
         {
-          "fixtureId": "fd-P1-2026-Estoril-Alverca",
-          "sport": "football",
-          "home": "Estoril",
-          "away": "Alverca",
-          "leagueId": "P1",
-          "leagueName": "Primeira Liga",
-          "country": "Portugal",
-          "kickoffISO": "2026-12-30T20:15:00.000Z",
-          "locked": true
-        },
-        {
           "fixtureId": "fd-P1-2026-Sp_Braga-Porto",
           "sport": "football",
           "home": "Braga",
@@ -1565,80 +1477,6 @@
       ],
       "source": "football-data",
       "error": null
-    },
-    "SC0": {
-      "name": "Premiership",
-      "playedMatches": 117,
-      "fixtures": [
-        {
-          "fixtureId": "fd-SC0-2026-Aberdeen-Motherwell",
-          "sport": "football",
-          "home": "Aberdeen",
-          "away": "Motherwell",
-          "leagueId": "SC0",
-          "leagueName": "Premiership",
-          "country": "Écosse",
-          "kickoffISO": "2026-12-30T19:45:00.000Z",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-SC0-2026-Dundee_United-Celtic",
-          "sport": "football",
-          "home": "Dundee United",
-          "away": "Celtic",
-          "leagueId": "SC0",
-          "leagueName": "Premiership",
-          "country": "Écosse",
-          "kickoffISO": "2026-12-30T19:45:00.000Z",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-SC0-2026-Hibernian-St_Mirren",
-          "sport": "football",
-          "home": "Hibernian",
-          "away": "St Mirren",
-          "leagueId": "SC0",
-          "leagueName": "Premiership",
-          "country": "Écosse",
-          "kickoffISO": "2026-12-30T19:45:00.000Z",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-SC0-2026-Kilmarnock-Falkirk",
-          "sport": "football",
-          "home": "Kilmarnock",
-          "away": "Falkirk",
-          "leagueId": "SC0",
-          "leagueName": "Premiership",
-          "country": "Écosse",
-          "kickoffISO": "2026-12-30T19:45:00.000Z",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-SC0-2026-Rangers-Dundee",
-          "sport": "football",
-          "home": "Rangers",
-          "away": "Dundee",
-          "leagueId": "SC0",
-          "leagueName": "Premiership",
-          "country": "Écosse",
-          "kickoffISO": "2026-12-30T19:45:00.000Z",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-SC0-2026-St_Johnstone-Hearts",
-          "sport": "football",
-          "home": "St Johnstone",
-          "away": "Hearts",
-          "leagueId": "SC0",
-          "leagueName": "Premiership",
-          "country": "Écosse",
-          "kickoffISO": "2026-12-30T19:45:00.000Z",
-          "locked": true
-        }
-      ],
-      "source": "football-data",
-      "error": null
     }
   },
   "bySport": {
@@ -1648,83 +1486,6 @@
           "name": "Premier League",
           "playedMatches": 170,
           "fixtures": [
-            {
-              "fixtureId": "fd-E0-2026-Coventry-Brentford",
-              "sport": "football",
-              "home": "Coventry",
-              "away": "Brentford",
-              "leagueId": "E0",
-              "leagueName": "Premier League",
-              "country": "Angleterre",
-              "kickoffISO": "2026-12-30T19:30:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E0-2026-Crystal_Palace-Bournemouth",
-              "sport": "football",
-              "home": "Crystal Palace",
-              "away": "Bournemouth",
-              "leagueId": "E0",
-              "leagueName": "Premier League",
-              "country": "Angleterre",
-              "kickoffISO": "2026-12-30T19:30:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E0-2026-Fulham-Arsenal",
-              "sport": "football",
-              "home": "Fulham",
-              "away": "Arsenal",
-              "leagueId": "E0",
-              "leagueName": "Premier League",
-              "country": "Angleterre",
-              "kickoffISO": "2026-12-30T19:30:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E0-2026-Man_United-Sunderland",
-              "sport": "football",
-              "home": "Manchester United",
-              "away": "Sunderland",
-              "leagueId": "E0",
-              "leagueName": "Premier League",
-              "country": "Angleterre",
-              "kickoffISO": "2026-12-30T19:30:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E0-2026-Newcastle-Nott'm_Forest",
-              "sport": "football",
-              "home": "Newcastle",
-              "away": "Nottingham Forest",
-              "leagueId": "E0",
-              "leagueName": "Premier League",
-              "country": "Angleterre",
-              "kickoffISO": "2026-12-30T19:30:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E0-2026-Aston_Villa-Liverpool",
-              "sport": "football",
-              "home": "Aston Villa",
-              "away": "Liverpool",
-              "leagueId": "E0",
-              "leagueName": "Premier League",
-              "country": "Angleterre",
-              "kickoffISO": "2026-12-30T20:15:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E0-2026-Ipswich-Chelsea",
-              "sport": "football",
-              "home": "Ipswich",
-              "away": "Chelsea",
-              "leagueId": "E0",
-              "leagueName": "Premier League",
-              "country": "Angleterre",
-              "kickoffISO": "2026-12-30T20:15:00.000Z",
-              "locked": true
-            },
             {
               "fixtureId": "fd-E0-2026-Leeds-Everton",
               "sport": "football",
@@ -2833,17 +2594,6 @@
           "playedMatches": 138,
           "fixtures": [
             {
-              "fixtureId": "fd-P1-2026-Estoril-Alverca",
-              "sport": "football",
-              "home": "Estoril",
-              "away": "Alverca",
-              "leagueId": "P1",
-              "leagueName": "Primeira Liga",
-              "country": "Portugal",
-              "kickoffISO": "2026-12-30T20:15:00.000Z",
-              "locked": true
-            },
-            {
               "fixtureId": "fd-P1-2026-Sp_Braga-Porto",
               "sport": "football",
               "home": "Braga",
@@ -3192,159 +2942,19 @@
           ],
           "source": "football-data",
           "error": null
-        },
-        "SC0": {
-          "name": "Premiership",
-          "playedMatches": 117,
-          "fixtures": [
-            {
-              "fixtureId": "fd-SC0-2026-Aberdeen-Motherwell",
-              "sport": "football",
-              "home": "Aberdeen",
-              "away": "Motherwell",
-              "leagueId": "SC0",
-              "leagueName": "Premiership",
-              "country": "Écosse",
-              "kickoffISO": "2026-12-30T19:45:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-SC0-2026-Dundee_United-Celtic",
-              "sport": "football",
-              "home": "Dundee United",
-              "away": "Celtic",
-              "leagueId": "SC0",
-              "leagueName": "Premiership",
-              "country": "Écosse",
-              "kickoffISO": "2026-12-30T19:45:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-SC0-2026-Hibernian-St_Mirren",
-              "sport": "football",
-              "home": "Hibernian",
-              "away": "St Mirren",
-              "leagueId": "SC0",
-              "leagueName": "Premiership",
-              "country": "Écosse",
-              "kickoffISO": "2026-12-30T19:45:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-SC0-2026-Kilmarnock-Falkirk",
-              "sport": "football",
-              "home": "Kilmarnock",
-              "away": "Falkirk",
-              "leagueId": "SC0",
-              "leagueName": "Premiership",
-              "country": "Écosse",
-              "kickoffISO": "2026-12-30T19:45:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-SC0-2026-Rangers-Dundee",
-              "sport": "football",
-              "home": "Rangers",
-              "away": "Dundee",
-              "leagueId": "SC0",
-              "leagueName": "Premiership",
-              "country": "Écosse",
-              "kickoffISO": "2026-12-30T19:45:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-SC0-2026-St_Johnstone-Hearts",
-              "sport": "football",
-              "home": "St Johnstone",
-              "away": "Hearts",
-              "leagueId": "SC0",
-              "leagueName": "Premiership",
-              "country": "Écosse",
-              "kickoffISO": "2026-12-30T19:45:00.000Z",
-              "locked": true
-            }
-          ],
-          "source": "football-data",
-          "error": null
         }
       },
       "totals": {
-        "fixtures": 141,
-        "leagues": 9
+        "fixtures": 127,
+        "leagues": 8
       }
     },
     "basketball": {
       "leagues": {
         "nba": {
           "name": "NBA",
-          "playedMatches": 491,
+          "playedMatches": 497,
           "fixtures": [
-            {
-              "fixtureId": "espn-basketball-401910220",
-              "sport": "basketball",
-              "home": "Detroit Pistons",
-              "away": "New Orleans Pelicans",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-31T00:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910221",
-              "sport": "basketball",
-              "home": "Toronto Raptors",
-              "away": "Washington Wizards",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-31T00:30:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910222",
-              "sport": "basketball",
-              "home": "Chicago Bulls",
-              "away": "Boston Celtics",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-31T01:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910223",
-              "sport": "basketball",
-              "home": "Phoenix Suns",
-              "away": "Philadelphia 76ers",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-31T02:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910224",
-              "sport": "basketball",
-              "home": "Utah Jazz",
-              "away": "New York Knicks",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-31T02:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910225",
-              "sport": "basketball",
-              "home": "Golden State Warriors",
-              "away": "Houston Rockets",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-31T03:00:00.000Z",
-              "locked": true
-            },
             {
               "fixtureId": "espn-basketball-401910226",
               "sport": "basketball",
@@ -3410,6 +3020,50 @@
               "country": "États-Unis",
               "kickoffISO": "2026-12-31T23:00:00.000Z",
               "locked": true
+            },
+            {
+              "fixtureId": "espn-basketball-401910232",
+              "sport": "basketball",
+              "home": "New Orleans Pelicans",
+              "away": "Los Angeles Lakers",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "country": "États-Unis",
+              "kickoffISO": "2027-01-01T01:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-basketball-401910233",
+              "sport": "basketball",
+              "home": "Oklahoma City Thunder",
+              "away": "Miami Heat",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "country": "États-Unis",
+              "kickoffISO": "2027-01-01T01:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-basketball-401910234",
+              "sport": "basketball",
+              "home": "Phoenix Suns",
+              "away": "New York Knicks",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "country": "États-Unis",
+              "kickoffISO": "2027-01-01T02:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-basketball-401910235",
+              "sport": "basketball",
+              "home": "Washington Wizards",
+              "away": "San Antonio Spurs",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "country": "États-Unis",
+              "kickoffISO": "2027-01-01T22:00:00.000Z",
+              "locked": true
             }
           ],
           "source": "espn",
@@ -3417,7 +3071,7 @@
         }
       },
       "totals": {
-        "fixtures": 12,
+        "fixtures": 10,
         "leagues": 1
       }
     },
@@ -3439,63 +3093,8 @@
       "leagues": {
         "nhl": {
           "name": "NHL",
-          "playedMatches": 628,
+          "playedMatches": 633,
           "fixtures": [
-            {
-              "fixtureId": "espn-hockey-401893030",
-              "sport": "hockey",
-              "home": "New York Islanders",
-              "away": "Washington Capitals",
-              "leagueId": "espn-hockey-hockey-nhl",
-              "leagueName": "NHL",
-              "country": "Amérique du Nord",
-              "kickoffISO": "2026-12-30T21:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-hockey-401893031",
-              "sport": "hockey",
-              "home": "Florida Panthers",
-              "away": "Buffalo Sabres",
-              "leagueId": "espn-hockey-hockey-nhl",
-              "leagueName": "NHL",
-              "country": "Amérique du Nord",
-              "kickoffISO": "2026-12-31T00:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-hockey-401893032",
-              "sport": "hockey",
-              "home": "Boston Bruins",
-              "away": "Edmonton Oilers",
-              "leagueId": "espn-hockey-hockey-nhl",
-              "leagueName": "NHL",
-              "country": "Amérique du Nord",
-              "kickoffISO": "2026-12-31T00:30:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-hockey-401893033",
-              "sport": "hockey",
-              "home": "Vancouver Canucks",
-              "away": "Seattle Kraken",
-              "leagueId": "espn-hockey-hockey-nhl",
-              "leagueName": "NHL",
-              "country": "Amérique du Nord",
-              "kickoffISO": "2026-12-31T02:30:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-hockey-401893034",
-              "sport": "hockey",
-              "home": "Los Angeles Kings",
-              "away": "Toronto Maple Leafs",
-              "leagueId": "espn-hockey-hockey-nhl",
-              "leagueName": "NHL",
-              "country": "Amérique du Nord",
-              "kickoffISO": "2026-12-31T03:00:00.000Z",
-              "locked": true
-            },
             {
               "fixtureId": "espn-hockey-401893035",
               "sport": "hockey",
@@ -3561,6 +3160,83 @@
               "country": "Amérique du Nord",
               "kickoffISO": "2026-12-31T23:00:00.000Z",
               "locked": true
+            },
+            {
+              "fixtureId": "espn-hockey-401893040",
+              "sport": "hockey",
+              "home": "Calgary Flames",
+              "away": "Winnipeg Jets",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "country": "Amérique du Nord",
+              "kickoffISO": "2027-01-01T01:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-hockey-401893041",
+              "sport": "hockey",
+              "home": "Dallas Stars",
+              "away": "New York Rangers",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "country": "Amérique du Nord",
+              "kickoffISO": "2027-01-01T02:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-hockey-401893042",
+              "sport": "hockey",
+              "home": "Nashville Predators",
+              "away": "Florida Panthers",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "country": "Amérique du Nord",
+              "kickoffISO": "2027-01-01T19:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-hockey-401893043",
+              "sport": "hockey",
+              "home": "Chicago Blackhawks",
+              "away": "Boston Bruins",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "country": "Amérique du Nord",
+              "kickoffISO": "2027-01-01T20:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-hockey-401893044",
+              "sport": "hockey",
+              "home": "Anaheim Ducks",
+              "away": "New Jersey Devils",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "country": "Amérique du Nord",
+              "kickoffISO": "2027-01-01T21:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-hockey-401893045",
+              "sport": "hockey",
+              "home": "San Jose Sharks",
+              "away": "Philadelphia Flyers",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "country": "Amérique du Nord",
+              "kickoffISO": "2027-01-01T21:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-hockey-401893046",
+              "sport": "hockey",
+              "home": "Pittsburgh Penguins",
+              "away": "Minnesota Wild",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "country": "Amérique du Nord",
+              "kickoffISO": "2027-01-01T23:00:00.000Z",
+              "locked": true
             }
           ],
           "source": "espn",
@@ -3568,7 +3244,7 @@
         }
       },
       "totals": {
-        "fixtures": 11,
+        "fixtures": 13,
         "leagues": 1
       }
     }
@@ -3581,7 +3257,7 @@
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 93,
-      "probability": 0.8582422899060957,
+      "probability": 0.8581397012007901,
       "probabilityPct": 86,
       "totalOdds": 1.06,
       "status": "pending",
@@ -3598,8 +3274,8 @@
           "odds": 1.03,
           "confidence": 93,
           "status": "pending",
-          "probability": 0.9271830332628516,
-          "valueGap": 0.3471830332628516,
+          "probability": 0.9271301384307671,
+          "valueGap": 0.3471301384307671,
           "home": "Arsenal",
           "away": "Ipswich",
           "kickoff": "15:00",
@@ -3617,8 +3293,8 @@
             "consensus": 1.02,
             "probability": 93,
             "source": "Calibration marché",
-            "observedAt": "2026-12-30T09:17:18.314Z",
-            "observedTime": "09:17",
+            "observedAt": "2026-12-31T09:21:15.702Z",
+            "observedTime": "09:21",
             "explanation": "1X retenu car la probabilité IA de 93 % offre une cote de marché de 1.03.",
             "marketLabel": "Double chance"
           }
@@ -3632,8 +3308,8 @@
           "odds": 1.03,
           "confidence": 93,
           "status": "pending",
-          "probability": 0.9256449472396553,
-          "valueGap": 0.34564494723965533,
+          "probability": 0.9255871054448211,
+          "valueGap": 0.3455871054448212,
           "home": "Roma",
           "away": "Frosinone",
           "kickoff": "00:00",
@@ -3651,8 +3327,8 @@
             "consensus": 1.02,
             "probability": 93,
             "source": "Calibration marché",
-            "observedAt": "2026-12-30T09:17:18.314Z",
-            "observedTime": "09:17",
+            "observedAt": "2026-12-31T09:21:15.702Z",
+            "observedTime": "09:21",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 93 % offre une cote de marché de 1.03.",
             "marketLabel": "Total"
           }
@@ -3666,9 +3342,9 @@
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
       "confidence": 92,
-      "probability": 0.7686797246834149,
-      "probabilityPct": 77,
-      "totalOdds": 1.12,
+      "probability": 0.7620569896541995,
+      "probabilityPct": 76,
+      "totalOdds": 1.14,
       "status": "pending",
       "stake": 2000,
       "generated": true,
@@ -3683,8 +3359,8 @@
           "odds": 1.03,
           "confidence": 93,
           "status": "pending",
-          "probability": 0.9250666701919672,
-          "valueGap": 0.34506667019196724,
+          "probability": 0.9250294279085336,
+          "valueGap": 0.34502942790853364,
           "home": "Real Madrid",
           "away": "Getafe",
           "kickoff": "00:00",
@@ -3702,43 +3378,9 @@
             "consensus": 1.02,
             "probability": 93,
             "source": "Calibration marché",
-            "observedAt": "2026-12-30T09:17:18.319Z",
-            "observedTime": "09:17",
+            "observedAt": "2026-12-31T09:21:15.706Z",
+            "observedTime": "09:21",
             "explanation": "1X retenu car la probabilité IA de 93 % offre une cote de marché de 1.03.",
-            "marketLabel": "Double chance"
-          }
-        },
-        {
-          "matchId": "fd-SC0-2026-Rangers-Dundee",
-          "market": "Double chance",
-          "selection": "1X",
-          "marketFull": "Double chance",
-          "selectionFull": "1X",
-          "odds": 1.04,
-          "confidence": 91,
-          "status": "pending",
-          "probability": 0.9140444874963345,
-          "valueGap": 0.33404448749633453,
-          "home": "Rangers",
-          "away": "Dundee",
-          "kickoff": "19:45",
-          "kickoffISO": "2026-12-30T19:45:00.000Z",
-          "date": "2026-12-30T19:45:00.000Z",
-          "startTime": "2026-12-30T19:45:00.000Z",
-          "leagueId": "SC0",
-          "leagueName": "Premiership",
-          "country": "Écosse",
-          "competition": "Premiership",
-          "oddsComparison": {
-            "oneXBet": 1.04,
-            "betclic": 1.01,
-            "market": 1.04,
-            "consensus": 1.03,
-            "probability": 91,
-            "source": "Calibration marché",
-            "observedAt": "2026-12-30T09:17:18.319Z",
-            "observedTime": "09:17",
-            "explanation": "1X retenu car la probabilité IA de 91 % offre une cote de marché de 1.04.",
             "marketLabel": "Double chance"
           }
         },
@@ -3751,8 +3393,8 @@
           "odds": 1.05,
           "confidence": 91,
           "status": "pending",
-          "probability": 0.9090861856532979,
-          "valueGap": 0.32908618565329795,
+          "probability": 0.9090515086871148,
+          "valueGap": 0.32905150868711486,
           "home": "Inter Milan",
           "away": "Sassuolo",
           "kickoff": "00:00",
@@ -3770,8 +3412,42 @@
             "consensus": 1.04,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-30T09:17:18.319Z",
-            "observedTime": "09:17",
+            "observedAt": "2026-12-31T09:21:15.706Z",
+            "observedTime": "09:21",
+            "explanation": "Plus de (1.5) retenu car la probabilité IA de 91 % offre une cote de marché de 1.05.",
+            "marketLabel": "Total"
+          }
+        },
+        {
+          "matchId": "fd-E1-2026-Southampton-Cardiff",
+          "market": "Total",
+          "selection": "Plus de (1.5)",
+          "marketFull": "Total",
+          "selectionFull": "Plus de (1.5)",
+          "odds": 1.05,
+          "confidence": 91,
+          "status": "pending",
+          "probability": 0.9062403806621653,
+          "valueGap": 0.3262403806621653,
+          "home": "Southampton",
+          "away": "Cardiff",
+          "kickoff": "00:00",
+          "kickoffISO": "2027-01-01T00:00:00",
+          "date": "2027-01-01T00:00:00",
+          "startTime": "2027-01-01T00:00:00",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "country": "Angleterre",
+          "competition": "Championship",
+          "oddsComparison": {
+            "oneXBet": 1.05,
+            "betclic": 1.02,
+            "market": 1.05,
+            "consensus": 1.04,
+            "probability": 91,
+            "source": "Calibration marché",
+            "observedAt": "2026-12-31T09:21:15.706Z",
+            "observedTime": "09:21",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 91 % offre une cote de marché de 1.05.",
             "marketLabel": "Total"
           }
@@ -3785,22 +3461,9 @@
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "status": "pending",
-      "confidence": 89,
+      "confidence": 87,
       "generated": true,
       "picks": [
-        {
-          "home": "Southampton",
-          "away": "Cardiff",
-          "kickoff": "00:00",
-          "kickoffISO": "2027-01-01T00:00:00",
-          "date": "2027-01-01T00:00:00",
-          "startTime": "2027-01-01T00:00:00",
-          "leagueId": "E1",
-          "leagueName": "Championship",
-          "competition": "Championship",
-          "country": "Angleterre",
-          "locked": true
-        },
         {
           "home": "Liverpool",
           "away": "Coventry",
@@ -3813,6 +3476,19 @@
           "competition": "Premier League",
           "country": "Angleterre",
           "locked": true
+        },
+        {
+          "home": "Como",
+          "away": "Lecce",
+          "kickoff": "00:00",
+          "kickoffISO": "2027-01-03T00:00:00",
+          "date": "2027-01-03T00:00:00",
+          "startTime": "2027-01-03T00:00:00",
+          "leagueId": "I1",
+          "leagueName": "Serie A",
+          "competition": "Serie A",
+          "country": "Italie",
+          "locked": true
         }
       ],
       "locked": true
@@ -3824,16 +3500,16 @@
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "status": "pending",
-      "confidence": 73,
+      "confidence": 75,
       "generated": true,
       "picks": [
         {
-          "home": "Atlanta Hawks",
-          "away": "Milwaukee Bucks",
-          "kickoff": "20:00",
-          "kickoffISO": "2026-12-31T20:00:00.000Z",
-          "date": "2026-12-31T20:00:00.000Z",
-          "startTime": "2026-12-31T20:00:00.000Z",
+          "home": "Washington Wizards",
+          "away": "San Antonio Spurs",
+          "kickoff": "22:00",
+          "kickoffISO": "2027-01-01T22:00:00.000Z",
+          "date": "2027-01-01T22:00:00.000Z",
+          "startTime": "2027-01-01T22:00:00.000Z",
           "leagueId": "espn-basketball-basketball-nba",
           "leagueName": "NBA",
           "competition": "NBA",
@@ -3841,12 +3517,12 @@
           "locked": true
         },
         {
-          "home": "Detroit Pistons",
-          "away": "New Orleans Pelicans",
-          "kickoff": "00:00",
-          "kickoffISO": "2026-12-31T00:00:00.000Z",
-          "date": "2026-12-31T00:00:00.000Z",
-          "startTime": "2026-12-31T00:00:00.000Z",
+          "home": "Atlanta Hawks",
+          "away": "Milwaukee Bucks",
+          "kickoff": "20:00",
+          "kickoffISO": "2026-12-31T20:00:00.000Z",
+          "date": "2026-12-31T20:00:00.000Z",
+          "startTime": "2026-12-31T20:00:00.000Z",
           "leagueId": "espn-basketball-basketball-nba",
           "leagueName": "NBA",
           "competition": "NBA",
@@ -3880,12 +3556,12 @@
           "locked": true
         },
         {
-          "home": "Golden State Warriors",
-          "away": "Houston Rockets",
-          "kickoff": "03:00",
-          "kickoffISO": "2026-12-31T03:00:00.000Z",
-          "date": "2026-12-31T03:00:00.000Z",
-          "startTime": "2026-12-31T03:00:00.000Z",
+          "home": "Phoenix Suns",
+          "away": "New York Knicks",
+          "kickoff": "02:00",
+          "kickoffISO": "2027-01-01T02:00:00.000Z",
+          "date": "2027-01-01T02:00:00.000Z",
+          "startTime": "2027-01-01T02:00:00.000Z",
           "leagueId": "espn-basketball-basketball-nba",
           "leagueName": "NBA",
           "competition": "NBA",
@@ -3893,12 +3569,12 @@
           "locked": true
         },
         {
-          "home": "Toronto Raptors",
-          "away": "Washington Wizards",
-          "kickoff": "00:30",
-          "kickoffISO": "2026-12-31T00:30:00.000Z",
-          "date": "2026-12-31T00:30:00.000Z",
-          "startTime": "2026-12-31T00:30:00.000Z",
+          "home": "New Orleans Pelicans",
+          "away": "Los Angeles Lakers",
+          "kickoff": "01:00",
+          "kickoffISO": "2027-01-01T01:00:00.000Z",
+          "date": "2027-01-01T01:00:00.000Z",
+          "startTime": "2027-01-01T01:00:00.000Z",
           "leagueId": "espn-basketball-basketball-nba",
           "leagueName": "NBA",
           "competition": "NBA",
@@ -3919,12 +3595,12 @@
       "generated": true,
       "picks": [
         {
-          "home": "Utah Jazz",
-          "away": "New York Knicks",
-          "kickoff": "02:00",
-          "kickoffISO": "2026-12-31T02:00:00.000Z",
-          "date": "2026-12-31T02:00:00.000Z",
-          "startTime": "2026-12-31T02:00:00.000Z",
+          "home": "Sacramento Kings",
+          "away": "Brooklyn Nets",
+          "kickoff": "23:00",
+          "kickoffISO": "2026-12-31T23:00:00.000Z",
+          "date": "2026-12-31T23:00:00.000Z",
+          "startTime": "2026-12-31T23:00:00.000Z",
           "leagueId": "espn-basketball-basketball-nba",
           "leagueName": "NBA",
           "competition": "NBA",
@@ -3932,12 +3608,12 @@
           "locked": true
         },
         {
-          "home": "Sacramento Kings",
-          "away": "Brooklyn Nets",
-          "kickoff": "23:00",
-          "kickoffISO": "2026-12-31T23:00:00.000Z",
-          "date": "2026-12-31T23:00:00.000Z",
-          "startTime": "2026-12-31T23:00:00.000Z",
+          "home": "Indiana Pacers",
+          "away": "Orlando Magic",
+          "kickoff": "20:00",
+          "kickoffISO": "2026-12-31T20:00:00.000Z",
+          "date": "2026-12-31T20:00:00.000Z",
+          "startTime": "2026-12-31T20:00:00.000Z",
           "leagueId": "espn-basketball-basketball-nba",
           "leagueName": "NBA",
           "competition": "NBA",
@@ -3954,16 +3630,16 @@
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "status": "pending",
-      "confidence": 81,
+      "confidence": 82,
       "generated": true,
       "picks": [
         {
-          "home": "Vancouver Canucks",
-          "away": "Seattle Kraken",
-          "kickoff": "02:30",
-          "kickoffISO": "2026-12-31T02:30:00.000Z",
-          "date": "2026-12-31T02:30:00.000Z",
-          "startTime": "2026-12-31T02:30:00.000Z",
+          "home": "Anaheim Ducks",
+          "away": "New Jersey Devils",
+          "kickoff": "21:00",
+          "kickoffISO": "2027-01-01T21:00:00.000Z",
+          "date": "2027-01-01T21:00:00.000Z",
+          "startTime": "2027-01-01T21:00:00.000Z",
           "leagueId": "espn-hockey-hockey-nhl",
           "leagueName": "NHL",
           "competition": "NHL",
@@ -4010,12 +3686,12 @@
           "locked": true
         },
         {
-          "home": "Florida Panthers",
-          "away": "Buffalo Sabres",
-          "kickoff": "00:00",
-          "kickoffISO": "2026-12-31T00:00:00.000Z",
-          "date": "2026-12-31T00:00:00.000Z",
-          "startTime": "2026-12-31T00:00:00.000Z",
+          "home": "Pittsburgh Penguins",
+          "away": "Minnesota Wild",
+          "kickoff": "23:00",
+          "kickoffISO": "2027-01-01T23:00:00.000Z",
+          "date": "2027-01-01T23:00:00.000Z",
+          "startTime": "2027-01-01T23:00:00.000Z",
           "leagueId": "espn-hockey-hockey-nhl",
           "leagueName": "NHL",
           "competition": "NHL",
@@ -4045,16 +3721,16 @@
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "status": "pending",
-      "confidence": 76,
+      "confidence": 77,
       "generated": true,
       "picks": [
         {
-          "home": "Tampa Bay Lightning",
-          "away": "Montreal Canadiens",
-          "kickoff": "19:00",
-          "kickoffISO": "2026-12-31T19:00:00.000Z",
-          "date": "2026-12-31T19:00:00.000Z",
-          "startTime": "2026-12-31T19:00:00.000Z",
+          "home": "Chicago Blackhawks",
+          "away": "Boston Bruins",
+          "kickoff": "20:00",
+          "kickoffISO": "2027-01-01T20:00:00.000Z",
+          "date": "2027-01-01T20:00:00.000Z",
+          "startTime": "2027-01-01T20:00:00.000Z",
           "leagueId": "espn-hockey-hockey-nhl",
           "leagueName": "NHL",
           "competition": "NHL",
@@ -4062,12 +3738,12 @@
           "locked": true
         },
         {
-          "home": "New York Islanders",
-          "away": "Washington Capitals",
-          "kickoff": "21:00",
-          "kickoffISO": "2026-12-30T21:00:00.000Z",
-          "date": "2026-12-30T21:00:00.000Z",
-          "startTime": "2026-12-30T21:00:00.000Z",
+          "home": "Tampa Bay Lightning",
+          "away": "Montreal Canadiens",
+          "kickoff": "19:00",
+          "kickoffISO": "2026-12-31T19:00:00.000Z",
+          "date": "2026-12-31T19:00:00.000Z",
+          "startTime": "2026-12-31T19:00:00.000Z",
           "leagueId": "espn-hockey-hockey-nhl",
           "leagueName": "NHL",
           "competition": "NHL",

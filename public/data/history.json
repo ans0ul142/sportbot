@@ -1,6 +1,384 @@
 {
-  "generatedAt": "2026-12-30T09:16:11.685Z",
+  "generatedAt": "2026-12-31T09:20:09.373Z",
   "combos": [
+    {
+      "id": "football-safe-duo",
+      "historyId": "2026-12-31|football-safe-duo",
+      "date": "2026-12-31",
+      "sport": "football",
+      "label": "Duo Kôrô",
+      "styleKey": "safe-duo",
+      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
+      "status": "pending",
+      "confidence": 93,
+      "picks": [
+        {
+          "home": "Arsenal",
+          "away": "Ipswich",
+          "kickoff": "15:00",
+          "kickoffISO": "2027-01-02T15:00:00.000Z",
+          "date": "2027-01-02T15:00:00.000Z",
+          "startTime": "2027-01-02T15:00:00.000Z",
+          "leagueId": "E0",
+          "leagueName": "Premier League",
+          "competition": "Premier League",
+          "locked": true
+        },
+        {
+          "home": "Roma",
+          "away": "Frosinone",
+          "kickoff": "00:00",
+          "kickoffISO": "2027-01-03T00:00:00",
+          "date": "2027-01-03T00:00:00",
+          "startTime": "2027-01-03T00:00:00",
+          "leagueId": "I1",
+          "leagueName": "Serie A",
+          "competition": "Serie A",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "football-equilibre-trio",
+      "historyId": "2026-12-31|football-equilibre-trio",
+      "date": "2026-12-31",
+      "sport": "football",
+      "label": "Trio Kôrô",
+      "styleKey": "equilibre-trio",
+      "tagline": "3 sélections max · probabilité ≥ 66 %",
+      "status": "pending",
+      "confidence": 92,
+      "picks": [
+        {
+          "home": "Real Madrid",
+          "away": "Getafe",
+          "kickoff": "00:00",
+          "kickoffISO": "2027-01-03T00:00:00",
+          "date": "2027-01-03T00:00:00",
+          "startTime": "2027-01-03T00:00:00",
+          "leagueId": "SP1",
+          "leagueName": "La Liga",
+          "competition": "La Liga",
+          "locked": true
+        },
+        {
+          "home": "Inter Milan",
+          "away": "Sassuolo",
+          "kickoff": "00:00",
+          "kickoffISO": "2027-01-03T00:00:00",
+          "date": "2027-01-03T00:00:00",
+          "startTime": "2027-01-03T00:00:00",
+          "leagueId": "I1",
+          "leagueName": "Serie A",
+          "competition": "Serie A",
+          "locked": true
+        },
+        {
+          "home": "Southampton",
+          "away": "Cardiff",
+          "kickoff": "00:00",
+          "kickoffISO": "2027-01-01T00:00:00",
+          "date": "2027-01-01T00:00:00",
+          "startTime": "2027-01-01T00:00:00",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "competition": "Championship",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "football-value-pick",
+      "historyId": "2026-12-31|football-value-pick",
+      "date": "2026-12-31",
+      "sport": "football",
+      "label": "Pari Valeur",
+      "styleKey": "value-pick",
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "status": "pending",
+      "confidence": 87,
+      "picks": [
+        {
+          "home": "Liverpool",
+          "away": "Coventry",
+          "kickoff": "15:00",
+          "kickoffISO": "2027-01-02T15:00:00.000Z",
+          "date": "2027-01-02T15:00:00.000Z",
+          "startTime": "2027-01-02T15:00:00.000Z",
+          "leagueId": "E0",
+          "leagueName": "Premier League",
+          "competition": "Premier League",
+          "locked": true
+        },
+        {
+          "home": "Como",
+          "away": "Lecce",
+          "kickoff": "00:00",
+          "kickoffISO": "2027-01-03T00:00:00",
+          "date": "2027-01-03T00:00:00",
+          "startTime": "2027-01-03T00:00:00",
+          "leagueId": "I1",
+          "leagueName": "Serie A",
+          "competition": "Serie A",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "basketball-safe-duo",
+      "historyId": "2026-12-31|basketball-safe-duo",
+      "date": "2026-12-31",
+      "sport": "basketball",
+      "label": "Duo Kôrô",
+      "styleKey": "safe-duo",
+      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
+      "status": "pending",
+      "confidence": 75,
+      "picks": [
+        {
+          "home": "Washington Wizards",
+          "away": "San Antonio Spurs",
+          "kickoff": "22:00",
+          "kickoffISO": "2027-01-01T22:00:00.000Z",
+          "date": "2027-01-01T22:00:00.000Z",
+          "startTime": "2027-01-01T22:00:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "locked": true
+        },
+        {
+          "home": "Atlanta Hawks",
+          "away": "Milwaukee Bucks",
+          "kickoff": "20:00",
+          "kickoffISO": "2026-12-31T20:00:00.000Z",
+          "date": "2026-12-31T20:00:00.000Z",
+          "startTime": "2026-12-31T20:00:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "basketball-equilibre-trio",
+      "historyId": "2026-12-31|basketball-equilibre-trio",
+      "date": "2026-12-31",
+      "sport": "basketball",
+      "label": "Trio Kôrô",
+      "styleKey": "equilibre-trio",
+      "tagline": "3 sélections max · probabilité ≥ 66 %",
+      "status": "pending",
+      "confidence": 71,
+      "picks": [
+        {
+          "home": "Cleveland Cavaliers",
+          "away": "LA Clippers",
+          "kickoff": "20:00",
+          "kickoffISO": "2026-12-31T20:00:00.000Z",
+          "date": "2026-12-31T20:00:00.000Z",
+          "startTime": "2026-12-31T20:00:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "locked": true
+        },
+        {
+          "home": "Phoenix Suns",
+          "away": "New York Knicks",
+          "kickoff": "02:00",
+          "kickoffISO": "2027-01-01T02:00:00.000Z",
+          "date": "2027-01-01T02:00:00.000Z",
+          "startTime": "2027-01-01T02:00:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "locked": true
+        },
+        {
+          "home": "New Orleans Pelicans",
+          "away": "Los Angeles Lakers",
+          "kickoff": "01:00",
+          "kickoffISO": "2027-01-01T01:00:00.000Z",
+          "date": "2027-01-01T01:00:00.000Z",
+          "startTime": "2027-01-01T01:00:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "basketball-value-pick",
+      "historyId": "2026-12-31|basketball-value-pick",
+      "date": "2026-12-31",
+      "sport": "basketball",
+      "label": "Pari Valeur",
+      "styleKey": "value-pick",
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "status": "pending",
+      "confidence": 71,
+      "picks": [
+        {
+          "home": "Sacramento Kings",
+          "away": "Brooklyn Nets",
+          "kickoff": "23:00",
+          "kickoffISO": "2026-12-31T23:00:00.000Z",
+          "date": "2026-12-31T23:00:00.000Z",
+          "startTime": "2026-12-31T23:00:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "locked": true
+        },
+        {
+          "home": "Indiana Pacers",
+          "away": "Orlando Magic",
+          "kickoff": "20:00",
+          "kickoffISO": "2026-12-31T20:00:00.000Z",
+          "date": "2026-12-31T20:00:00.000Z",
+          "startTime": "2026-12-31T20:00:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "hockey-safe-duo",
+      "historyId": "2026-12-31|hockey-safe-duo",
+      "date": "2026-12-31",
+      "sport": "hockey",
+      "label": "Duo Kôrô",
+      "styleKey": "safe-duo",
+      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
+      "status": "pending",
+      "confidence": 82,
+      "picks": [
+        {
+          "home": "Anaheim Ducks",
+          "away": "New Jersey Devils",
+          "kickoff": "21:00",
+          "kickoffISO": "2027-01-01T21:00:00.000Z",
+          "date": "2027-01-01T21:00:00.000Z",
+          "startTime": "2027-01-01T21:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        },
+        {
+          "home": "Columbus Blue Jackets",
+          "away": "Washington Capitals",
+          "kickoff": "19:00",
+          "kickoffISO": "2026-12-31T19:00:00.000Z",
+          "date": "2026-12-31T19:00:00.000Z",
+          "startTime": "2026-12-31T19:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "hockey-equilibre-trio",
+      "historyId": "2026-12-31|hockey-equilibre-trio",
+      "date": "2026-12-31",
+      "sport": "hockey",
+      "label": "Trio Kôrô",
+      "styleKey": "equilibre-trio",
+      "tagline": "3 sélections max · probabilité ≥ 66 %",
+      "status": "pending",
+      "confidence": 78,
+      "picks": [
+        {
+          "home": "Vegas Golden Knights",
+          "away": "St. Louis Blues",
+          "kickoff": "20:00",
+          "kickoffISO": "2026-12-31T20:00:00.000Z",
+          "date": "2026-12-31T20:00:00.000Z",
+          "startTime": "2026-12-31T20:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        },
+        {
+          "home": "Pittsburgh Penguins",
+          "away": "Minnesota Wild",
+          "kickoff": "23:00",
+          "kickoffISO": "2027-01-01T23:00:00.000Z",
+          "date": "2027-01-01T23:00:00.000Z",
+          "startTime": "2027-01-01T23:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        },
+        {
+          "home": "Utah Mammoth",
+          "away": "Colorado Avalanche",
+          "kickoff": "23:00",
+          "kickoffISO": "2026-12-31T23:00:00.000Z",
+          "date": "2026-12-31T23:00:00.000Z",
+          "startTime": "2026-12-31T23:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "hockey-value-pick",
+      "historyId": "2026-12-31|hockey-value-pick",
+      "date": "2026-12-31",
+      "sport": "hockey",
+      "label": "Pari Valeur",
+      "styleKey": "value-pick",
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "status": "pending",
+      "confidence": 77,
+      "picks": [
+        {
+          "home": "Chicago Blackhawks",
+          "away": "Boston Bruins",
+          "kickoff": "20:00",
+          "kickoffISO": "2027-01-01T20:00:00.000Z",
+          "date": "2027-01-01T20:00:00.000Z",
+          "startTime": "2027-01-01T20:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        },
+        {
+          "home": "Tampa Bay Lightning",
+          "away": "Montreal Canadiens",
+          "kickoff": "19:00",
+          "kickoffISO": "2026-12-31T19:00:00.000Z",
+          "date": "2026-12-31T19:00:00.000Z",
+          "startTime": "2026-12-31T19:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
     {
       "id": "football-safe-duo",
       "historyId": "2026-12-30|football-safe-duo",
@@ -255,41 +633,115 @@
     },
     {
       "id": "hockey-safe-duo",
-      "historyId": "2026-12-30|hockey-safe-duo",
       "date": "2026-12-30",
-      "sport": "hockey",
+      "rule": null,
       "label": "Duo Kôrô",
-      "styleKey": "safe-duo",
-      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
-      "status": "pending",
-      "confidence": 81,
       "picks": [
         {
-          "home": "Vancouver Canucks",
           "away": "Seattle Kraken",
-          "kickoff": "02:30",
-          "kickoffISO": "2026-12-31T02:30:00.000Z",
+          "code": null,
           "date": "2026-12-31T02:30:00.000Z",
-          "startTime": "2026-12-31T02:30:00.000Z",
+          "home": "Vancouver Canucks",
+          "odds": 1.19,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "02:30",
+          "matchId": "espn-hockey-401893033",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Plus de (4.5)",
+          "startTime": "2026-12-31T02:30:00.000Z",
+          "confidence": 81,
+          "evaluation": {
+            "status": "lost",
+            "actual": "4",
+            "expected": "> 4.5"
+          },
+          "kickoffISO": "2026-12-31T02:30:00.000Z",
           "leagueName": "NHL",
+          "marketFull": "Total buts",
           "competition": "NHL",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Plus de 4.5 buts",
+          "highConfidence": false,
+          "matchStatus": "finished",
+          "score": {
+            "home": 3,
+            "away": 1
+          },
+          "halfScore": {
+            "home": 2,
+            "away": 0
+          }
         },
         {
-          "home": "Columbus Blue Jackets",
           "away": "Washington Capitals",
-          "kickoff": "19:00",
-          "kickoffISO": "2026-12-31T19:00:00.000Z",
+          "code": null,
           "date": "2026-12-31T19:00:00.000Z",
-          "startTime": "2026-12-31T19:00:00.000Z",
+          "home": "Columbus Blue Jackets",
+          "odds": 1.2,
+          "rule": null,
+          "level": null,
+          "aiTier": null,
+          "market": "Total",
+          "palier": null,
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": null,
+          "kickoff": "19:00",
+          "matchId": "espn-hockey-401893038",
+          "variant": false,
+          "baseOdds": null,
+          "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
+          "ruleName": null,
+          "ruleLabel": "",
+          "selection": "Plus de (4.5)",
+          "startTime": "2026-12-31T19:00:00.000Z",
+          "confidence": 80,
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          },
+          "kickoffISO": "2026-12-31T19:00:00.000Z",
           "leagueName": "NHL",
+          "marketFull": "Total buts",
           "competition": "NHL",
-          "locked": true
+          "marketLabel": "",
+          "successRate": null,
+          "triggerInfo": null,
+          "selectionFull": "Plus de 4.5 buts",
+          "highConfidence": false
         }
       ],
-      "locked": true
+      "sport": "hockey",
+      "stake": 3000,
+      "ruleId": null,
+      "status": "lost",
+      "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
+      "ruleCode": null,
+      "strategy": false,
+      "styleKey": "safe-duo",
+      "historyId": "2026-12-30|hockey-safe-duo",
+      "qualified": null,
+      "ruleLabel": null,
+      "totalOdds": 1.43,
+      "archivedAt": "2026-12-30T09:17:18.336Z",
+      "confidence": 81,
+      "averageSuccessRate": 81,
+      "settledAt": "2026-12-31T09:20:09.375Z"
     },
     {
       "id": "hockey-equilibre-trio",
@@ -519,6 +971,10 @@
           "odds": 1.26,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 116,
+            "away": 104
+          },
           "aiTier": null,
           "market": "1X2",
           "palier": null,
@@ -532,6 +988,10 @@
           "category": null,
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
+          "halfScore": {
+            "home": 30,
+            "away": 25
+          },
           "ruleLabel": "",
           "selection": "V1",
           "startTime": "2026-12-30T01:00:00.000Z",
@@ -546,19 +1006,11 @@
           "marketFull": "Vainqueur",
           "competition": "NBA",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Oklahoma City Thunder gagne (1)",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 116,
-            "away": 104
-          },
-          "halfScore": {
-            "home": 30,
-            "away": 25
-          }
+          "highConfidence": false
         },
         {
           "away": "Houston Rockets",
@@ -568,6 +1020,10 @@
           "odds": 1.34,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 131,
+            "away": 113
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -581,6 +1037,10 @@
           "category": null,
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
+          "halfScore": {
+            "home": 36,
+            "away": 27
+          },
           "ruleLabel": "",
           "selection": "Moins de (238.5)",
           "startTime": "2026-12-30T03:30:00.000Z",
@@ -595,19 +1055,11 @@
           "marketFull": "Total points",
           "competition": "NBA",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Moins de 238.5 pts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 131,
-            "away": 113
-          },
-          "halfScore": {
-            "home": 36,
-            "away": 27
-          }
+          "highConfidence": false
         }
       ],
       "sport": "basketball",
@@ -621,11 +1073,11 @@
       "historyId": "2026-12-29|basketball-safe-duo",
       "qualified": null,
       "ruleLabel": null,
+      "settledAt": "2026-12-30T09:16:11.687Z",
       "totalOdds": 1.69,
       "archivedAt": "2026-12-29T09:28:42.116Z",
       "confidence": 74,
-      "averageSuccessRate": 74,
-      "settledAt": "2026-12-30T09:16:11.687Z"
+      "averageSuccessRate": 74
     },
     {
       "id": "basketball-equilibre-trio",
@@ -641,6 +1093,10 @@
           "odds": 1.34,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 104,
+            "away": 123
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -654,6 +1110,10 @@
           "category": null,
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
+          "halfScore": {
+            "home": 17,
+            "away": 24
+          },
           "ruleLabel": "",
           "selection": "Plus de (206.5)",
           "startTime": "2026-12-30T01:00:00.000Z",
@@ -668,19 +1128,11 @@
           "marketFull": "Total points",
           "competition": "NBA",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 206.5 pts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 104,
-            "away": 123
-          },
-          "halfScore": {
-            "home": 17,
-            "away": 24
-          }
+          "highConfidence": false
         },
         {
           "away": "Miami Heat",
@@ -690,6 +1142,10 @@
           "odds": 1.34,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 115,
+            "away": 99
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -703,6 +1159,10 @@
           "category": null,
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
+          "halfScore": {
+            "home": 41,
+            "away": 17
+          },
           "ruleLabel": "",
           "selection": "Moins de (243.5)",
           "startTime": "2026-12-30T01:00:00.000Z",
@@ -717,19 +1177,11 @@
           "marketFull": "Total points",
           "competition": "NBA",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Moins de 243.5 pts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 115,
-            "away": 99
-          },
-          "halfScore": {
-            "home": 41,
-            "away": 17
-          }
+          "highConfidence": false
         },
         {
           "away": "LA Clippers",
@@ -739,6 +1191,10 @@
           "odds": 1.34,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 120,
+            "away": 118
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -752,6 +1208,10 @@
           "category": null,
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
+          "halfScore": {
+            "home": 30,
+            "away": 30
+          },
           "ruleLabel": "",
           "selection": "Plus de (214.5)",
           "startTime": "2026-12-30T00:00:00.000Z",
@@ -766,19 +1226,11 @@
           "marketFull": "Total points",
           "competition": "NBA",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 214.5 pts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 120,
-            "away": 118
-          },
-          "halfScore": {
-            "home": 30,
-            "away": 30
-          }
+          "highConfidence": false
         }
       ],
       "sport": "basketball",
@@ -792,11 +1244,11 @@
       "historyId": "2026-12-29|basketball-equilibre-trio",
       "qualified": null,
       "ruleLabel": null,
+      "settledAt": "2026-12-30T09:16:11.687Z",
       "totalOdds": 2.41,
       "archivedAt": "2026-12-29T09:28:42.116Z",
       "confidence": 71,
-      "averageSuccessRate": 71,
-      "settledAt": "2026-12-30T09:16:11.687Z"
+      "averageSuccessRate": 71
     },
     {
       "id": "basketball-value-pick",
@@ -812,6 +1264,10 @@
           "odds": 1.35,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 102,
+            "away": 79
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -825,6 +1281,10 @@
           "category": null,
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
+          "halfScore": {
+            "home": 31,
+            "away": 23
+          },
           "ruleLabel": "",
           "selection": "Plus de (202.5)",
           "startTime": "2026-12-30T00:00:00.000Z",
@@ -839,19 +1299,11 @@
           "marketFull": "Total points",
           "competition": "NBA",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 202.5 pts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 102,
-            "away": 79
-          },
-          "halfScore": {
-            "home": 31,
-            "away": 23
-          }
+          "highConfidence": false
         },
         {
           "away": "Brooklyn Nets",
@@ -861,6 +1313,10 @@
           "odds": 1.35,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 132,
+            "away": 118
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -874,6 +1330,10 @@
           "category": null,
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
+          "halfScore": {
+            "home": 29,
+            "away": 28
+          },
           "ruleLabel": "",
           "selection": "Moins de (232.5)",
           "startTime": "2026-12-30T03:00:00.000Z",
@@ -888,19 +1348,11 @@
           "marketFull": "Total points",
           "competition": "NBA",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Moins de 232.5 pts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 132,
-            "away": 118
-          },
-          "halfScore": {
-            "home": 29,
-            "away": 28
-          }
+          "highConfidence": false
         }
       ],
       "sport": "basketball",
@@ -914,11 +1366,11 @@
       "historyId": "2026-12-29|basketball-value-pick",
       "qualified": null,
       "ruleLabel": null,
+      "settledAt": "2026-12-30T09:16:11.687Z",
       "totalOdds": 1.82,
       "archivedAt": "2026-12-29T09:28:42.116Z",
       "confidence": 71,
-      "averageSuccessRate": 71,
-      "settledAt": "2026-12-30T09:16:11.687Z"
+      "averageSuccessRate": 71
     },
     {
       "id": "hockey-safe-duo",
@@ -934,6 +1386,10 @@
           "odds": 1.19,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 2,
+            "away": 5
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -947,6 +1403,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 1,
+            "away": 2
+          },
           "ruleLabel": "",
           "selection": "Plus de (4.5)",
           "startTime": "2026-12-30T03:00:00.000Z",
@@ -961,19 +1421,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 4.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 2,
-            "away": 5
-          },
-          "halfScore": {
-            "home": 1,
-            "away": 2
-          }
+          "highConfidence": false
         },
         {
           "away": "St. Louis Blues",
@@ -983,6 +1435,10 @@
           "odds": 1.2,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 5,
+            "away": 3
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -996,6 +1452,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 2,
+            "away": 1
+          },
           "ruleLabel": "",
           "selection": "Plus de (4.5)",
           "startTime": "2026-12-30T02:00:00.000Z",
@@ -1010,19 +1470,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 4.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 5,
-            "away": 3
-          },
-          "halfScore": {
-            "home": 2,
-            "away": 1
-          }
+          "highConfidence": false
         }
       ],
       "sport": "hockey",
@@ -1036,11 +1488,11 @@
       "historyId": "2026-12-29|hockey-safe-duo",
       "qualified": null,
       "ruleLabel": null,
+      "settledAt": "2026-12-30T09:16:11.687Z",
       "totalOdds": 1.43,
       "archivedAt": "2026-12-29T09:28:42.116Z",
       "confidence": 80,
-      "averageSuccessRate": 80,
-      "settledAt": "2026-12-30T09:16:11.687Z"
+      "averageSuccessRate": 80
     },
     {
       "id": "hockey-equilibre-trio",
@@ -1056,6 +1508,10 @@
           "odds": 1.21,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 5,
+            "away": 2
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -1069,6 +1525,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 1,
+            "away": 1
+          },
           "ruleLabel": "",
           "selection": "Plus de (4.5)",
           "startTime": "2026-12-30T02:00:00.000Z",
@@ -1083,19 +1543,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 4.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 5,
-            "away": 2
-          },
-          "halfScore": {
-            "home": 1,
-            "away": 1
-          }
+          "highConfidence": false
         },
         {
           "away": "Carolina Hurricanes",
@@ -1105,6 +1557,10 @@
           "odds": 1.22,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 4,
+            "away": 7
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -1118,6 +1574,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 2,
+            "away": 4
+          },
           "ruleLabel": "",
           "selection": "Plus de (4.5)",
           "startTime": "2026-12-30T00:00:00.000Z",
@@ -1132,19 +1592,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 4.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 4,
-            "away": 7
-          },
-          "halfScore": {
-            "home": 2,
-            "away": 4
-          }
+          "highConfidence": false
         },
         {
           "away": "Dallas Stars",
@@ -1154,6 +1606,10 @@
           "odds": 1.22,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 5,
+            "away": 2
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -1167,6 +1623,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 4,
+            "away": 1
+          },
           "ruleLabel": "",
           "selection": "Moins de (7.5)",
           "startTime": "2026-12-30T00:00:00.000Z",
@@ -1181,19 +1641,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Moins de 7.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 5,
-            "away": 2
-          },
-          "halfScore": {
-            "home": 4,
-            "away": 1
-          }
+          "highConfidence": false
         }
       ],
       "sport": "hockey",
@@ -1207,11 +1659,11 @@
       "historyId": "2026-12-29|hockey-equilibre-trio",
       "qualified": null,
       "ruleLabel": null,
+      "settledAt": "2026-12-30T09:16:11.687Z",
       "totalOdds": 1.8,
       "archivedAt": "2026-12-29T09:28:42.116Z",
       "confidence": 79,
-      "averageSuccessRate": 79,
-      "settledAt": "2026-12-30T09:16:11.687Z"
+      "averageSuccessRate": 79
     },
     {
       "id": "hockey-value-pick",
@@ -1227,6 +1679,10 @@
           "odds": 1.22,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 3,
+            "away": 1
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -1240,6 +1696,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 0,
+            "away": 0
+          },
           "ruleLabel": "",
           "selection": "Plus de (4.5)",
           "startTime": "2026-12-30T02:40:00.000Z",
@@ -1254,19 +1714,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Plus de 4.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 3,
-            "away": 1
-          },
-          "halfScore": {
-            "home": 0,
-            "away": 0
-          }
+          "highConfidence": false
         },
         {
           "away": "Detroit Red Wings",
@@ -1276,6 +1728,10 @@
           "odds": 1.25,
           "rule": null,
           "level": null,
+          "score": {
+            "home": 5,
+            "away": 4
+          },
           "aiTier": null,
           "market": "Total",
           "palier": null,
@@ -1289,6 +1745,10 @@
           "category": null,
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
+          "halfScore": {
+            "home": 3,
+            "away": 1
+          },
           "ruleLabel": "",
           "selection": "Moins de (7.5)",
           "startTime": "2026-12-30T00:00:00.000Z",
@@ -1303,19 +1763,11 @@
           "marketFull": "Total buts",
           "competition": "NHL",
           "marketLabel": "",
+          "matchStatus": "finished",
           "successRate": null,
           "triggerInfo": null,
           "selectionFull": "Moins de 7.5 buts",
-          "highConfidence": false,
-          "matchStatus": "finished",
-          "score": {
-            "home": 5,
-            "away": 4
-          },
-          "halfScore": {
-            "home": 3,
-            "away": 1
-          }
+          "highConfidence": false
         }
       ],
       "sport": "hockey",
@@ -1329,11 +1781,11 @@
       "historyId": "2026-12-29|hockey-value-pick",
       "qualified": null,
       "ruleLabel": null,
+      "settledAt": "2026-12-30T09:16:11.687Z",
       "totalOdds": 1.53,
       "archivedAt": "2026-12-29T09:28:42.116Z",
       "confidence": 77,
-      "averageSuccessRate": 77,
-      "settledAt": "2026-12-30T09:16:11.687Z"
+      "averageSuccessRate": 77
     },
     {
       "id": "football-safe-duo",
@@ -15222,7 +15674,10 @@
           "category": null,
           "leagueId": "espn-football-soccer-tur-1",
           "ruleName": null,
-          "halfScore": null,
+          "halfScore": {
+            "home": 1,
+            "away": 0
+          },
           "ruleLabel": "",
           "selection": "Plus de 2,5 buts",
           "startTime": "2026-12-20T16:00:00.000Z",
@@ -15374,7 +15829,10 @@
           "category": null,
           "leagueId": "espn-football-soccer-ita-1",
           "ruleName": null,
-          "halfScore": null,
+          "halfScore": {
+            "home": 1,
+            "away": 2
+          },
           "ruleLabel": "",
           "selection": "Atalanta ou nul",
           "startTime": "2026-12-20T19:45:00.000Z",
@@ -15584,7 +16042,10 @@
           "category": null,
           "leagueId": "espn-football-soccer-por-1",
           "ruleName": null,
-          "halfScore": null,
+          "halfScore": {
+            "home": 0,
+            "away": 0
+          },
           "ruleLabel": "",
           "selection": "Vitória de Guimaraes",
           "startTime": "2026-12-20T20:30:00.000Z",
@@ -15675,7 +16136,10 @@
           "category": null,
           "leagueId": "espn-football-soccer-ned-1",
           "ruleName": null,
-          "halfScore": null,
+          "halfScore": {
+            "home": 0,
+            "away": 0
+          },
           "ruleLabel": "",
           "selection": "SC Cambuur",
           "startTime": "2026-12-20T13:30:00.000Z",
@@ -15787,7 +16251,10 @@
           "category": null,
           "leagueId": "espn-football-soccer-sco-1",
           "ruleName": null,
-          "halfScore": null,
+          "halfScore": {
+            "home": 0,
+            "away": 2
+          },
           "ruleLabel": "",
           "selection": "Celtic ou nul",
           "startTime": "2026-12-20T12:00:00.000Z",
@@ -15946,7 +16413,10 @@
           "category": null,
           "leagueId": "espn-football-soccer-eng-1",
           "ruleName": null,
-          "halfScore": null,
+          "halfScore": {
+            "home": 1,
+            "away": 0
+          },
           "ruleLabel": "",
           "selection": "Ipswich Town",
           "startTime": "2026-12-20T14:00:00.000Z",
@@ -16102,7 +16572,10 @@
           "category": null,
           "leagueId": "espn-football-soccer-ned-1",
           "ruleName": null,
-          "halfScore": null,
+          "halfScore": {
+            "home": 1,
+            "away": 0
+          },
           "ruleLabel": "",
           "selection": "Plus de 2,5 buts",
           "startTime": "2026-12-20T13:30:00.000Z",
@@ -16146,7 +16619,10 @@
           "category": null,
           "leagueId": "espn-football-soccer-bel-1",
           "ruleName": null,
-          "halfScore": null,
+          "halfScore": {
+            "home": 2,
+            "away": 1
+          },
           "ruleLabel": "",
           "selection": "Moins de 2,5 buts",
           "startTime": "2026-12-20T17:30:00.000Z",
@@ -16215,8 +16691,8 @@
           "leagueId": "espn-basketball-basketball-mens-college-basketball",
           "ruleName": null,
           "halfScore": {
-            "home": 25,
-            "away": 18
+            "away": 18,
+            "home": 25
           },
           "ruleLabel": "",
           "selection": "Moins de 232.5 pts",
@@ -16286,8 +16762,8 @@
           "leagueId": "espn-basketball-basketball-mens-college-basketball",
           "ruleName": null,
           "halfScore": {
-            "home": 35,
-            "away": 48
+            "away": 48,
+            "home": 35
           },
           "ruleLabel": "",
           "selection": "Moins de 232.5 pts",
@@ -16333,8 +16809,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 28,
-            "away": 33
+            "away": 33,
+            "home": 28
           },
           "ruleLabel": "",
           "selection": "Moins de 232.5 pts",
@@ -16404,8 +16880,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 29,
-            "away": 32
+            "away": 32,
+            "home": 29
           },
           "ruleLabel": "",
           "selection": "Toronto Raptors gagne (1)",
@@ -16451,8 +16927,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 23,
-            "away": 22
+            "away": 22,
+            "home": 23
           },
           "ruleLabel": "",
           "selection": "Memphis Grizzlies gagne (1)",
@@ -16498,8 +16974,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 25,
-            "away": 33
+            "away": 33,
+            "home": 25
           },
           "ruleLabel": "",
           "selection": "Cleveland Cavaliers gagne (1)",
@@ -16569,8 +17045,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 36,
-            "away": 23
+            "away": 23,
+            "home": 36
           },
           "ruleLabel": "",
           "selection": "Écart de 0 à 4 pts",
@@ -16616,8 +17092,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 24,
-            "away": 29
+            "away": 29,
+            "home": 24
           },
           "ruleLabel": "",
           "selection": "Écart de 0 à 4 pts",
@@ -16663,8 +17139,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 28,
-            "away": 28
+            "away": 28,
+            "home": 28
           },
           "ruleLabel": "",
           "selection": "Écart de 0 à 4 pts",
@@ -16734,8 +17210,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 33,
-            "away": 37
+            "away": 37,
+            "home": 33
           },
           "ruleLabel": "",
           "selection": "Boston Celtics par 10 à 14 pts",
@@ -16781,8 +17257,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 25,
-            "away": 21
+            "away": 21,
+            "home": 25
           },
           "ruleLabel": "",
           "selection": "Milwaukee Bucks par 10 à 14 pts",
@@ -16828,8 +17304,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 35,
-            "away": 38
+            "away": 38,
+            "home": 35
           },
           "ruleLabel": "",
           "selection": "LA Clippers par 10 à 14 pts",
@@ -16946,8 +17422,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 29,
-            "away": 32
+            "away": 32,
+            "home": 29
           },
           "ruleLabel": "",
           "selection": "Moins de 232.5 pts",
@@ -16993,8 +17469,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 23,
-            "away": 22
+            "away": 22,
+            "home": 23
           },
           "ruleLabel": "",
           "selection": "Moins de 232.5 pts",
@@ -17040,8 +17516,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 25,
-            "away": 33
+            "away": 33,
+            "home": 25
           },
           "ruleLabel": "",
           "selection": "Moins de 232.5 pts",
@@ -17111,8 +17587,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 28,
-            "away": 33
+            "away": 33,
+            "home": 28
           },
           "ruleLabel": "",
           "selection": "Brooklyn Nets par 10 à 14 pts",
@@ -17158,8 +17634,8 @@
           "leagueId": "espn-basketball-basketball-mens-college-basketball",
           "ruleName": null,
           "halfScore": {
-            "home": 45,
-            "away": 55
+            "away": 55,
+            "home": 45
           },
           "ruleLabel": "",
           "selection": "Missouri Tigers par 10 à 14 pts",
@@ -17205,8 +17681,8 @@
           "leagueId": "espn-basketball-basketball-mens-college-basketball",
           "ruleName": null,
           "halfScore": {
-            "home": 50,
-            "away": 31
+            "away": 31,
+            "home": 50
           },
           "ruleLabel": "",
           "selection": "Nebraska Cornhuskers par 10 à 14 pts",
@@ -17276,8 +17752,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 36,
-            "away": 23
+            "away": 23,
+            "home": 36
           },
           "ruleLabel": "",
           "selection": "Moins de 232.5 pts",
@@ -17323,8 +17799,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 24,
-            "away": 29
+            "away": 29,
+            "home": 24
           },
           "ruleLabel": "",
           "selection": "Moins de 232.5 pts",
@@ -18392,8 +18868,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 0,
-            "away": 2
+            "away": 2,
+            "home": 0
           },
           "ruleLabel": "",
           "selection": "Les deux équipes marquent (Oui)",
@@ -18463,8 +18939,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 1,
-            "away": 2
+            "away": 2,
+            "home": 1
           },
           "ruleLabel": "",
           "selection": "Les deux équipes marquent (Oui)",
@@ -18510,8 +18986,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 0,
-            "away": 0
+            "away": 0,
+            "home": 0
           },
           "ruleLabel": "",
           "selection": "Les deux équipes marquent (Oui)",
@@ -18631,8 +19107,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 0,
-            "away": 1
+            "away": 1,
+            "home": 0
           },
           "ruleLabel": "",
           "selection": "New York Islanders gagne (prolongation incluse) (1)",
@@ -18678,8 +19154,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 0,
-            "away": 0
+            "away": 0,
+            "home": 0
           },
           "ruleLabel": "",
           "selection": "Edmonton Oilers gagne (prolongation incluse) (1)",
@@ -18725,8 +19201,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 1,
-            "away": 2
+            "away": 2,
+            "home": 1
           },
           "ruleLabel": "",
           "selection": "Colorado Avalanche gagne (prolongation incluse) (1)",
@@ -19314,8 +19790,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 0,
-            "away": 1
+            "away": 1,
+            "home": 0
           },
           "ruleLabel": "",
           "selection": "Les deux équipes marquent (Oui)",
@@ -19361,8 +19837,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 0,
-            "away": 0
+            "away": 0,
+            "home": 0
           },
           "ruleLabel": "",
           "selection": "Les deux équipes marquent (Oui)",
@@ -19431,7 +19907,10 @@
           "category": 1,
           "leagueId": "espn-football-soccer-esp-1",
           "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
-          "halfScore": null,
+          "halfScore": {
+            "home": 0,
+            "away": 1
+          },
           "ruleLabel": "Total -> Total Plus de (1.5) [Temps réglementaire]",
           "selection": "Total Plus de (1.5)",
           "startTime": "2026-12-20T15:15:00.000Z",
@@ -19531,7 +20010,10 @@
           "category": 1,
           "leagueId": "espn-football-soccer-bel-1",
           "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
-          "halfScore": null,
+          "halfScore": {
+            "home": 2,
+            "away": 0
+          },
           "ruleLabel": "Total -> Total Moins de (3.5) [Temps réglementaire]",
           "selection": "Total Moins de (3.5)",
           "startTime": "2026-12-20T18:15:00.000Z",
@@ -19580,15 +20062,18 @@
           "category": 2,
           "leagueId": "espn-football-soccer-esp-1",
           "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
-          "halfScore": null,
+          "halfScore": {
+            "home": 0,
+            "away": 0
+          },
           "ruleLabel": "1ère Mi-temps -> Total Plus de (0.5)",
           "selection": "Total Plus de (0.5)",
           "startTime": "2026-12-20T17:30:00.000Z",
           "confidence": 85,
           "evaluation": {
-            "status": "pending",
+            "status": "lost",
             "actual": "2-0",
-            "reason": "Score à la mi-temps indisponible."
+            "expected": "1re MT > 0,5 but"
           },
           "kickoffISO": "2026-12-20T17:30:00.000Z",
           "leagueName": "La Liga",
@@ -19629,15 +20114,18 @@
           "category": 2,
           "leagueId": "espn-football-soccer-tur-1",
           "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
-          "halfScore": null,
+          "halfScore": {
+            "home": 1,
+            "away": 1
+          },
           "ruleLabel": "1ère Mi-temps -> Total Plus de (0.5)",
           "selection": "Total Plus de (0.5)",
           "startTime": "2026-12-20T10:30:00.000Z",
           "confidence": 85,
           "evaluation": {
-            "status": "pending",
+            "status": "won",
             "actual": "2-1",
-            "reason": "Score à la mi-temps indisponible."
+            "expected": "1re MT > 0,5 but"
           },
           "kickoffISO": "2026-12-20T10:30:00.000Z",
           "leagueName": "Süper Lig",
@@ -19673,77 +20161,272 @@
     },
     {
       "id": "football-strategie-fun",
-      "historyId": "2026-12-20|football-strategie-fun",
       "date": "2026-12-20",
-      "sport": "strategie-1xbet",
+      "rule": null,
       "label": "STRATÉGIE FUN 5",
-      "styleKey": "daily-combo",
-      "tagline": "13 règles actives · réussite ≥ 60 % · cote > 1,35",
-      "status": "pending",
-      "confidence": 87,
       "picks": [
         {
-          "home": "SV Werder Bremen",
           "away": "1. FC Union Berlin",
-          "kickoff": "00:00",
-          "kickoffISO": "2027-01-09T00:00:00",
+          "code": "1.3",
           "date": "2027-01-09T00:00:00",
-          "startTime": "2027-01-09T00:00:00",
-          "leagueId": "bundesliga",
-          "leagueName": "Bundesliga",
-          "competition": "Bundesliga",
-          "locked": true
-        },
-        {
-          "home": "1. FSV Mainz 05",
-          "away": "TSG 1899 Hoffenheim",
+          "home": "SV Werder Bremen",
+          "odds": 1.45,
+          "rule": 3,
+          "level": "ultra-safe",
+          "aiTier": "low",
+          "market": "Stratégie 1xBet · R1.3",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
           "kickoff": "00:00",
-          "kickoffISO": "2027-01-13T00:00:00",
-          "date": "2027-01-13T00:00:00",
-          "startTime": "2027-01-13T00:00:00",
+          "matchId": "of-2027-01-09-SV_Werder_Bremen-1._FC_Union_Berlin",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 1,
           "leagueId": "bundesliga",
+          "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
+          "ruleLabel": "Total -> Total Plus de (1.5) [Temps réglementaire]",
+          "selection": "Total Plus de (1.5)",
+          "startTime": "2027-01-09T00:00:00",
+          "confidence": 93,
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          },
+          "kickoffISO": "2027-01-09T00:00:00",
           "leagueName": "Bundesliga",
           "competition": "Bundesliga",
-          "locked": true
+          "marketLabel": "Total -> Total Plus de (1.5) [Temps réglementaire]",
+          "successRate": 93,
+          "triggerInfo": {
+            "oneZero": 25.73,
+            "zeroOne": 66.39,
+            "zeroZero": 43.62,
+            "threshold": 10,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "AmaZulu",
+          "away": "TSG 1899 Hoffenheim",
+          "code": "1.3",
+          "date": "2027-01-13T00:00:00",
+          "home": "1. FSV Mainz 05",
+          "odds": 1.45,
+          "rule": 3,
+          "level": "ultra-safe",
+          "aiTier": "low",
+          "market": "Stratégie 1xBet · R1.3",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "00:00",
+          "matchId": "of-2027-01-13-1._FSV_Mainz_05-TSG_1899_Hoffenheim",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 1,
+          "leagueId": "bundesliga",
+          "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
+          "ruleLabel": "Total -> Total Plus de (1.5) [Temps réglementaire]",
+          "selection": "Total Plus de (1.5)",
+          "startTime": "2027-01-13T00:00:00",
+          "confidence": 93,
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          },
+          "kickoffISO": "2027-01-13T00:00:00",
+          "leagueName": "Bundesliga",
+          "competition": "Bundesliga",
+          "marketLabel": "Total -> Total Plus de (1.5) [Temps réglementaire]",
+          "successRate": 93,
+          "triggerInfo": {
+            "oneZero": 29.05,
+            "zeroOne": 54.66,
+            "zeroZero": 42.78,
+            "threshold": 10,
+            "marketAvailable": true
+          },
+          "highConfidence": false
+        },
+        {
           "away": "Kruger United",
-          "kickoff": "09:00",
-          "kickoffISO": "2026-12-20T09:00:00.000Z",
+          "code": "2.1",
           "date": "2026-12-20T09:00:00.000Z",
-          "startTime": "2026-12-20T09:00:00.000Z",
+          "home": "AmaZulu",
+          "odds": 1.45,
+          "rule": 6,
+          "level": "ultra-safe",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "aiTier": "low",
+          "market": "Stratégie 1xBet · R2.1",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "09:00",
+          "matchId": "espn-football-401901981",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": "espn-football-soccer-rsa-1",
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "halfScore": null,
+          "ruleLabel": "1ère Mi-temps -> Total Plus de (0.5)",
+          "selection": "Total Plus de (0.5)",
+          "startTime": "2026-12-20T09:00:00.000Z",
+          "confidence": 84,
+          "evaluation": {
+            "status": "pending",
+            "actual": "1-0",
+            "reason": "Score à la mi-temps indisponible."
+          },
+          "kickoffISO": "2026-12-20T09:00:00.000Z",
           "leagueName": "South African Premier Division",
           "competition": "South African Premier Division",
-          "locked": true
+          "marketLabel": "1ère Mi-temps -> Total Plus de (0.5)",
+          "matchStatus": "finished",
+          "successRate": 84,
+          "triggerInfo": {
+            "odd": 5.56,
+            "score": "0:0",
+            "threshold": 3,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "PSV Eindhoven",
           "away": "PEC Zwolle",
-          "kickoff": "19:00",
-          "kickoffISO": "2026-12-20T19:00:00.000Z",
+          "code": "2.1",
           "date": "2026-12-20T19:00:00.000Z",
-          "startTime": "2026-12-20T19:00:00.000Z",
+          "home": "PSV Eindhoven",
+          "odds": 1.45,
+          "rule": 6,
+          "level": "ultra-safe",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "aiTier": "low",
+          "market": "Stratégie 1xBet · R2.1",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "19:00",
+          "matchId": "espn-football-401875505",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": "espn-football-soccer-ned-1",
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "halfScore": {
+            "home": 0,
+            "away": 0
+          },
+          "ruleLabel": "1ère Mi-temps -> Total Plus de (0.5)",
+          "selection": "Total Plus de (0.5)",
+          "startTime": "2026-12-20T19:00:00.000Z",
+          "confidence": 84,
+          "evaluation": {
+            "status": "lost",
+            "actual": "1-0",
+            "expected": "1re MT > 0,5 but"
+          },
+          "kickoffISO": "2026-12-20T19:00:00.000Z",
           "leagueName": "Eredivisie",
           "competition": "Eredivisie",
-          "locked": true
+          "marketLabel": "1ère Mi-temps -> Total Plus de (0.5)",
+          "matchStatus": "finished",
+          "successRate": 84,
+          "triggerInfo": {
+            "odd": 5.6,
+            "score": "0:0",
+            "threshold": 3,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Tottenham Hotspur FC",
           "away": "AFC Bournemouth",
-          "kickoff": "15:00",
-          "kickoffISO": "2026-12-26T15:00:00",
+          "code": "3.3",
           "date": "2026-12-26T15:00:00",
-          "startTime": "2026-12-26T15:00:00",
+          "home": "Tottenham Hotspur FC",
+          "odds": 1.45,
+          "rule": 11,
+          "level": "ultra-safe",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "aiTier": "low",
+          "market": "Stratégie 1xBet · R3.3",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "15:00",
+          "matchId": "of-2026-12-26-Tottenham_Hotspur_FC-AFC_Bournemouth",
+          "variant": false,
+          "baseOdds": null,
+          "category": 3,
           "leagueId": "epl",
+          "ruleName": "Marchés statistiques 1xBet en Totaux (Résistance la plus faible)",
+          "halfScore": {
+            "home": 1,
+            "away": 0
+          },
+          "ruleLabel": "Corners -> Total (Temps réglementaire)",
+          "selection": "Total Moins de (11.5)",
+          "startTime": "2026-12-26T15:00:00",
+          "confidence": 80,
+          "evaluation": {
+            "status": "pending",
+            "actual": "1-0",
+            "reason": "Statistiques post-match indisponibles."
+          },
+          "kickoffISO": "2026-12-26T15:00:00",
           "leagueName": "Premier League",
           "competition": "Premier League",
-          "locked": true
+          "marketLabel": "Corners -> Total (Temps réglementaire)",
+          "matchStatus": "finished",
+          "successRate": 80,
+          "triggerInfo": {
+            "a": 1.92,
+            "b": 1.82,
+            "pivot": 9.5,
+            "shift": 2,
+            "threshold": 0.1,
+            "difference": 0.09999999999999987,
+            "projection": 9.42,
+            "disciplineD": 2,
+            "highConfidence": false,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         }
       ],
-      "locked": true
+      "sport": "strategie-1xbet",
+      "stake": 3000,
+      "ruleId": "fun-5",
+      "status": "lost",
+      "tagline": "13 règles actives · réussite ≥ 60 % · cote > 1,35",
+      "ruleCode": null,
+      "strategy": true,
+      "styleKey": "daily-combo",
+      "historyId": "2026-12-20|football-strategie-fun",
+      "qualified": 5,
+      "ruleLabel": "STRATÉGIE FUN 5",
+      "settledAt": "2026-12-31T09:20:09.389Z",
+      "totalOdds": 6.41,
+      "archivedAt": "2026-12-20T07:58:53.336Z",
+      "confidence": 87,
+      "averageSuccessRate": 87
     },
     {
       "id": "strategie-rule-4.1",
@@ -20121,15 +20804,18 @@
           "category": 2,
           "leagueId": null,
           "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
-          "halfScore": null,
+          "halfScore": {
+            "home": 1,
+            "away": 0
+          },
           "ruleLabel": "1ère Mi-temps -> Total Plus de (0.5)",
           "selection": "Total Plus de (0.5)",
           "startTime": "2026-12-20T13:00:00.000Z",
           "confidence": null,
           "evaluation": {
-            "status": "pending",
+            "status": "won",
             "actual": "1-1",
-            "reason": "Score à la mi-temps indisponible."
+            "expected": "1re MT > 0,5 but"
           },
           "kickoffISO": "2026-12-20T13:00:00.000Z",
           "leagueName": "Süper Lig",
@@ -20219,15 +20905,18 @@
           "category": 2,
           "leagueId": null,
           "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
-          "halfScore": null,
+          "halfScore": {
+            "home": 2,
+            "away": 0
+          },
           "ruleLabel": "1ère Mi-temps -> Total Plus de (0.5)",
           "selection": "Total Plus de (0.5)",
           "startTime": "2026-12-20T14:30:00.000Z",
           "confidence": null,
           "evaluation": {
-            "status": "pending",
+            "status": "won",
             "actual": "4-1",
-            "reason": "Score à la mi-temps indisponible."
+            "expected": "1re MT > 0,5 but"
           },
           "kickoffISO": "2026-12-20T14:30:00.000Z",
           "leagueName": "Scottish Premiership",
@@ -20389,225 +21078,810 @@
     },
     {
       "id": "strategie-rule-2.3",
-      "historyId": "2026-12-20|strategie-rule-2.3",
       "date": "2026-12-20",
-      "sport": "strategie-1xbet",
+      "rule": 8,
       "label": "STRATÉGIE R2.3 · 5",
-      "styleKey": "agressif",
-      "tagline": "67 matchs valident Match nul dans au moins une mi-temps -> Oui",
-      "status": "pending",
-      "confidence": 73,
       "picks": [
         {
-          "home": "Union St.-Gilloise",
           "away": "Club Brugge",
-          "kickoff": "2026-12-20T17:30:00.000Z",
-          "kickoffISO": "2026-12-20T17:30:00.000Z",
+          "code": "2.3",
           "date": "2026-12-20T17:30:00.000Z",
-          "startTime": "2026-12-20T17:30:00.000Z",
+          "home": "Union St.-Gilloise",
+          "odds": 1.45,
+          "rule": 8,
+          "level": "ultra-safe",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "aiTier": "low",
+          "market": "R2.3 · Match nul dans au moins une mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T17:30:00.000Z",
+          "matchId": "espn-football-401878908",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "halfScore": {
+            "home": 2,
+            "away": 1
+          },
+          "ruleLabel": "Match nul dans au moins une mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2026-12-20T17:30:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "lost",
+            "actual": "2-2",
+            "expected": "nul dans au moins une mi-temps"
+          },
+          "kickoffISO": "2026-12-20T17:30:00.000Z",
           "leagueName": "Pro League",
           "competition": "Pro League",
-          "locked": true
+          "marketLabel": "Match nul dans au moins une mi-temps -> Oui",
+          "matchStatus": "finished",
+          "successRate": 83,
+          "triggerInfo": {
+            "allowed": [
+              "0-0",
+              "1-1",
+              "2-2"
+            ],
+            "minTrScore": "0-0",
+            "minHt1Score": "0-0",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Torino",
           "away": "Cagliari",
-          "kickoff": "2026-12-20T14:00:00.000Z",
-          "kickoffISO": "2026-12-20T14:00:00.000Z",
+          "code": "2.3",
           "date": "2026-12-20T14:00:00.000Z",
-          "startTime": "2026-12-20T14:00:00.000Z",
+          "home": "Torino",
+          "odds": 1.45,
+          "rule": 8,
+          "level": "safe",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "aiTier": "low",
+          "market": "R2.3 · Match nul dans au moins une mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T14:00:00.000Z",
+          "matchId": "espn-football-401874785",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "halfScore": {
+            "home": 1,
+            "away": 0
+          },
+          "ruleLabel": "Match nul dans au moins une mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2026-12-20T14:00:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "won",
+            "actual": "1-0",
+            "expected": "nul dans au moins une mi-temps"
+          },
+          "kickoffISO": "2026-12-20T14:00:00.000Z",
           "leagueName": "Serie A",
           "competition": "Serie A",
-          "locked": true
+          "marketLabel": "Match nul dans au moins une mi-temps -> Oui",
+          "matchStatus": "finished",
+          "successRate": 71,
+          "triggerInfo": {
+            "allowed": [
+              "0-0",
+              "1-1",
+              "2-2"
+            ],
+            "minTrScore": "1-1",
+            "minHt1Score": "0-0",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "C.D. Nacional",
           "away": "Moreirense",
-          "kickoff": "2026-12-20T15:30:00.000Z",
-          "kickoffISO": "2026-12-20T15:30:00.000Z",
+          "code": "2.3",
           "date": "2026-12-20T15:30:00.000Z",
-          "startTime": "2026-12-20T15:30:00.000Z",
+          "home": "C.D. Nacional",
+          "odds": 1.45,
+          "rule": 8,
+          "level": "safe",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "aiTier": "low",
+          "market": "R2.3 · Match nul dans au moins une mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T15:30:00.000Z",
+          "matchId": "espn-football-401885361",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "halfScore": {
+            "home": 0,
+            "away": 1
+          },
+          "ruleLabel": "Match nul dans au moins une mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2026-12-20T15:30:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "lost",
+            "actual": "1-1",
+            "expected": "nul dans au moins une mi-temps"
+          },
+          "kickoffISO": "2026-12-20T15:30:00.000Z",
           "leagueName": "Primeira Liga",
           "competition": "Primeira Liga",
-          "locked": true
+          "marketLabel": "Match nul dans au moins une mi-temps -> Oui",
+          "matchStatus": "finished",
+          "successRate": 71,
+          "triggerInfo": {
+            "allowed": [
+              "0-0",
+              "1-1",
+              "2-2"
+            ],
+            "minTrScore": "1-1",
+            "minHt1Score": "0-0",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Bologna FC 1909",
           "away": "Juventus FC",
-          "kickoff": "2027-01-03T00:00:00",
-          "kickoffISO": "2027-01-03T00:00:00",
+          "code": "2.3",
           "date": "2027-01-03T00:00:00",
-          "startTime": "2027-01-03T00:00:00",
+          "home": "Bologna FC 1909",
+          "odds": 1.45,
+          "rule": 8,
+          "level": "safe",
+          "aiTier": "low",
+          "market": "R2.3 · Match nul dans au moins une mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2027-01-03T00:00:00",
+          "matchId": "of-2027-01-03-Bologna_FC_1909-Juventus_FC",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "ruleLabel": "Match nul dans au moins une mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2027-01-03T00:00:00",
+          "confidence": null,
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          },
+          "kickoffISO": "2027-01-03T00:00:00",
           "leagueName": "Serie A",
           "competition": "Serie A",
-          "locked": true
+          "marketLabel": "Match nul dans au moins une mi-temps -> Oui",
+          "successRate": 70,
+          "triggerInfo": {
+            "allowed": [
+              "0-0",
+              "1-1",
+              "2-2"
+            ],
+            "minTrScore": "1-1",
+            "minHt1Score": "0-0",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Parma Calcio 1913",
           "away": "SSC Napoli",
-          "kickoff": "2027-01-03T00:00:00",
-          "kickoffISO": "2027-01-03T00:00:00",
+          "code": "2.3",
           "date": "2027-01-03T00:00:00",
-          "startTime": "2027-01-03T00:00:00",
+          "home": "Parma Calcio 1913",
+          "odds": 1.45,
+          "rule": 8,
+          "level": "safe",
+          "aiTier": "low",
+          "market": "R2.3 · Match nul dans au moins une mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2027-01-03T00:00:00",
+          "matchId": "of-2027-01-03-Parma_Calcio_1913-SSC_Napoli",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "ruleLabel": "Match nul dans au moins une mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2027-01-03T00:00:00",
+          "confidence": null,
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          },
+          "kickoffISO": "2027-01-03T00:00:00",
           "leagueName": "Serie A",
           "competition": "Serie A",
-          "locked": true
+          "marketLabel": "Match nul dans au moins une mi-temps -> Oui",
+          "successRate": 68,
+          "triggerInfo": {
+            "allowed": [
+              "0-0",
+              "1-1",
+              "2-2"
+            ],
+            "minTrScore": "1-1",
+            "minHt1Score": "0-0",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         }
       ],
-      "locked": true
+      "sport": "strategie-1xbet",
+      "stake": 2000,
+      "ruleId": "rule-2.3",
+      "status": "lost",
+      "tagline": "67 matchs valident Match nul dans au moins une mi-temps -> Oui",
+      "ruleCode": "2.3",
+      "strategy": true,
+      "styleKey": "agressif",
+      "historyId": "2026-12-20|strategie-rule-2.3",
+      "qualified": null,
+      "ruleLabel": "Match nul dans au moins une mi-temps -> Oui",
+      "settledAt": "2026-12-31T09:20:09.389Z",
+      "totalOdds": 6.41,
+      "archivedAt": "2026-12-20T07:58:53.336Z",
+      "confidence": 73,
+      "averageSuccessRate": 73
     },
     {
       "id": "strategie-rule-2.2",
-      "historyId": "2026-12-20|strategie-rule-2.2",
       "date": "2026-12-20",
-      "sport": "strategie-1xbet",
+      "rule": 7,
       "label": "STRATÉGIE R2.2 · 5",
-      "styleKey": "agressif",
-      "tagline": "51 matchs valident But dans chaque mi-temps -> Oui",
-      "status": "pending",
-      "confidence": 74,
       "picks": [
         {
-          "home": "1. FSV Mainz 05",
           "away": "TSG 1899 Hoffenheim",
-          "kickoff": "2027-01-13T00:00:00",
-          "kickoffISO": "2027-01-13T00:00:00",
+          "code": "2.2",
           "date": "2027-01-13T00:00:00",
-          "startTime": "2027-01-13T00:00:00",
+          "home": "1. FSV Mainz 05",
+          "odds": 1.45,
+          "rule": 7,
+          "level": "safe",
+          "aiTier": "low",
+          "market": "R2.2 · But dans chaque mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2027-01-13T00:00:00",
+          "matchId": "of-2027-01-13-1._FSV_Mainz_05-TSG_1899_Hoffenheim",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "ruleLabel": "But dans chaque mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2027-01-13T00:00:00",
+          "confidence": null,
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          },
+          "kickoffISO": "2027-01-13T00:00:00",
           "leagueName": "Bundesliga",
           "competition": "Bundesliga",
-          "locked": true
+          "marketLabel": "But dans chaque mi-temps -> Oui",
+          "successRate": 75,
+          "triggerInfo": {
+            "odd": 5.82,
+            "score": "0:0",
+            "threshold": 4,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "PSV Eindhoven",
           "away": "PEC Zwolle",
-          "kickoff": "2026-12-20T19:00:00.000Z",
-          "kickoffISO": "2026-12-20T19:00:00.000Z",
+          "code": "2.2",
           "date": "2026-12-20T19:00:00.000Z",
-          "startTime": "2026-12-20T19:00:00.000Z",
+          "home": "PSV Eindhoven",
+          "odds": 1.45,
+          "rule": 7,
+          "level": "safe",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "aiTier": "low",
+          "market": "R2.2 · But dans chaque mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T19:00:00.000Z",
+          "matchId": "espn-football-401875505",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "halfScore": {
+            "home": 0,
+            "away": 0
+          },
+          "ruleLabel": "But dans chaque mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2026-12-20T19:00:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "lost",
+            "actual": "1-0",
+            "expected": "but dans chaque mi-temps"
+          },
+          "kickoffISO": "2026-12-20T19:00:00.000Z",
           "leagueName": "Eredivisie",
           "competition": "Eredivisie",
-          "locked": true
+          "marketLabel": "But dans chaque mi-temps -> Oui",
+          "matchStatus": "finished",
+          "successRate": 75,
+          "triggerInfo": {
+            "odd": 5.82,
+            "score": "0:0",
+            "threshold": 4,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Réal Bamako",
           "away": "Associação Black Bulls",
-          "kickoff": "2026-12-20T16:00:00.000Z",
-          "kickoffISO": "2026-12-20T16:00:00.000Z",
+          "code": "2.2",
           "date": "2026-12-20T16:00:00.000Z",
-          "startTime": "2026-12-20T16:00:00.000Z",
+          "home": "Réal Bamako",
+          "odds": 1.45,
+          "rule": 7,
+          "level": "safe",
+          "score": {
+            "home": 1,
+            "away": 3
+          },
+          "aiTier": "low",
+          "market": "R2.2 · But dans chaque mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T16:00:00.000Z",
+          "matchId": "espn-football-401932097",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "halfScore": null,
+          "ruleLabel": "But dans chaque mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2026-12-20T16:00:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "pending",
+            "actual": "1-3",
+            "reason": "Score à la mi-temps indisponible."
+          },
+          "kickoffISO": "2026-12-20T16:00:00.000Z",
           "leagueName": "CAF Confederation Cup",
           "competition": "CAF Confederation Cup",
-          "locked": true
+          "marketLabel": "But dans chaque mi-temps -> Oui",
+          "matchStatus": "finished",
+          "successRate": 74,
+          "triggerInfo": {
+            "odd": 5.74,
+            "score": "0:0",
+            "threshold": 4,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "AmaZulu",
           "away": "Kruger United",
-          "kickoff": "2026-12-20T09:00:00.000Z",
-          "kickoffISO": "2026-12-20T09:00:00.000Z",
+          "code": "2.2",
           "date": "2026-12-20T09:00:00.000Z",
-          "startTime": "2026-12-20T09:00:00.000Z",
+          "home": "AmaZulu",
+          "odds": 1.45,
+          "rule": 7,
+          "level": "safe",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "aiTier": "low",
+          "market": "R2.2 · But dans chaque mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T09:00:00.000Z",
+          "matchId": "espn-football-401901981",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "halfScore": null,
+          "ruleLabel": "But dans chaque mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2026-12-20T09:00:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "pending",
+            "actual": "1-0",
+            "reason": "Score à la mi-temps indisponible."
+          },
+          "kickoffISO": "2026-12-20T09:00:00.000Z",
           "leagueName": "South African Premier Division",
           "competition": "South African Premier Division",
-          "locked": true
+          "marketLabel": "But dans chaque mi-temps -> Oui",
+          "matchStatus": "finished",
+          "successRate": 74,
+          "triggerInfo": {
+            "odd": 5.77,
+            "score": "0:0",
+            "threshold": 4,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Al Ittihad",
           "away": "Al Shabab",
-          "kickoff": "2026-12-21T17:00:00.000Z",
-          "kickoffISO": "2026-12-21T17:00:00.000Z",
+          "code": "2.2",
           "date": "2026-12-21T17:00:00.000Z",
-          "startTime": "2026-12-21T17:00:00.000Z",
+          "home": "Al Ittihad",
+          "odds": 1.45,
+          "rule": 7,
+          "level": "safe",
+          "score": {
+            "home": 4,
+            "away": 4
+          },
+          "aiTier": "low",
+          "market": "R2.2 · But dans chaque mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-21T17:00:00.000Z",
+          "matchId": "espn-football-401900903",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "halfScore": null,
+          "ruleLabel": "But dans chaque mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2026-12-21T17:00:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "pending",
+            "actual": "4-4",
+            "reason": "Score à la mi-temps indisponible."
+          },
+          "kickoffISO": "2026-12-21T17:00:00.000Z",
           "leagueName": "Saudi Pro League",
           "competition": "Saudi Pro League",
-          "locked": true
+          "marketLabel": "But dans chaque mi-temps -> Oui",
+          "matchStatus": "finished",
+          "successRate": 73,
+          "triggerInfo": {
+            "odd": 5.5,
+            "score": "0:0",
+            "threshold": 4,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         }
       ],
-      "locked": true
+      "sport": "strategie-1xbet",
+      "stake": 2000,
+      "ruleId": "rule-2.2",
+      "status": "lost",
+      "tagline": "51 matchs valident But dans chaque mi-temps -> Oui",
+      "ruleCode": "2.2",
+      "strategy": true,
+      "styleKey": "agressif",
+      "historyId": "2026-12-20|strategie-rule-2.2",
+      "qualified": null,
+      "ruleLabel": "But dans chaque mi-temps -> Oui",
+      "settledAt": "2026-12-31T09:20:09.389Z",
+      "totalOdds": 6.41,
+      "archivedAt": "2026-12-20T07:58:53.336Z",
+      "confidence": 74,
+      "averageSuccessRate": 74
     },
     {
       "id": "strategie-rule-1.5",
-      "historyId": "2026-12-20|strategie-rule-1.5",
       "date": "2026-12-20",
-      "sport": "strategie-1xbet",
+      "rule": 5,
       "label": "STRATÉGIE R1.5 · 5",
-      "styleKey": "agressif",
-      "tagline": "18 matchs valident 2ème Mi-temps -> Total Plus de (1.5)",
-      "status": "pending",
-      "confidence": 72,
       "picks": [
         {
-          "home": "RCD Espanyol de Barcelona",
           "away": "FC Barcelona",
-          "kickoff": "2027-01-03T00:00:00",
-          "kickoffISO": "2027-01-03T00:00:00",
+          "code": "1.5",
           "date": "2027-01-03T00:00:00",
-          "startTime": "2027-01-03T00:00:00",
+          "home": "RCD Espanyol de Barcelona",
+          "odds": 1.47,
+          "rule": 5,
+          "level": "safe",
+          "aiTier": "low",
+          "market": "R1.5 · 2ème Mi-temps -> Total Plus de (1.5)",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2027-01-03T00:00:00",
+          "matchId": "of-2027-01-03-RCD_Espanyol_de_Barcelona-FC_Barcelona",
+          "variant": false,
+          "baseOdds": 1.47,
+          "category": 1,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
+          "ruleLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "selection": "Total Plus de (1.5)",
+          "startTime": "2027-01-03T00:00:00",
+          "confidence": null,
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          },
+          "kickoffISO": "2027-01-03T00:00:00",
           "leagueName": "La Liga",
           "competition": "La Liga",
-          "locked": true
+          "marketLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "successRate": 64,
+          "triggerInfo": {
+            "odd": 17.97,
+            "threshold": 18,
+            "favoriteScore": "2-3",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "FC Internazionale Milano",
           "away": "US Sassuolo Calcio",
-          "kickoff": "2027-01-03T00:00:00",
-          "kickoffISO": "2027-01-03T00:00:00",
+          "code": "1.5",
           "date": "2027-01-03T00:00:00",
-          "startTime": "2027-01-03T00:00:00",
+          "home": "FC Internazionale Milano",
+          "odds": 1.46,
+          "rule": 5,
+          "level": "safe",
+          "aiTier": "low",
+          "market": "R1.5 · 2ème Mi-temps -> Total Plus de (1.5)",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2027-01-03T00:00:00",
+          "matchId": "of-2027-01-03-FC_Internazionale_Milano-US_Sassuolo_Calcio",
+          "variant": false,
+          "baseOdds": 1.46,
+          "category": 1,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
+          "ruleLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "selection": "Total Plus de (1.5)",
+          "startTime": "2027-01-03T00:00:00",
+          "confidence": null,
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          },
+          "kickoffISO": "2027-01-03T00:00:00",
           "leagueName": "Serie A",
           "competition": "Serie A",
-          "locked": true
+          "marketLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "successRate": 64,
+          "triggerInfo": {
+            "odd": 17.23,
+            "threshold": 18,
+            "favoriteScore": "3-2",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Richards Bay FC",
           "away": "Siwelele",
-          "kickoff": "2026-12-20T13:30:00.000Z",
-          "kickoffISO": "2026-12-20T13:30:00.000Z",
+          "code": "1.5",
           "date": "2026-12-20T13:30:00.000Z",
-          "startTime": "2026-12-20T13:30:00.000Z",
+          "home": "Richards Bay FC",
+          "odds": 1.45,
+          "rule": 5,
+          "level": "safe",
+          "score": {
+            "home": 2,
+            "away": 0
+          },
+          "aiTier": "low",
+          "market": "R1.5 · 2ème Mi-temps -> Total Plus de (1.5)",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T13:30:00.000Z",
+          "matchId": "espn-football-401901979",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 1,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
+          "halfScore": null,
+          "ruleLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "selection": "Total Plus de (1.5)",
+          "startTime": "2026-12-20T13:30:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "pending",
+            "actual": "2-0",
+            "reason": "Score à la mi-temps indisponible."
+          },
+          "kickoffISO": "2026-12-20T13:30:00.000Z",
           "leagueName": "South African Premier Division",
           "competition": "South African Premier Division",
-          "locked": true
+          "marketLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "matchStatus": "finished",
+          "successRate": 78,
+          "triggerInfo": {
+            "odd": 15.62,
+            "threshold": 18,
+            "favoriteScore": "3-2",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Samsunspor",
           "away": "Gaziantep FK",
-          "kickoff": "2026-12-20T13:00:00.000Z",
-          "kickoffISO": "2026-12-20T13:00:00.000Z",
+          "code": "1.5",
           "date": "2026-12-20T13:00:00.000Z",
-          "startTime": "2026-12-20T13:00:00.000Z",
+          "home": "Samsunspor",
+          "odds": 1.45,
+          "rule": 5,
+          "level": "safe",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "aiTier": "low",
+          "market": "R1.5 · 2ème Mi-temps -> Total Plus de (1.5)",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T13:00:00.000Z",
+          "matchId": "espn-football-401888214",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 1,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
+          "halfScore": {
+            "home": 1,
+            "away": 0
+          },
+          "ruleLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "selection": "Total Plus de (1.5)",
+          "startTime": "2026-12-20T13:00:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "lost",
+            "actual": "1-1",
+            "expected": "2e MT > 1,5 but"
+          },
+          "kickoffISO": "2026-12-20T13:00:00.000Z",
           "leagueName": "Süper Lig",
           "competition": "Süper Lig",
-          "locked": true
+          "marketLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "matchStatus": "finished",
+          "successRate": 78,
+          "triggerInfo": {
+            "odd": 15.38,
+            "threshold": 18,
+            "favoriteScore": "2-3",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Colombe Sportiv Du Dja Et Lobo",
           "away": "Orlando Pirates",
-          "kickoff": "2026-12-20T16:00:00.000Z",
-          "kickoffISO": "2026-12-20T16:00:00.000Z",
+          "code": "1.5",
           "date": "2026-12-20T16:00:00.000Z",
-          "startTime": "2026-12-20T16:00:00.000Z",
+          "home": "Colombe Sportiv Du Dja Et Lobo",
+          "odds": 1.45,
+          "rule": 5,
+          "level": "safe",
+          "score": {
+            "home": 0,
+            "away": 1
+          },
+          "aiTier": "low",
+          "market": "R1.5 · 2ème Mi-temps -> Total Plus de (1.5)",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T16:00:00.000Z",
+          "matchId": "espn-football-401932151",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 1,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
+          "halfScore": null,
+          "ruleLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "selection": "Total Plus de (1.5)",
+          "startTime": "2026-12-20T16:00:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "pending",
+            "actual": "0-1",
+            "reason": "Score à la mi-temps indisponible."
+          },
+          "kickoffISO": "2026-12-20T16:00:00.000Z",
           "leagueName": "CAF Champions League",
           "competition": "CAF Champions League",
-          "locked": true
+          "marketLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "matchStatus": "finished",
+          "successRate": 75,
+          "triggerInfo": {
+            "odd": 16.02,
+            "threshold": 18,
+            "favoriteScore": "2-3",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         }
       ],
-      "locked": true
+      "sport": "strategie-1xbet",
+      "stake": 2000,
+      "ruleId": "rule-1.5",
+      "status": "lost",
+      "tagline": "18 matchs valident 2ème Mi-temps -> Total Plus de (1.5)",
+      "ruleCode": "1.5",
+      "strategy": true,
+      "styleKey": "agressif",
+      "historyId": "2026-12-20|strategie-rule-1.5",
+      "qualified": null,
+      "ruleLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+      "settledAt": "2026-12-31T09:20:09.389Z",
+      "totalOdds": 6.54,
+      "archivedAt": "2026-12-20T07:58:53.336Z",
+      "confidence": 72,
+      "averageSuccessRate": 72
     },
     {
       "id": "strategie-rule-3.3",
@@ -21468,7 +22742,10 @@
           "category": null,
           "leagueId": "espn-football-soccer-ned-1",
           "ruleName": null,
-          "halfScore": null,
+          "halfScore": {
+            "home": 0,
+            "away": 0
+          },
           "ruleLabel": "",
           "selection": "FC Groningen ou nul",
           "startTime": "2026-12-20T13:30:00.000Z",
@@ -21814,8 +23091,8 @@
           "leagueId": "espn-basketball-basketball-mens-college-basketball",
           "ruleName": null,
           "halfScore": {
-            "home": 25,
-            "away": 18
+            "away": 18,
+            "home": 25
           },
           "ruleLabel": "",
           "selection": "Moins de 232.5 pts",
@@ -21885,8 +23162,8 @@
           "leagueId": "espn-basketball-basketball-mens-college-basketball",
           "ruleName": null,
           "halfScore": {
-            "home": 35,
-            "away": 48
+            "away": 48,
+            "home": 35
           },
           "ruleLabel": "",
           "selection": "Moins de 232.5 pts",
@@ -22333,8 +23610,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 28,
-            "away": 33
+            "away": 33,
+            "home": 28
           },
           "ruleLabel": "",
           "selection": "Brooklyn Nets par 10 à 14 pts",
@@ -22380,8 +23657,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 29,
-            "away": 32
+            "away": 32,
+            "home": 29
           },
           "ruleLabel": "",
           "selection": "Toronto Raptors par 10 à 14 pts",
@@ -22427,8 +23704,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 23,
-            "away": 22
+            "away": 22,
+            "home": 23
           },
           "ruleLabel": "",
           "selection": "Memphis Grizzlies par 10 à 14 pts",
@@ -22474,8 +23751,8 @@
           "leagueId": "espn-basketball-basketball-nba",
           "ruleName": null,
           "halfScore": {
-            "home": 25,
-            "away": 33
+            "away": 33,
+            "home": 25
           },
           "ruleLabel": "",
           "selection": "Cleveland Cavaliers par 10 à 14 pts",
@@ -22701,8 +23978,8 @@
           "leagueId": "espn-basketball-basketball-mens-college-basketball",
           "ruleName": null,
           "halfScore": {
-            "home": 25,
-            "away": 18
+            "away": 18,
+            "home": 25
           },
           "ruleLabel": "",
           "selection": "Tennessee Volunteers par 10 à 14 pts",
@@ -22748,8 +24025,8 @@
           "leagueId": "espn-basketball-basketball-mens-college-basketball",
           "ruleName": null,
           "halfScore": {
-            "home": 35,
-            "away": 48
+            "away": 48,
+            "home": 35
           },
           "ruleLabel": "",
           "selection": "Florida State Seminoles par 10 à 14 pts",
@@ -23982,8 +25259,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 0,
-            "away": 2
+            "away": 2,
+            "home": 0
           },
           "ruleLabel": "",
           "selection": "Les deux équipes marquent (Oui)",
@@ -24433,8 +25710,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 1,
-            "away": 2
+            "away": 2,
+            "home": 1
           },
           "ruleLabel": "",
           "selection": "Score exact 4-2 (EX)",
@@ -24480,8 +25757,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 0,
-            "away": 0
+            "away": 0,
+            "home": 0
           },
           "ruleLabel": "",
           "selection": "Score exact 4-2 (EX)",
@@ -24527,8 +25804,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 1,
-            "away": 1
+            "away": 1,
+            "home": 1
           },
           "ruleLabel": "",
           "selection": "Score exact 4-2 (EX)",
@@ -24919,8 +26196,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 1,
-            "away": 2
+            "away": 2,
+            "home": 1
           },
           "ruleLabel": "",
           "selection": "Les deux équipes marquent (Oui)",
@@ -24966,8 +26243,8 @@
           "leagueId": "espn-hockey-hockey-nhl",
           "ruleName": null,
           "halfScore": {
-            "home": 0,
-            "away": 0
+            "away": 0,
+            "home": 0
           },
           "ruleLabel": "",
           "selection": "Les deux équipes marquent (Oui)",
@@ -25184,7 +26461,10 @@
           "category": 1,
           "leagueId": "espn-football-soccer-bel-1",
           "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
-          "halfScore": null,
+          "halfScore": {
+            "home": 2,
+            "away": 1
+          },
           "ruleLabel": "Total -> Total Moins de (3.5) [Temps réglementaire]",
           "selection": "Total Moins de (3.5)",
           "startTime": "2026-12-20T17:30:00.000Z",
@@ -25233,15 +26513,18 @@
           "category": 2,
           "leagueId": "espn-football-soccer-sco-1",
           "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
-          "halfScore": null,
+          "halfScore": {
+            "home": 2,
+            "away": 0
+          },
           "ruleLabel": "1ère Mi-temps -> Total Plus de (0.5)",
           "selection": "Total Plus de (0.5)",
           "startTime": "2026-12-20T14:30:00.000Z",
           "confidence": 88,
           "evaluation": {
-            "status": "pending",
+            "status": "won",
             "actual": "4-1",
-            "reason": "Score à la mi-temps indisponible."
+            "expected": "1re MT > 0,5 but"
           },
           "kickoffISO": "2026-12-20T14:30:00.000Z",
           "leagueName": "Scottish Premiership",
@@ -25349,7 +26632,10 @@
           "category": 1,
           "leagueId": "espn-football-soccer-ned-1",
           "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
-          "halfScore": null,
+          "halfScore": {
+            "home": 1,
+            "away": 0
+          },
           "ruleLabel": "Total -> Total Plus de (1.5) [Temps réglementaire]",
           "selection": "Total Plus de (1.5)",
           "startTime": "2026-12-20T13:30:00.000Z",
@@ -26069,15 +27355,18 @@
           "category": 2,
           "leagueId": null,
           "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
-          "halfScore": null,
+          "halfScore": {
+            "home": 2,
+            "away": 1
+          },
           "ruleLabel": "Match nul dans au moins une mi-temps -> Oui",
           "selection": "Oui",
           "startTime": "2026-12-20T17:30:00.000Z",
           "confidence": null,
           "evaluation": {
-            "status": "pending",
+            "status": "lost",
             "actual": "2-2",
-            "reason": "Score à la mi-temps indisponible."
+            "expected": "nul dans au moins une mi-temps"
           },
           "kickoffISO": "2026-12-20T17:30:00.000Z",
           "leagueName": "Pro League",
@@ -26275,151 +27564,541 @@
     },
     {
       "id": "strategie-rule-2.2",
-      "historyId": "2026-12-19|strategie-rule-2.2",
       "date": "2026-12-19",
-      "sport": "strategie-1xbet",
+      "rule": 7,
       "label": "STRATÉGIE R2.2 · 5",
-      "styleKey": "agressif",
-      "tagline": "77 matchs valident But dans chaque mi-temps -> Oui",
-      "status": "pending",
-      "confidence": 78,
       "picks": [
         {
-          "home": "Celta Vigo",
           "away": "Atlético Madrid",
-          "kickoff": "2026-12-20T15:15:00.000Z",
-          "kickoffISO": "2026-12-20T15:15:00.000Z",
+          "code": "2.2",
           "date": "2026-12-20T15:15:00.000Z",
-          "startTime": "2026-12-20T15:15:00.000Z",
+          "home": "Celta Vigo",
+          "odds": 1.45,
+          "rule": 7,
+          "level": "safe",
+          "score": {
+            "home": 0,
+            "away": 2
+          },
+          "aiTier": "low",
+          "market": "R2.2 · But dans chaque mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T15:15:00.000Z",
+          "matchId": "espn-football-401882764",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "halfScore": {
+            "home": 0,
+            "away": 1
+          },
+          "ruleLabel": "But dans chaque mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2026-12-20T15:15:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "won",
+            "actual": "0-2",
+            "expected": "but dans chaque mi-temps"
+          },
+          "kickoffISO": "2026-12-20T15:15:00.000Z",
           "leagueName": "La Liga",
           "competition": "La Liga",
-          "locked": true
+          "marketLabel": "But dans chaque mi-temps -> Oui",
+          "matchStatus": "finished",
+          "successRate": 78,
+          "triggerInfo": {
+            "odd": 6.7,
+            "score": "0:0",
+            "threshold": 4,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Kashima Antlers",
           "away": "Tokyo Verdy 1969",
-          "kickoff": "2026-12-19T06:00:00.000Z",
-          "kickoffISO": "2026-12-19T06:00:00.000Z",
+          "code": "2.2",
           "date": "2026-12-19T06:00:00.000Z",
-          "startTime": "2026-12-19T06:00:00.000Z",
+          "home": "Kashima Antlers",
+          "odds": 1.45,
+          "rule": 7,
+          "level": "safe",
+          "aiTier": "low",
+          "market": "R2.2 · But dans chaque mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-19T06:00:00.000Z",
+          "matchId": "espn-football-401877503",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "ruleLabel": "But dans chaque mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2026-12-19T06:00:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          },
+          "kickoffISO": "2026-12-19T06:00:00.000Z",
           "leagueName": "J1 League",
           "competition": "J1 League",
-          "locked": true
+          "marketLabel": "But dans chaque mi-temps -> Oui",
+          "successRate": 78,
+          "triggerInfo": {
+            "odd": 6.71,
+            "score": "0:0",
+            "threshold": 4,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Fortuna Sittard",
           "away": "Sparta Rotterdam",
-          "kickoff": "2026-12-19T17:45:00.000Z",
-          "kickoffISO": "2026-12-19T17:45:00.000Z",
+          "code": "2.2",
           "date": "2026-12-19T17:45:00.000Z",
+          "home": "Fortuna Sittard",
+          "odds": 1.45,
+          "rule": 7,
+          "level": "safe",
+          "score": {
+            "home": 1,
+            "away": 2
+          },
+          "aiTier": "low",
+          "market": "R2.2 · But dans chaque mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-19T17:45:00.000Z",
+          "matchId": "espn-football-401875508",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
+          "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "halfScore": {
+            "home": 1,
+            "away": 0
+          },
+          "ruleLabel": "But dans chaque mi-temps -> Oui",
+          "selection": "Oui",
           "startTime": "2026-12-19T17:45:00.000Z",
-          "leagueId": null,
+          "confidence": null,
+          "evaluation": {
+            "status": "won",
+            "actual": "1-2",
+            "expected": "but dans chaque mi-temps"
+          },
+          "kickoffISO": "2026-12-19T17:45:00.000Z",
           "leagueName": "Eredivisie",
           "competition": "Eredivisie",
-          "locked": true
+          "marketLabel": "But dans chaque mi-temps -> Oui",
+          "matchStatus": "finished",
+          "successRate": 78,
+          "triggerInfo": {
+            "odd": 6.67,
+            "score": "0:0",
+            "threshold": 4,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Go Ahead Eagles",
           "away": "Ajax Amsterdam",
-          "kickoff": "2026-12-20T15:45:00.000Z",
-          "kickoffISO": "2026-12-20T15:45:00.000Z",
+          "code": "2.2",
           "date": "2026-12-20T15:45:00.000Z",
-          "startTime": "2026-12-20T15:45:00.000Z",
+          "home": "Go Ahead Eagles",
+          "odds": 1.45,
+          "rule": 7,
+          "level": "safe",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "aiTier": "low",
+          "market": "R2.2 · But dans chaque mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T15:45:00.000Z",
+          "matchId": "espn-football-401875507",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "halfScore": {
+            "home": 0,
+            "away": 0
+          },
+          "ruleLabel": "But dans chaque mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2026-12-20T15:45:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "lost",
+            "actual": "0-0",
+            "expected": "but dans chaque mi-temps"
+          },
+          "kickoffISO": "2026-12-20T15:45:00.000Z",
           "leagueName": "Eredivisie",
           "competition": "Eredivisie",
-          "locked": true
+          "marketLabel": "But dans chaque mi-temps -> Oui",
+          "matchStatus": "finished",
+          "successRate": 78,
+          "triggerInfo": {
+            "odd": 6.85,
+            "score": "0:0",
+            "threshold": 4,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Alavés",
           "away": "Elche",
-          "kickoff": "2026-12-20T17:30:00.000Z",
-          "kickoffISO": "2026-12-20T17:30:00.000Z",
+          "code": "2.2",
           "date": "2026-12-20T17:30:00.000Z",
-          "startTime": "2026-12-20T17:30:00.000Z",
+          "home": "Alavés",
+          "odds": 1.45,
+          "rule": 7,
+          "level": "safe",
+          "score": {
+            "home": 2,
+            "away": 0
+          },
+          "aiTier": "low",
+          "market": "R2.2 · But dans chaque mi-temps -> Oui",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T17:30:00.000Z",
+          "matchId": "espn-football-401882766",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 2,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (1ère mi-temps & Hybrides)",
+          "halfScore": {
+            "home": 0,
+            "away": 0
+          },
+          "ruleLabel": "But dans chaque mi-temps -> Oui",
+          "selection": "Oui",
+          "startTime": "2026-12-20T17:30:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "lost",
+            "actual": "2-0",
+            "expected": "but dans chaque mi-temps"
+          },
+          "kickoffISO": "2026-12-20T17:30:00.000Z",
           "leagueName": "La Liga",
           "competition": "La Liga",
-          "locked": true
+          "marketLabel": "But dans chaque mi-temps -> Oui",
+          "matchStatus": "finished",
+          "successRate": 76,
+          "triggerInfo": {
+            "odd": 6.32,
+            "score": "0:0",
+            "threshold": 4,
+            "marketAvailable": true
+          },
+          "highConfidence": false
         }
       ],
-      "locked": true
+      "sport": "strategie-1xbet",
+      "stake": 2000,
+      "ruleId": "rule-2.2",
+      "status": "lost",
+      "tagline": "77 matchs valident But dans chaque mi-temps -> Oui",
+      "ruleCode": "2.2",
+      "strategy": true,
+      "styleKey": "agressif",
+      "historyId": "2026-12-19|strategie-rule-2.2",
+      "qualified": null,
+      "ruleLabel": "But dans chaque mi-temps -> Oui",
+      "settledAt": "2026-12-31T09:20:09.391Z",
+      "totalOdds": 6.41,
+      "archivedAt": "2026-12-19T07:48:55.811Z",
+      "confidence": 78,
+      "averageSuccessRate": 78
     },
     {
       "id": "strategie-rule-1.5",
-      "historyId": "2026-12-19|strategie-rule-1.5",
       "date": "2026-12-19",
-      "sport": "strategie-1xbet",
+      "rule": 5,
       "label": "STRATÉGIE R1.5 · 5",
-      "styleKey": "agressif",
-      "tagline": "22 matchs valident 2ème Mi-temps -> Total Plus de (1.5)",
-      "status": "pending",
-      "confidence": 69,
       "picks": [
         {
-          "home": "Royal Charleroi SC",
           "away": "Racing Genk",
-          "kickoff": "2026-12-19T19:45:00.000Z",
-          "kickoffISO": "2026-12-19T19:45:00.000Z",
+          "code": "1.5",
           "date": "2026-12-19T19:45:00.000Z",
-          "startTime": "2026-12-19T19:45:00.000Z",
+          "home": "Royal Charleroi SC",
+          "odds": 1.45,
+          "rule": 5,
+          "level": "safe",
+          "score": {
+            "home": 2,
+            "away": 3
+          },
+          "aiTier": "low",
+          "market": "R1.5 · 2ème Mi-temps -> Total Plus de (1.5)",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-19T19:45:00.000Z",
+          "matchId": "espn-football-401878912",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 1,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
+          "halfScore": {
+            "home": 1,
+            "away": 1
+          },
+          "ruleLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "selection": "Total Plus de (1.5)",
+          "startTime": "2026-12-19T19:45:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "won",
+            "actual": "2-3",
+            "expected": "2e MT > 1,5 but"
+          },
+          "kickoffISO": "2026-12-19T19:45:00.000Z",
           "leagueName": "Pro League",
           "competition": "Pro League",
-          "locked": true
+          "marketLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "matchStatus": "finished",
+          "successRate": 70,
+          "triggerInfo": {
+            "odd": 16.76,
+            "threshold": 18,
+            "favoriteScore": "3-2",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "Genclerbirligi",
           "away": "Çorum FK",
-          "kickoff": "2026-12-20T10:30:00.000Z",
-          "kickoffISO": "2026-12-20T10:30:00.000Z",
+          "code": "1.5",
           "date": "2026-12-20T10:30:00.000Z",
-          "startTime": "2026-12-20T10:30:00.000Z",
+          "home": "Genclerbirligi",
+          "odds": 1.45,
+          "rule": 5,
+          "level": "safe",
+          "score": {
+            "home": 2,
+            "away": 1
+          },
+          "aiTier": "low",
+          "market": "R1.5 · 2ème Mi-temps -> Total Plus de (1.5)",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T10:30:00.000Z",
+          "matchId": "espn-football-401888362",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 1,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
+          "halfScore": {
+            "home": 1,
+            "away": 1
+          },
+          "ruleLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "selection": "Total Plus de (1.5)",
+          "startTime": "2026-12-20T10:30:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "lost",
+            "actual": "2-1",
+            "expected": "2e MT > 1,5 but"
+          },
+          "kickoffISO": "2026-12-20T10:30:00.000Z",
           "leagueName": "Süper Lig",
           "competition": "Süper Lig",
-          "locked": true
+          "marketLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "matchStatus": "finished",
+          "successRate": 70,
+          "triggerInfo": {
+            "odd": 15.68,
+            "threshold": 18,
+            "favoriteScore": "3-2",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "SV Werder Bremen",
           "away": "1. FC Union Berlin",
-          "kickoff": "2027-01-09T00:00:00",
-          "kickoffISO": "2027-01-09T00:00:00",
+          "code": "1.5",
           "date": "2027-01-09T00:00:00",
+          "home": "SV Werder Bremen",
+          "odds": 1.45,
+          "rule": 5,
+          "level": "safe",
+          "aiTier": "low",
+          "market": "R1.5 · 2ème Mi-temps -> Total Plus de (1.5)",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2027-01-09T00:00:00",
+          "matchId": "of-2027-01-09-SV_Werder_Bremen-1._FC_Union_Berlin",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 1,
+          "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
+          "ruleLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "selection": "Total Plus de (1.5)",
           "startTime": "2027-01-09T00:00:00",
-          "leagueId": null,
+          "confidence": null,
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          },
+          "kickoffISO": "2027-01-09T00:00:00",
           "leagueName": "Bundesliga",
           "competition": "Bundesliga",
-          "locked": true
+          "marketLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "successRate": 68,
+          "triggerInfo": {
+            "odd": 17.2,
+            "threshold": 18,
+            "favoriteScore": "3-2",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "1. FSV Mainz 05",
           "away": "TSG 1899 Hoffenheim",
-          "kickoff": "2027-01-13T00:00:00",
-          "kickoffISO": "2027-01-13T00:00:00",
+          "code": "1.5",
           "date": "2027-01-13T00:00:00",
-          "startTime": "2027-01-13T00:00:00",
+          "home": "1. FSV Mainz 05",
+          "odds": 1.45,
+          "rule": 5,
+          "level": "safe",
+          "aiTier": "low",
+          "market": "R1.5 · 2ème Mi-temps -> Total Plus de (1.5)",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2027-01-13T00:00:00",
+          "matchId": "of-2027-01-13-1._FSV_Mainz_05-TSG_1899_Hoffenheim",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 1,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
+          "ruleLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "selection": "Total Plus de (1.5)",
+          "startTime": "2027-01-13T00:00:00",
+          "confidence": null,
+          "evaluation": {
+            "status": "pending",
+            "reason": "Résultat non disponible ou match en cours."
+          },
+          "kickoffISO": "2027-01-13T00:00:00",
           "leagueName": "Bundesliga",
           "competition": "Bundesliga",
-          "locked": true
+          "marketLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "successRate": 68,
+          "triggerInfo": {
+            "odd": 16.2,
+            "threshold": 18,
+            "favoriteScore": "3-2",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         },
         {
-          "home": "PSV Eindhoven",
           "away": "PEC Zwolle",
-          "kickoff": "2026-12-20T19:00:00.000Z",
-          "kickoffISO": "2026-12-20T19:00:00.000Z",
+          "code": "1.5",
           "date": "2026-12-20T19:00:00.000Z",
-          "startTime": "2026-12-20T19:00:00.000Z",
+          "home": "PSV Eindhoven",
+          "odds": 1.45,
+          "rule": 5,
+          "level": "safe",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "aiTier": "low",
+          "market": "R1.5 · 2ème Mi-temps -> Total Plus de (1.5)",
+          "palier": "Surveillance",
+          "ruleId": null,
+          "status": "pending",
+          "aiScore": 50,
+          "kickoff": "2026-12-20T19:00:00.000Z",
+          "matchId": "espn-football-401875505",
+          "variant": false,
+          "baseOdds": 1.45,
+          "category": 1,
           "leagueId": null,
+          "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
+          "halfScore": {
+            "home": 0,
+            "away": 0
+          },
+          "ruleLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "selection": "Total Plus de (1.5)",
+          "startTime": "2026-12-20T19:00:00.000Z",
+          "confidence": null,
+          "evaluation": {
+            "status": "lost",
+            "actual": "1-0",
+            "expected": "2e MT > 1,5 but"
+          },
+          "kickoffISO": "2026-12-20T19:00:00.000Z",
           "leagueName": "Eredivisie",
           "competition": "Eredivisie",
-          "locked": true
+          "marketLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+          "matchStatus": "finished",
+          "successRate": 68,
+          "triggerInfo": {
+            "odd": 17.02,
+            "threshold": 18,
+            "favoriteScore": "3-2",
+            "marketAvailable": true
+          },
+          "highConfidence": false
         }
       ],
-      "locked": true
+      "sport": "strategie-1xbet",
+      "stake": 2000,
+      "ruleId": "rule-1.5",
+      "status": "lost",
+      "tagline": "22 matchs valident 2ème Mi-temps -> Total Plus de (1.5)",
+      "ruleCode": "1.5",
+      "strategy": true,
+      "styleKey": "agressif",
+      "historyId": "2026-12-19|strategie-rule-1.5",
+      "qualified": null,
+      "ruleLabel": "2ème Mi-temps -> Total Plus de (1.5)",
+      "settledAt": "2026-12-31T09:20:09.391Z",
+      "totalOdds": 6.41,
+      "archivedAt": "2026-12-19T07:48:55.811Z",
+      "confidence": 69,
+      "averageSuccessRate": 69
     },
     {
       "id": "strategie-rule-3.3",
@@ -26679,7 +28358,10 @@
           "category": 1,
           "leagueId": null,
           "ruleName": "Scores exacts 1xBet (Temps réglementaire)",
-          "halfScore": null,
+          "halfScore": {
+            "home": 2,
+            "away": 0
+          },
           "ruleLabel": "Total -> Total Moins de (3.5) [Temps réglementaire]",
           "selection": "Total Moins de (3.5)",
           "startTime": "2026-12-20T18:15:00.000Z",
