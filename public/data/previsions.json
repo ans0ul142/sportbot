@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-31T09:19:16.623Z",
+  "generatedAt": "2027-01-01T09:40:31.545Z",
   "season": "2026-27",
   "source": "football-data+espn",
   "totals": {
-    "fixtures": 150,
-    "leagues": 10,
+    "fixtures": 161,
+    "leagues": 12,
     "bySport": {
-      "football": 127,
-      "basketball": 10,
+      "football": 146,
+      "basketball": 8,
       "volleyball": 0,
       "tennis": 0,
-      "hockey": 13
+      "hockey": 7
     },
     "combos": 9
   },
-  "combosGeneratedAt": "2026-12-31T09:19:16.623Z",
+  "combosGeneratedAt": "2027-01-01T09:40:31.545Z",
   "restricted": true,
   "leagues": {
     "epl": {
       "name": "Premier League",
-      "playedMatches": 170,
+      "playedMatches": 180,
       "fixtures": [
         {
           "fixtureId": "fd-E0-2026-Leeds-Everton",
@@ -44,17 +44,6 @@
           "locked": true
         },
         {
-          "fixtureId": "fd-E0-2026-Brentford-Crystal_Palace",
-          "sport": "football",
-          "home": "Brentford",
-          "away": "Crystal Palace",
-          "leagueId": "E0",
-          "leagueName": "Premier League",
-          "country": "Angleterre",
-          "kickoffISO": "2027-01-02T15:00:00.000Z",
-          "locked": true
-        },
-        {
           "fixtureId": "fd-E0-2026-Arsenal-Ipswich",
           "sport": "football",
           "home": "Arsenal",
@@ -66,10 +55,10 @@
           "locked": true
         },
         {
-          "fixtureId": "fd-E0-2026-Sunderland-Hull",
+          "fixtureId": "fd-E0-2026-Brentford-Crystal_Palace",
           "sport": "football",
-          "home": "Sunderland",
-          "away": "Hull",
+          "home": "Brentford",
+          "away": "Crystal Palace",
           "leagueId": "E0",
           "leagueName": "Premier League",
           "country": "Angleterre",
@@ -92,6 +81,17 @@
           "sport": "football",
           "home": "Nottingham Forest",
           "away": "Fulham",
+          "leagueId": "E0",
+          "leagueName": "Premier League",
+          "country": "Angleterre",
+          "kickoffISO": "2027-01-02T15:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-E0-2026-Sunderland-Hull",
+          "sport": "football",
+          "home": "Sunderland",
+          "away": "Hull",
           "leagueId": "E0",
           "leagueName": "Premier League",
           "country": "Angleterre",
@@ -250,25 +250,14 @@
       "playedMatches": 172,
       "fixtures": [
         {
-          "fixtureId": "fd-SP1-2026-Real_Madrid-Getafe",
+          "fixtureId": "fd-SP1-2026-Vallecano-Ath_Madrid",
           "sport": "football",
-          "home": "Real Madrid",
-          "away": "Getafe",
+          "home": "Rayo Vallecano",
+          "away": "Atlético Madrid",
           "leagueId": "SP1",
           "leagueName": "La Liga",
           "country": "Espagne",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-SP1-2026-Sociedad-Osasuna",
-          "sport": "football",
-          "home": "Real Sociedad",
-          "away": "Osasuna",
-          "leagueId": "SP1",
-          "leagueName": "La Liga",
-          "country": "Espagne",
-          "kickoffISO": "2027-01-03T00:00:00",
+          "kickoffISO": "2027-01-02T13:00:00.000Z",
           "locked": true
         },
         {
@@ -279,51 +268,18 @@
           "leagueId": "SP1",
           "leagueName": "La Liga",
           "country": "Espagne",
-          "kickoffISO": "2027-01-03T00:00:00",
+          "kickoffISO": "2027-01-02T15:15:00.000Z",
           "locked": true
         },
         {
-          "fixtureId": "fd-SP1-2026-Santander-Ath_Bilbao",
+          "fixtureId": "fd-SP1-2026-Sociedad-Osasuna",
           "sport": "football",
-          "home": "Racing Santander",
-          "away": "Athletic Bilbao",
+          "home": "Real Sociedad",
+          "away": "Osasuna",
           "leagueId": "SP1",
           "leagueName": "La Liga",
           "country": "Espagne",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-SP1-2026-Malaga-Elche",
-          "sport": "football",
-          "home": "Málaga",
-          "away": "Elche",
-          "leagueId": "SP1",
-          "leagueName": "La Liga",
-          "country": "Espagne",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-SP1-2026-Betis-Alaves",
-          "sport": "football",
-          "home": "Real Betis",
-          "away": "Alavés",
-          "leagueId": "SP1",
-          "leagueName": "La Liga",
-          "country": "Espagne",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-SP1-2026-Celta-La_Coruna",
-          "sport": "football",
-          "home": "Celta Vigo",
-          "away": "La Corogne",
-          "leagueId": "SP1",
-          "leagueName": "La Liga",
-          "country": "Espagne",
-          "kickoffISO": "2027-01-03T00:00:00",
+          "kickoffISO": "2027-01-02T17:30:00.000Z",
           "locked": true
         },
         {
@@ -334,7 +290,7 @@
           "leagueId": "SP1",
           "leagueName": "La Liga",
           "country": "Espagne",
-          "kickoffISO": "2027-01-03T00:00:00",
+          "kickoffISO": "2027-01-02T20:00:00.000Z",
           "locked": true
         },
         {
@@ -345,18 +301,62 @@
           "leagueId": "SP1",
           "leagueName": "La Liga",
           "country": "Espagne",
-          "kickoffISO": "2027-01-03T00:00:00",
+          "kickoffISO": "2027-01-03T13:00:00.000Z",
           "locked": true
         },
         {
-          "fixtureId": "fd-SP1-2026-Vallecano-Ath_Madrid",
+          "fixtureId": "fd-SP1-2026-Real_Madrid-Getafe",
           "sport": "football",
-          "home": "Rayo Vallecano",
-          "away": "Atlético Madrid",
+          "home": "Real Madrid",
+          "away": "Getafe",
           "leagueId": "SP1",
           "leagueName": "La Liga",
           "country": "Espagne",
-          "kickoffISO": "2027-01-03T00:00:00",
+          "kickoffISO": "2027-01-03T15:15:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-SP1-2026-Malaga-Elche",
+          "sport": "football",
+          "home": "Málaga",
+          "away": "Elche",
+          "leagueId": "SP1",
+          "leagueName": "La Liga",
+          "country": "Espagne",
+          "kickoffISO": "2027-01-03T17:30:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-SP1-2026-Santander-Ath_Bilbao",
+          "sport": "football",
+          "home": "Racing Santander",
+          "away": "Athletic Bilbao",
+          "leagueId": "SP1",
+          "leagueName": "La Liga",
+          "country": "Espagne",
+          "kickoffISO": "2027-01-03T17:30:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-SP1-2026-Celta-La_Coruna",
+          "sport": "football",
+          "home": "Celta Vigo",
+          "away": "La Corogne",
+          "leagueId": "SP1",
+          "leagueName": "La Liga",
+          "country": "Espagne",
+          "kickoffISO": "2027-01-03T20:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-SP1-2026-Betis-Alaves",
+          "sport": "football",
+          "home": "Real Betis",
+          "away": "Alavés",
+          "leagueId": "SP1",
+          "leagueName": "La Liga",
+          "country": "Espagne",
+          "kickoffISO": "2027-01-04T20:00:00.000Z",
           "locked": true
         },
         {
@@ -478,50 +478,6 @@
       "playedMatches": 160,
       "fixtures": [
         {
-          "fixtureId": "fd-I1-2026-Udinese-Atalanta",
-          "sport": "football",
-          "home": "Udinese",
-          "away": "Atalanta",
-          "leagueId": "I1",
-          "leagueName": "Serie A",
-          "country": "Italie",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-I1-2026-Como-Lecce",
-          "sport": "football",
-          "home": "Como",
-          "away": "Lecce",
-          "leagueId": "I1",
-          "leagueName": "Serie A",
-          "country": "Italie",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-I1-2026-Roma-Frosinone",
-          "sport": "football",
-          "home": "Roma",
-          "away": "Frosinone",
-          "leagueId": "I1",
-          "leagueName": "Serie A",
-          "country": "Italie",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-I1-2026-Parma-Napoli",
-          "sport": "football",
-          "home": "Parma",
-          "away": "Napoli",
-          "leagueId": "I1",
-          "leagueName": "Serie A",
-          "country": "Italie",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "locked": true
-        },
-        {
           "fixtureId": "fd-I1-2026-Cagliari-Genoa",
           "sport": "football",
           "home": "Cagliari",
@@ -529,51 +485,7 @@
           "leagueId": "I1",
           "leagueName": "Serie A",
           "country": "Italie",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-I1-2026-Torino-Venezia",
-          "sport": "football",
-          "home": "Torino",
-          "away": "Venezia",
-          "leagueId": "I1",
-          "leagueName": "Serie A",
-          "country": "Italie",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-I1-2026-Monza-Milan",
-          "sport": "football",
-          "home": "Monza",
-          "away": "AC Milan",
-          "leagueId": "I1",
-          "leagueName": "Serie A",
-          "country": "Italie",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-I1-2026-Inter-Sassuolo",
-          "sport": "football",
-          "home": "Inter Milan",
-          "away": "Sassuolo",
-          "leagueId": "I1",
-          "leagueName": "Serie A",
-          "country": "Italie",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-I1-2026-Bologna-Juventus",
-          "sport": "football",
-          "home": "Bologna",
-          "away": "Juventus",
-          "leagueId": "I1",
-          "leagueName": "Serie A",
-          "country": "Italie",
-          "kickoffISO": "2027-01-03T00:00:00",
+          "kickoffISO": "2027-01-02T11:30:00.000Z",
           "locked": true
         },
         {
@@ -584,7 +496,95 @@
           "leagueId": "I1",
           "leagueName": "Serie A",
           "country": "Italie",
-          "kickoffISO": "2027-01-03T00:00:00",
+          "kickoffISO": "2027-01-02T14:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-I1-2026-Torino-Venezia",
+          "sport": "football",
+          "home": "Torino",
+          "away": "Venezia",
+          "leagueId": "I1",
+          "leagueName": "Serie A",
+          "country": "Italie",
+          "kickoffISO": "2027-01-02T14:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-I1-2026-Roma-Frosinone",
+          "sport": "football",
+          "home": "Roma",
+          "away": "Frosinone",
+          "leagueId": "I1",
+          "leagueName": "Serie A",
+          "country": "Italie",
+          "kickoffISO": "2027-01-02T17:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-I1-2026-Monza-Milan",
+          "sport": "football",
+          "home": "Monza",
+          "away": "AC Milan",
+          "leagueId": "I1",
+          "leagueName": "Serie A",
+          "country": "Italie",
+          "kickoffISO": "2027-01-02T19:45:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-I1-2026-Inter-Sassuolo",
+          "sport": "football",
+          "home": "Inter Milan",
+          "away": "Sassuolo",
+          "leagueId": "I1",
+          "leagueName": "Serie A",
+          "country": "Italie",
+          "kickoffISO": "2027-01-03T11:30:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-I1-2026-Como-Lecce",
+          "sport": "football",
+          "home": "Como",
+          "away": "Lecce",
+          "leagueId": "I1",
+          "leagueName": "Serie A",
+          "country": "Italie",
+          "kickoffISO": "2027-01-03T14:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-I1-2026-Udinese-Atalanta",
+          "sport": "football",
+          "home": "Udinese",
+          "away": "Atalanta",
+          "leagueId": "I1",
+          "leagueName": "Serie A",
+          "country": "Italie",
+          "kickoffISO": "2027-01-03T14:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-I1-2026-Parma-Napoli",
+          "sport": "football",
+          "home": "Parma",
+          "away": "Napoli",
+          "leagueId": "I1",
+          "leagueName": "Serie A",
+          "country": "Italie",
+          "kickoffISO": "2027-01-03T17:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-I1-2026-Bologna-Juventus",
+          "sport": "football",
+          "home": "Bologna",
+          "away": "Juventus",
+          "leagueId": "I1",
+          "leagueName": "Serie A",
+          "country": "Italie",
+          "kickoffISO": "2027-01-03T19:45:00.000Z",
           "locked": true
         },
         {
@@ -1022,17 +1022,6 @@
       "playedMatches": 126,
       "fixtures": [
         {
-          "fixtureId": "fd-F1-2026-Le_Mans-Lyon",
-          "sport": "football",
-          "home": "Le Mans",
-          "away": "Lyon",
-          "leagueId": "F1",
-          "leagueName": "Ligue 1",
-          "country": "France",
-          "kickoffISO": "2027-01-02T00:00:00",
-          "locked": true
-        },
-        {
           "fixtureId": "fd-F1-2026-Brest-Marseille",
           "sport": "football",
           "home": "Brest",
@@ -1040,51 +1029,7 @@
           "leagueId": "F1",
           "leagueName": "Ligue 1",
           "country": "France",
-          "kickoffISO": "2027-01-02T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-F1-2026-Troyes-Rennes",
-          "sport": "football",
-          "home": "Troyes",
-          "away": "Rennes",
-          "leagueId": "F1",
-          "leagueName": "Ligue 1",
-          "country": "France",
-          "kickoffISO": "2027-01-02T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-F1-2026-Toulouse-Angers",
-          "sport": "football",
-          "home": "Toulouse",
-          "away": "Angers",
-          "leagueId": "F1",
-          "leagueName": "Ligue 1",
-          "country": "France",
-          "kickoffISO": "2027-01-02T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-F1-2026-Monaco-Nice",
-          "sport": "football",
-          "home": "Monaco",
-          "away": "Nice",
-          "leagueId": "F1",
-          "leagueName": "Ligue 1",
-          "country": "France",
-          "kickoffISO": "2027-01-02T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-F1-2026-Paris_FC-Le_Havre",
-          "sport": "football",
-          "home": "Paris FC",
-          "away": "Le Havre",
-          "leagueId": "F1",
-          "leagueName": "Ligue 1",
-          "country": "France",
-          "kickoffISO": "2027-01-02T00:00:00",
+          "kickoffISO": "2027-01-02T16:00:00.000Z",
           "locked": true
         },
         {
@@ -1095,7 +1040,51 @@
           "leagueId": "F1",
           "leagueName": "Ligue 1",
           "country": "France",
-          "kickoffISO": "2027-01-02T00:00:00",
+          "kickoffISO": "2027-01-02T20:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-F1-2026-Monaco-Nice",
+          "sport": "football",
+          "home": "Monaco",
+          "away": "Nice",
+          "leagueId": "F1",
+          "leagueName": "Ligue 1",
+          "country": "France",
+          "kickoffISO": "2027-01-02T20:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-F1-2026-Toulouse-Angers",
+          "sport": "football",
+          "home": "Toulouse",
+          "away": "Angers",
+          "leagueId": "F1",
+          "leagueName": "Ligue 1",
+          "country": "France",
+          "kickoffISO": "2027-01-02T20:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-F1-2026-Troyes-Rennes",
+          "sport": "football",
+          "home": "Troyes",
+          "away": "Rennes",
+          "leagueId": "F1",
+          "leagueName": "Ligue 1",
+          "country": "France",
+          "kickoffISO": "2027-01-02T20:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-F1-2026-Le_Mans-Lyon",
+          "sport": "football",
+          "home": "Le Mans",
+          "away": "Lyon",
+          "leagueId": "F1",
+          "leagueName": "Ligue 1",
+          "country": "France",
+          "kickoffISO": "2027-01-03T14:00:00.000Z",
           "locked": true
         },
         {
@@ -1106,7 +1095,18 @@
           "leagueId": "F1",
           "leagueName": "Ligue 1",
           "country": "France",
-          "kickoffISO": "2027-01-02T00:00:00",
+          "kickoffISO": "2027-01-03T16:15:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-F1-2026-Paris_FC-Le_Havre",
+          "sport": "football",
+          "home": "Paris FC",
+          "away": "Le Havre",
+          "leagueId": "F1",
+          "leagueName": "Ligue 1",
+          "country": "France",
+          "kickoffISO": "2027-01-03T16:15:00.000Z",
           "locked": true
         },
         {
@@ -1126,8 +1126,52 @@
     },
     "P1": {
       "name": "Primeira Liga",
-      "playedMatches": 138,
+      "playedMatches": 141,
       "fixtures": [
+        {
+          "fixtureId": "fd-P1-2026-Sp_Lisbon-Santa_Clara",
+          "sport": "football",
+          "home": "Sporting",
+          "away": "Santa Clara",
+          "leagueId": "P1",
+          "leagueName": "Primeira Liga",
+          "country": "Portugal",
+          "kickoffISO": "2027-01-02T20:30:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-P1-2026-Moreirense-Academico_Viseu",
+          "sport": "football",
+          "home": "Moreirense",
+          "away": "Académico Viseu",
+          "leagueId": "P1",
+          "leagueName": "Primeira Liga",
+          "country": "Portugal",
+          "kickoffISO": "2027-01-03T15:30:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-P1-2026-Guimaraes-Rio_Ave",
+          "sport": "football",
+          "home": "Vitória Guimarães",
+          "away": "Rio Ave",
+          "leagueId": "P1",
+          "leagueName": "Primeira Liga",
+          "country": "Portugal",
+          "kickoffISO": "2027-01-03T20:30:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-P1-2026-Estoril-Maritimo",
+          "sport": "football",
+          "home": "Estoril",
+          "away": "Marítimo",
+          "leagueId": "P1",
+          "leagueName": "Primeira Liga",
+          "country": "Portugal",
+          "kickoffISO": "2027-01-04T20:15:00.000Z",
+          "locked": true
+        },
         {
           "fixtureId": "fd-P1-2026-Sp_Braga-Porto",
           "sport": "football",
@@ -1210,17 +1254,6 @@
           "sport": "football",
           "home": "Académico Viseu",
           "away": "Casa Pia",
-          "leagueId": "P1",
-          "leagueName": "Primeira Liga",
-          "country": "Portugal",
-          "kickoffISO": "2027-01-10T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-P1-2026-Sp_Lisbon-Santa_Clara",
-          "sport": "football",
-          "home": "Sporting",
-          "away": "Santa Clara",
           "leagueId": "P1",
           "leagueName": "Primeira Liga",
           "country": "Portugal",
@@ -1333,6 +1366,17 @@
           "country": "Pays-Bas",
           "kickoffISO": "2027-01-10T15:45:00.000Z",
           "locked": true
+        },
+        {
+          "fixtureId": "fd-N1-2026-Heerenveen-Sparta_Rotterdam",
+          "sport": "football",
+          "home": "Heerenveen",
+          "away": "Sparta Rotterdam",
+          "leagueId": "N1",
+          "leagueName": "Eredivisie",
+          "country": "Pays-Bas",
+          "kickoffISO": "2027-01-15T19:00:00.000Z",
+          "locked": true
         }
       ],
       "source": "football-data",
@@ -1340,61 +1384,17 @@
     },
     "E1": {
       "name": "Championship",
-      "playedMatches": 276,
+      "playedMatches": 288,
       "fixtures": [
         {
-          "fixtureId": "fd-E1-2026-Middlesbrough-Preston",
+          "fixtureId": "fd-E1-2026-Millwall-Wolves",
           "sport": "football",
-          "home": "Middlesbrough",
-          "away": "Preston",
+          "home": "Millwall",
+          "away": "Wolverhampton",
           "leagueId": "E1",
           "leagueName": "Championship",
           "country": "Angleterre",
-          "kickoffISO": "2027-01-01T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E1-2026-Southampton-Cardiff",
-          "sport": "football",
-          "home": "Southampton",
-          "away": "Cardiff",
-          "leagueId": "E1",
-          "leagueName": "Championship",
-          "country": "Angleterre",
-          "kickoffISO": "2027-01-01T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E1-2026-Watford-QPR",
-          "sport": "football",
-          "home": "Watford",
-          "away": "QPR",
-          "leagueId": "E1",
-          "leagueName": "Championship",
-          "country": "Angleterre",
-          "kickoffISO": "2027-01-01T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E1-2026-Burnley-Sheffield_United",
-          "sport": "football",
-          "home": "Burnley",
-          "away": "Sheffield United",
-          "leagueId": "E1",
-          "leagueName": "Championship",
-          "country": "Angleterre",
-          "kickoffISO": "2027-01-01T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E1-2026-Derby-Blackburn",
-          "sport": "football",
-          "home": "Derby",
-          "away": "Blackburn",
-          "leagueId": "E1",
-          "leagueName": "Championship",
-          "country": "Angleterre",
-          "kickoffISO": "2027-01-01T00:00:00",
+          "kickoffISO": "2027-01-01T12:30:00.000Z",
           "locked": true
         },
         {
@@ -1405,62 +1405,7 @@
           "leagueId": "E1",
           "leagueName": "Championship",
           "country": "Angleterre",
-          "kickoffISO": "2027-01-01T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E1-2026-West_Brom-Stoke",
-          "sport": "football",
-          "home": "West Brom",
-          "away": "Stoke",
-          "leagueId": "E1",
-          "leagueName": "Championship",
-          "country": "Angleterre",
-          "kickoffISO": "2027-01-01T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E1-2026-Norwich-Lincoln",
-          "sport": "football",
-          "home": "Norwich",
-          "away": "Lincoln",
-          "leagueId": "E1",
-          "leagueName": "Championship",
-          "country": "Angleterre",
-          "kickoffISO": "2027-01-01T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E1-2026-Swansea-Charlton",
-          "sport": "football",
-          "home": "Swansea",
-          "away": "Charlton",
-          "leagueId": "E1",
-          "leagueName": "Championship",
-          "country": "Angleterre",
-          "kickoffISO": "2027-01-01T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E1-2026-Wrexham-Bolton",
-          "sport": "football",
-          "home": "Wrexham",
-          "away": "Bolton",
-          "leagueId": "E1",
-          "leagueName": "Championship",
-          "country": "Angleterre",
-          "kickoffISO": "2027-01-01T00:00:00",
-          "locked": true
-        },
-        {
-          "fixtureId": "fd-E1-2026-Millwall-Wolves",
-          "sport": "football",
-          "home": "Millwall",
-          "away": "Wolverhampton",
-          "leagueId": "E1",
-          "leagueName": "Championship",
-          "country": "Angleterre",
-          "kickoffISO": "2027-01-01T00:00:00",
+          "kickoffISO": "2027-01-01T15:00:00.000Z",
           "locked": true
         },
         {
@@ -1471,7 +1416,287 @@
           "leagueId": "E1",
           "leagueName": "Championship",
           "country": "Angleterre",
-          "kickoffISO": "2027-01-01T00:00:00",
+          "kickoffISO": "2027-01-01T15:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-E1-2026-Derby-Blackburn",
+          "sport": "football",
+          "home": "Derby",
+          "away": "Blackburn",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "country": "Angleterre",
+          "kickoffISO": "2027-01-01T15:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-E1-2026-Middlesbrough-Preston",
+          "sport": "football",
+          "home": "Middlesbrough",
+          "away": "Preston",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "country": "Angleterre",
+          "kickoffISO": "2027-01-01T15:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-E1-2026-Norwich-Lincoln",
+          "sport": "football",
+          "home": "Norwich",
+          "away": "Lincoln",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "country": "Angleterre",
+          "kickoffISO": "2027-01-01T15:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-E1-2026-Southampton-Cardiff",
+          "sport": "football",
+          "home": "Southampton",
+          "away": "Cardiff",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "country": "Angleterre",
+          "kickoffISO": "2027-01-01T15:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-E1-2026-Swansea-Charlton",
+          "sport": "football",
+          "home": "Swansea",
+          "away": "Charlton",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "country": "Angleterre",
+          "kickoffISO": "2027-01-01T15:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-E1-2026-Watford-QPR",
+          "sport": "football",
+          "home": "Watford",
+          "away": "QPR",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "country": "Angleterre",
+          "kickoffISO": "2027-01-01T15:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-E1-2026-West_Brom-Stoke",
+          "sport": "football",
+          "home": "West Brom",
+          "away": "Stoke",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "country": "Angleterre",
+          "kickoffISO": "2027-01-01T15:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-E1-2026-Wrexham-Bolton",
+          "sport": "football",
+          "home": "Wrexham",
+          "away": "Bolton",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "country": "Angleterre",
+          "kickoffISO": "2027-01-01T15:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-E1-2026-Burnley-Sheffield_United",
+          "sport": "football",
+          "home": "Burnley",
+          "away": "Sheffield United",
+          "leagueId": "E1",
+          "leagueName": "Championship",
+          "country": "Angleterre",
+          "kickoffISO": "2027-01-01T17:30:00.000Z",
+          "locked": true
+        }
+      ],
+      "source": "football-data",
+      "error": null
+    },
+    "SC0": {
+      "name": "Premiership",
+      "playedMatches": 123,
+      "fixtures": [
+        {
+          "fixtureId": "fd-SC0-2026-Dundee-Dundee_United",
+          "sport": "football",
+          "home": "Dundee",
+          "away": "Dundee United",
+          "leagueId": "SC0",
+          "leagueName": "Premiership",
+          "country": "Écosse",
+          "kickoffISO": "2027-01-02T12:30:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-SC0-2026-Falkirk-Hibernian",
+          "sport": "football",
+          "home": "Falkirk",
+          "away": "Hibernian",
+          "leagueId": "SC0",
+          "leagueName": "Premiership",
+          "country": "Écosse",
+          "kickoffISO": "2027-01-02T15:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-SC0-2026-Hearts-Kilmarnock",
+          "sport": "football",
+          "home": "Hearts",
+          "away": "Kilmarnock",
+          "leagueId": "SC0",
+          "leagueName": "Premiership",
+          "country": "Écosse",
+          "kickoffISO": "2027-01-02T15:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-SC0-2026-Motherwell-St_Johnstone",
+          "sport": "football",
+          "home": "Motherwell",
+          "away": "St Johnstone",
+          "leagueId": "SC0",
+          "leagueName": "Premiership",
+          "country": "Écosse",
+          "kickoffISO": "2027-01-02T15:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-SC0-2026-Rangers-Celtic",
+          "sport": "football",
+          "home": "Rangers",
+          "away": "Celtic",
+          "leagueId": "SC0",
+          "leagueName": "Premiership",
+          "country": "Écosse",
+          "kickoffISO": "2027-01-03T12:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-SC0-2026-St_Mirren-Aberdeen",
+          "sport": "football",
+          "home": "St Mirren",
+          "away": "Aberdeen",
+          "leagueId": "SC0",
+          "leagueName": "Premiership",
+          "country": "Écosse",
+          "kickoffISO": "2027-01-03T14:30:00.000Z",
+          "locked": true
+        }
+      ],
+      "source": "football-data",
+      "error": null
+    },
+    "F2": {
+      "name": "Ligue 2",
+      "playedMatches": 135,
+      "fixtures": [
+        {
+          "fixtureId": "fd-F2-2026-Clermont-Pau_FC",
+          "sport": "football",
+          "home": "Clermont",
+          "away": "Pau FC",
+          "leagueId": "F2",
+          "leagueName": "Ligue 2",
+          "country": "France",
+          "kickoffISO": "2027-01-02T18:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-F2-2026-Dijon-Nantes",
+          "sport": "football",
+          "home": "Dijon",
+          "away": "Nantes",
+          "leagueId": "F2",
+          "leagueName": "Ligue 2",
+          "country": "France",
+          "kickoffISO": "2027-01-02T18:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-F2-2026-Dunkerque-Boulogne",
+          "sport": "football",
+          "home": "Dunkerque",
+          "away": "Boulogne",
+          "leagueId": "F2",
+          "leagueName": "Ligue 2",
+          "country": "France",
+          "kickoffISO": "2027-01-02T18:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-F2-2026-Grenoble-Sochaux",
+          "sport": "football",
+          "home": "Grenoble",
+          "away": "Sochaux",
+          "leagueId": "F2",
+          "leagueName": "Ligue 2",
+          "country": "France",
+          "kickoffISO": "2027-01-02T18:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-F2-2026-Montpellier-Guingamp",
+          "sport": "football",
+          "home": "Montpellier",
+          "away": "Guingamp",
+          "leagueId": "F2",
+          "leagueName": "Ligue 2",
+          "country": "France",
+          "kickoffISO": "2027-01-02T18:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-F2-2026-Rodez-Red_Star",
+          "sport": "football",
+          "home": "Rodez",
+          "away": "Red Star",
+          "leagueId": "F2",
+          "leagueName": "Ligue 2",
+          "country": "France",
+          "kickoffISO": "2027-01-02T18:00:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-F2-2026-Annecy-St_Etienne",
+          "sport": "football",
+          "home": "Annecy",
+          "away": "Saint-Étienne",
+          "leagueId": "F2",
+          "leagueName": "Ligue 2",
+          "country": "France",
+          "kickoffISO": "2027-01-04T19:45:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-F2-2026-Metz-Nancy",
+          "sport": "football",
+          "home": "Metz",
+          "away": "Nancy",
+          "leagueId": "F2",
+          "leagueName": "Ligue 2",
+          "country": "France",
+          "kickoffISO": "2027-01-04T19:45:00.000Z",
+          "locked": true
+        },
+        {
+          "fixtureId": "fd-F2-2026-Reims-Laval",
+          "sport": "football",
+          "home": "Reims",
+          "away": "Laval",
+          "leagueId": "F2",
+          "leagueName": "Ligue 2",
+          "country": "France",
+          "kickoffISO": "2027-01-04T19:45:00.000Z",
           "locked": true
         }
       ],
@@ -1484,7 +1709,7 @@
       "leagues": {
         "epl": {
           "name": "Premier League",
-          "playedMatches": 170,
+          "playedMatches": 180,
           "fixtures": [
             {
               "fixtureId": "fd-E0-2026-Leeds-Everton",
@@ -1509,17 +1734,6 @@
               "locked": true
             },
             {
-              "fixtureId": "fd-E0-2026-Brentford-Crystal_Palace",
-              "sport": "football",
-              "home": "Brentford",
-              "away": "Crystal Palace",
-              "leagueId": "E0",
-              "leagueName": "Premier League",
-              "country": "Angleterre",
-              "kickoffISO": "2027-01-02T15:00:00.000Z",
-              "locked": true
-            },
-            {
               "fixtureId": "fd-E0-2026-Arsenal-Ipswich",
               "sport": "football",
               "home": "Arsenal",
@@ -1531,10 +1745,10 @@
               "locked": true
             },
             {
-              "fixtureId": "fd-E0-2026-Sunderland-Hull",
+              "fixtureId": "fd-E0-2026-Brentford-Crystal_Palace",
               "sport": "football",
-              "home": "Sunderland",
-              "away": "Hull",
+              "home": "Brentford",
+              "away": "Crystal Palace",
               "leagueId": "E0",
               "leagueName": "Premier League",
               "country": "Angleterre",
@@ -1557,6 +1771,17 @@
               "sport": "football",
               "home": "Nottingham Forest",
               "away": "Fulham",
+              "leagueId": "E0",
+              "leagueName": "Premier League",
+              "country": "Angleterre",
+              "kickoffISO": "2027-01-02T15:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-E0-2026-Sunderland-Hull",
+              "sport": "football",
+              "home": "Sunderland",
+              "away": "Hull",
               "leagueId": "E0",
               "leagueName": "Premier League",
               "country": "Angleterre",
@@ -1715,25 +1940,14 @@
           "playedMatches": 172,
           "fixtures": [
             {
-              "fixtureId": "fd-SP1-2026-Real_Madrid-Getafe",
+              "fixtureId": "fd-SP1-2026-Vallecano-Ath_Madrid",
               "sport": "football",
-              "home": "Real Madrid",
-              "away": "Getafe",
+              "home": "Rayo Vallecano",
+              "away": "Atlético Madrid",
               "leagueId": "SP1",
               "leagueName": "La Liga",
               "country": "Espagne",
-              "kickoffISO": "2027-01-03T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-SP1-2026-Sociedad-Osasuna",
-              "sport": "football",
-              "home": "Real Sociedad",
-              "away": "Osasuna",
-              "leagueId": "SP1",
-              "leagueName": "La Liga",
-              "country": "Espagne",
-              "kickoffISO": "2027-01-03T00:00:00",
+              "kickoffISO": "2027-01-02T13:00:00.000Z",
               "locked": true
             },
             {
@@ -1744,51 +1958,18 @@
               "leagueId": "SP1",
               "leagueName": "La Liga",
               "country": "Espagne",
-              "kickoffISO": "2027-01-03T00:00:00",
+              "kickoffISO": "2027-01-02T15:15:00.000Z",
               "locked": true
             },
             {
-              "fixtureId": "fd-SP1-2026-Santander-Ath_Bilbao",
+              "fixtureId": "fd-SP1-2026-Sociedad-Osasuna",
               "sport": "football",
-              "home": "Racing Santander",
-              "away": "Athletic Bilbao",
+              "home": "Real Sociedad",
+              "away": "Osasuna",
               "leagueId": "SP1",
               "leagueName": "La Liga",
               "country": "Espagne",
-              "kickoffISO": "2027-01-03T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-SP1-2026-Malaga-Elche",
-              "sport": "football",
-              "home": "Málaga",
-              "away": "Elche",
-              "leagueId": "SP1",
-              "leagueName": "La Liga",
-              "country": "Espagne",
-              "kickoffISO": "2027-01-03T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-SP1-2026-Betis-Alaves",
-              "sport": "football",
-              "home": "Real Betis",
-              "away": "Alavés",
-              "leagueId": "SP1",
-              "leagueName": "La Liga",
-              "country": "Espagne",
-              "kickoffISO": "2027-01-03T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-SP1-2026-Celta-La_Coruna",
-              "sport": "football",
-              "home": "Celta Vigo",
-              "away": "La Corogne",
-              "leagueId": "SP1",
-              "leagueName": "La Liga",
-              "country": "Espagne",
-              "kickoffISO": "2027-01-03T00:00:00",
+              "kickoffISO": "2027-01-02T17:30:00.000Z",
               "locked": true
             },
             {
@@ -1799,7 +1980,7 @@
               "leagueId": "SP1",
               "leagueName": "La Liga",
               "country": "Espagne",
-              "kickoffISO": "2027-01-03T00:00:00",
+              "kickoffISO": "2027-01-02T20:00:00.000Z",
               "locked": true
             },
             {
@@ -1810,18 +1991,62 @@
               "leagueId": "SP1",
               "leagueName": "La Liga",
               "country": "Espagne",
-              "kickoffISO": "2027-01-03T00:00:00",
+              "kickoffISO": "2027-01-03T13:00:00.000Z",
               "locked": true
             },
             {
-              "fixtureId": "fd-SP1-2026-Vallecano-Ath_Madrid",
+              "fixtureId": "fd-SP1-2026-Real_Madrid-Getafe",
               "sport": "football",
-              "home": "Rayo Vallecano",
-              "away": "Atlético Madrid",
+              "home": "Real Madrid",
+              "away": "Getafe",
               "leagueId": "SP1",
               "leagueName": "La Liga",
               "country": "Espagne",
-              "kickoffISO": "2027-01-03T00:00:00",
+              "kickoffISO": "2027-01-03T15:15:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-SP1-2026-Malaga-Elche",
+              "sport": "football",
+              "home": "Málaga",
+              "away": "Elche",
+              "leagueId": "SP1",
+              "leagueName": "La Liga",
+              "country": "Espagne",
+              "kickoffISO": "2027-01-03T17:30:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-SP1-2026-Santander-Ath_Bilbao",
+              "sport": "football",
+              "home": "Racing Santander",
+              "away": "Athletic Bilbao",
+              "leagueId": "SP1",
+              "leagueName": "La Liga",
+              "country": "Espagne",
+              "kickoffISO": "2027-01-03T17:30:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-SP1-2026-Celta-La_Coruna",
+              "sport": "football",
+              "home": "Celta Vigo",
+              "away": "La Corogne",
+              "leagueId": "SP1",
+              "leagueName": "La Liga",
+              "country": "Espagne",
+              "kickoffISO": "2027-01-03T20:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-SP1-2026-Betis-Alaves",
+              "sport": "football",
+              "home": "Real Betis",
+              "away": "Alavés",
+              "leagueId": "SP1",
+              "leagueName": "La Liga",
+              "country": "Espagne",
+              "kickoffISO": "2027-01-04T20:00:00.000Z",
               "locked": true
             },
             {
@@ -1943,50 +2168,6 @@
           "playedMatches": 160,
           "fixtures": [
             {
-              "fixtureId": "fd-I1-2026-Udinese-Atalanta",
-              "sport": "football",
-              "home": "Udinese",
-              "away": "Atalanta",
-              "leagueId": "I1",
-              "leagueName": "Serie A",
-              "country": "Italie",
-              "kickoffISO": "2027-01-03T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-I1-2026-Como-Lecce",
-              "sport": "football",
-              "home": "Como",
-              "away": "Lecce",
-              "leagueId": "I1",
-              "leagueName": "Serie A",
-              "country": "Italie",
-              "kickoffISO": "2027-01-03T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-I1-2026-Roma-Frosinone",
-              "sport": "football",
-              "home": "Roma",
-              "away": "Frosinone",
-              "leagueId": "I1",
-              "leagueName": "Serie A",
-              "country": "Italie",
-              "kickoffISO": "2027-01-03T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-I1-2026-Parma-Napoli",
-              "sport": "football",
-              "home": "Parma",
-              "away": "Napoli",
-              "leagueId": "I1",
-              "leagueName": "Serie A",
-              "country": "Italie",
-              "kickoffISO": "2027-01-03T00:00:00",
-              "locked": true
-            },
-            {
               "fixtureId": "fd-I1-2026-Cagliari-Genoa",
               "sport": "football",
               "home": "Cagliari",
@@ -1994,51 +2175,7 @@
               "leagueId": "I1",
               "leagueName": "Serie A",
               "country": "Italie",
-              "kickoffISO": "2027-01-03T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-I1-2026-Torino-Venezia",
-              "sport": "football",
-              "home": "Torino",
-              "away": "Venezia",
-              "leagueId": "I1",
-              "leagueName": "Serie A",
-              "country": "Italie",
-              "kickoffISO": "2027-01-03T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-I1-2026-Monza-Milan",
-              "sport": "football",
-              "home": "Monza",
-              "away": "AC Milan",
-              "leagueId": "I1",
-              "leagueName": "Serie A",
-              "country": "Italie",
-              "kickoffISO": "2027-01-03T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-I1-2026-Inter-Sassuolo",
-              "sport": "football",
-              "home": "Inter Milan",
-              "away": "Sassuolo",
-              "leagueId": "I1",
-              "leagueName": "Serie A",
-              "country": "Italie",
-              "kickoffISO": "2027-01-03T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-I1-2026-Bologna-Juventus",
-              "sport": "football",
-              "home": "Bologna",
-              "away": "Juventus",
-              "leagueId": "I1",
-              "leagueName": "Serie A",
-              "country": "Italie",
-              "kickoffISO": "2027-01-03T00:00:00",
+              "kickoffISO": "2027-01-02T11:30:00.000Z",
               "locked": true
             },
             {
@@ -2049,7 +2186,95 @@
               "leagueId": "I1",
               "leagueName": "Serie A",
               "country": "Italie",
-              "kickoffISO": "2027-01-03T00:00:00",
+              "kickoffISO": "2027-01-02T14:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-I1-2026-Torino-Venezia",
+              "sport": "football",
+              "home": "Torino",
+              "away": "Venezia",
+              "leagueId": "I1",
+              "leagueName": "Serie A",
+              "country": "Italie",
+              "kickoffISO": "2027-01-02T14:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-I1-2026-Roma-Frosinone",
+              "sport": "football",
+              "home": "Roma",
+              "away": "Frosinone",
+              "leagueId": "I1",
+              "leagueName": "Serie A",
+              "country": "Italie",
+              "kickoffISO": "2027-01-02T17:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-I1-2026-Monza-Milan",
+              "sport": "football",
+              "home": "Monza",
+              "away": "AC Milan",
+              "leagueId": "I1",
+              "leagueName": "Serie A",
+              "country": "Italie",
+              "kickoffISO": "2027-01-02T19:45:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-I1-2026-Inter-Sassuolo",
+              "sport": "football",
+              "home": "Inter Milan",
+              "away": "Sassuolo",
+              "leagueId": "I1",
+              "leagueName": "Serie A",
+              "country": "Italie",
+              "kickoffISO": "2027-01-03T11:30:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-I1-2026-Como-Lecce",
+              "sport": "football",
+              "home": "Como",
+              "away": "Lecce",
+              "leagueId": "I1",
+              "leagueName": "Serie A",
+              "country": "Italie",
+              "kickoffISO": "2027-01-03T14:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-I1-2026-Udinese-Atalanta",
+              "sport": "football",
+              "home": "Udinese",
+              "away": "Atalanta",
+              "leagueId": "I1",
+              "leagueName": "Serie A",
+              "country": "Italie",
+              "kickoffISO": "2027-01-03T14:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-I1-2026-Parma-Napoli",
+              "sport": "football",
+              "home": "Parma",
+              "away": "Napoli",
+              "leagueId": "I1",
+              "leagueName": "Serie A",
+              "country": "Italie",
+              "kickoffISO": "2027-01-03T17:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-I1-2026-Bologna-Juventus",
+              "sport": "football",
+              "home": "Bologna",
+              "away": "Juventus",
+              "leagueId": "I1",
+              "leagueName": "Serie A",
+              "country": "Italie",
+              "kickoffISO": "2027-01-03T19:45:00.000Z",
               "locked": true
             },
             {
@@ -2487,17 +2712,6 @@
           "playedMatches": 126,
           "fixtures": [
             {
-              "fixtureId": "fd-F1-2026-Le_Mans-Lyon",
-              "sport": "football",
-              "home": "Le Mans",
-              "away": "Lyon",
-              "leagueId": "F1",
-              "leagueName": "Ligue 1",
-              "country": "France",
-              "kickoffISO": "2027-01-02T00:00:00",
-              "locked": true
-            },
-            {
               "fixtureId": "fd-F1-2026-Brest-Marseille",
               "sport": "football",
               "home": "Brest",
@@ -2505,51 +2719,7 @@
               "leagueId": "F1",
               "leagueName": "Ligue 1",
               "country": "France",
-              "kickoffISO": "2027-01-02T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-F1-2026-Troyes-Rennes",
-              "sport": "football",
-              "home": "Troyes",
-              "away": "Rennes",
-              "leagueId": "F1",
-              "leagueName": "Ligue 1",
-              "country": "France",
-              "kickoffISO": "2027-01-02T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-F1-2026-Toulouse-Angers",
-              "sport": "football",
-              "home": "Toulouse",
-              "away": "Angers",
-              "leagueId": "F1",
-              "leagueName": "Ligue 1",
-              "country": "France",
-              "kickoffISO": "2027-01-02T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-F1-2026-Monaco-Nice",
-              "sport": "football",
-              "home": "Monaco",
-              "away": "Nice",
-              "leagueId": "F1",
-              "leagueName": "Ligue 1",
-              "country": "France",
-              "kickoffISO": "2027-01-02T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-F1-2026-Paris_FC-Le_Havre",
-              "sport": "football",
-              "home": "Paris FC",
-              "away": "Le Havre",
-              "leagueId": "F1",
-              "leagueName": "Ligue 1",
-              "country": "France",
-              "kickoffISO": "2027-01-02T00:00:00",
+              "kickoffISO": "2027-01-02T16:00:00.000Z",
               "locked": true
             },
             {
@@ -2560,7 +2730,51 @@
               "leagueId": "F1",
               "leagueName": "Ligue 1",
               "country": "France",
-              "kickoffISO": "2027-01-02T00:00:00",
+              "kickoffISO": "2027-01-02T20:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-F1-2026-Monaco-Nice",
+              "sport": "football",
+              "home": "Monaco",
+              "away": "Nice",
+              "leagueId": "F1",
+              "leagueName": "Ligue 1",
+              "country": "France",
+              "kickoffISO": "2027-01-02T20:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-F1-2026-Toulouse-Angers",
+              "sport": "football",
+              "home": "Toulouse",
+              "away": "Angers",
+              "leagueId": "F1",
+              "leagueName": "Ligue 1",
+              "country": "France",
+              "kickoffISO": "2027-01-02T20:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-F1-2026-Troyes-Rennes",
+              "sport": "football",
+              "home": "Troyes",
+              "away": "Rennes",
+              "leagueId": "F1",
+              "leagueName": "Ligue 1",
+              "country": "France",
+              "kickoffISO": "2027-01-02T20:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-F1-2026-Le_Mans-Lyon",
+              "sport": "football",
+              "home": "Le Mans",
+              "away": "Lyon",
+              "leagueId": "F1",
+              "leagueName": "Ligue 1",
+              "country": "France",
+              "kickoffISO": "2027-01-03T14:00:00.000Z",
               "locked": true
             },
             {
@@ -2571,7 +2785,18 @@
               "leagueId": "F1",
               "leagueName": "Ligue 1",
               "country": "France",
-              "kickoffISO": "2027-01-02T00:00:00",
+              "kickoffISO": "2027-01-03T16:15:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-F1-2026-Paris_FC-Le_Havre",
+              "sport": "football",
+              "home": "Paris FC",
+              "away": "Le Havre",
+              "leagueId": "F1",
+              "leagueName": "Ligue 1",
+              "country": "France",
+              "kickoffISO": "2027-01-03T16:15:00.000Z",
               "locked": true
             },
             {
@@ -2591,8 +2816,52 @@
         },
         "P1": {
           "name": "Primeira Liga",
-          "playedMatches": 138,
+          "playedMatches": 141,
           "fixtures": [
+            {
+              "fixtureId": "fd-P1-2026-Sp_Lisbon-Santa_Clara",
+              "sport": "football",
+              "home": "Sporting",
+              "away": "Santa Clara",
+              "leagueId": "P1",
+              "leagueName": "Primeira Liga",
+              "country": "Portugal",
+              "kickoffISO": "2027-01-02T20:30:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-P1-2026-Moreirense-Academico_Viseu",
+              "sport": "football",
+              "home": "Moreirense",
+              "away": "Académico Viseu",
+              "leagueId": "P1",
+              "leagueName": "Primeira Liga",
+              "country": "Portugal",
+              "kickoffISO": "2027-01-03T15:30:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-P1-2026-Guimaraes-Rio_Ave",
+              "sport": "football",
+              "home": "Vitória Guimarães",
+              "away": "Rio Ave",
+              "leagueId": "P1",
+              "leagueName": "Primeira Liga",
+              "country": "Portugal",
+              "kickoffISO": "2027-01-03T20:30:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-P1-2026-Estoril-Maritimo",
+              "sport": "football",
+              "home": "Estoril",
+              "away": "Marítimo",
+              "leagueId": "P1",
+              "leagueName": "Primeira Liga",
+              "country": "Portugal",
+              "kickoffISO": "2027-01-04T20:15:00.000Z",
+              "locked": true
+            },
             {
               "fixtureId": "fd-P1-2026-Sp_Braga-Porto",
               "sport": "football",
@@ -2675,17 +2944,6 @@
               "sport": "football",
               "home": "Académico Viseu",
               "away": "Casa Pia",
-              "leagueId": "P1",
-              "leagueName": "Primeira Liga",
-              "country": "Portugal",
-              "kickoffISO": "2027-01-10T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-P1-2026-Sp_Lisbon-Santa_Clara",
-              "sport": "football",
-              "home": "Sporting",
-              "away": "Santa Clara",
               "leagueId": "P1",
               "leagueName": "Primeira Liga",
               "country": "Portugal",
@@ -2798,6 +3056,17 @@
               "country": "Pays-Bas",
               "kickoffISO": "2027-01-10T15:45:00.000Z",
               "locked": true
+            },
+            {
+              "fixtureId": "fd-N1-2026-Heerenveen-Sparta_Rotterdam",
+              "sport": "football",
+              "home": "Heerenveen",
+              "away": "Sparta Rotterdam",
+              "leagueId": "N1",
+              "leagueName": "Eredivisie",
+              "country": "Pays-Bas",
+              "kickoffISO": "2027-01-15T19:00:00.000Z",
+              "locked": true
             }
           ],
           "source": "football-data",
@@ -2805,61 +3074,17 @@
         },
         "E1": {
           "name": "Championship",
-          "playedMatches": 276,
+          "playedMatches": 288,
           "fixtures": [
             {
-              "fixtureId": "fd-E1-2026-Middlesbrough-Preston",
+              "fixtureId": "fd-E1-2026-Millwall-Wolves",
               "sport": "football",
-              "home": "Middlesbrough",
-              "away": "Preston",
+              "home": "Millwall",
+              "away": "Wolverhampton",
               "leagueId": "E1",
               "leagueName": "Championship",
               "country": "Angleterre",
-              "kickoffISO": "2027-01-01T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E1-2026-Southampton-Cardiff",
-              "sport": "football",
-              "home": "Southampton",
-              "away": "Cardiff",
-              "leagueId": "E1",
-              "leagueName": "Championship",
-              "country": "Angleterre",
-              "kickoffISO": "2027-01-01T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E1-2026-Watford-QPR",
-              "sport": "football",
-              "home": "Watford",
-              "away": "QPR",
-              "leagueId": "E1",
-              "leagueName": "Championship",
-              "country": "Angleterre",
-              "kickoffISO": "2027-01-01T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E1-2026-Burnley-Sheffield_United",
-              "sport": "football",
-              "home": "Burnley",
-              "away": "Sheffield United",
-              "leagueId": "E1",
-              "leagueName": "Championship",
-              "country": "Angleterre",
-              "kickoffISO": "2027-01-01T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E1-2026-Derby-Blackburn",
-              "sport": "football",
-              "home": "Derby",
-              "away": "Blackburn",
-              "leagueId": "E1",
-              "leagueName": "Championship",
-              "country": "Angleterre",
-              "kickoffISO": "2027-01-01T00:00:00",
+              "kickoffISO": "2027-01-01T12:30:00.000Z",
               "locked": true
             },
             {
@@ -2870,62 +3095,7 @@
               "leagueId": "E1",
               "leagueName": "Championship",
               "country": "Angleterre",
-              "kickoffISO": "2027-01-01T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E1-2026-West_Brom-Stoke",
-              "sport": "football",
-              "home": "West Brom",
-              "away": "Stoke",
-              "leagueId": "E1",
-              "leagueName": "Championship",
-              "country": "Angleterre",
-              "kickoffISO": "2027-01-01T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E1-2026-Norwich-Lincoln",
-              "sport": "football",
-              "home": "Norwich",
-              "away": "Lincoln",
-              "leagueId": "E1",
-              "leagueName": "Championship",
-              "country": "Angleterre",
-              "kickoffISO": "2027-01-01T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E1-2026-Swansea-Charlton",
-              "sport": "football",
-              "home": "Swansea",
-              "away": "Charlton",
-              "leagueId": "E1",
-              "leagueName": "Championship",
-              "country": "Angleterre",
-              "kickoffISO": "2027-01-01T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E1-2026-Wrexham-Bolton",
-              "sport": "football",
-              "home": "Wrexham",
-              "away": "Bolton",
-              "leagueId": "E1",
-              "leagueName": "Championship",
-              "country": "Angleterre",
-              "kickoffISO": "2027-01-01T00:00:00",
-              "locked": true
-            },
-            {
-              "fixtureId": "fd-E1-2026-Millwall-Wolves",
-              "sport": "football",
-              "home": "Millwall",
-              "away": "Wolverhampton",
-              "leagueId": "E1",
-              "leagueName": "Championship",
-              "country": "Angleterre",
-              "kickoffISO": "2027-01-01T00:00:00",
+              "kickoffISO": "2027-01-01T15:00:00.000Z",
               "locked": true
             },
             {
@@ -2936,7 +3106,287 @@
               "leagueId": "E1",
               "leagueName": "Championship",
               "country": "Angleterre",
-              "kickoffISO": "2027-01-01T00:00:00",
+              "kickoffISO": "2027-01-01T15:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-E1-2026-Derby-Blackburn",
+              "sport": "football",
+              "home": "Derby",
+              "away": "Blackburn",
+              "leagueId": "E1",
+              "leagueName": "Championship",
+              "country": "Angleterre",
+              "kickoffISO": "2027-01-01T15:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-E1-2026-Middlesbrough-Preston",
+              "sport": "football",
+              "home": "Middlesbrough",
+              "away": "Preston",
+              "leagueId": "E1",
+              "leagueName": "Championship",
+              "country": "Angleterre",
+              "kickoffISO": "2027-01-01T15:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-E1-2026-Norwich-Lincoln",
+              "sport": "football",
+              "home": "Norwich",
+              "away": "Lincoln",
+              "leagueId": "E1",
+              "leagueName": "Championship",
+              "country": "Angleterre",
+              "kickoffISO": "2027-01-01T15:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-E1-2026-Southampton-Cardiff",
+              "sport": "football",
+              "home": "Southampton",
+              "away": "Cardiff",
+              "leagueId": "E1",
+              "leagueName": "Championship",
+              "country": "Angleterre",
+              "kickoffISO": "2027-01-01T15:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-E1-2026-Swansea-Charlton",
+              "sport": "football",
+              "home": "Swansea",
+              "away": "Charlton",
+              "leagueId": "E1",
+              "leagueName": "Championship",
+              "country": "Angleterre",
+              "kickoffISO": "2027-01-01T15:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-E1-2026-Watford-QPR",
+              "sport": "football",
+              "home": "Watford",
+              "away": "QPR",
+              "leagueId": "E1",
+              "leagueName": "Championship",
+              "country": "Angleterre",
+              "kickoffISO": "2027-01-01T15:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-E1-2026-West_Brom-Stoke",
+              "sport": "football",
+              "home": "West Brom",
+              "away": "Stoke",
+              "leagueId": "E1",
+              "leagueName": "Championship",
+              "country": "Angleterre",
+              "kickoffISO": "2027-01-01T15:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-E1-2026-Wrexham-Bolton",
+              "sport": "football",
+              "home": "Wrexham",
+              "away": "Bolton",
+              "leagueId": "E1",
+              "leagueName": "Championship",
+              "country": "Angleterre",
+              "kickoffISO": "2027-01-01T15:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-E1-2026-Burnley-Sheffield_United",
+              "sport": "football",
+              "home": "Burnley",
+              "away": "Sheffield United",
+              "leagueId": "E1",
+              "leagueName": "Championship",
+              "country": "Angleterre",
+              "kickoffISO": "2027-01-01T17:30:00.000Z",
+              "locked": true
+            }
+          ],
+          "source": "football-data",
+          "error": null
+        },
+        "SC0": {
+          "name": "Premiership",
+          "playedMatches": 123,
+          "fixtures": [
+            {
+              "fixtureId": "fd-SC0-2026-Dundee-Dundee_United",
+              "sport": "football",
+              "home": "Dundee",
+              "away": "Dundee United",
+              "leagueId": "SC0",
+              "leagueName": "Premiership",
+              "country": "Écosse",
+              "kickoffISO": "2027-01-02T12:30:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-SC0-2026-Falkirk-Hibernian",
+              "sport": "football",
+              "home": "Falkirk",
+              "away": "Hibernian",
+              "leagueId": "SC0",
+              "leagueName": "Premiership",
+              "country": "Écosse",
+              "kickoffISO": "2027-01-02T15:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-SC0-2026-Hearts-Kilmarnock",
+              "sport": "football",
+              "home": "Hearts",
+              "away": "Kilmarnock",
+              "leagueId": "SC0",
+              "leagueName": "Premiership",
+              "country": "Écosse",
+              "kickoffISO": "2027-01-02T15:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-SC0-2026-Motherwell-St_Johnstone",
+              "sport": "football",
+              "home": "Motherwell",
+              "away": "St Johnstone",
+              "leagueId": "SC0",
+              "leagueName": "Premiership",
+              "country": "Écosse",
+              "kickoffISO": "2027-01-02T15:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-SC0-2026-Rangers-Celtic",
+              "sport": "football",
+              "home": "Rangers",
+              "away": "Celtic",
+              "leagueId": "SC0",
+              "leagueName": "Premiership",
+              "country": "Écosse",
+              "kickoffISO": "2027-01-03T12:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-SC0-2026-St_Mirren-Aberdeen",
+              "sport": "football",
+              "home": "St Mirren",
+              "away": "Aberdeen",
+              "leagueId": "SC0",
+              "leagueName": "Premiership",
+              "country": "Écosse",
+              "kickoffISO": "2027-01-03T14:30:00.000Z",
+              "locked": true
+            }
+          ],
+          "source": "football-data",
+          "error": null
+        },
+        "F2": {
+          "name": "Ligue 2",
+          "playedMatches": 135,
+          "fixtures": [
+            {
+              "fixtureId": "fd-F2-2026-Clermont-Pau_FC",
+              "sport": "football",
+              "home": "Clermont",
+              "away": "Pau FC",
+              "leagueId": "F2",
+              "leagueName": "Ligue 2",
+              "country": "France",
+              "kickoffISO": "2027-01-02T18:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-F2-2026-Dijon-Nantes",
+              "sport": "football",
+              "home": "Dijon",
+              "away": "Nantes",
+              "leagueId": "F2",
+              "leagueName": "Ligue 2",
+              "country": "France",
+              "kickoffISO": "2027-01-02T18:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-F2-2026-Dunkerque-Boulogne",
+              "sport": "football",
+              "home": "Dunkerque",
+              "away": "Boulogne",
+              "leagueId": "F2",
+              "leagueName": "Ligue 2",
+              "country": "France",
+              "kickoffISO": "2027-01-02T18:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-F2-2026-Grenoble-Sochaux",
+              "sport": "football",
+              "home": "Grenoble",
+              "away": "Sochaux",
+              "leagueId": "F2",
+              "leagueName": "Ligue 2",
+              "country": "France",
+              "kickoffISO": "2027-01-02T18:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-F2-2026-Montpellier-Guingamp",
+              "sport": "football",
+              "home": "Montpellier",
+              "away": "Guingamp",
+              "leagueId": "F2",
+              "leagueName": "Ligue 2",
+              "country": "France",
+              "kickoffISO": "2027-01-02T18:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-F2-2026-Rodez-Red_Star",
+              "sport": "football",
+              "home": "Rodez",
+              "away": "Red Star",
+              "leagueId": "F2",
+              "leagueName": "Ligue 2",
+              "country": "France",
+              "kickoffISO": "2027-01-02T18:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-F2-2026-Annecy-St_Etienne",
+              "sport": "football",
+              "home": "Annecy",
+              "away": "Saint-Étienne",
+              "leagueId": "F2",
+              "leagueName": "Ligue 2",
+              "country": "France",
+              "kickoffISO": "2027-01-04T19:45:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-F2-2026-Metz-Nancy",
+              "sport": "football",
+              "home": "Metz",
+              "away": "Nancy",
+              "leagueId": "F2",
+              "leagueName": "Ligue 2",
+              "country": "France",
+              "kickoffISO": "2027-01-04T19:45:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "fd-F2-2026-Reims-Laval",
+              "sport": "football",
+              "home": "Reims",
+              "away": "Laval",
+              "leagueId": "F2",
+              "leagueName": "Ligue 2",
+              "country": "France",
+              "kickoffISO": "2027-01-04T19:45:00.000Z",
               "locked": true
             }
           ],
@@ -2945,115 +3395,16 @@
         }
       },
       "totals": {
-        "fixtures": 127,
-        "leagues": 8
+        "fixtures": 146,
+        "leagues": 10
       }
     },
     "basketball": {
       "leagues": {
         "nba": {
           "name": "NBA",
-          "playedMatches": 497,
+          "playedMatches": 506,
           "fixtures": [
-            {
-              "fixtureId": "espn-basketball-401910226",
-              "sport": "basketball",
-              "home": "Charlotte Hornets",
-              "away": "San Antonio Spurs",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-31T18:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910227",
-              "sport": "basketball",
-              "home": "Atlanta Hawks",
-              "away": "Milwaukee Bucks",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-31T20:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910228",
-              "sport": "basketball",
-              "home": "Cleveland Cavaliers",
-              "away": "LA Clippers",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-31T20:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910229",
-              "sport": "basketball",
-              "home": "Indiana Pacers",
-              "away": "Orlando Magic",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-31T20:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910230",
-              "sport": "basketball",
-              "home": "Minnesota Timberwolves",
-              "away": "Denver Nuggets",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-31T21:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910231",
-              "sport": "basketball",
-              "home": "Sacramento Kings",
-              "away": "Brooklyn Nets",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2026-12-31T23:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910232",
-              "sport": "basketball",
-              "home": "New Orleans Pelicans",
-              "away": "Los Angeles Lakers",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2027-01-01T01:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910233",
-              "sport": "basketball",
-              "home": "Oklahoma City Thunder",
-              "away": "Miami Heat",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2027-01-01T01:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-basketball-401910234",
-              "sport": "basketball",
-              "home": "Phoenix Suns",
-              "away": "New York Knicks",
-              "leagueId": "espn-basketball-basketball-nba",
-              "leagueName": "NBA",
-              "country": "États-Unis",
-              "kickoffISO": "2027-01-01T02:00:00.000Z",
-              "locked": true
-            },
             {
               "fixtureId": "espn-basketball-401910235",
               "sport": "basketball",
@@ -3064,6 +3415,83 @@
               "country": "États-Unis",
               "kickoffISO": "2027-01-01T22:00:00.000Z",
               "locked": true
+            },
+            {
+              "fixtureId": "espn-basketball-401910236",
+              "sport": "basketball",
+              "home": "Detroit Pistons",
+              "away": "Orlando Magic",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "country": "États-Unis",
+              "kickoffISO": "2027-01-02T00:30:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-basketball-401910237",
+              "sport": "basketball",
+              "home": "Toronto Raptors",
+              "away": "LA Clippers",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "country": "États-Unis",
+              "kickoffISO": "2027-01-02T00:30:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-basketball-401910238",
+              "sport": "basketball",
+              "home": "Milwaukee Bucks",
+              "away": "Philadelphia 76ers",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "country": "États-Unis",
+              "kickoffISO": "2027-01-02T01:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-basketball-401910239",
+              "sport": "basketball",
+              "home": "Houston Rockets",
+              "away": "Dallas Mavericks",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "country": "États-Unis",
+              "kickoffISO": "2027-01-02T01:30:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-basketball-401910240",
+              "sport": "basketball",
+              "home": "Utah Jazz",
+              "away": "Boston Celtics",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "country": "États-Unis",
+              "kickoffISO": "2027-01-02T02:30:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-basketball-401910241",
+              "sport": "basketball",
+              "home": "Charlotte Hornets",
+              "away": "Cleveland Cavaliers",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "country": "États-Unis",
+              "kickoffISO": "2027-01-02T18:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-basketball-401910242",
+              "sport": "basketball",
+              "home": "Denver Nuggets",
+              "away": "New York Knicks",
+              "leagueId": "espn-basketball-basketball-nba",
+              "leagueName": "NBA",
+              "country": "États-Unis",
+              "kickoffISO": "2027-01-02T22:00:00.000Z",
+              "locked": true
             }
           ],
           "source": "espn",
@@ -3071,7 +3499,7 @@
         }
       },
       "totals": {
-        "fixtures": 10,
+        "fixtures": 8,
         "leagues": 1
       }
     },
@@ -3093,96 +3521,8 @@
       "leagues": {
         "nhl": {
           "name": "NHL",
-          "playedMatches": 633,
+          "playedMatches": 641,
           "fixtures": [
-            {
-              "fixtureId": "espn-hockey-401893035",
-              "sport": "hockey",
-              "home": "Ottawa Senators",
-              "away": "Pittsburgh Penguins",
-              "leagueId": "espn-hockey-hockey-nhl",
-              "leagueName": "NHL",
-              "country": "Amérique du Nord",
-              "kickoffISO": "2026-12-31T19:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-hockey-401893036",
-              "sport": "hockey",
-              "home": "Detroit Red Wings",
-              "away": "Carolina Hurricanes",
-              "leagueId": "espn-hockey-hockey-nhl",
-              "leagueName": "NHL",
-              "country": "Amérique du Nord",
-              "kickoffISO": "2026-12-31T19:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-hockey-401893037",
-              "sport": "hockey",
-              "home": "Tampa Bay Lightning",
-              "away": "Montreal Canadiens",
-              "leagueId": "espn-hockey-hockey-nhl",
-              "leagueName": "NHL",
-              "country": "Amérique du Nord",
-              "kickoffISO": "2026-12-31T19:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-hockey-401893038",
-              "sport": "hockey",
-              "home": "Columbus Blue Jackets",
-              "away": "Washington Capitals",
-              "leagueId": "espn-hockey-hockey-nhl",
-              "leagueName": "NHL",
-              "country": "Amérique du Nord",
-              "kickoffISO": "2026-12-31T19:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-hockey-401893039",
-              "sport": "hockey",
-              "home": "Vegas Golden Knights",
-              "away": "St. Louis Blues",
-              "leagueId": "espn-hockey-hockey-nhl",
-              "leagueName": "NHL",
-              "country": "Amérique du Nord",
-              "kickoffISO": "2026-12-31T20:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-hockey-401891812",
-              "sport": "hockey",
-              "home": "Utah Mammoth",
-              "away": "Colorado Avalanche",
-              "leagueId": "espn-hockey-hockey-nhl",
-              "leagueName": "NHL",
-              "country": "Amérique du Nord",
-              "kickoffISO": "2026-12-31T23:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-hockey-401893040",
-              "sport": "hockey",
-              "home": "Calgary Flames",
-              "away": "Winnipeg Jets",
-              "leagueId": "espn-hockey-hockey-nhl",
-              "leagueName": "NHL",
-              "country": "Amérique du Nord",
-              "kickoffISO": "2027-01-01T01:00:00.000Z",
-              "locked": true
-            },
-            {
-              "fixtureId": "espn-hockey-401893041",
-              "sport": "hockey",
-              "home": "Dallas Stars",
-              "away": "New York Rangers",
-              "leagueId": "espn-hockey-hockey-nhl",
-              "leagueName": "NHL",
-              "country": "Amérique du Nord",
-              "kickoffISO": "2027-01-01T02:00:00.000Z",
-              "locked": true
-            },
             {
               "fixtureId": "espn-hockey-401893042",
               "sport": "hockey",
@@ -3237,6 +3577,28 @@
               "country": "Amérique du Nord",
               "kickoffISO": "2027-01-01T23:00:00.000Z",
               "locked": true
+            },
+            {
+              "fixtureId": "espn-hockey-401893048",
+              "sport": "hockey",
+              "home": "Florida Panthers",
+              "away": "Montreal Canadiens",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "country": "Amérique du Nord",
+              "kickoffISO": "2027-01-02T18:00:00.000Z",
+              "locked": true
+            },
+            {
+              "fixtureId": "espn-hockey-401893047",
+              "sport": "hockey",
+              "home": "Detroit Red Wings",
+              "away": "Edmonton Oilers",
+              "leagueId": "espn-hockey-hockey-nhl",
+              "leagueName": "NHL",
+              "country": "Amérique du Nord",
+              "kickoffISO": "2027-01-02T20:30:00.000Z",
+              "locked": true
             }
           ],
           "source": "espn",
@@ -3244,7 +3606,7 @@
         }
       },
       "totals": {
-        "fixtures": 13,
+        "fixtures": 7,
         "leagues": 1
       }
     }
@@ -3257,7 +3619,7 @@
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "confidence": 93,
-      "probability": 0.8581397012007901,
+      "probability": 0.8611559583858963,
       "probabilityPct": 86,
       "totalOdds": 1.06,
       "status": "pending",
@@ -3274,8 +3636,8 @@
           "odds": 1.03,
           "confidence": 93,
           "status": "pending",
-          "probability": 0.9271301384307671,
-          "valueGap": 0.3471301384307671,
+          "probability": 0.9304471703115554,
+          "valueGap": 0.3504471703115555,
           "home": "Arsenal",
           "away": "Ipswich",
           "kickoff": "15:00",
@@ -3293,8 +3655,8 @@
             "consensus": 1.02,
             "probability": 93,
             "source": "Calibration marché",
-            "observedAt": "2026-12-31T09:21:15.702Z",
-            "observedTime": "09:21",
+            "observedAt": "2027-01-01T09:42:41.327Z",
+            "observedTime": "09:42",
             "explanation": "1X retenu car la probabilité IA de 93 % offre une cote de marché de 1.03.",
             "marketLabel": "Double chance"
           }
@@ -3308,14 +3670,14 @@
           "odds": 1.03,
           "confidence": 93,
           "status": "pending",
-          "probability": 0.9255871054448211,
-          "valueGap": 0.3455871054448212,
+          "probability": 0.9255291282121291,
+          "valueGap": 0.3455291282121291,
           "home": "Roma",
           "away": "Frosinone",
-          "kickoff": "00:00",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "date": "2027-01-03T00:00:00",
-          "startTime": "2027-01-03T00:00:00",
+          "kickoff": "17:00",
+          "kickoffISO": "2027-01-02T17:00:00.000Z",
+          "date": "2027-01-02T17:00:00.000Z",
+          "startTime": "2027-01-02T17:00:00.000Z",
           "leagueId": "I1",
           "leagueName": "Serie A",
           "country": "Italie",
@@ -3327,8 +3689,8 @@
             "consensus": 1.02,
             "probability": 93,
             "source": "Calibration marché",
-            "observedAt": "2026-12-31T09:21:15.702Z",
-            "observedTime": "09:21",
+            "observedAt": "2027-01-01T09:42:41.327Z",
+            "observedTime": "09:42",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 93 % offre une cote de marché de 1.03.",
             "marketLabel": "Total"
           }
@@ -3341,8 +3703,8 @@
       "label": "Trio Kôrô",
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
-      "confidence": 92,
-      "probability": 0.7620569896541995,
+      "confidence": 91,
+      "probability": 0.763425512184053,
       "probabilityPct": 76,
       "totalOdds": 1.14,
       "status": "pending",
@@ -3357,16 +3719,16 @@
           "marketFull": "Double chance",
           "selectionFull": "1X",
           "odds": 1.03,
-          "confidence": 93,
+          "confidence": 92,
           "status": "pending",
-          "probability": 0.9250294279085336,
-          "valueGap": 0.34502942790853364,
+          "probability": 0.9249920865740234,
+          "valueGap": 0.34499208657402347,
           "home": "Real Madrid",
           "away": "Getafe",
-          "kickoff": "00:00",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "date": "2027-01-03T00:00:00",
-          "startTime": "2027-01-03T00:00:00",
+          "kickoff": "15:15",
+          "kickoffISO": "2027-01-03T15:15:00.000Z",
+          "date": "2027-01-03T15:15:00.000Z",
+          "startTime": "2027-01-03T15:15:00.000Z",
           "leagueId": "SP1",
           "leagueName": "La Liga",
           "country": "Espagne",
@@ -3376,11 +3738,11 @@
             "betclic": 1.01,
             "market": 1.03,
             "consensus": 1.02,
-            "probability": 93,
+            "probability": 92,
             "source": "Calibration marché",
-            "observedAt": "2026-12-31T09:21:15.706Z",
-            "observedTime": "09:21",
-            "explanation": "1X retenu car la probabilité IA de 93 % offre une cote de marché de 1.03.",
+            "observedAt": "2027-01-01T09:42:41.333Z",
+            "observedTime": "09:42",
+            "explanation": "1X retenu car la probabilité IA de 92 % offre une cote de marché de 1.03.",
             "marketLabel": "Double chance"
           }
         },
@@ -3393,14 +3755,14 @@
           "odds": 1.05,
           "confidence": 91,
           "status": "pending",
-          "probability": 0.9090515086871148,
-          "valueGap": 0.32905150868711486,
+          "probability": 0.9090167417110409,
+          "valueGap": 0.3290167417110409,
           "home": "Inter Milan",
           "away": "Sassuolo",
-          "kickoff": "00:00",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "date": "2027-01-03T00:00:00",
-          "startTime": "2027-01-03T00:00:00",
+          "kickoff": "11:30",
+          "kickoffISO": "2027-01-03T11:30:00.000Z",
+          "date": "2027-01-03T11:30:00.000Z",
+          "startTime": "2027-01-03T11:30:00.000Z",
           "leagueId": "I1",
           "leagueName": "Serie A",
           "country": "Italie",
@@ -3412,8 +3774,8 @@
             "consensus": 1.04,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-31T09:21:15.706Z",
-            "observedTime": "09:21",
+            "observedAt": "2027-01-01T09:42:41.333Z",
+            "observedTime": "09:42",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 91 % offre une cote de marché de 1.05.",
             "marketLabel": "Total"
           }
@@ -3427,14 +3789,14 @@
           "odds": 1.05,
           "confidence": 91,
           "status": "pending",
-          "probability": 0.9062403806621653,
-          "valueGap": 0.3262403806621653,
+          "probability": 0.9079392060959331,
+          "valueGap": 0.3279392060959332,
           "home": "Southampton",
           "away": "Cardiff",
-          "kickoff": "00:00",
-          "kickoffISO": "2027-01-01T00:00:00",
-          "date": "2027-01-01T00:00:00",
-          "startTime": "2027-01-01T00:00:00",
+          "kickoff": "15:00",
+          "kickoffISO": "2027-01-01T15:00:00.000Z",
+          "date": "2027-01-01T15:00:00.000Z",
+          "startTime": "2027-01-01T15:00:00.000Z",
           "leagueId": "E1",
           "leagueName": "Championship",
           "country": "Angleterre",
@@ -3446,8 +3808,8 @@
             "consensus": 1.04,
             "probability": 91,
             "source": "Calibration marché",
-            "observedAt": "2026-12-31T09:21:15.706Z",
-            "observedTime": "09:21",
+            "observedAt": "2027-01-01T09:42:41.333Z",
+            "observedTime": "09:42",
             "explanation": "Plus de (1.5) retenu car la probabilité IA de 91 % offre une cote de marché de 1.05.",
             "marketLabel": "Total"
           }
@@ -3461,7 +3823,7 @@
       "styleKey": "value-pick",
       "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
       "status": "pending",
-      "confidence": 87,
+      "confidence": 88,
       "generated": true,
       "picks": [
         {
@@ -3480,10 +3842,10 @@
         {
           "home": "Como",
           "away": "Lecce",
-          "kickoff": "00:00",
-          "kickoffISO": "2027-01-03T00:00:00",
-          "date": "2027-01-03T00:00:00",
-          "startTime": "2027-01-03T00:00:00",
+          "kickoff": "14:00",
+          "kickoffISO": "2027-01-03T14:00:00.000Z",
+          "date": "2027-01-03T14:00:00.000Z",
+          "startTime": "2027-01-03T14:00:00.000Z",
           "leagueId": "I1",
           "leagueName": "Serie A",
           "competition": "Serie A",
@@ -3500,7 +3862,7 @@
       "styleKey": "safe-duo",
       "tagline": "2 sélections max · probabilité ≥ 74 % · Double Chance / +1,5 buts",
       "status": "pending",
-      "confidence": 75,
+      "confidence": 76,
       "generated": true,
       "picks": [
         {
@@ -3517,12 +3879,12 @@
           "locked": true
         },
         {
-          "home": "Atlanta Hawks",
-          "away": "Milwaukee Bucks",
-          "kickoff": "20:00",
-          "kickoffISO": "2026-12-31T20:00:00.000Z",
-          "date": "2026-12-31T20:00:00.000Z",
-          "startTime": "2026-12-31T20:00:00.000Z",
+          "home": "Utah Jazz",
+          "away": "Boston Celtics",
+          "kickoff": "02:30",
+          "kickoffISO": "2027-01-02T02:30:00.000Z",
+          "date": "2027-01-02T02:30:00.000Z",
+          "startTime": "2027-01-02T02:30:00.000Z",
           "leagueId": "espn-basketball-basketball-nba",
           "leagueName": "NBA",
           "competition": "NBA",
@@ -3543,38 +3905,38 @@
       "generated": true,
       "picks": [
         {
-          "home": "Cleveland Cavaliers",
-          "away": "LA Clippers",
-          "kickoff": "20:00",
-          "kickoffISO": "2026-12-31T20:00:00.000Z",
-          "date": "2026-12-31T20:00:00.000Z",
-          "startTime": "2026-12-31T20:00:00.000Z",
-          "leagueId": "espn-basketball-basketball-nba",
-          "leagueName": "NBA",
-          "competition": "NBA",
-          "country": "États-Unis",
-          "locked": true
-        },
-        {
-          "home": "Phoenix Suns",
-          "away": "New York Knicks",
-          "kickoff": "02:00",
-          "kickoffISO": "2027-01-01T02:00:00.000Z",
-          "date": "2027-01-01T02:00:00.000Z",
-          "startTime": "2027-01-01T02:00:00.000Z",
-          "leagueId": "espn-basketball-basketball-nba",
-          "leagueName": "NBA",
-          "competition": "NBA",
-          "country": "États-Unis",
-          "locked": true
-        },
-        {
-          "home": "New Orleans Pelicans",
-          "away": "Los Angeles Lakers",
+          "home": "Milwaukee Bucks",
+          "away": "Philadelphia 76ers",
           "kickoff": "01:00",
-          "kickoffISO": "2027-01-01T01:00:00.000Z",
-          "date": "2027-01-01T01:00:00.000Z",
-          "startTime": "2027-01-01T01:00:00.000Z",
+          "kickoffISO": "2027-01-02T01:00:00.000Z",
+          "date": "2027-01-02T01:00:00.000Z",
+          "startTime": "2027-01-02T01:00:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "country": "États-Unis",
+          "locked": true
+        },
+        {
+          "home": "Toronto Raptors",
+          "away": "LA Clippers",
+          "kickoff": "00:30",
+          "kickoffISO": "2027-01-02T00:30:00.000Z",
+          "date": "2027-01-02T00:30:00.000Z",
+          "startTime": "2027-01-02T00:30:00.000Z",
+          "leagueId": "espn-basketball-basketball-nba",
+          "leagueName": "NBA",
+          "competition": "NBA",
+          "country": "États-Unis",
+          "locked": true
+        },
+        {
+          "home": "Charlotte Hornets",
+          "away": "Cleveland Cavaliers",
+          "kickoff": "18:00",
+          "kickoffISO": "2027-01-02T18:00:00.000Z",
+          "date": "2027-01-02T18:00:00.000Z",
+          "startTime": "2027-01-02T18:00:00.000Z",
           "leagueId": "espn-basketball-basketball-nba",
           "leagueName": "NBA",
           "competition": "NBA",
@@ -3595,12 +3957,12 @@
       "generated": true,
       "picks": [
         {
-          "home": "Sacramento Kings",
-          "away": "Brooklyn Nets",
-          "kickoff": "23:00",
-          "kickoffISO": "2026-12-31T23:00:00.000Z",
-          "date": "2026-12-31T23:00:00.000Z",
-          "startTime": "2026-12-31T23:00:00.000Z",
+          "home": "Denver Nuggets",
+          "away": "New York Knicks",
+          "kickoff": "22:00",
+          "kickoffISO": "2027-01-02T22:00:00.000Z",
+          "date": "2027-01-02T22:00:00.000Z",
+          "startTime": "2027-01-02T22:00:00.000Z",
           "leagueId": "espn-basketball-basketball-nba",
           "leagueName": "NBA",
           "competition": "NBA",
@@ -3608,12 +3970,12 @@
           "locked": true
         },
         {
-          "home": "Indiana Pacers",
-          "away": "Orlando Magic",
-          "kickoff": "20:00",
-          "kickoffISO": "2026-12-31T20:00:00.000Z",
-          "date": "2026-12-31T20:00:00.000Z",
-          "startTime": "2026-12-31T20:00:00.000Z",
+          "home": "Houston Rockets",
+          "away": "Dallas Mavericks",
+          "kickoff": "01:30",
+          "kickoffISO": "2027-01-02T01:30:00.000Z",
+          "date": "2027-01-02T01:30:00.000Z",
+          "startTime": "2027-01-02T01:30:00.000Z",
           "leagueId": "espn-basketball-basketball-nba",
           "leagueName": "NBA",
           "competition": "NBA",
@@ -3647,12 +4009,12 @@
           "locked": true
         },
         {
-          "home": "Columbus Blue Jackets",
-          "away": "Washington Capitals",
-          "kickoff": "19:00",
-          "kickoffISO": "2026-12-31T19:00:00.000Z",
-          "date": "2026-12-31T19:00:00.000Z",
-          "startTime": "2026-12-31T19:00:00.000Z",
+          "home": "Pittsburgh Penguins",
+          "away": "Minnesota Wild",
+          "kickoff": "23:00",
+          "kickoffISO": "2027-01-01T23:00:00.000Z",
+          "date": "2027-01-01T23:00:00.000Z",
+          "startTime": "2027-01-01T23:00:00.000Z",
           "leagueId": "espn-hockey-hockey-nhl",
           "leagueName": "NHL",
           "competition": "NHL",
@@ -3669,59 +4031,7 @@
       "styleKey": "equilibre-trio",
       "tagline": "3 sélections max · probabilité ≥ 66 %",
       "status": "pending",
-      "confidence": 78,
-      "generated": true,
-      "picks": [
-        {
-          "home": "Vegas Golden Knights",
-          "away": "St. Louis Blues",
-          "kickoff": "20:00",
-          "kickoffISO": "2026-12-31T20:00:00.000Z",
-          "date": "2026-12-31T20:00:00.000Z",
-          "startTime": "2026-12-31T20:00:00.000Z",
-          "leagueId": "espn-hockey-hockey-nhl",
-          "leagueName": "NHL",
-          "competition": "NHL",
-          "country": "Amérique du Nord",
-          "locked": true
-        },
-        {
-          "home": "Pittsburgh Penguins",
-          "away": "Minnesota Wild",
-          "kickoff": "23:00",
-          "kickoffISO": "2027-01-01T23:00:00.000Z",
-          "date": "2027-01-01T23:00:00.000Z",
-          "startTime": "2027-01-01T23:00:00.000Z",
-          "leagueId": "espn-hockey-hockey-nhl",
-          "leagueName": "NHL",
-          "competition": "NHL",
-          "country": "Amérique du Nord",
-          "locked": true
-        },
-        {
-          "home": "Utah Mammoth",
-          "away": "Colorado Avalanche",
-          "kickoff": "23:00",
-          "kickoffISO": "2026-12-31T23:00:00.000Z",
-          "date": "2026-12-31T23:00:00.000Z",
-          "startTime": "2026-12-31T23:00:00.000Z",
-          "leagueId": "espn-hockey-hockey-nhl",
-          "leagueName": "NHL",
-          "competition": "NHL",
-          "country": "Amérique du Nord",
-          "locked": true
-        }
-      ],
-      "locked": true
-    },
-    {
-      "id": "hockey-value-pick",
-      "sport": "hockey",
-      "label": "Pari Valeur",
-      "styleKey": "value-pick",
-      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
-      "status": "pending",
-      "confidence": 77,
+      "confidence": 76,
       "generated": true,
       "picks": [
         {
@@ -3738,12 +4048,64 @@
           "locked": true
         },
         {
-          "home": "Tampa Bay Lightning",
-          "away": "Montreal Canadiens",
+          "home": "Detroit Red Wings",
+          "away": "Edmonton Oilers",
+          "kickoff": "20:30",
+          "kickoffISO": "2027-01-02T20:30:00.000Z",
+          "date": "2027-01-02T20:30:00.000Z",
+          "startTime": "2027-01-02T20:30:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "country": "Amérique du Nord",
+          "locked": true
+        },
+        {
+          "home": "Nashville Predators",
+          "away": "Florida Panthers",
           "kickoff": "19:00",
-          "kickoffISO": "2026-12-31T19:00:00.000Z",
-          "date": "2026-12-31T19:00:00.000Z",
-          "startTime": "2026-12-31T19:00:00.000Z",
+          "kickoffISO": "2027-01-01T19:00:00.000Z",
+          "date": "2027-01-01T19:00:00.000Z",
+          "startTime": "2027-01-01T19:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "country": "Amérique du Nord",
+          "locked": true
+        }
+      ],
+      "locked": true
+    },
+    {
+      "id": "hockey-value-pick",
+      "sport": "hockey",
+      "label": "Pari Valeur",
+      "styleKey": "value-pick",
+      "tagline": "2 sélections max · probabilité ≥ 60 % · écart de valeur positif",
+      "status": "pending",
+      "confidence": 74,
+      "generated": true,
+      "picks": [
+        {
+          "home": "Florida Panthers",
+          "away": "Montreal Canadiens",
+          "kickoff": "18:00",
+          "kickoffISO": "2027-01-02T18:00:00.000Z",
+          "date": "2027-01-02T18:00:00.000Z",
+          "startTime": "2027-01-02T18:00:00.000Z",
+          "leagueId": "espn-hockey-hockey-nhl",
+          "leagueName": "NHL",
+          "competition": "NHL",
+          "country": "Amérique du Nord",
+          "locked": true
+        },
+        {
+          "home": "San Jose Sharks",
+          "away": "Philadelphia Flyers",
+          "kickoff": "21:00",
+          "kickoffISO": "2027-01-01T21:00:00.000Z",
+          "date": "2027-01-01T21:00:00.000Z",
+          "startTime": "2027-01-01T21:00:00.000Z",
           "leagueId": "espn-hockey-hockey-nhl",
           "leagueName": "NHL",
           "competition": "NHL",
